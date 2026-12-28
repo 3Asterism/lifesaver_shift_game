@@ -18,6 +18,17 @@ from PySide6.QtWidgets import (
 from .models import CaseData, CaseRuntimeState, SeverityEngine
 
 
+def _scene_subtitle(scene: str) -> str:
+    """看板卡片副标题：避免所有卡片都重复显示“综合医院”这类泛化机构名。"""
+    parts = [p.strip() for p in (scene or "").split("·") if p.strip()]
+    if not parts:
+        return scene or ""
+    generic_first = ("综合医院", "社区医院", "校医院", "儿童医院", "社区卫生服务中心", "医院")
+    if len(parts) >= 2 and parts[0] in generic_first:
+        return parts[1]
+    return parts[0]
+
+
 class ChoiceButton(QFrame):
     """支持多行自动换行的美观决策按钮，解决 QPushButton 长文本截断问题。"""
 
@@ -127,7 +138,7 @@ class CaseCardWidget(QFrame):
         self.lbl_title.setWordWrap(True)
         self.lbl_title.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
 
-        self.lbl_sub = QLabel(case.scene.split("·")[0].strip())
+        self.lbl_sub = QLabel(_scene_subtitle(case.scene))
         self.lbl_sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lbl_sub.setWordWrap(True)
         self.lbl_sub.setFont(QFont("Microsoft YaHei UI", 8))

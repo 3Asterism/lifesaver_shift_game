@@ -12,6 +12,8 @@ DIFFICULTY_META = {
     "easy": ("🟢 简单", "#10B981", "#ECFDF5", "#065F46"),
     "medium": ("🟡 中等", "#F59E0B", "#FFFBEB", "#92400E"),
     "hard": ("🔴 困难", "#EF4444", "#FEF2F2", "#991B1B"),
+    # 合并后的展示场景可能同时包含多个难度的病例。
+    "mixed": ("🏥 综合场景", "#0F766E", "#ECFDF5", "#065F46"),
 }
 
 
@@ -82,6 +84,9 @@ class CaseData:
     clues: List[Clue]
     stages: List[Stage]
     debrief: Debrief
+    # 可选：为未来题库提供精确的场景/区域归属覆盖（见 assets/scene_taxonomy.json）。
+    scene_key: Optional[str] = None
+    zone_key: Optional[str] = None
 
 
 @dataclass
@@ -213,6 +218,8 @@ def load_pack(path: Path) -> PackData:
                 clues=clues,
                 stages=stages,
                 debrief=debrief,
+                scene_key=c.get("scene_key"),
+                zone_key=c.get("zone_key"),
             )
         )
     return PackData(
@@ -227,8 +234,13 @@ def load_pack(path: Path) -> PackData:
     )
 
 
-def discover_packs(packs_dir: Path) -> List[PackData]:
-    """扫描 data/packs/*.json，按 简单 → 中等 → 困难 排序加载所有可用题库包。"""
+def discover_packs(packs_dir: Path, aggregate_scenes: bool = True) -> List[PackData]:
+    """扫描 data/packs/*.json，加载源题库并按统一场景/区域归并。
+
+    - 源题库文件格式保持完全兼容；只读加载，不改变 data/packs/ 内容。
+    - 归并后下拉框只展示少量真实场景，看板区域使用 assets/scene_taxonomy.json 中的真实科室/地点。
+    - aggregate_scenes=False 可回退为原始专题包列表，用于调试或兼容旧行为。
+    """
     order = {"easy": 0, "medium": 1, "hard": 2}
     packs: List[PackData] = []
     if not packs_dir.exists():
@@ -238,6 +250,15 @@ def discover_packs(packs_dir: Path) -> List[PackData]:
             packs.append(load_pack(p))
         except Exception as exc:
             print(f"[WARN] Skip invalid pack {p.name}: {exc}")
+    if aggregate_scenes:
+        try:
+            from .scene_taxonomy import merge_packs_into_scenes
+
+            merged = merge_packs_into_scenes(packs)
+            if merged:
+                return merged
+        except Exception as exc:
+            print(f"[WARN] Scene aggregation failed, falling back to raw packs: {exc}")
     packs.sort(key=lambda pk: (order.get(pk.difficulty, 9), pk.title))
     return packs
 

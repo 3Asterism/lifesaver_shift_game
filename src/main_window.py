@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from datetime import datetime
+from dataclasses import replace
 from pathlib import Path
 import random
 from typing import Dict, List, Optional, Tuple
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFont, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
@@ -54,19 +55,34 @@ class MainWindow(QMainWindow):
             raise RuntimeError(f"未在 {self.packs_dir} 中找到任何可用题库 JSON！")
 
         self.current_pack: PackData = self.packs[0]
+        self.current_scene_pack: PackData = self.packs[0]
+        self.current_difficulty: str = "easy"
         self.active_cases: List[CaseData] = []
         self.case_states: Dict[str, CaseRuntimeState] = {}
         self.case_cards: Dict[str, CaseCardWidget] = {}
+        self.zone_frames: Dict[str, QFrame] = {}
         self.current_case_id: Optional[str] = None
         self._shift_finished = False
-        self.shift_size = 8  # 每次随机值班抽取的病例数（若题库<=8则全抽并乱序）
+        self._shift_failed = False
+        self.max_active_zones = 4  # 每次值班最多展示的真实区域数，保证看板紧凑可读
+        self.board_capacity = 8  # 看板上的在院/待诊患者卡位数（死亡卡会占用名额）
+        self.death_limit = 3  # 抢救无效达到该数量，本轮值班失败并重新开始
+        self.pending_pool: List[CaseData] = []  # 尚未入院的候诊病例池
+        self.completed_cases: List[CaseData] = []  # 已出院或已死亡的病例（用于战报）
+        self._completed_ids: set = set()
 
         self.setWindowTitle("假如你今天在普通人救命值班 · 日常急救海龟汤")
         self.resize(1360, 880)
         self.setMinimumSize(1160, 760)
 
         self._build_ui()
-        self._load_pack(self.current_pack, auto_start=True)
+        counts = self._difficulty_counts(self.current_scene_pack)
+        for d in ("easy", "medium", "hard"):
+            if counts.get(d, 0) > 0:
+                self.current_difficulty = d
+                break
+        self._sync_difficulty_combo()
+        self._load_filtered_scene(auto_start=True)
 
     # ------------------------------------------------------------------ UI 骨架
     def _build_ui(self):
@@ -149,9 +165,42 @@ class MainWindow(QMainWindow):
             """
         )
         for p in self.packs:
-            d_label = DIFFICULTY_META.get(p.difficulty, ("⚪ 自定义",))[0]
-            self.cmb_pack.addItem(f"{d_label} | {p.title} ({len(p.cases)}题)", p.pack_id)
+            if p.difficulty == "mixed":
+                label = f"{p.title}（{len(p.cases)}题）"
+            else:
+                d_label = DIFFICULTY_META.get(p.difficulty, ("⚪ 自定义",))[0]
+                label = f"{d_label} | {p.title} ({len(p.cases)}题)"
+            self.cmb_pack.addItem(label, p.pack_id)
         self.cmb_pack.currentIndexChanged.connect(self._on_pack_changed)
+
+        self.cmb_difficulty = QComboBox()
+        self.cmb_difficulty.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
+        self.cmb_difficulty.setStyleSheet(
+            """
+            QComboBox {
+                background: #FFFFFF;
+                color: #0F172A;
+                border: 1.5px solid #64748B;
+                border-radius: 6px;
+                padding: 4px 8px;
+                min-width: 110px;
+            }
+            QComboBox QAbstractItemView {
+                background: #FFFFFF;
+                color: #0F172A;
+                selection-background-color: #E0F2FE;
+                selection-color: #0F172A;
+            }
+            """
+        )
+        self.cmb_difficulty.addItem("🟢 简单", "easy")
+        self.cmb_difficulty.addItem("🟡 中等", "medium")
+        self.cmb_difficulty.addItem("🔴 困难", "hard")
+        self.cmb_difficulty.setToolTip(
+            "简单：面向零基础；中等：进阶推理；困难：含较多医学数据与高阶重叠，建议有医学基础后再挑战"
+        )
+        self.cmb_difficulty.currentIndexChanged.connect(self._on_difficulty_changed)
+        self._sync_difficulty_combo()
 
         self.btn_mute = QPushButton("🔊 声音开")
         self.btn_mute.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
@@ -176,6 +225,7 @@ class MainWindow(QMainWindow):
         self.btn_restart.clicked.connect(self._restart_shift)
 
         ctrl_top.addWidget(self.cmb_pack)
+        ctrl_top.addWidget(self.cmb_difficulty)
         ctrl_top.addWidget(self.btn_mute)
         ctrl_top.addWidget(self.slider_vol)
         ctrl_top.addWidget(self.btn_restart)
@@ -221,14 +271,19 @@ class MainWindow(QMainWindow):
 
         mid.addWidget(self.left_scroll, stretch=43)
 
-        # 右侧值班总览看板
+        # 右侧值班总览看板（可滚动，兼容同一场景内多个真实科室/地点区域）
+        self.board_scroll = QScrollArea()
+        self.board_scroll.setWidgetResizable(True)
+        self.board_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.board_scroll.setStyleSheet("QScrollArea { border: none; background: transparent; }")
         self.board_container = QWidget()
         self.board_container.setStyleSheet("background: transparent;")
         self.board_layout = QVBoxLayout(self.board_container)
-        self.board_layout.setContentsMargins(0, 0, 0, 0)
+        self.board_layout.setContentsMargins(0, 0, 8, 0)
         self.board_layout.setSpacing(10)
+        self.board_scroll.setWidget(self.board_container)
 
-        mid.addWidget(self.board_container, stretch=57)
+        mid.addWidget(self.board_scroll, stretch=57)
         root.addLayout(mid, stretch=1)
 
         # 3. 底部危险等级标题 + 32 级表情光谱条 + 免责声明
@@ -278,32 +333,49 @@ class MainWindow(QMainWindow):
                 self._clear_layout(item.layout())
 
     def _sample_shift_cases(self, pack: PackData, randomize: bool = True) -> List[CaseData]:
-        """从题库中按分区均衡随机抽题并打乱来电顺序，确保每次值班场景与顺序都充满未知感。"""
+        """从场景中随机抽取若干真实区域，再在各区域内均衡抽题。
+
+        归并后的场景可能包含 10+ 个区域；每次值班只随机出现最多
+        ``max_active_zones`` 个区域，避免看板被过多分区撑散，同时保证
+        每次值班的科室组合和来电顺序都有变化。
+        """
         all_cases = list(pack.cases)
         if not randomize:
-            return all_cases[: self.shift_size] if len(all_cases) > self.shift_size else all_cases
+            return all_cases[: self.board_capacity] if len(all_cases) > self.board_capacity else all_cases
 
-        if len(all_cases) <= self.shift_size:
+        if len(all_cases) <= self.board_capacity:
             random.shuffle(all_cases)
             return all_cases
 
-        # 按分区均衡抽样，保证每个场景分区都有代表病例
         by_zone: Dict[str, List[CaseData]] = {z.id: [] for z in pack.zones}
         for c in all_cases:
             by_zone.setdefault(c.zone, []).append(c)
         for lst in by_zone.values():
             random.shuffle(lst)
 
+        eligible_zones = [zid for zid, lst in by_zone.items() if lst]
+        random.shuffle(eligible_zones)
+        chosen_zones = eligible_zones[: max(1, self.max_active_zones)]
+
         picked: List[CaseData] = []
-        zone_ids = [z.id for z in pack.zones]
-        while len(picked) < self.shift_size:
+        # 先确保每个选中的区域至少出现 1 张卡，再在这些区域间轮流补足
+        while len(picked) < self.board_capacity:
+            random.shuffle(chosen_zones)
             progressed = False
-            for zid in zone_ids:
-                if by_zone.get(zid) and len(picked) < self.shift_size:
+            for zid in chosen_zones:
+                if by_zone.get(zid) and len(picked) < self.board_capacity:
                     picked.append(by_zone[zid].pop())
                     progressed = True
             if not progressed:
                 break
+
+        # 选中区域病例不足 8 个时，再从其余区域补齐
+        if len(picked) < self.board_capacity:
+            overflow = [
+                c for zid, lst in by_zone.items() if zid not in chosen_zones for c in lst
+            ]
+            random.shuffle(overflow)
+            picked.extend(overflow[: self.board_capacity - len(picked)])
         random.shuffle(picked)
         return picked
 
@@ -335,42 +407,35 @@ class MainWindow(QMainWindow):
         except Exception:
             return base_time
 
-    def _load_pack(self, pack: PackData, auto_start: bool = True, randomize: bool = True):
-        self.current_pack = pack
-        self._shift_finished = False
-        self.lbl_main_title.setText(pack.title)
-        self.lbl_shift_range.setText(f"{pack.shift_label} · 题库共{len(pack.cases)}题")
+    def _make_case_state(self, case: CaseData, randomize: bool = True) -> CaseRuntimeState:
+        init_score = self.severity.resolve_initial_score(
+            initial_score=case.initial_score,
+            severity_key=case.initial_severity_key,
+            red_flags=case.initial_red_flags,
+        )
+        choice_orders = []
+        for st_obj in case.stages:
+            order = list(range(len(st_obj.choices)))
+            if randomize:
+                random.shuffle(order)
+            choice_orders.append(order)
+        return CaseRuntimeState(
+            unlocked=False,
+            completed=False,
+            score=init_score,
+            title=case.initial_title,
+            summary=case.initial_summary,
+            status_badge="待来电",
+            active_red_flags=list(case.initial_red_flags),
+            choice_orders=choice_orders,
+        )
 
-        self.active_cases = self._sample_shift_cases(pack, randomize=randomize)
-        self.case_states.clear()
-        self.case_cards.clear()
+    def _rebuild_board(self) -> None:
+        """根据当前在院病例重建右侧看板（支持出院、补位后的动态区域变化）。"""
         self._clear_layout(self.board_layout)
-
-        for c in self.active_cases:
-            init_score = self.severity.resolve_initial_score(
-                initial_score=c.initial_score,
-                severity_key=c.initial_severity_key,
-                red_flags=c.initial_red_flags,
-            )
-            choice_orders = []
-            for st_obj in c.stages:
-                order = list(range(len(st_obj.choices)))
-                if randomize:
-                    random.shuffle(order)
-                choice_orders.append(order)
-            self.case_states[c.id] = CaseRuntimeState(
-                unlocked=False,
-                completed=False,
-                score=init_score,
-                title=c.initial_title,
-                summary=c.initial_summary,
-                status_badge="待来电",
-                active_red_flags=list(c.initial_red_flags),
-                choice_orders=choice_orders,
-            )
-
-        # 按分区构建右侧看板（复刻原版“病房 / 急诊”双黑框分区）
-        for zone in pack.zones:
+        self.case_cards.clear()
+        self.zone_frames.clear()
+        for zone in self.current_pack.zones:
             zone_cases = [c for c in self.active_cases if c.zone == zone.id]
             if not zone_cases:
                 continue
@@ -403,6 +468,113 @@ class MainWindow(QMainWindow):
             z_lay.addLayout(grid)
             row_weight = max(1, (len(zone_cases) + cols - 1) // cols)
             self.board_layout.addWidget(zone_frame, stretch=row_weight)
+            self.zone_frames[zone.id] = zone_frame
+
+    def _scroll_board_to_case(self, case_id: str) -> None:
+        """把右侧看板自动滚到当前病例所在的门诊/区域，避免玩家手动翻找。"""
+        try:
+            case = self._get_case(case_id)
+        except KeyError:
+            return
+        frame = self.zone_frames.get(case.zone)
+        if frame is not None:
+            self.board_scroll.ensureWidgetVisible(frame, 0, 0)
+        card = self.case_cards.get(case_id)
+        if card is not None and card is not frame:
+            self.board_scroll.ensureWidgetVisible(card, 0, 24)
+
+    def _admit_next_case(self, preferred_zone: Optional[str] = None) -> Optional[CaseData]:
+        """从候诊池补入一位患者：优先补到刚空出来的同一区域。"""
+        if not self.pending_pool:
+            return None
+        active_zones = {c.zone for c in self.active_cases}
+        pool: List[CaseData] = []
+        if preferred_zone:
+            pool = [c for c in self.pending_pool if c.zone == preferred_zone]
+        if not pool and active_zones:
+            pool = [c for c in self.pending_pool if c.zone in active_zones]
+        if not pool:
+            pool = self.pending_pool
+        chosen = random.choice(pool)
+        self.pending_pool.remove(chosen)
+        self.active_cases.append(chosen)
+        self.case_states[chosen.id] = self._make_case_state(chosen, randomize=True)
+        return chosen
+
+    @staticmethod
+    def _difficulty_counts(pack: PackData) -> Dict[str, int]:
+        counts = {"easy": 0, "medium": 0, "hard": 0}
+        for c in pack.cases:
+            if c.difficulty in counts:
+                counts[c.difficulty] += 1
+        return counts
+
+    def _sync_difficulty_combo(self) -> None:
+        """场景切换后刷新难度下拉框的各难度题数，并保持当前选择。"""
+        counts = self._difficulty_counts(self.current_scene_pack)
+        pref = {"easy": "🟢 简单", "medium": "🟡 中等", "hard": "🔴 困难"}
+        order = ("easy", "medium", "hard")
+        self.cmb_difficulty.blockSignals(True)
+        for i, key in enumerate(order):
+            self.cmb_difficulty.setItemText(i, f"{pref[key]}（{counts.get(key, 0)}）")
+            model = self.cmb_difficulty.model()
+            item = model.item(i) if model is not None else None
+            if item is not None:
+                item.setEnabled(counts.get(key, 0) > 0)
+        if self.current_difficulty not in order:
+            self.current_difficulty = "easy"
+        self.cmb_difficulty.setCurrentIndex(order.index(self.current_difficulty))
+        self.cmb_difficulty.blockSignals(False)
+
+    def _filtered_scene_pack(self, difficulty: str) -> Optional[PackData]:
+        cases = [c for c in self.current_scene_pack.cases if c.difficulty == difficulty]
+        if not cases:
+            return None
+        present = {c.zone for c in cases}
+        zones = [z for z in self.current_scene_pack.zones if z.id in present]
+        return replace(
+            self.current_scene_pack,
+            cases=cases,
+            zones=zones,
+            difficulty=difficulty,
+        )
+
+    def _load_filtered_scene(self, auto_start: bool = True, randomize: bool = True) -> None:
+        pack = self._filtered_scene_pack(self.current_difficulty)
+        if pack is None:
+            for d in ("easy", "medium", "hard"):
+                pack = self._filtered_scene_pack(d)
+                if pack is not None:
+                    self.current_difficulty = d
+                    break
+        if pack is None:
+            return
+        self._sync_difficulty_combo()
+        self._load_pack(pack, auto_start=auto_start, randomize=randomize)
+
+    def _load_pack(self, pack: PackData, auto_start: bool = True, randomize: bool = True):
+        self.current_pack = pack
+        self._shift_finished = False
+        self._shift_failed = False
+        self.lbl_main_title.setText(pack.title)
+        diff_label = DIFFICULTY_META.get(pack.difficulty, ("",))[0]
+        self.lbl_shift_range.setText(
+            f"{diff_label} · {pack.shift_label} · 当前难度共 {len(pack.cases)} 道题 · 抢救无效上限 {self.death_limit} 例"
+        )
+
+        initial_cases = self._sample_shift_cases(pack, randomize=randomize)
+        initial_ids = {c.id for c in initial_cases}
+        self.active_cases = list(initial_cases)
+        self.pending_pool = [c for c in pack.cases if c.id not in initial_ids]
+        if randomize:
+            random.shuffle(self.pending_pool)
+        self.completed_cases = []
+        self._completed_ids = set()
+        self.case_states.clear()
+        self.case_cards.clear()
+        for c in self.active_cases:
+            self.case_states[c.id] = self._make_case_state(c, randomize=randomize)
+        self._rebuild_board()
 
         if auto_start and self.active_cases:
             self._activate_case(self.active_cases[0].id, play_ring=True)
@@ -441,6 +613,7 @@ class MainWindow(QMainWindow):
         self._refresh_board()
         self._render_left_panel()
         self.left_scroll.verticalScrollBar().setValue(0)
+        QTimer.singleShot(0, lambda cid=case_id: self._scroll_board_to_case(cid))
 
     def _sync_audio_and_spectrum(self):
         if not self.current_case_id:
@@ -466,25 +639,33 @@ class MainWindow(QMainWindow):
             self.audio.play_bgm(snap.bgm_rel_path)
 
     def _refresh_board(self):
-        done = 0
+        done = len(self.completed_cases)
         perfect = 0
         fatals = 0
         deaths = 0
-        for c in self.active_cases:
+        in_hospital = 0
+        for c in self.completed_cases:
             st = self.case_states[c.id]
-            if st.completed:
-                done += 1
-                if st.fatal_mistakes == 0 and not st.deceased:
-                    perfect += 1
+            if st.fatal_mistakes == 0 and not st.deceased:
+                perfect += 1
             if st.deceased:
                 deaths += 1
             fatals += st.fatal_mistakes
+        for c in self.active_cases:
+            st = self.case_states[c.id]
+            if not st.completed:
+                in_hospital += 1
             card = self.case_cards.get(c.id)
             if card is not None:
                 card.update_state(st, selected=(c.id == self.current_case_id))
 
-        self.lbl_progress.setText(f"本班进度：{done} / {len(self.active_cases)}（随机抽题）")
-        self.lbl_score_summary.setText(f"安全化解：{perfect}  |  抢救无效：{deaths}  |  致命踩坑：{fatals}")
+        total = len(self.current_pack.cases) if self.current_pack else done
+        self.lbl_progress.setText(
+            f"本班进度：已处理 {done} / {total}（在院 {in_hospital} · 候诊 {len(self.pending_pool)}）"
+        )
+        self.lbl_score_summary.setText(
+            f"安全化解：{perfect}  |  抢救无效：{deaths} / {self.death_limit}  |  致命踩坑：{fatals}"
+        )
 
     # ------------------------------------------------------------------ 左侧叙事与交互渲染
     def _render_left_panel(self):
@@ -617,6 +798,13 @@ class MainWindow(QMainWindow):
                 eh.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Black))
                 eh.setStyleSheet("color: #0369A1; background: transparent;")
                 el.addWidget(eh)
+                evo_note = QLabel(
+                    "说明：以下病程按规范处置后的标准路径展示；若上一阶段选择不同，实际病情可能更重或出现其他转归。"
+                )
+                evo_note.setWordWrap(True)
+                evo_note.setFont(QFont("Microsoft YaHei UI", 8))
+                evo_note.setStyleSheet("color: #64748B; background: transparent;")
+                el.addWidget(evo_note)
                 if stage_obj.evolution_text:
                     et = QLabel(stage_obj.evolution_text)
                     et.setTextFormat(Qt.TextFormat.MarkdownText)
@@ -804,6 +992,19 @@ class MainWindow(QMainWindow):
             dl.addWidget(d_120)
             self.left_layout.addWidget(deb_box)
 
+            if st.completed and not st.deceased:
+                perfect_discharge = st.perfect_choices == len(case.stages)
+                out_text = (
+                    "🎉 完美医疗 · 患者已出院，床位已空出，下一位患者已补位"
+                    if perfect_discharge
+                    else "✅ 救治成功 · 患者已出院，床位已空出，下一位患者已补位"
+                )
+                d_out = QLabel(out_text)
+                d_out.setWordWrap(True)
+                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setStyleSheet("color: #047857; background: transparent;")
+                self.left_layout.addWidget(d_out)
+
             # 下一床来电 / 交班总结按钮
             next_id = self._find_next_uncompleted_case()
             if next_id is not None:
@@ -980,12 +1181,47 @@ class MainWindow(QMainWindow):
                 if st.fatal_mistakes == 0 and st.score < -15:
                     st.score = max(st.score, -12)
 
-        if self._find_next_uncompleted_case() is None:
+        # 完成结算：活着脱险 → 出院腾位并从候诊池补入下一位；
+        # 抢救无效 → 死亡卡保留在 board 占位，累计到 death_limit 即本轮失败。
+        if st.completed and case.id not in self._completed_ids:
+            self._completed_ids.add(case.id)
+            self.completed_cases.append(case)
+            if st.deceased:
+                deaths = sum(
+                    1 for c in self.completed_cases if self.case_states[c.id].deceased
+                )
+                if deaths >= self.death_limit:
+                    self._trigger_shift_failure()
+            else:
+                self.active_cases = [c for c in self.active_cases if c.id != case.id]
+                if self.pending_pool:
+                    self._admit_next_case(preferred_zone=case.zone)
+                self._rebuild_board()
+
+        if self._find_next_uncompleted_case() is None and not self.pending_pool:
             self._shift_finished = True
 
         self._sync_audio_and_spectrum()
         self._refresh_board()
         self._render_left_panel()
+
+    def _trigger_shift_failure(self) -> None:
+        """抢救无效名额已满：本轮失败，弹窗提示后重新开始值班。"""
+        if self._shift_failed:
+            return
+        self._shift_failed = True
+        QTimer.singleShot(0, self._show_failure_and_restart)
+
+    def _show_failure_and_restart(self) -> None:
+        if not self._shift_failed:
+            return
+        QMessageBox.warning(
+            self,
+            "本轮值班失败",
+            f"抢救无效患者已达 {self.death_limit} 例，死亡名额已满，本轮值班失败。\n"
+            "点击“确定”后重新开始本轮值班。",
+        )
+        self._restart_shift()
 
     def _find_next_uncompleted_case(self) -> Optional[str]:
         for c in self.active_cases:
@@ -996,7 +1232,22 @@ class MainWindow(QMainWindow):
     def _on_pack_changed(self, index: int):
         if 0 <= index < len(self.packs):
             self.audio.play_sfx("ui_click")
-            self._load_pack(self.packs[index], auto_start=True)
+            self.current_scene_pack = self.packs[index]
+            counts = self._difficulty_counts(self.current_scene_pack)
+            if counts.get(self.current_difficulty, 0) == 0:
+                for d in ("easy", "medium", "hard"):
+                    if counts.get(d, 0) > 0:
+                        self.current_difficulty = d
+                        break
+            self._sync_difficulty_combo()
+            self._load_filtered_scene(auto_start=True)
+
+    def _on_difficulty_changed(self, index: int):
+        order = ("easy", "medium", "hard")
+        if 0 <= index < len(order) and self.current_scene_pack is not None:
+            self.audio.play_sfx("ui_click")
+            self.current_difficulty = order[index]
+            self._load_filtered_scene(auto_start=True)
 
     def _toggle_mute(self):
         self.audio.set_muted(not self.audio.muted)
@@ -1007,16 +1258,17 @@ class MainWindow(QMainWindow):
 
     def _restart_shift(self):
         self.audio.play_sfx("ui_click")
-        self._load_pack(self.current_pack, auto_start=True)
+        self._load_filtered_scene(auto_start=True)
 
     # ------------------------------------------------------------------ 交班战报与导出
     def _build_report_markdown(self) -> str:
-        total = len(self.active_cases)
+        report_cases = self.completed_cases if self.completed_cases else self.active_cases
+        total = len(report_cases)
         zero_fatal = sum(
-            1 for c in self.active_cases if self.case_states[c.id].fatal_mistakes == 0 and not self.case_states[c.id].deceased
+            1 for c in report_cases if self.case_states[c.id].fatal_mistakes == 0 and not self.case_states[c.id].deceased
         )
-        deaths = sum(1 for c in self.active_cases if self.case_states[c.id].deceased)
-        total_fatals = sum(self.case_states[c.id].fatal_mistakes for c in self.active_cases)
+        deaths = sum(1 for c in report_cases if self.case_states[c.id].deceased)
+        total_fatals = sum(self.case_states[c.id].fatal_mistakes for c in report_cases)
         ratio = zero_fatal / max(1, total)
 
         if ratio >= 0.92 and total_fatals == 0 and deaths == 0:
@@ -1037,7 +1289,7 @@ class MainWindow(QMainWindow):
             "---",
             "",
         ]
-        for c in self.active_cases:
+        for c in report_cases:
             st = self.case_states[c.id]
             if st.deceased:
                 mark = f"☠ 抢救无效（{st.death_time}）"

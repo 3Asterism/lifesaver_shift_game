@@ -37,6 +37,28 @@ def load_rules():
     return set(), set()
 
 
+def load_scene_taxonomy():
+    """读取展示场景/区域分类（可选字段 scene_key / zone_key 校验用）。"""
+    path = ASSETS / "scene_taxonomy.json"
+    if not path.exists():
+        return set(), {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return set(), {}
+    scene_ids = set()
+    zone_to_scene = {}
+    for scene in data.get("scenes", []):
+        sid = scene.get("id")
+        if sid:
+            scene_ids.add(sid)
+        for zone in scene.get("zones", []):
+            zid = zone.get("id")
+            if sid and zid:
+                zone_to_scene[zid] = sid
+    return scene_ids, zone_to_scene
+
+
 def _check_override_and_asset(prefix: str, obj: dict, errors: list[str]):
     if obj.get("expression_override") is not None:
         eo = obj["expression_override"]
@@ -53,6 +75,7 @@ def _check_override_and_asset(prefix: str, obj: dict, errors: list[str]):
 def validate_pack(path: Path, show_warnings: bool = True) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     valid_sev_keys, valid_red_flags = load_rules()
+    valid_scene_keys, zone_to_scene = load_scene_taxonomy()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:
@@ -86,6 +109,19 @@ def validate_pack(path: Path, show_warnings: bool = True) -> tuple[list[str], li
         c_diff = c.get("difficulty", p_diff)
         if c_diff not in VALID_DIFFICULTIES:
             errors.append(f"{prefix}: difficulty 非法 '{c_diff}'")
+
+        # 可选：统一展示场景/区域精确覆盖字段（不填时由 src/scene_taxonomy.py 自动归类）
+        scene_key = c.get("scene_key")
+        zone_key = c.get("zone_key")
+        if scene_key is not None and valid_scene_keys and scene_key not in valid_scene_keys:
+            errors.append(f"{prefix}: 未知 scene_key '{scene_key}'")
+        if zone_key is not None:
+            if zone_to_scene and zone_key not in zone_to_scene:
+                errors.append(f"{prefix}: 未知 zone_key '{zone_key}'")
+            elif scene_key is not None and zone_to_scene.get(zone_key) != scene_key:
+                errors.append(
+                    f"{prefix}: zone_key '{zone_key}' 不属于 scene_key '{scene_key}'"
+                )
 
         has_score = c.get("initial_score") is not None
         has_sev = c.get("initial_severity_key") is not None

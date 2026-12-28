@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "description": "玩家可见的场景（页面下拉框）与区域（看板内分区）。场景按真实医疗场所合并，区域按真实科室/地点划分。源题库 data/packs/*.json 保持兼容，启动时自动归并到本分类。",
+  "scenes": [
+    {
+      "id": "outpatient",
+      "name": "门诊与社区医疗",
+      "display_title": "门诊与社区医疗 · 问诊篇",
+      "subtitle": "全科、专科门诊、体检报告与用药咨询",
+      "shift_label": "08:00 — 18:00",
+      "order": 10,
+      "zones": [
+        { "id": "opd_general", "name": "全科 / 社区门诊" },
+        { "id": "opd_internal", "name": "普通内科门诊" },
+        { "id": "opd_cardio", "name": "心内科 / 高血压门诊" },
+        { "id": "opd_endocrine", "name": "内分泌 / 糖尿病门诊" },
+        { "id": "opd_nutrition", "name": "营养 / 减重门诊" },
+        { "id": "opd_resp", "name": "呼吸内科门诊" },
+        { "id": "opd_digest", "name": "消化内科 / 肝病门诊" },
+        { "id": "opd_neuro", "name": "神经内科门诊" },
+        { "id": "opd_psych", "name": "睡眠 / 心理门诊" },
+        { "id": "opd_renal", "name": "肾内科门诊" },
+        { "id": "opd_heme", "name": "血液科门诊" },
+        { "id": "opd_rheum", "name": "风湿免疫门诊" },
+        { "id": "opd_surgery", "name": "外科 / 骨科门诊" },
+        { "id": "opd_gyne", "name": "妇科 / 产科门诊" },
+        { "id": "opd_breast", "name": "乳腺外科门诊" },
+        { "id": "opd_peds", "name": "儿科门诊" },
+        { "id": "opd_derm", "name": "皮肤性病科门诊" },
+        { "id": "opd_eye", "name": "眼科门诊" },
+        { "id": "opd_ent", "name": "耳鼻喉科门诊" },
+        { "id": "opd_dental", "name": "口腔科门诊" },
+        { "id": "opd_infection", "name": "感染 / 发热门诊" },
+        { "id": "opd_checkup", "name": "体检与报告解读中心" },
+        { "id": "opd_imaging", "name": "检验 / 影像 / 内镜中心" },
+        { "id": "opd_preventive", "name": "预防接种 / 用药咨询门诊" }
+      ]
+    },
+    {
+      "id": "emergency",
+      "name": "急诊与抢救",
+      "display_title": "急诊与抢救 · 急症篇",
+      "subtitle": "急诊分诊、抢救室、留观与院前急救",
+      "shift_label": "08:00 — 次日 08:00",
+      "order": 20,
+      "zones": [
+        { "id": "er_triage", "name": "急诊分诊 / 预检" },
+        { "id": "er_prehospital", "name": "院前急救 / 120 途中" },
+        { "id": "er_toxicology", "name": "中毒抢救室" },
+        { "id": "er_resus", "name": "急诊抢救室" },
+        { "id": "er_cardio", "name": "胸痛中心 / 心内科急诊" },
+        { "id": "er_stroke", "name": "卒中中心 / 神经急诊" },
+        { "id": "er_ent_eye", "name": "急诊眼科 / 耳鼻喉" },
+        { "id": "er_obgyn_peds", "name": "急诊妇产 / 儿科" },
+        { "id": "er_observation", "name": "急诊留观室" },
+        { "id": "er_surgery", "name": "急诊外科 / 创伤诊室" },
+        { "id": "er_internal", "name": "急诊内科诊室" }
+      ]
+    },
+    {
+      "id": "inpatient",
+      "name": "住院病房与手术室",
+      "display_title": "住院病房与手术室 · 住院篇",
+      "subtitle": "病房查房、重症监护、手术麻醉与住院陪护",
+      "shift_label": "08:00 — 次日 08:00",
+      "order": 30,
+      "zones": [
+        { "id": "ward_cardio", "name": "心内科病房" },
+        { "id": "ward_internal", "name": "内科综合病房" },
+        { "id": "ward_neuro_surgery", "name": "神经 / 外科病房" },
+        { "id": "ward_oncology_heme", "name": "肿瘤 / 血液病房" },
+        { "id": "ward_obgyn", "name": "产科 / 妇科病房" },
+        { "id": "ward_peds", "name": "儿科病房" },
+        { "id": "ward_icu", "name": "重症监护室（ICU）" },
+        { "id": "ward_or", "name": "手术室 / 麻醉恢复室" },
+        { "id": "ward_dialysis", "name": "透析 / 日间病房" }
+      ]
+    },
+    {
+      "id": "field",
+      "name": "院外与特殊环境",
+      "display_title": "院外与特殊环境 · 现场篇",
+      "subtitle": "居家、校园、户外运动、交通旅行与极端环境",
+      "shift_label": "24 小时随时出诊",
+      "order": 40,
+      "zones": [
+        { "id": "field_home", "name": "居家 / 宿舍" },
+        { "id": "field_public", "name": "校园 / 职场 / 公共场所" },
+        { "id": "field_outdoor", "name": "户外 / 运动现场" },
+        { "id": "field_transport", "name": "交通 / 旅行途中" },
+        { "id": "field_extreme", "name": "高原 / 严寒 / 水域等特殊环境" }
+      ]
+    }
+  ]
+}

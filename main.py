@@ -8,6 +8,7 @@ from pathlib import Path
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication
 
+from src.models import PackData, ZoneSpec
 from src.main_window import MainWindow
 
 
@@ -56,18 +57,33 @@ def main():
 
         def step4():
             win.grab().save(str(out_dir / "04_case_debrief.png"))
-            # 切换到困难篇，找一个含 target_severity_key=='fatal' 的病例并故意选致命项，验证即刻死亡终止与纯白遗照卡
-            for i, p in enumerate(win.packs):
-                if p.pack_id == "hardcore_mimics_hard":
-                    win.cmb_pack.setCurrentIndex(i)
+            # 从合并后的场景中找一个含 target_severity_key=='fatal' 的病例，
+            # 构造单病例场景验证即刻死亡终止与纯白遗照卡（不再依赖具体源题库名）。
+            fatal_case = None
+            for p in win.packs:
+                for c_obj in p.cases:
+                    if any(ch.target_severity_key == "fatal" for ch in c_obj.stages[0].choices):
+                        fatal_case = c_obj
+                        break
+                if fatal_case is not None:
                     break
-            chosen_cid = win.current_case_id
-            for c_obj in win.active_cases:
-                if any(ch.target_severity_key == "fatal" for ch in c_obj.stages[0].choices):
-                    chosen_cid = c_obj.id
-                    break
-            win._activate_case(chosen_cid, play_ring=False)
-            c = win._get_case(chosen_cid)
+            if fatal_case is None:
+                print("[SMOKE TEST WARN] no fatal case found; skipping death termination step")
+                QTimer.singleShot(150, step5)
+                return
+            smoke_pack = PackData(
+                pack_id="smoke_fatal",
+                title="烟雾测试 · 致命选项",
+                subtitle="",
+                difficulty="hard",
+                shift_label="00:00 — 00:00",
+                zones=[ZoneSpec(id=fatal_case.zone, name="测试区域")],
+                cases=[fatal_case],
+                source_path=Path(__file__).resolve().parent,
+            )
+            win._load_pack(smoke_pack, auto_start=True, randomize=False)
+            win._activate_case(fatal_case.id, play_ring=False)
+            c = win._get_case(fatal_case.id)
             fatal_idx = next(
                 (i for i, ch in enumerate(c.stages[0].choices) if ch.target_severity_key == "fatal"),
                 0,
