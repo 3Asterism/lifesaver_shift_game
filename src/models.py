@@ -1,0 +1,260 @@
+"""数据模型与可扩展题库加载器（全面对接 SeverityEngine 解耦接口）。"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import List, Optional
+
+from .severity_engine import SeverityEngine, SeveritySnapshot, TierSpec
+
+DIFFICULTY_META = {
+    "easy": ("🟢 简单", "#10B981", "#ECFDF5", "#065F46"),
+    "medium": ("🟡 中等", "#F59E0B", "#FFFBEB", "#92400E"),
+    "hard": ("🔴 困难", "#EF4444", "#FEF2F2", "#991B1B"),
+}
+
+
+@dataclass
+class Clue:
+    label: str
+    detail: str
+    score_delta: int = 0
+    target_severity_key: Optional[str] = None
+    red_flags: List[str] = field(default_factory=list)
+    expression_override: Optional[int] = None
+    bgm_override: Optional[str] = None
+
+
+@dataclass
+class Choice:
+    text: str
+    grade: str  # "best" | "suboptimal" | "fatal"
+    score_delta: int
+    feedback: str
+    new_status: str
+    new_summary: str
+    target_severity_key: Optional[str] = None
+    red_flags: List[str] = field(default_factory=list)
+    expression_override: Optional[int] = None
+    bgm_override: Optional[str] = None
+
+
+@dataclass
+class Stage:
+    prompt: str
+    choices: List[Choice]
+    clues: List[Clue] = field(default_factory=list)
+    evolution_text: str = ""
+    vitals: str = ""
+    illustration: str = ""
+    time_advance_min: int = 8
+
+
+@dataclass
+class Debrief:
+    diagnosis: str
+    tagline: str
+    myth_buster: str
+    call_120_script: str
+    guideline_ref: str
+
+
+@dataclass
+class CaseData:
+    id: str
+    slot_label: str
+    zone: str
+    difficulty: str
+    time_str: str
+    scene: str
+    person: str
+    opening_quote: str
+    soup_surface: str
+    background_story: str
+    initial_vitals: str
+    illustration: str
+    initial_score: Optional[int]
+    initial_severity_key: Optional[str]
+    initial_red_flags: List[str]
+    initial_title: str
+    initial_summary: str
+    clues: List[Clue]
+    stages: List[Stage]
+    debrief: Debrief
+
+
+@dataclass
+class ZoneSpec:
+    id: str
+    name: str
+
+
+@dataclass
+class PackData:
+    pack_id: str
+    title: str
+    subtitle: str
+    difficulty: str
+    shift_label: str
+    zones: List[ZoneSpec]
+    cases: List[CaseData]
+    source_path: Path
+
+
+@dataclass
+class CaseRuntimeState:
+    unlocked: bool = False
+    completed: bool = False
+    deceased: bool = False
+    death_time: str = ""
+    death_reason: str = ""
+    death_avoid_action: str = ""
+    score: int = 0
+    title: str = ""
+    summary: str = ""
+    status_badge: str = "待来电"
+    revealed_clues: List[str] = field(default_factory=list)
+    active_red_flags: List[str] = field(default_factory=list)
+    expression_override: Optional[int] = None
+    bgm_override: Optional[str] = None
+    choice_orders: List[List[int]] = field(default_factory=list)
+    stage_index: int = 0
+    stage_history: List[dict] = field(default_factory=list)
+    fatal_mistakes: int = 0
+    perfect_choices: int = 0
+
+
+def load_pack(path: Path) -> PackData:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    pack_diff = raw.get("difficulty", "easy")
+    zones = [ZoneSpec(id=z["id"], name=z["name"]) for z in raw["zones"]]
+    cases: List[CaseData] = []
+    for c in raw["cases"]:
+        clues = [
+            Clue(
+                label=cl["label"],
+                detail=cl["detail"],
+                score_delta=int(cl.get("score_delta", 0)),
+                target_severity_key=cl.get("target_severity_key"),
+                red_flags=list(cl.get("red_flags", [])),
+                expression_override=cl.get("expression_override"),
+                bgm_override=cl.get("bgm_override"),
+            )
+            for cl in c["clues"]
+        ]
+        stages = []
+        for st in c["stages"]:
+            st_clues = [
+                Clue(
+                    label=cl["label"],
+                    detail=cl["detail"],
+                    score_delta=int(cl.get("score_delta", 0)),
+                    target_severity_key=cl.get("target_severity_key"),
+                    red_flags=list(cl.get("red_flags", [])),
+                    expression_override=cl.get("expression_override"),
+                    bgm_override=cl.get("bgm_override"),
+                )
+                for cl in st.get("clues", [])
+            ]
+            choices = [
+                Choice(
+                    text=ch["text"],
+                    grade=ch["grade"],
+                    score_delta=int(ch.get("score_delta", 0)),
+                    feedback=ch["feedback"],
+                    new_status=ch["new_status"],
+                    new_summary=ch["new_summary"],
+                    target_severity_key=ch.get("target_severity_key"),
+                    red_flags=list(ch.get("red_flags", [])),
+                    expression_override=ch.get("expression_override"),
+                    bgm_override=ch.get("bgm_override"),
+                )
+                for ch in st["choices"]
+            ]
+            stages.append(
+                Stage(
+                    prompt=st["prompt"],
+                    choices=choices,
+                    clues=st_clues,
+                    evolution_text=st.get("evolution_text", ""),
+                    vitals=st.get("vitals", ""),
+                    illustration=st.get("illustration", ""),
+                    time_advance_min=int(st.get("time_advance_min", 8)),
+                )
+            )
+        d = c["debrief"]
+        debrief = Debrief(
+            diagnosis=d["diagnosis"],
+            tagline=d["tagline"],
+            myth_buster=d["myth_buster"],
+            call_120_script=d["call_120_script"],
+            guideline_ref=d["guideline_ref"],
+        )
+        cases.append(
+            CaseData(
+                id=c["id"],
+                slot_label=c["slot_label"],
+                zone=c["zone"],
+                difficulty=c.get("difficulty", pack_diff),
+                time_str=c["time_str"],
+                scene=c["scene"],
+                person=c["person"],
+                opening_quote=c["opening_quote"],
+                soup_surface=c["soup_surface"],
+                background_story=c.get("background_story", ""),
+                initial_vitals=c.get("initial_vitals", ""),
+                illustration=c.get("illustration", ""),
+                initial_score=int(c["initial_score"]) if c.get("initial_score") is not None else None,
+                initial_severity_key=c.get("initial_severity_key"),
+                initial_red_flags=list(c.get("initial_red_flags", [])),
+                initial_title=c["initial_title"],
+                initial_summary=c["initial_summary"],
+                clues=clues,
+                stages=stages,
+                debrief=debrief,
+            )
+        )
+    return PackData(
+        pack_id=raw["pack_id"],
+        title=raw["title"],
+        subtitle=raw["subtitle"],
+        difficulty=pack_diff,
+        shift_label=raw["shift_label"],
+        zones=zones,
+        cases=cases,
+        source_path=path,
+    )
+
+
+def discover_packs(packs_dir: Path) -> List[PackData]:
+    """扫描 data/packs/*.json，按 简单 → 中等 → 困难 排序加载所有可用题库包。"""
+    order = {"easy": 0, "medium": 1, "hard": 2}
+    packs: List[PackData] = []
+    if not packs_dir.exists():
+        return packs
+    for p in sorted(packs_dir.glob("*.json")):
+        try:
+            packs.append(load_pack(p))
+        except Exception as exc:
+            print(f"[WARN] Skip invalid pack {p.name}: {exc}")
+    packs.sort(key=lambda pk: (order.get(pk.difficulty, 9), pk.title))
+    return packs
+
+
+__all__ = [
+    "DIFFICULTY_META",
+    "SeverityEngine",
+    "SeveritySnapshot",
+    "TierSpec",
+    "Clue",
+    "Choice",
+    "Stage",
+    "Debrief",
+    "CaseData",
+    "ZoneSpec",
+    "PackData",
+    "CaseRuntimeState",
+    "load_pack",
+    "discover_packs",
+]

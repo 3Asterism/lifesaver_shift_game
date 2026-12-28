@@ -1,0 +1,1291 @@
+{
+  "pack_id": "er_surgical_tox_hard",
+  "title": "急腹症、神经与毒理迷雾 · 进阶专场",
+  "subtitle": "呼应神内原版名例 + 急腹症与毒理高阶推理 · 12 道零透题深度病例",
+  "difficulty": "hard",
+  "shift_label": "17:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "neuro_surg",
+      "name": "神经与急腹症迷局"
+    },
+    {
+      "id": "tox_cardio",
+      "name": "毒理与心肺危象"
+    }
+  ],
+  "cases": [
+    {
+      "id": "surg_mesenteric_ischemia",
+      "slot_label": "S01",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "18:20",
+      "scene": "急诊外科 · 症状与体征反差",
+      "person": "73岁 · 房颤未规范抗凝大爷",
+      "opening_quote": "“肚子痛得像刀绞一样在地上打滚，可医生刚按我肚子怎么说摸起来软软的？”",
+      "soup_surface": "老人 3 小时前突发全腹剧烈绞痛伴呕吐和一次水样便，痛感评分 10/10，但查体腹部竟然平坦柔软、无明显压痛反跳痛。",
+      "background_story": "**病史与用药记录**：持续性心房颤动病史 8 年，因担心出血已停用抗凝药半年。急诊立位腹平片未见膈下游离气体，血淀粉酶正常。",
+      "initial_vitals": "BP 138/82 mmHg | HR 116次/分（绝对不齐） | 血乳酸 4.6 mmol/L | 白细胞 19.2×10^9/L",
+      "initial_severity_key": "very_high",
+      "initial_title": "房颤老人剧烈腹痛但腹软",
+      "initial_summary": "乳酸 4.6 · 痛感与查体分离",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复查腹部查体并核对动脉血气变化",
+              "detail": "老人痛得冷汗淋漓，但医生深压全腹依然几乎没有肌紧张；2 小时内血乳酸从 2.8 攀升至 4.6 mmol/L，D-二聚体显著升高。",
+              "score_delta": -16,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "结合房颤停抗凝史、10/10 腹痛却腹软及血乳酸攀升，首要急诊检查与处置方向是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立刻行全腹增强 CTA 排查肠系膜血管栓塞，同时禁食补液抗凝并通知血管/普外科急会诊",
+              "grade": "best",
+              "score_delta": 30,
+              "feedback": "精准识破普外科最凶险的“症状与体征极度分离”！房颤脱落血栓堵死肠系膜上动脉早期腹膜尚未坏死故腹软，等摸到板状腹时整段小肠早已发黑坏死！",
+              "new_status": "急诊CTA明确肠系膜栓塞",
+              "new_summary": "血管介入取栓保住小肠"
+            },
+            {
+              "text": "鉴于腹部柔软无压痛且腹平片阴性，先予静脉解痉止痛药观察 6 小时，待腹痛缓解后离院",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "致命漏诊！急性肠系膜动脉栓塞黄金保肠窗仅 6–8 小时，6 小时后全小肠透壁坏死合并感染性休克，病死率高达 60%–80%！",
+              "new_status": "全小肠坏死感染性休克",
+              "new_summary": "延误CTA错失取栓窗口",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "优先按急性细菌性胃肠炎给予左氧氟沙星静滴配口服补液盐，次日门诊预约普通胃肠镜排查",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "普通胃肠炎不会出现房颤停抗凝伴 10/10 剧痛及血乳酸快速飙升，拖到次日必然全肠坏死！",
+              "new_status": "肠管缺血坏死穿孔",
+              "new_summary": "误当胃肠炎错失生机",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "25 分钟后：急诊腹部 CTA 清晰显示肠系膜上动脉主干充盈缺损，血管外科立即行导管抽栓再通，保住了绝大部分活力的肠道。",
+          "vitals": "术后血乳酸回落至 1.9 | 腹痛明显缓解 | 血压平稳",
+          "clues": [
+            {
+              "label": "核对出院前预防再次动脉栓塞的长期方案",
+              "detail": "超声心动图见左心耳血栓倾向，患者既往因自行停用抗凝药引发此次急性动脉栓塞事件。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何该患者发病初期痛感高达 10 分，腹部触诊却依然柔软？",
+          "choices": [
+            {
+              "text": "早期缺血局限于肠黏膜层尚未波及腹膜壁层，等出现板状腹时往往已发生透壁坏死",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "解剖与病理生理满分！记住“剧烈腹痛与轻微腹部体征分离 + 房颤史 + 高乳酸”= 急性肠系膜缺血！",
+              "new_status": "取栓保肠规范抗凝",
+              "new_summary": "恢复长期规范抗凝治疗"
+            },
+            {
+              "text": "老年患者腹壁肌肉松弛且痛觉神经退化，因此任何急腹症早期均表现为腹部柔软无压痛",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "核心机制是内脏缺血尚未穿透浆膜层刺激壁层腹膜，而非单纯腹肌松弛。",
+              "new_status": "机制理解偏差",
+              "new_summary": "未抓住内脏与壁层腹膜机制"
+            },
+            {
+              "text": "因为栓塞仅影响结肠末端血供，腹腔内尚未产生积气积液，故触诊张力与正常人完全一致",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "最常受累的是供给全部小肠的肠系膜上动脉主干，绝非仅影响结肠末端。",
+              "new_status": "解剖定位偏差",
+              "new_summary": "低估肠系膜上动脉受累范围"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性肠系膜上动脉栓塞（Acute Mesenteric Ischemia）",
+        "tagline": "房颤史老人突发剧烈腹痛却“腹软无压痛”+ 乳酸升高 = 警惕肠系膜动脉栓塞！即刻急查腹部 CTA 抢在肠坏死前取栓！",
+        "myth_buster": "千万别等肚子硬成“板状腹”才重视，那时整段小肠往往已经发黑坏死。",
+        "call_120_script": "急诊提示：“73岁房颤停抗凝老人突发剧烈腹痛3小时但腹部柔软，请求急查血乳酸与腹部CTA排查肠系膜栓塞！”",
+        "guideline_ref": "依据 ESVS 2017 / WSES 2022 Acute Mesenteric Ischemia 国际临床指南"
+      }
+    },
+    {
+      "id": "neuro_parkinson_hyperpyrexia",
+      "slot_label": "S02",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "19:45",
+      "scene": "神经内科病房 · 04床来电",
+      "person": "68岁 · 帕金森病住院男性",
+      "opening_quote": "“烧起来了，身体也越发僵硬，翻身都费力……”",
+      "soup_surface": "帕金森病患者今日入院，体温升至 39.4℃，大汗淋漓，四肢肌肉高度僵硬如铅管，神志逐渐淡漠。",
+      "background_story": "**护士来电与病史**：帕金森病史 9 年，平时每日分 4 次口服左旋多巴/苄丝肼。昨晚在家吞药时呛咳，之后接连漏服了 3 次左旋多巴；今日查血肌酸激酶（CK）升至 4200 U/L。",
+      "initial_vitals": "T 39.4℃ | HR 122次/分 | BP 162/96 mmHg | CK 4200 U/L | 明显吞咽呛咳",
+      "initial_severity_key": "high_risk",
+      "initial_title": "发热伴全身强直",
+      "initial_summary": "接连漏服左旋多巴 · CK 4200",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对最后一次服药时间并听诊双肺",
+              "detail": "距离最后一次服入左旋多巴已超过 28 小时；双肺仅少量散在湿啰音，但全身铅管样肌强直与高热大汗正迅速加重。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness",
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "结合停用左旋多巴 28 小时、高热 39.4℃、全身强直与吞咽呛咳，最核心的针对性处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "留置鼻胃管尽快恢复原剂量左旋多巴给药，同步物理降温、静脉补液护肾并排查吸入性肺炎",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "完美击中帕金森高热综合征（PHS）核心！突然断药导致多巴胺骤降引发类似恶性综合征的风暴，因呛咳无法经口吞咽时，立刻下鼻胃管把左旋多巴补回去就是第一救命动作！",
+              "new_status": "鼻胃管恢复左旋多巴",
+              "new_summary": "体温下降 · 肌强直缓解"
+            },
+            {
+              "text": "鉴于患者高热且伴吞咽呛咳，暂继续停用全部口服帕金森药物，仅予静脉退热药和抗生素观察",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "致命延误！继续断掉左旋多巴会让高热飙破 41℃、肌酸激酶破万引发急性肾衰、横纹肌溶解与 DIC 死亡！",
+              "new_status": "帕金森高热危象恶化",
+              "new_summary": "持续断药致多脏器衰竭",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "因患者烦躁僵硬明显，先静脉推注小剂量氟哌啶醇镇静缓解肌张力，待体温正常后再恢复口服药",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "毒上加毒！氟哌啶醇是强效多巴胺受体拮抗剂，给多巴胺枯竭的帕金森高热患者用它等于火上浇油！",
+              "new_status": "多巴胺彻底阻滞危象",
+              "new_summary": "误用拮抗剂雪上加霜",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "30 分钟后：顺利留置鼻胃管注入研磨后的左旋多巴，配合静脉补液与冰毯降温，6 小时后体温回落至 37.8℃，四肢僵硬显著松解。",
+          "vitals": "T 37.8℃ | HR 92次/分 | CK 开始回落 | 意识转清",
+          "clues": [
+            {
+              "label": "核对帕金森病患者住院手术或禁食时的用药衔接方案",
+              "detail": "帕金森病患者因吞咽困难、呕吐或外科手术禁食而中断多巴胺能药物超过 24 小时，即可诱发危及生命的高热强直状态。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "帕金森病患者若因外科手术禁食或剧烈呕吐无法口服左旋多巴，最安全的应对策略是？",
+          "choices": [
+            {
+              "text": "提前请神经内科会诊，经鼻胃管给药或临时桥接透皮贴剂（如罗替高汀），避免突然断药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "临床细节满分！透皮贴剂或鼻胃管桥接能完美守住帕金森患者的“多巴胺生命线”。",
+              "new_status": "体温正常顺利好转",
+              "new_summary": "建立防突然停药机制"
+            },
+            {
+              "text": "术前术后一律停用全部帕金森药物 3–5 天，等完全恢复正常经口进食后再重新小剂量吃起",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "突然断药 3–5 天极易直接诱发死亡率极高的帕金森高热综合征！",
+              "new_status": "诱发高热强直危象",
+              "new_summary": "围术期突然断药风险极高"
+            },
+            {
+              "text": "禁食期间每日静脉滴注氯丙嗪替代口服抗帕金森药，以维持锥体外系肌张力平衡",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "氯丙嗪同样是多巴胺阻滞剂，严禁用于帕金森病患者！",
+              "new_status": "药物加重锥体外系风暴",
+              "new_summary": "混淆多巴胺激动与阻滞药"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "帕金森高热综合征（Parkinsonism-Hyperpyrexia Syndrome）",
+        "tagline": "帕金森病患者绝不可突然停服左旋多巴！断药后若突发高热、大汗、全身僵硬，立刻经鼻胃管恢复多巴胺药物+降温补液！",
+        "myth_buster": "帕金森病人发烧僵硬千万别只当普通肺炎治而停掉帕金森药，更严禁用氟哌啶醇/胃复安等多巴胺阻滞剂。",
+        "call_120_script": "急诊报告：“帕金森病患者呛咳后漏服左旋多巴超过24小时，现高烧39.4℃、全身铅管样僵硬大汗，疑似帕金森高热综合征！”",
+        "guideline_ref": "依据 Newman et al., Neurocritical Care: Parkinsonism-Hyperpyrexia Syndrome"
+      }
+    },
+    {
+      "id": "neuro_postpartum_cvst",
+      "slot_label": "S03",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "21:10",
+      "scene": "产科会诊 · 神经内科一线值班",
+      "person": "29岁 · 产后第 7 天产妇",
+      "opening_quote": "“头痛三天，一天比一天重，刚才左手突然不受控抽了约半分钟……”",
+      "soup_surface": "产后第 7 天产妇持续全头胀痛进行性加重，下午回产科留观时突发左侧上肢局灶性抽搐约 30 秒后自行停止，目前神志尚清。",
+      "background_story": "**产科来电与查体**：顺产后 7 天，孕期血压一直正常，尿蛋白阴性。目前血压 128/78 mmHg，无发热，眼底检查隐约可见视乳头水肿，D-二聚体显著升高。",
+      "initial_vitals": "BP 128/78 mmHg | 尿蛋白（-） | 局灶性左手抽搐史 | 视乳头水肿趋势",
+      "initial_severity_key": "very_high",
+      "initial_title": "产后第7天头痛伴左手抽搐",
+      "initial_summary": "血压尿蛋白正常 · 颅压增高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对产褥期生理特点与急诊影像检查回报",
+              "detail": "产褥期血液处于显著高凝状态；急诊头颅平扫 CT 见上矢状窦高密度“空三角”征象及右顶叶少量静脉性出血渗出。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合产后高凝、血压正常、局灶抽搐及上矢状窦异常影像（伴少量静脉性渗血），核心治疗方案是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "急诊行头颅 MRV/CTV 确诊颅内静脉窦血栓，即便伴少量静脉渗血仍应尽早启动低分子肝素规范抗凝",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "神经内科顶级反直觉神决策！颅内静脉窦血栓（CVST）引发的少量渗血是因为静脉出口堵死憋爆的，**唯有抗凝打通静脉窦才能真正止血救命**，绝不能因为见少量渗血就拒绝抗凝！",
+              "new_status": "MRV确诊+低分子肝素抗凝",
+              "new_summary": "打通静脉回流 · 控制抽搐"
+            },
+            {
+              "text": "因 CT 已提示右顶叶少量出血渗出，绝对禁止一切抗凝药物，立刻给予静脉氨甲环酸强效止血观察",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "致命反杀！给颅内静脉窦血栓患者用止血药会瞬间让整条上矢状窦彻底堵死，颅内压爆炸引发大面积出血性脑梗死与脑疝死亡！",
+              "new_status": "静脉窦全段闭塞脑疝",
+              "new_summary": "误用止血药致血栓蔓延",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "按产后子痫常规给予大剂量硫酸镁联合静脉硝苯地平降压治疗，暂缓头颅血管影像检查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "患者血压 128/78 且尿蛋白阴性，单纯按子痫处理会漏诊致命的颅内静脉窦血栓（CVST）！",
+              "new_status": "漏诊颅内静脉窦血栓",
+              "new_summary": "未抗凝致血栓持续进展"
+            }
+          ]
+        },
+        {
+          "evolution_text": "30 分钟后：急诊头颅 MRV 证实上矢状窦血栓形成，即刻启动治疗量低分子肝素抗凝并予抗癫痫药控制抽搐，产妇头痛逐渐减轻。",
+          "vitals": "BP 122/74 mmHg | 未再抽搐 | 头痛明显缓解",
+          "clues": [
+            {
+              "label": "核对产后持续加重头痛需警惕的三大神经急症",
+              "detail": "产褥期出现持续进展性头痛伴抽搐或视物模糊，除产后子痫外，产后颅内静脉窦血栓与可逆性脑血管收缩综合征同样高发。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何产后颅内静脉窦血栓（CVST）即使合并少量脑实质静脉性渗血，依然主张尽早启动抗凝？",
+          "choices": [
+            {
+              "text": "渗血根源在于静脉回流受阻导致高压淤血，抗凝阻止血栓蔓延并促再通才能从根本降低静脉压",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "神经科底层血流动力学满分！治本（通下水道）比堵漏洞更关键。",
+              "new_status": "静脉窦再通平安康复",
+              "new_summary": "母婴平安 · 规范抗凝疗程"
+            },
+            {
+              "text": "因为低分子肝素无法透过血脑屏障，所以完全不会影响脑实质内任何出血病灶的扩大风险",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "抗凝依然需要严密监测，但收益远大于风险的根本原因是解除静脉淤血高压。",
+              "new_status": "药理机制理解偏差",
+              "new_summary": "未抓住静脉淤血减压核心"
+            },
+            {
+              "text": "只要产后 D-二聚体升高，无论头颅影像是否发现出血，均应直接给予大剂量尿激酶静脉溶栓",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "产后早期属全身静脉溶栓高危禁忌，CVST 一线首选的是抗凝（低分子肝素）而非盲目全身溶栓。",
+              "new_status": "盲目溶栓大出血风险",
+              "new_summary": "混淆抗凝与全身溶栓指征"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "产褥期颅内静脉窦血栓形成（CVST）",
+        "tagline": "产后或口服避孕药女性突发“进行性加重头痛 + 局灶抽搐/视糊”，哪怕血压正常也要急查 MRV 排颅内静脉窦血栓，首选低分子肝素抗凝！",
+        "myth_buster": "产后头痛抽搐不只是子痫；CVST 伴少量静脉渗血并非抗凝禁忌，切忌盲目用止血药。",
+        "call_120_script": "急诊告知：“产后第7天产妇持续头痛3天加重，突发左手抽搐半分钟，血压正常，请急诊神经内科会诊并排颅内静脉窦血栓！”",
+        "guideline_ref": "依据 AHA/ASA 2024 Scientific Statement: Diagnosis and Management of Cerebral Venous Thrombosis (Stroke)"
+      }
+    },
+    {
+      "id": "surg_aaa_rupture",
+      "slot_label": "S04",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "22:35",
+      "scene": "急诊抢救室 · 伪装成肾结石的腰背痛",
+      "person": "71岁 · 40年烟龄高血压大爷",
+      "opening_quote": "“左边后腰突然像被撕裂一样剧痛，刚才上厕所站起来眼前一黑差点摔倒……”",
+      "soup_surface": "老年男性突发左侧腰背部剧烈疼痛放射至腹股沟伴短暂晕厥，外观酷似“急性肾结石绞痛”，急诊已准备先肌注止痛针并预约普通泌尿系彩超。",
+      "background_story": "**病史与查体**：吸烟 40 年，高血压史 15 年，既往无泌尿系结石史。查体面色苍白湿冷，中腹部可隐约触及一个随心跳节律搏动的深在包块。",
+      "initial_vitals": "BP 84/50 mmHg | HR 122次/分 | 腹部搏动性包块 | 左腰侧皮肤隐约发青",
+      "initial_severity_key": "near_death",
+      "initial_title": "老年腰背痛伴晕厥及腹部搏动包块",
+      "initial_summary": "BP 84/50 · 酷似肾结石绞痛",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "30 秒床旁超声（POCUS）快扫腹主动脉",
+              "detail": "床旁超声赫然见腹主动脉呈瘤样扩张直径达 **7.8 cm**（正常 <3 cm），周围腹膜后可见大片低回声血肿！",
+              "score_delta": -6,
+              "red_flags": [
+                "aortic_catastrophe",
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "床旁超声见 7.8cm 腹主动脉瘤伴腹膜后血肿，血压 84/50、神志尚清，急诊复苏与转运核心是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即呼叫血管外科急诊手术室，采取允许性低血压（收缩压维持 70–90 意识尚清即可）并备血",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "血管外科巅峰救命原则！破裂腹主动脉瘤靠腹膜后血肿暂时压住破口，如果狂输液把血压拉到 130 会瞬间冲破血肿直接喷血毙命，维持收缩压 70–90 直奔手术室腔内修复（EVAR）或开腹才是唯一生机！",
+              "new_status": "允许性低血压直奔手术室",
+              "new_summary": "急诊EVAR覆膜支架封堵"
+            },
+            {
+              "text": "鉴于患者血压低至 84/50，立刻双通道狂输 3000mL 生理盐水配去甲肾上腺素把血压拉回 130/80",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命扩容！高压血流瞬间把暂时兜住破口的腹膜后血肿冲溃，腹腔瞬间涌入 3000mL 鲜血，患者当场心跳骤停！",
+              "new_status": "腹膜后血肿溃破骤停",
+              "new_summary": "过度升压冲破主动脉破口",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "因疼痛剧烈，先给予强效解痉镇痛药并排队等待 1 小时后的常规腹盆腔平扫 CT 明确结石位置",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "腹主动脉瘤破裂每一分钟都在倒计时，排队等常规 CT 的过程就是“死在 CT 室”的经典急诊惨剧！",
+              "new_status": "等待检查途中休克死亡",
+              "new_summary": "延误血管外科急诊止血",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "15 分钟后：维持收缩压 85 mmHg 迅速直送复合手术室，血管外科经股动脉火速植入覆膜支架（EVAR）成功封堵破裂口！",
+          "vitals": "术后 BP 118/72 mmHg | HR 84次/分 | 破口完全封堵",
+          "clues": [
+            {
+              "label": "核对老年吸烟男性突发“首次肾结石样腰痛”的排查规律",
+              "detail": "60 岁以上长期吸烟男性若既往无结石史却突发剧烈腰背痛伴低血压或晕厥，床旁超声 30 秒扫一眼腹主动脉直径往往能救命。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何破裂腹主动脉瘤术前复苏反而要求维持“允许性低血压（收缩压 70–90）”而非拉回正常血压？",
+          "choices": [
+            {
+              "text": "过高血压会冲破腹膜后血肿的暂时填塞止血效应，加重致命性大出血与凝血因子消耗",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "创伤与血管外科学精髓！维持最低有效脑灌注（神志清醒），把一切时间留给手术室封堵破口。",
+              "new_status": "腔内修复成功转入ICU",
+              "new_summary": "成功避开破裂死神"
+            },
+            {
+              "text": "因为升压药会直接导致腹主动脉瘤壁上的钙化斑块脱落，引发双下肢远端动脉栓塞",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "核心致命原因是高压直接冲垮腹膜后暂时压迫止血的血凝块，导致全腹腔瞬间大喷血。",
+              "new_status": "机制理解偏差",
+              "new_summary": "未抓住破口再出血机制"
+            },
+            {
+              "text": "为了减少术中麻醉药物用量，所有老年外科急诊术前均应把收缩压主动压低至 80 以下",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "允许性低血压仅适用于未控动脉大出血等特定场景，常规老年手术切忌低血压。",
+              "new_status": "适应证泛化错误",
+              "new_summary": "混淆常规与大出血复苏目标"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "破裂性腹主动脉瘤（Ruptured AAA · 伪装成肾结石）",
+        "tagline": "老年吸烟男性突发腰背撕裂痛 + 晕厥低血压 + 腹部搏动包块 = 警惕腹主动脉瘤破裂！术前维持允许性低血压直奔血管外科手术室！",
+        "myth_buster": "千万别把老年人的首次剧烈腰痛晕厥直接当成普通肾结石去打止痛针；未封堵破口前切忌狂输液把血压拉太高。",
+        "call_120_script": "“XX地址，71岁老烟民突发左侧腰背撕裂痛伴晕厥、血压84/50、腹部摸到搏动包块，高度怀疑腹主动脉瘤破裂，请直送有血管外科急诊手术能力的三甲中心！”",
+        "guideline_ref": "依据 SVS (Society for Vascular Surgery) & ESVS 2024 Abdominal Aortic Aneurysm Guidelines"
+      }
+    },
+    {
+      "id": "tox_organophosphate",
+      "slot_label": "S05",
+      "zone": "tox_cardio",
+      "difficulty": "hard",
+      "time_str": "00:15",
+      "scene": "急诊毒理抢救室 · 农药喷洒意外",
+      "person": "49岁 · 果园喷药农户",
+      "opening_quote": "“顶着风打完一上午农药，衣服全湿了……现在口水止不住流、满身大汗、喘气带痰鸣、浑身肌肉直跳！”",
+      "soup_surface": "患者逆风喷洒农药后未及时脱衣洗澡，突发大汗淋漓、流涎、呕吐、大小便失禁、呼吸困难伴全身肌肉细颤，衣服散发浓烈大蒜味。",
+      "background_story": "**查体记录**：双侧瞳孔缩小如针尖（直径 1mm），双肺满布大量湿啰音（支气管分泌物激增），心率 48 次/分，血胆碱酯酶活力暴跌至正常的 15%。",
+      "initial_vitals": "HR 48次/分 | SpO2 84% | 双侧针尖样瞳孔 | 满肺湿啰音 + 肌束震颤 | 浓烈大蒜味",
+      "initial_severity_key": "near_death",
+      "initial_title": "大蒜味伴针尖瞳孔大汗肌颤",
+      "initial_summary": "肺水肿痰鸣 · 胆碱酯酶15%",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查皮肤衣物污染情况与气道痰液量",
+              "detail": "贴身棉衣仍浸满农药持续经皮肤吸收；口腔与气管不断涌出大量清亮泡沫分泌物，随时可能窒息。",
+              "score_delta": -6,
+              "red_flags": [
+                "airway_compromise",
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "面对大蒜味、针尖瞳孔、满肺湿啰音与肌颤的中毒危象，首要急诊抢救组合是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立刻脱去污染衣物用肥皂水彻底洗肤防再吸收，同步早期足量静推阿托品至肺部啰音消失并联合氯解磷定",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "毒理学满分组合！彻底清洗皮肤切断持续吸收 + 阿托品迅速收干肺里淹死人的分泌物 + 氯解磷定（肟类复能剂）把被毒药锁死的胆碱酯酶重新救活！",
+              "new_status": "彻底洗消+阿托品/解磷定",
+              "new_summary": "肺啰音消退 · 恢复胆碱酯酶"
+            },
+            {
+              "text": "因肺部满布湿啰音伴血氧 84%，立刻按急性左心衰给予大剂量呋塞米利尿联合吗啡镇静",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命误治！这满肺湿啰音是毒蕈碱样（M样）支气管腺体狂分泌所致，不是心衰；吗啡直接抑制呼吸中枢瞬间导致呼吸骤停！",
+              "new_status": "吗啡抑制呼吸骤停",
+              "new_summary": "误当心衰漏给阿托品解毒",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "用温热水加酒精反复擦洗全身皮肤加速挥发，并单用小剂量阿托品等待胆碱酯酶自行恢复",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "双重错误！热水和酒精会扩张皮肤血管反而加速农药透皮吸收，且单用小剂量阿托品无法收干肺内分泌物也无法解除呼吸肌麻痹！",
+              "new_status": "皮肤加速吸毒窒息",
+              "new_summary": "热水酒精促吸收加重中毒",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后：彻底冷水/常温肥皂水清洗皮肤后，经静脉滴定推注阿托品与氯解磷定，双肺湿啰音明显减少，皮肤转干，血氧回升至 96%。",
+          "vitals": "HR 96次/分 | SpO2 96% | 肺部湿啰音基本消退 | 瞳孔较前扩大",
+          "clues": [
+            {
+              "label": "核对阿托品滴定给药的【核心临床终点】",
+              "detail": "判断阿托品是否给足（阿托品化），最核心、最救命的观察指标是肺部湿啰音消失与气道分泌物变干，而非单纯追求瞳孔散到最大。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为什么抢救有机磷中毒时，阿托品与氯解磷定（肟类复能剂）需要联合使用而非单用阿托品？",
+          "choices": [
+            {
+              "text": "阿托品仅拮抗分泌物增多等 M 样症状，无法解除骨骼肌与呼吸肌麻痹（N 样症状），需氯解磷定复活酶",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "药理 M 受体 vs N 受体机制满分！两者互补才能同时守住肺部不溺水和膈肌不瘫痪。",
+              "new_status": "解毒成功平稳留观",
+              "new_summary": "严密警惕反跳与中间综合征"
+            },
+            {
+              "text": "因为阿托品半衰期只有 5 分钟，必须靠氯解磷定在肾小管抑制阿托品排泄以延长药效",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "氯解磷定的作用是夺回被有机磷结合的磷酰基、复活乙酰胆碱酯酶，而非延长阿托品半衰期。",
+              "new_status": "药理机制混淆",
+              "new_summary": "未掌握酶复活与受体拮抗"
+            },
+            {
+              "text": "氯解磷定是强效中枢兴奋剂，主要用来对抗阿托品过量引起的昏迷和呼吸抑制",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "错！氯解磷定是胆碱酯酶复能剂，专门针对有机磷本身，不是阿托品的拮抗剂。",
+              "new_status": "药物作用混淆",
+              "new_summary": "混淆复能剂与拮抗剂"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性有机磷农药中毒（胆碱能危象）",
+        "tagline": "大蒜味 + 针尖瞳孔 + 大汗流涎肺水肿 + 肌颤 = 有机磷中毒！常温肥皂水洗肤脱衣 + 阿托品收干肺分泌物 + 氯解磷定复活胆碱酯酶！",
+        "myth_buster": "清洗皮肤污染严禁用热水或酒精（促吸收）；阿托品只治 M 样症状，必须联用氯解磷定防呼吸肌瘫痪。",
+        "call_120_script": "“XX地址，49岁喷药农户全身散发大蒜味，大汗流涎、瞳孔如针尖、喘憋伴肌肉抽动，疑似有机磷中毒，已脱去污染衣物冲洗，请备阿托品与氯解磷定！”",
+        "guideline_ref": "依据 Eddleston et al., Lancet 2008: Management of Acute Organophosphorus Pesticide Poisoning"
+      }
+    },
+    {
+      "id": "cardio_hocm_nitro_trap",
+      "slot_label": "S06",
+      "zone": "tox_cardio",
+      "difficulty": "hard",
+      "time_str": "01:30",
+      "scene": "急诊心内科 · 运动员晕厥用药陷阱",
+      "person": "24岁 · 高校校队篮球员",
+      "opening_quote": "“刚冲刺完觉得胸口发紧眼前一黑摔倒了……以前我亲叔叔也在球场上突然猝死过。”",
+      "soup_surface": "年轻健壮运动员剧烈运动后突发晕厥与胸痛，胸骨左缘可闻及响亮收缩期杂音；站立或用力屏气（Valsalva 动作）时杂音明显变响！",
+      "background_story": "**病史与查体**：家族有青年运动猝死史。急诊心超提示室间隔异常非对称性肥厚（厚度 22mm），左室流出道存在明显动力性梗阻。",
+      "initial_vitals": "BP 98/64 mmHg | HR 108次/分 | 胸骨左缘收缩期杂音（蹲下减弱、站立增强）",
+      "initial_severity_key": "very_high",
+      "initial_title": "运动晕厥伴站立增强型心脏杂音",
+      "initial_summary": "室间隔22mm · 流出道动力梗阻",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "分析为何下蹲时杂音变轻，而站立或用力屏气时杂音反而更响",
+              "detail": "肥厚的室间隔把左心室出口挤成一条细缝：心室里血越多（下蹲），把出口撑得越开、杂音越轻；心室里血越少（站立、脱水或扩血管）或心肌收缩越猛，出口反而被吸得越死！",
+              "score_delta": -14,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "面对左室流出道明显梗阻（HOCM）伴胸痛、BP 98/64 的患者，以下哪项处置原则完全正确？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "适量补液维持心室充盈，优先使用 β 受体阻滞剂（或非二氢吡啶钙阻滞剂）减慢心率减轻梗阻",
+              "grade": "best",
+              "score_delta": 30,
+              "feedback": "心内血流动力学满分！减慢心率让心室充分装满血、减弱心肌过度猛烈收缩，才能把狭窄的流出道撑开，迅速缓解胸痛和晕厥！",
+              "new_status": "补液+β阻滞剂解除梗阻",
+              "new_summary": "流出道压差显著回落"
+            },
+            {
+              "text": "鉴于患者主诉运动后胸痛，立刻舌下含服硝酸甘油扩张冠脉并静推呋塞米减轻心脏负荷",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "经典治 A 伤 B 致命陷阱！硝酸甘油扩血管叠加呋塞米抽干回心血量，瞬间让肥厚的室间隔把左心室出口彻底吸死堵住，血压断崖崩盘诱发室颤猝停！",
+              "new_status": "流出道彻底吸闭休克",
+              "new_summary": "硝酸甘油抽干前负荷致死",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "鉴于收缩压偏低（98/64），立即静脉推注西地兰（洋地黄）联合多巴酚丁胺增强心肌收缩力",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "完全相反！强心药让肥厚心肌更疯狂地收缩，把本就狭窄的流出道死死夹闭，压差暴涨瞬间休克猝死！",
+              "new_status": "正性肌力药夹闭流出道",
+              "new_summary": "误用强心药加重梗阻休克",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后：温和补液并予 β 受体阻滞剂控制心率至 66 次/分后，胸痛完全缓解，床旁超声复测左室流出道压差显著下降。",
+          "vitals": "BP 114/70 mmHg | HR 66次/分 | 胸痛缓解 | 拟进一步评估 ICD",
+          "clues": [
+            {
+              "label": "核对肥厚型心肌病青年患者的运动与猝死风险管理",
+              "detail": "有家族猝死史与运动晕厥史的梗阻性肥厚型心肌病，是全球青年运动员赛场猝死的头号元凶之一。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何“平时治胸痛的硝酸甘油”和“平时治低血压的强心药”在梗阻性肥厚型心肌病中反而会致命？",
+          "choices": [
+            {
+              "text": "硝酸甘油减少回心血量、强心药增强心肌收缩，都会使狭窄的左室流出道被进一步吸闭堵死",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "完美透彻的流体力学与心内科逻辑！这也是为什么胸痛绝不能无脑全靠含服硝酸甘油。",
+              "new_status": "心内专科随访评估ICD",
+              "new_summary": "避免剧烈竞技运动防猝死"
+            },
+            {
+              "text": "因为年轻运动员对硝酸甘油存在先天性代谢酶缺乏，含服后会在肝脏转化为剧毒亚硝酸盐",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "核心原因是纯粹的血流动力学前负荷降低导致动力性梗阻急剧加重。",
+              "new_status": "药理机制混淆",
+              "new_summary": "未抓住前负荷与流出道机制"
+            },
+            {
+              "text": "因为洋地黄与硝酸甘油仅适用于 60 岁以上动脉硬化患者，在 30 岁以下人群中完全无效",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "不是年龄问题，而是肥厚梗阻型心肌病特有的左室流出道动力性梗阻机制禁忌。",
+              "new_status": "禁忌理解偏差",
+              "new_summary": "忽视结构性心脏病特征"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "肥厚型梗阻性心肌病（HOCM · 青年运动猝死名例）",
+        "tagline": "青年运动晕厥 + 家族猝死史 + 站立增强型杂音 = 警惕肥厚型梗阻性心肌病！禁用硝酸甘油/利尿剂/洋地黄，首选 β 阻滞剂与保持充盈！",
+        "myth_buster": "并非所有胸痛都能含硝酸甘油；对 HOCM 患者用硝酸甘油和强心药会直接把心脏出口吸闭。",
+        "call_120_script": "有运动晕厥或家族早发猝死史者，务必尽早做心电图与心脏彩超排查心肌病！",
+        "guideline_ref": "依据 2024 AHA/ACC Hypertrophic Cardiomyopathy (HCM) Clinical Practice Guideline"
+      }
+    },
+    {
+      "id": "neuro_gbs_ascending",
+      "slot_label": "S07",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "02:40",
+      "scene": "神经内科急诊 · 自下而上的对称瘫痪",
+      "person": "33岁 · 腹泻康复两周后男性",
+      "opening_quote": "“两周前吃坏肚子拉了两天早就好了，前天开始双脚发麻没力气，今天早上竟然膝盖也软得站不住了！”",
+      "soup_surface": "患者双下肢对称性无力在 48 小时内从脚踝向上蔓延至大腿，手脚末梢像戴了手套袜子一样发麻，但神志清醒、不发烧、大小便基本正常。",
+      "background_story": "**查体与检验记录**：双下肢肌力 2 级，双侧膝跳反射与跟腱反射完全消失；急诊测血钾 4.2 mmol/L（完全正常，排除低钾周期性麻痹）。",
+      "initial_vitals": "双下肢肌力 2 级 | 腱反射消失 | 血钾 4.2（正常） | 说话声音开始变轻、数数一口气不到 15",
+      "initial_severity_key": "very_high",
+      "initial_title": "腹泻两周后双脚向上对称瘫痪",
+      "initial_summary": "腱反射消失 · 一口气数不到15",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "让患者深吸一口气连续报数（单次呼吸计数试验）",
+              "detail": "他深吸一口气只能勉强数到 **12** 就接不上气，平躺时明显觉得胸闷气短——上行性无力正在逼近呼吸肌！",
+              "score_delta": -16,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "结合腹泻后对称上行性无力、腱反射消失、血钾正常及一口气数不到 15，首要临床决策是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立刻收住神经重症监护室严密监测肺活量备早期气管插管，并尽早启动静注丙种球蛋白（IVIG）或血浆置换",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "神经内科满分救治！吉兰-巴雷综合征（GBS）最大的死因是上行性瘫痪累及膈肌导致呼吸骤停，单次呼吸计数 <15–20 是极高危呼吸衰竭预警，必须进 NICU 护呼吸并尽早用 IVIG 或血浆置换！",
+              "new_status": "转入NICU护呼吸+IVIG",
+              "new_summary": "及时拦截膈肌麻痹呼衰"
+            },
+            {
+              "text": "鉴于患者神志清醒且血钾正常，先予大剂量静脉糖皮质激素单药冲击治疗并在普通病房观察",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "双重误区！多项大型随机试验证实**单纯糖皮质激素对吉兰-巴雷综合征无效**；且放普通病房极易在半夜发生突发膈肌瘫痪窒息骤停！",
+              "new_status": "夜间膈肌麻痹呼吸骤停",
+              "new_summary": "激素无效且脱离呼吸监护",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "按常见急性低钾麻痹先静脉快速补钾，等待 1 周后腰椎穿刺出现“蛋白-细胞分离”再启动治疗",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "血钾 4.2 完全正常盲目补钾会诱发高钾骤停；且发病第一周脑脊液常尚无蛋白-细胞分离，绝不能为了等腰穿而拖延呼吸监护与 IVIG！",
+              "new_status": "高钾风险+延误免疫治疗",
+              "new_summary": "误补钾且错过早期窗口",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "25 分钟后：转入 NICU 监测肺活量持续滑落，及时施行预防性气管插管呼吸机支持并完成 5 天 IVIG 疗程，2 周后肌力逐步恢复并成功脱机。",
+          "vitals": "NICU 呼吸支持平稳 | 2周后双下肢肌力恢复至 4 级",
+          "clues": [
+            {
+              "label": "对比【吉兰-巴雷综合征】与【肉毒中毒】的瘫痪方向差异",
+              "detail": "临床经典对比：吉兰-巴雷综合征多为**自下而上（从双脚往大腿躯干爬）**且伴末梢麻木；肉毒中毒多为**自上而下（从眼皮复视吞咽往下瘫）**且无感觉异常。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何吉兰-巴雷综合征在普通病房常发生意外猝死，床旁最简单的呼吸肌预警测试是？",
+          "choices": [
+            {
+              "text": "深吸一口气连续报数（单次呼吸计数若低于 15–20）或平卧憋气，提示呼吸肌受累需入 ICU",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "超实用的床旁神技！不用任何仪器，让患者深吸一口气从 1 往后数，数不到 15–20 就意味着肺活量已跌破警戒线！",
+              "new_status": "顺利脱机康复出院",
+              "new_summary": "神经髓鞘逐步再生恢复"
+            },
+            {
+              "text": "只需紧盯指夹血氧仪，只要指氧饱和度仍大于 95% 就说明呼吸肌功能完全安全",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "神经肌肉性呼吸衰竭的经典陷阱！指氧饱和度下降是极晚期表现，往往在血氧刚掉的几分钟内患者就直接呼吸停止！",
+              "new_status": "迷信血氧仪延误插管",
+              "new_summary": "忽视肺活量早期滑落"
+            },
+            {
+              "text": "只要双上肢还能举起拿水杯，就说明瘫痪还没蔓延到胸廓，呼吸肌绝对不会受累",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "临床上完全可能出现双臂尚有力但膈肌已明显受累的变异情况，不能单凭上肢肌力排除呼吸衰竭。",
+              "new_status": "低估呼吸肌受累风险",
+              "new_summary": "未评估实际通气储备"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "吉兰-巴雷综合征（GBS · 急性炎性脱髓鞘性多发神经根神经病）",
+        "tagline": "感冒/腹泻 1–3 周后“从双脚往上对称无力 + 腱反射消失”= 警惕 GBS！莫等指氧掉，一口气数不到 15 立刻入 ICU 护呼吸 + IVIG/血浆置换！",
+        "myth_buster": "单纯糖皮质激素对 GBS 无效；血氧正常不代表呼吸肌没罢工。",
+        "call_120_script": "急诊神内告知：“腹泻两周后双脚向上对称无力两天、腱反射消失、一口气数不到15，疑似吉兰-巴雷综合征，请急诊评估呼吸肌！”",
+        "guideline_ref": "依据 Leonhard et al., Nature Reviews Neurology 2019: Diagnosis and Management of Guillain-Barré Syndrome"
+      }
+    },
+    {
+      "id": "surg_necrotizing_fasciitis",
+      "slot_label": "S08",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "03:30",
+      "scene": "急诊外科 · 看似普通擦伤的剧痛",
+      "person": "59岁 · 糖尿病控制不佳男性",
+      "opening_quote": "“前天小腿蹭破一块硬币大小的皮，外面看着就红了一小圈，怎么疼得像把整条腿放火上烤一样，还发高烧发冷！”",
+      "soup_surface": "小腿皮肤仅见局部轻度暗红肿胀，但患者疼痛剧烈到无法触碰，且寒战高热 39.5℃、心率 128、血压下滑。",
+      "background_story": "**病史与查体**：糖尿病史 12 年血糖控制极差。触诊小腿红肿边缘外侧皮肤时，指尖隐约摸到像按压雪地一样的细微“咯吱咯吱”握雪感（皮下捻发音），皮肤开始出现紫黑瘀斑。",
+      "initial_vitals": "T 39.5℃ | HR 128次/分 | BP 86/52 mmHg | 痛感远超红肿范围 | 皮下握雪感（+）",
+      "initial_severity_key": "near_death",
+      "initial_title": "轻微擦伤后剧痛伴皮下握雪感",
+      "initial_summary": "红肿很轻 · 休克高热剧痛",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "用记号笔沿红肿边缘画线并观察 1 小时变化",
+              "detail": "不到 1 小时，暗红肿胀竟然跨过记号笔线疯狂向上蔓延了 4 厘米，小腿局部皮肤由剧痛转为诡异的麻木感。",
+              "score_delta": -6,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "结合糖尿病史、剧痛远超体表红肿、1 小时迅速蔓延、皮下握雪感与低血压休克，最核心的救命举措是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "不等 MRI 或细菌培养结果，立刻启动广谱静脉抗生素联合克林霉素（抑毒素）并火速急诊外科彻底切开清创",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "外科教科书铁律！坏死性筋膜炎细菌沿深层筋膜以每小时数厘米的速度吞噬组织，**早期彻底外科手术清创是唯一能救命的决定性手段**，加用克林霉素能迅速关闭细菌毒素工厂！",
+              "new_status": "急诊外科清创+联用克林霉素",
+              "new_summary": "截断筋膜蔓延 · 抗休克"
+            },
+            {
+              "text": "鉴于体表红肿范围不大，先按普通丹毒/蜂窝织炎单用头孢曲松静滴观察 48 小时，若化脓再切开",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命误判！坏死性筋膜炎表面看似温和、深层筋膜早已腐烂成洗肉水样，拖延手术超过 24 小时死亡率飙破 70%！",
+              "new_status": "脓毒性休克多脏器衰竭",
+              "new_summary": "误当普通蜂窝织炎延误清创",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "优先安排次日增强核磁共振（MRI）精准划定筋膜坏死边界，期间予强效止痛泵配退烧药对症支持",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "绝不能为了等 MRI 延误急诊外科手术清创！皮下捻发音叠加休克蔓延已是临床手术指征。",
+              "new_status": "等影像途中休克骤停",
+              "new_summary": "延误手术窗致不可逆休克",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后：急诊手术台切开深筋膜见大量灰暗洗肉水样渗液与失活组织，彻底清创并联合碳青霉烯+万古霉素+克林霉素，休克迅速扭转。",
+          "vitals": "术后 BP 116/68 mmHg | HR 94次/分 | 感染蔓延成功截断",
+          "clues": [
+            {
+              "label": "理解为什么坏死性筋膜炎早期“痛得要命”，晚期反而突然“不怎么痛变麻木”",
+              "detail": "深层筋膜疯狂水肿缺血早期剧痛无比，当局部表浅皮神经彻底缺血坏死后，皮肤就会由剧痛转为诡异麻木。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "在临床抗感染方案中，除广谱杀菌药外，为何坏死性筋膜炎特别强调加用“克林霉素（或利奈唑胺）”？",
+          "choices": [
+            {
+              "text": "它们能抑制细菌核糖体蛋白合成，迅速阻断链球菌/金葡菌释放致命外毒素，减轻中毒性休克",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "感染药理学满分！不仅要杀菌，更要第一时间按住细菌狂吐毒素的开关！",
+              "new_status": "成功保命逐步植皮康复",
+              "new_summary": "早期清创赢下生死竞速"
+            },
+            {
+              "text": "因为克林霉素具有极强的局部麻醉止痛作用，能替代吗啡彻底消除筋膜层撕裂痛",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "克林霉素是抗菌药，没有局麻作用，核心价值在于强力抑制细菌外毒素合成。",
+              "new_status": "药理机制误解",
+              "new_summary": "未抓住抑制毒素合成机制"
+            },
+            {
+              "text": "因为克林霉素能直接溶解皮下产气杆菌产生的气泡，从而避免外科切开引流手术",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "任何抗生素都无法替代坏死性筋膜炎的急诊外科手术彻底清创！",
+              "new_status": "忽视外科清创底线",
+              "new_summary": "误以为药物可替代手术"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性坏死性筋膜炎（Necrotizing Fasciitis）",
+        "tagline": "小伤口后“剧痛远超体表红肿 + 迅速蔓延 + 寒战休克/皮下握雪感”= 坏死性筋膜炎！绝不等 MRI，立刻广谱抗菌+克林霉素+急诊外科清创！",
+        "myth_buster": "不能因为皮肤表面看着只红了一小块就当普通发炎输几天水，深层筋膜可能早已大片坏死。",
+        "call_120_script": "急诊外科告知：“糖尿病患者小腿小擦伤后剧痛难忍、1小时蔓延数厘米、摸到皮下握雪感伴高热低血压，高度疑似坏死性筋膜炎！”",
+        "guideline_ref": "依据 Stevens et al., NEJM 2017: Necrotizing Soft-Tissue Infections & IDSA Guidelines"
+      }
+    },
+    {
+      "id": "tox_ccb_bb_hiet",
+      "slot_label": "S09",
+      "zone": "tox_cardio",
+      "difficulty": "hard",
+      "time_str": "04:20",
+      "scene": "急诊毒理抢救室 · 顽固休克中毒",
+      "person": "38岁 · 误服大量降压药患者",
+      "opening_quote": "“他情绪崩溃一口气吞了一整盒缓释降压药……现在心跳只有 42 次/分、血压 68/38，常规升压药开到顶也拉不动！”",
+      "soup_surface": "患者吞服大剂量缓释钙通道阻滞剂（氨氯地平/地尔硫䓬），出现极度心动过缓、难治性低血压休克，但血糖竟反常升高至 16.8 mmol/L。",
+      "background_story": "**抢救室记录**：已予补液、静脉钙剂及高剂量去甲肾上腺素升压，心率仍在 42 次/分、血压 68/38 摇摇欲坠；因为钙通道被锁死，心肌不仅无力收缩，连胰岛 β 细胞也释放不出胰岛素（导致高血糖与心肌能量饥饿）。",
+      "initial_vitals": "HR 42次/分 | BP 68/38 mmHg（常规升压药无效） | 血糖 16.8 mmol/L | 血乳酸 7.2",
+      "initial_severity_key": "near_death",
+      "initial_title": "大量降压药中毒致顽固休克",
+      "initial_summary": "升压药无效 · 伴反常高血糖",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "分析为何高血糖在钙通道阻滞剂中毒中反而是一个严重程度标志",
+              "detail": "钙通道被毒药锁死，心肌细胞无法利用平时最爱的脂肪酸，只能拼命依赖葡萄糖供能，偏偏胰岛素又放不出来——心肌陷入严重的“能量饥饿瘫痪”！",
+              "score_delta": -6,
+              "red_flags": [
+                "shock",
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "常规补液、钙剂与去甲肾上腺素均无法拉起休克血压，此刻国际毒理指南最核心的特效强心升压疗法是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "启动高剂量胰岛素优糖疗法（HIET：静推并持续泵入大剂量胰岛素配葡萄糖严防低糖），必要时备 VA-ECMO",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "急诊毒理学巅峰知识！高剂量胰岛素（HIET）是钙通道阻滞剂/β阻滞剂重度中毒的一线强心王牌：它强行打开心肌葡萄糖通道恢复泵血能量，同时严密补糖补钾即可逆转顽固休克！",
+              "new_status": "启动HIET疗法逆转休克",
+              "new_summary": "心肌恢复泵血 · 血压稳步回升"
+            },
+            {
+              "text": "立即单用大剂量碳酸氢钠配呋塞米碱化强迫利尿，争取 2 小时内将缓释钙阻滞剂经肾脏迅速排光",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "无效且致命！钙通道阻滞剂高度蛋白结合且经肝脏代谢，利尿根本排不出来，反而抽干血容量瞬间心跳骤停！",
+              "new_status": "顽固休克心脏骤停",
+              "new_summary": "利尿无效且抽干循环容量",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "鉴于患者心率 42 次/分且血压偏低，立刻静脉推注普萘洛尔控制血管张力并限制补液防肺水肿",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "雪上加霜！普萘洛尔进一步压低心率与心肌收缩力，直接把患者推向心脏停搏！",
+              "new_status": "心动过缓进展为停搏",
+              "new_summary": "叠加β阻滞彻底压垮心脏",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "30 分钟后：启动高剂量胰岛素优糖疗法（HIET）并严密监测指尖血糖与血钾，心肌收缩力显著恢复，血压稳回 108/64 mmHg！",
+          "vitals": "BP 108/64 mmHg | HR 68次/分 | 血糖维持 6.5 | 血钾 4.0",
+          "clues": [
+            {
+              "label": "核对使用高剂量胰岛素疗法（HIET）时最关键的床旁监护指标",
+              "detail": "超大剂量胰岛素不仅降血糖，还会把血钾强力推入细胞内，因此必须每 30 分钟监测血糖与血钾并同步补充。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何“高剂量胰岛素（HIET）”能救回常规升压药都拉不动的钙通道阻滞剂中毒休克？",
+          "choices": [
+            {
+              "text": "它促进休克心肌摄取葡萄糖恢复能量代谢并具有强效正性肌力作用，同时改善微循环灌注",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "完美透彻的急诊毒理学机制！胰岛素在这里扮演的不是降糖药，而是顶级强心代谢引擎。",
+              "new_status": "循环平稳转入ICU康复",
+              "new_summary": "成功渡过缓释药毒峰"
+            },
+            {
+              "text": "因为胰岛素分子能直接在血液中与钙通道阻滞剂发生化学中和沉淀，使其彻底失去药理活性",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "胰岛素不是在血里中和毒药，而是从细胞能量代谢与强心通路逆转心源性休克。",
+              "new_status": "机制理解偏差",
+              "new_summary": "误解为体外化学中和"
+            },
+            {
+              "text": "高剂量胰岛素只需在血糖高于 15 时使用，一旦血糖降到 10 以下就必须立刻停泵防低糖",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "错！只要休克尚未逆转就应继续泵入胰岛素，同时通过额外静脉补葡萄糖把血糖稳在正常区间！",
+              "new_status": "过早停药致休克反跳",
+              "new_summary": "未理解优糖维持策略"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "重度钙通道阻滞剂（CCB）过量中毒",
+        "tagline": "降压药（地平/地尔硫䓬/维拉帕米）过量致顽固心动过缓与休克，常伴反常高血糖！常规升压无效时一线王牌：高剂量胰岛素优糖疗法（HIET）+ 静脉钙剂 + 备 ECMO！",
+        "myth_buster": "缓释降压药中毒有长达十余小时的延迟吸收毒峰，千万别因早期血压还行就放松警惕。",
+        "call_120_script": "急诊毒理告知：“误服整盒缓释降压药，现心率42、血压68/38伴高血糖，请带齐药盒直送有ICU与ECMO能力的三甲医院！”",
+        "guideline_ref": "依据 St-Onge et al., Crit Care Med 2017: Experts Consensus Recommendations for Calcium Channel Blocker Poisoning"
+      }
+    },
+    {
+      "id": "neuro_gca_blindness",
+      "slot_label": "S10",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "06:45",
+      "scene": "风湿免疫/眼科急诊 · 保视力竞速名例",
+      "person": "69岁 · 老年女性",
+      "opening_quote": "“这半个月右边太阳穴一跳一跳疼、梳头都痛，吃饭嚼几口腮帮子就酸得嚼不动……刚才右眼突然黑了一分钟才看见！”",
+      "soup_surface": "老年女性新发右侧太阳穴持续胀痛、咀嚼时下颌明显酸痛无力（咀嚼肌间歇性跛行），今晨突发右眼一过性失明（黑朦）1 分钟。",
+      "background_story": "**病史与化验记录**：近 1 月有低烧、乏力与双肩酸痛。查体右侧太阳穴颞浅动脉条索样增粗、触痛明显、搏动减弱；急诊血沉（ESR）高达 96 mm/h，CRP 显著升高。",
+      "initial_vitals": "T 37.6℃ | 血沉 ESR 96 mm/h | 右侧颞动脉增粗触痛 | 突发右眼一过性黑朦",
+      "initial_severity_key": "high_risk",
+      "initial_title": "老人太阳穴痛伴咀嚼酸痛及黑朦",
+      "initial_summary": "ESR 96 · 视神经缺血警报",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对确诊金标准【颞动脉活检】的排期时间",
+              "detail": "外科安排颞动脉活检及病理出结果至少需要 3–5 天；而一旦发生一过性黑朦，对侧健眼在数天内发生永久性缺血失明的风险极高。",
+              "score_delta": -18
+            }
+          ],
+          "prompt": "面对 69 岁女性太阳穴触痛、咀嚼酸痛、血沉 96 且已出现右眼黑朦，此刻最核心的保视力决策是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "不等颞动脉活检结果，当天立即启动大剂量静脉糖皮质激素冲击治疗保视力，1–2 周内再补做活检",
+              "grade": "best",
+              "score_delta": 30,
+              "feedback": "风湿/眼科百年金律！巨细胞动脉炎（颞动脉炎）一旦出现视力预警，**绝不能为了等活检延迟激素**（激素用后 1–2 周内做活检依然能查出病理证据），晚一天就可能双眼永久失明！",
+              "new_status": "即刻大剂量激素保视力",
+              "new_summary": "迅速压制血管炎防失明"
+            },
+            {
+              "text": "为避免激素掩盖病理结果导致无法确诊，先停用一切激素等待 4 天后完成颞动脉活检再开始用药",
+              "grade": "fatal",
+              "score_delta": -22,
+              "feedback": "灾难性失明悲剧！在等待活检的 4 天内，眼动脉被血管炎彻底堵死，患者右眼甚至双眼发生不可逆前部缺血性视神经病变永久失明！",
+              "new_status": "眼动脉闭塞永久失明",
+              "new_summary": "等活检延迟激素致失明"
+            },
+            {
+              "text": "按老年常见三叉神经痛给予口服卡马西平止痛，同时配常规活血滴眼液预约一周后眼科复查",
+              "grade": "fatal",
+              "score_delta": -20,
+              "feedback": "三叉神经痛不会引起血沉 96、低热、咀嚼下颌酸痛和突发黑朦，延误激素同样导致永久失明！",
+              "new_status": "误当神经痛致失明",
+              "new_summary": "漏诊巨细胞动脉炎"
+            }
+          ]
+        },
+        {
+          "evolution_text": "25 分钟后：当天立即静脉滴注大剂量甲泼尼龙冲击，次日太阳穴疼痛与咀嚼酸痛大幅缓解，未再发生黑朦，5 天后活检顺利证实巨细胞动脉炎。",
+          "vitals": "头痛咀嚼痛缓解 | 双眼视力保全 | 病理证实巨细胞动脉炎",
+          "clues": [
+            {
+              "label": "牢记 50 岁以上老人出现新发头痛的【三大巨细胞动脉炎特征】",
+              "detail": "①太阳穴一跳一跳痛且梳头触痛；②吃饭嚼东西下颌发酸（咬肌缺血）；③伴发低热乏力、血沉显著飙高或突然一过性眼黑。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何医学指南明确规定“高度怀疑巨细胞动脉炎伴视力症状时，先给激素后做活检”？",
+          "choices": [
+            {
+              "text": "延迟激素极易在数日内引发不可逆双眼失明，且用药后 1–2 周内补做活检仍能保持高检出率",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "临床风湿免疫满分！先保住眼睛、再补病理确诊，是最高级的临床权衡智慧。",
+              "new_status": "双眼视力完全保全",
+              "new_summary": "规范激素减量随访"
+            },
+            {
+              "text": "因为糖皮质激素能让增粗的颞动脉在 24 小时内变粗变硬，从而让外科活检更容易找到血管",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "激素是抗炎消肿保护眼动脉血供的，并不是为了把血管变粗方便活检。",
+              "new_status": "逻辑理解偏差",
+              "new_summary": "未抓住保视力时间窗核心"
+            },
+            {
+              "text": "因为所有 60 岁以上老年人的新发头痛均应常规先打三天大剂量静脉激素做诊断性治疗",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "绝不能对所有老人头痛盲目上大剂量激素，必须结合颞动脉触痛、咀嚼痛、高血沉或黑朦等特征判断。",
+              "new_status": "过度泛化用药风险",
+              "new_summary": "忽视特异性红旗筛选"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "巨细胞动脉炎 / 颞动脉炎（Giant Cell Arteritis）",
+        "tagline": "50 岁以上老人“新发太阳穴痛 + 梳头痛 + 咀嚼下颌发酸 + 血沉飙高/眼黑”= 警惕颞动脉炎！不等活检，即刻大剂量激素保视力！",
+        "myth_buster": "千万别为了等病理活检推迟激素，晚两天就可能永久失明；激素用后 1–2 周内活检依然有效。",
+        "call_120_script": "急诊风湿/眼科提示：“69岁女性新发太阳穴触痛、咀嚼酸痛半月，血沉96，今突发右眼一过性黑朦，疑似巨细胞动脉炎，请即刻评估激素冲击！”",
+        "guideline_ref": "依据 2021 ACR/Vasculitis Foundation Guideline for Giant Cell Arteritis (Arthritis & Rheumatology)"
+      }
+    },
+    {
+      "id": "surg_perforated_peptic_ulcer",
+      "slot_label": "S11",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "22:05",
+      "scene": "急诊外科 · 突发刀割样上腹痛",
+      "person": "54岁 · 男性 · 长期膝关节痛服止痛药",
+      "opening_quote": "“晚上吃完饭突然上腹像被刀割一样疼，后来整个肚子都硬了，吐了一次。我以前只是老胃病，怎么这次这么厉害？”",
+      "soup_surface": "54 岁男性突发上腹剧痛 3 小时，随后扩散至全腹；伴恶心、呕吐一次，腹部拒按。既往反复空腹上腹痛但未做胃镜，近 2 周因膝痛自行服布洛芬。",
+      "background_story": "反复空腹上腹痛 2 年，进食后可稍缓解，从未做胃镜。近 2 周因膝关节骨关节炎每日服布洛芬 400 mg、每日 2–3 次，未同时服抑酸药。无腹部手术史。吸烟约 20 支/日，偶尔饮酒；否认肝硬化、胰腺炎和腹部外伤史。",
+      "initial_vitals": "BP 98/62 mmHg | HR 118 次/分 | RR 24 次/分 | SpO2 96% | T 37.8℃ | 腹肌紧张呈板状、全腹压痛反跳痛",
+      "initial_severity_key": "very_high",
+      "initial_title": "突发刀割样上腹痛伴全腹拒按",
+      "initial_summary": "长期服止痛药 · 血压偏低",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问止痛药、溃疡病史和腹痛演变",
+              "detail": "近 2 周因膝痛每日服布洛芬 400 mg、每日 2–3 次，未用 PPI；既往反复空腹上腹痛，未做胃镜。3 小时前突发上腹刀割样痛，随后扩散至全腹，呕吐一次；无腹部手术或外伤史。",
+              "score_delta": -6
+            },
+            {
+              "label": "立位胸腹片与血常规、乳酸",
+              "detail": "立位胸腹片见双侧膈下新月形游离气体，肝浊音界消失；WBC 15.8×10^9/L（参考 3.5–9.5），乳酸 2.1 mmol/L（参考 0.5–2.2），血肌酐 96 μmol/L。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "突发刀割样上腹痛、板状腹，立位片见膈下气体，下一步最合适的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食并胃肠减压，快速补液、静脉广谱抗菌药与 PPI，同时请外科评估急诊手术",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "这是消化性溃疡穿孔的典型急腹症：突发持续性刀割样痛、板状腹、膈下游离气体，合并低血压和心动过速提示腹膜刺激与容量不足。处理包括禁食、鼻胃管减压、静脉补液和电解质纠正、静脉广谱抗菌药和 PPI，并尽快请外科评估手术修补或腹腔镜探查。低血压需按早期脓毒症/低血容量进行复苏，不能因等待影像或观察而延误。",
+              "new_status": "复苏并请外科急诊评估",
+              "new_summary": "先稳定循环再处理腹腔污染"
+            },
+            {
+              "text": "予静脉 PPI 和镇痛药留观，暂不请外科，六小时后复查立位腹平片",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "在已出现板状腹和膈下游离气体时，单纯抑酸和镇痛不能关闭穿孔，消化液和细菌会持续进入腹腔，导致脓毒症、感染性休克和多器官衰竭。延误手术会显著增加死亡风险；应同时启动复苏、抗菌治疗和外科会诊。",
+              "new_status": "仅抑酸镇痛而延误手术",
+              "new_summary": "腹腔污染持续进展"
+            },
+            {
+              "text": "安排急诊胃镜评估胃内情况并尝试内镜处理，术后再决定是否请外科会诊",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "在弥漫性腹膜炎和膈下游离气体面前，急诊胃镜不是首选处置，检查和注气可能加重腹腔污染并进一步影响通气；内镜操作还会推迟外科修补。除非极少数经严格选择的患者，穿孔应以复苏、抗菌和外科评估为主线。",
+              "new_status": "以胃镜替代外科评估",
+              "new_summary": "延迟止血和修补时机"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊行腹腔镜胃窦前壁穿孔修补加腹腔冲洗，术中见约 8 mm 穿孔，腹腔内约 200 mL 消化液；术后禁食、胃肠减压、静脉 PPI 和抗菌药，生命体征稳定，转外科病房。",
+          "vitals": "BP 116/72 mmHg | HR 96 次/分 | SpO2 98% | 术后胃肠减压中 | 腹腔引流少量淡血性液",
+          "clues": [
+            {
+              "label": "外科医生追问术后用药和幽门螺杆菌情况",
+              "detail": "患者从未检测幽门螺杆菌；膝关节痛仍需长期止痛，平时自行购买布洛芬。术后胃肠功能尚未完全恢复，医生与患者讨论出院后用药和随访。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "修补术后恢复顺利，关于出院后用药和随访，哪项建议最合适？",
+          "choices": [
+            {
+              "text": "按医嘱完成抑酸疗程并检测幽门螺杆菌，停用布洛芬，需止痛时与医生讨论替代方案",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "溃疡穿孔术后需按医嘱完成 PPI 疗程，并检测和根除幽门螺杆菌；继续使用 NSAIDs 是溃疡复发和再出血的重要危险因素，应停用布洛芬。若膝关节痛需要长期镇痛，应和医生讨论对胃肠更安全的替代方案，同时戒烟、限制饮酒并规律复诊。",
+              "new_status": "抑酸、查幽门螺杆菌并停 NSAIDs",
+              "new_summary": "去除溃疡复发诱因"
+            },
+            {
+              "text": "术后疼痛缓解即可停用 PPI，继续原剂量布洛芬，等胃镜复查时再处理",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "疼痛缓解不代表溃疡愈合，过早停用 PPI 会增加复发和再出血风险；继续原剂量布洛芬会妨碍溃疡愈合，并增加消化道出血和穿孔复发风险。应按疗程完成抑酸治疗，并处理幽门螺杆菌和 NSAID 使用问题。",
+              "new_status": "过早停 PPI 且继续 NSAIDs",
+              "new_summary": "溃疡复发风险仍在"
+            },
+            {
+              "text": "出院后只吃流食并用小苏打中和胃酸，布洛芬改为隔天服，无需检测幽门螺杆菌",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "长期只吃流食会造成营养不足，小苏打也不能替代 PPI 治疗；隔天服布洛芬仍有胃肠道损伤风险。幽门螺杆菌是溃疡复发的重要因素，应检测并规范根除，不能因症状好转而省略。",
+              "new_status": "用流食和小苏打替代规范治疗",
+              "new_summary": "复查和除菌均被忽略"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "消化性溃疡穿孔（胃窦前壁）合并急性弥漫性腹膜炎",
+        "tagline": "突发刀割样上腹痛加板状腹，先复苏再请外科",
+        "myth_buster": "“老胃病”也可能在 NSAIDs 和未根除幽门螺杆菌的双重作用下穿孔；板状腹和膈下游离气体不是可以留观的胃炎。",
+        "call_120_script": "54 岁男性，突发上腹刀割样痛 3 小时并扩散至全腹，腹部板状强直、压痛反跳痛，血压 98/62、心率 118，近 2 周服布洛芬，请急诊外科评估并建立静脉通路。",
+        "guideline_ref": "Søreide K, et al. Perforated peptic ulcer. Lancet. 2015;386:1288–1298."
+      }
+    },
+    {
+      "id": "surg_adhesive_sbo",
+      "slot_label": "S12",
+      "zone": "neuro_surg",
+      "difficulty": "hard",
+      "time_str": "04:10",
+      "scene": "急诊外科 · 腹部术后阵发性绞痛",
+      "person": "68岁 · 女性 · 子宫和胆囊切除术后",
+      "opening_quote": "“肚子一阵一阵绞着疼，吐了两回，从昨天到现在没放屁也没大便。是不是吃坏肚子了？我自己吃了点消食片也不管用。”",
+      "soup_surface": "68 岁女性近 2 天阵发性脐周绞痛，呕吐胃内容物，停止排气排便 24 小时；腹部膨隆，可见肠型，肠鸣音高调。既往有全子宫切除和胆囊切除史，无发热和黑便。",
+      "background_story": "8 年前因子宫肌瘤行全子宫切除术，5 年前因胆囊结石行腹腔镜胆囊切除术。平时便秘时自行服泻药。近 2 天出现阵发性脐周绞痛，呕吐胃内容物，肛门停止排气排便；无发热、无黑便，无腹股沟包块。自服健胃消食片无效。",
+      "initial_vitals": "BP 116/74 mmHg | HR 96 次/分 | RR 20 次/分 | T 37.2℃ | SpO2 97% | 腹膨隆、可见肠型、肠鸣音高调",
+      "initial_severity_key": "high_risk",
+      "initial_title": "阵发性腹痛伴呕吐且停止排气",
+      "initial_summary": "两次腹部手术后 · 腹胀肠鸣",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问手术史、排便和呕吐情况",
+              "detail": "既往全子宫切除和胆囊切除；近 2 天阵发性脐周绞痛，呕吐胃内容物，肛门停止排气排便 24 小时；无发热、无黑便、无腹股沟包块；平时便秘时自行服泻药。",
+              "score_delta": -6
+            },
+            {
+              "label": "腹部 CT 与血常规、乳酸和血钾",
+              "detail": "全腹 CT：小肠扩张至 3.6 cm，见明确移行带，结肠塌陷，腹腔游离气体阴性，肠系膜血管显影良好；WBC 11.2×10^9/L（参考 3.5–9.5），乳酸 1.3 mmol/L（参考 0.5–2.2），血钾 3.2 mmol/L（参考 3.5–5.0）。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "腹部术后患者出现阵发性腹痛、呕吐和停止排气排便，CT 见明确移行带，下一步最合适的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食并胃肠减压，快速补液纠正低钾，请外科评估并考虑水溶性造影剂检查",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "这是腹部手术后粘连性小肠梗阻的典型表现。无发热、无腹膜刺激征、CT 未见游离气体或缺血征象时，可先禁食、鼻胃管减压、静脉补液并纠正低钾，同时请外科评估是否需要手术。水溶性造影剂既能帮助判断梗阻是否完全，也可能促进部分性梗阻缓解；若出现闭袢、绞窄、腹膜炎或保守治疗无效，应及时手术。",
+              "new_status": "禁食减压、补液并外科评估",
+              "new_summary": "先排除绞窄再决定手术"
+            },
+            {
+              "text": "口服促胃肠动力药和泻药通便，待排气排便后逐渐恢复流质饮食并观察",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "在梗阻未排除绞窄前使用促动力药或泻药会增加肠管蠕动和腔内压力，可能诱发穿孔；口服药物也难以在梗阻近端被吸收。应先禁食、胃肠减压和补液，等待外科对梗阻性质作出评估。",
+              "new_status": "未解除梗阻即使用促动力药",
+              "new_summary": "有肠穿孔和误吸风险"
+            },
+            {
+              "text": "仅静脉补液并嘱少量多次饮水，留观 24 小时后复查腹部平片和电解质",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "已呕吐且停止排气排便的患者继续饮水会增加呕吐、误吸和肠腔扩张的风险；单纯补液观察也没有处理胃肠减压和低钾。应在禁食和胃肠减压的基础上补液纠正电解质，并由外科动态评估是否需要手术。",
+              "new_status": "继续饮水且未胃肠减压",
+              "new_summary": "延误梗阻的外科评估"
+            }
+          ]
+        },
+        {
+          "evolution_text": "禁食、鼻胃管减压、静脉补液并补钾后，患者腹痛减轻，12 小时后排气排便，呕吐停止；水溶性造影剂 4 小时到达结肠。外科评估为粘连性部分性小肠梗阻，暂无手术指征，继续保守治疗并逐步恢复流质。",
+          "vitals": "BP 118/74 mmHg | HR 84 次/分 | 已排气排便 | 腹部柔软无压痛",
+          "clues": [
+            {
+              "label": "患者询问饮食和复发风险",
+              "detail": "患者问：“现在能吃东西了，是不是可以马上正常吃饭？以后便秘还能不能自己吃泻药？”医生了解到她既往两次腹部手术，平时便秘时自行服泻药。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "腹痛缓解后，关于饮食、排便和复诊，哪项建议最合适？",
+          "choices": [
+            {
+              "text": "少量流质逐步过渡，遵医嘱复查，腹痛加重、呕吐或停止排气排便时及时返院",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "部分性小肠梗阻缓解后，饮食应从少量流质、低渣易消化食物逐步过渡，避免一次大量进食高纤维食物和暴饮暴食。腹部手术后粘连是复发的主要原因，出现阵发性腹痛、呕吐、腹胀或停止排气排便时应及时返院；便秘管理应在医生指导下进行，不能自行长期使用泻药。",
+              "new_status": "逐步恢复饮食并警惕复发",
+              "new_summary": "识别梗阻复发的早期信号"
+            },
+            {
+              "text": "症状缓解即可大量进食高纤维食物，无需复查，也不需要观察腹部症状",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "梗阻刚缓解时肠管仍有水肿，突然大量进食高纤维食物可能加重腹胀和梗阻复发；没有复诊和症状观察会漏掉早期再梗阻。应少量多餐、逐步过渡，并记录排气排便和腹痛变化。",
+              "new_status": "过早大量高纤维饮食",
+              "new_summary": "再梗阻风险增加"
+            },
+            {
+              "text": "长期每日服泻药预防粘连，出现便秘时自行加量，不必复查或调整饮食",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "泻药不能预防术后粘连，长期使用还可能引起电解质紊乱、脱水或腹痛；在肠梗阻病史后自行加量尤其危险。应通过饮水、适度活动和医生指导下的排便管理来预防便秘，并在症状复发时及时就诊。",
+              "new_status": "用泻药长期预防粘连",
+              "new_summary": "延误复发识别且可能误吸"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "粘连性部分性小肠梗阻（非绞窄性）",
+        "tagline": "腹部术后痛吐胀停，先减压补液再判断是否绞窄",
+        "myth_buster": "小肠梗阻不是普通便秘，促动力药和泻药不能随意使用；有腹膜刺激、闭袢或绞窄征象时需要急诊外科处理。",
+        "call_120_script": "68 岁女性，既往全子宫和胆囊切除，腹痛呕吐 2 天、停止排气排便 24 小时，腹部膨隆、肠鸣音高调、血压 116/74，请急诊外科评估小肠梗阻和绞窄风险。",
+        "guideline_ref": "Ten Broek RPG, et al. Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update. World J Emerg Surg. 2018;13:24."
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "description": "临床红旗体征与语义严重度解耦映射规则。外部题库可通过 severity_key 或 red_flags 自动对接游戏严重度与音画表现。",
+  "severity_presets": {
+    "benign": -5,
+    "low_risk": -15,
+    "moderate": -26,
+    "misleading_red_flag": -38,
+    "high_risk": -52,
+    "very_high": -66,
+    "critical": -80,
+    "near_death": -90,
+    "moribund": -97,
+    "fatal": -100
+  },
+  "red_flag_floors": {
+    "airway_compromise": {
+      "label": "气道濒临梗阻/会厌水肿",
+      "max_allowed_score": -78
+    },
+    "shock": {
+      "label": "循环休克/低灌注",
+      "max_allowed_score": -82
+    },
+    "altered_mental_status": {
+      "label": "急性意识障碍/脑疝预警",
+      "max_allowed_score": -80
+    },
+    "altered_consciousness": {
+      "label": "急性意识障碍/脑干与脑疝预警",
+      "max_allowed_score": -80
+    },
+    "aortic_catastrophe": {
+      "label": "主动脉夹层/大血管破裂预警",
+      "max_allowed_score": -85
+    },
+    "malignant_arrhythmia": {
+      "label": "恶性心律失常/暴发性心肌炎",
+      "max_allowed_score": -84
+    },
+    "toxic_organ_failure": {
+      "label": "急性毒物脏器衰竭（肝/肾/神经）",
+      "max_allowed_score": -76
+    },
+    "cardiac_arrest": {
+      "label": "呼吸心跳骤停",
+      "max_allowed_score": -92
+    },
+    "irreversible_death": {
+      "label": "抢救无效/不可逆死亡",
+      "max_allowed_score": -100
+    }
+  }
+}

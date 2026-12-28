@@ -1,0 +1,1097 @@
+"""主窗口：复刻《假如你今天在……上班》医院值班白板风格 + 普通人救命海龟汤互动引擎。"""
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+import random
+from typing import Dict, List, Optional, Tuple
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont, QPixmap
+from PySide6.QtWidgets import (
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QScrollArea,
+    QSizePolicy,
+    QSlider,
+    QTextBrowser,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .audio_engine import AudioEngine
+from .models import (
+    DIFFICULTY_META,
+    CaseData,
+    CaseRuntimeState,
+    Choice,
+    PackData,
+    SeverityEngine,
+    discover_packs,
+)
+from .widgets import CaseCardWidget, ChoiceButton, SpectrumBarWidget
+
+
+class MainWindow(QMainWindow):
+    def __init__(self, project_root: Path):
+        super().__init__()
+        self.project_root = project_root
+        self.assets_dir = project_root / "assets"
+        self.packs_dir = project_root / "data" / "packs"
+
+        self.severity = SeverityEngine(self.assets_dir)
+        self.audio = AudioEngine(self.assets_dir)
+        self.packs: List[PackData] = discover_packs(self.packs_dir)
+        if not self.packs:
+            raise RuntimeError(f"未在 {self.packs_dir} 中找到任何可用题库 JSON！")
+
+        self.current_pack: PackData = self.packs[0]
+        self.active_cases: List[CaseData] = []
+        self.case_states: Dict[str, CaseRuntimeState] = {}
+        self.case_cards: Dict[str, CaseCardWidget] = {}
+        self.current_case_id: Optional[str] = None
+        self._shift_finished = False
+        self.shift_size = 8  # 每次随机值班抽取的病例数（若题库<=8则全抽并乱序）
+
+        self.setWindowTitle("假如你今天在普通人救命值班 · 日常急救海龟汤")
+        self.resize(1360, 880)
+        self.setMinimumSize(1160, 760)
+
+        self._build_ui()
+        self._load_pack(self.current_pack, auto_start=True)
+
+    # ------------------------------------------------------------------ UI 骨架
+    def _build_ui(self):
+        central = QWidget()
+        central.setObjectName("RootBg")
+        central.setStyleSheet(
+            """
+            QWidget#RootBg { background: #E0F6FA; }
+            QLabel { color: #0F172A; }
+            QPushButton {
+                font-family: "Microsoft YaHei UI";
+                border-radius: 7px;
+                padding: 8px 14px;
+            }
+            QScrollArea { border: none; background: transparent; }
+            """
+        )
+        self.setCentralWidget(central)
+
+        root = QVBoxLayout(central)
+        root.setContentsMargins(20, 14, 20, 12)
+        root.setSpacing(10)
+
+        # 1. 顶部抬头栏（左标题 + 中来电胶囊 + 右时钟与控制）
+        header = QHBoxLayout()
+        header.setSpacing(14)
+
+        title_box = QVBoxLayout()
+        title_box.setSpacing(0)
+        self.lbl_pretitle = QLabel("假如你今天在")
+        self.lbl_pretitle.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.DemiBold))
+        self.lbl_pretitle.setStyleSheet("color: #334155;")
+        self.lbl_main_title = QLabel("普通人救命值班")
+        self.lbl_main_title.setFont(QFont("Microsoft YaHei UI", 24, QFont.Weight.Black))
+        self.lbl_main_title.setStyleSheet("color: #0F172A;")
+        title_box.addWidget(self.lbl_pretitle)
+        title_box.addWidget(self.lbl_main_title)
+        header.addLayout(title_box)
+
+        # 紧急来电胶囊
+        self.call_pill = QFrame()
+        self.call_pill.setStyleSheet(
+            "QFrame { background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 18px; }"
+        )
+        pill_lay = QHBoxLayout(self.call_pill)
+        pill_lay.setContentsMargins(14, 6, 14, 6)
+        self.lbl_call_pill = QLabel("☎ 值班就绪 · 等待来电")
+        self.lbl_call_pill.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_call_pill.setStyleSheet("color: #92400E; background: transparent;")
+        pill_lay.addWidget(self.lbl_call_pill)
+        header.addSpacing(12)
+        header.addWidget(self.call_pill, alignment=Qt.AlignmentFlag.AlignVCenter)
+
+        header.addStretch(1)
+
+        # 题库切换 + 音频控制 + 重新值班
+        ctrl_col = QVBoxLayout()
+        ctrl_col.setSpacing(4)
+        ctrl_top = QHBoxLayout()
+        ctrl_top.setSpacing(8)
+
+        self.cmb_pack = QComboBox()
+        self.cmb_pack.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
+        self.cmb_pack.setStyleSheet(
+            """
+            QComboBox {
+                background: #FFFFFF;
+                color: #0F172A;
+                border: 1.5px solid #64748B;
+                border-radius: 6px;
+                padding: 4px 10px;
+                min-width: 190px;
+            }
+            QComboBox QAbstractItemView {
+                background: #FFFFFF;
+                color: #0F172A;
+                selection-background-color: #E0F2FE;
+                selection-color: #0F172A;
+            }
+            """
+        )
+        for p in self.packs:
+            d_label = DIFFICULTY_META.get(p.difficulty, ("⚪ 自定义",))[0]
+            self.cmb_pack.addItem(f"{d_label} | {p.title} ({len(p.cases)}题)", p.pack_id)
+        self.cmb_pack.currentIndexChanged.connect(self._on_pack_changed)
+
+        self.btn_mute = QPushButton("🔊 声音开")
+        self.btn_mute.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        self.btn_mute.setStyleSheet(
+            "QPushButton { background: #FFFFFF; border: 1.5px solid #64748B; color: #0F172A; padding: 4px 10px; }"
+            "QPushButton:hover { background: #F1F5F9; }"
+        )
+        self.btn_mute.clicked.connect(self._toggle_mute)
+
+        self.slider_vol = QSlider(Qt.Orientation.Horizontal)
+        self.slider_vol.setRange(0, 100)
+        self.slider_vol.setValue(65)
+        self.slider_vol.setFixedWidth(84)
+        self.slider_vol.valueChanged.connect(self._on_volume_changed)
+
+        self.btn_restart = QPushButton("🎲 随机换班")
+        self.btn_restart.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        self.btn_restart.setStyleSheet(
+            "QPushButton { background: #0F172A; color: #FFFFFF; padding: 4px 12px; }"
+            "QPushButton:hover { background: #1E293B; }"
+        )
+        self.btn_restart.clicked.connect(self._restart_shift)
+
+        ctrl_top.addWidget(self.cmb_pack)
+        ctrl_top.addWidget(self.btn_mute)
+        ctrl_top.addWidget(self.slider_vol)
+        ctrl_top.addWidget(self.btn_restart)
+        ctrl_col.addLayout(ctrl_top)
+
+        # 模拟时钟栏
+        clock_row = QHBoxLayout()
+        clock_row.addStretch(1)
+        self.lbl_shift_range = QLabel("08:00 — 次日 08:00")
+        self.lbl_shift_range.setFont(QFont("Microsoft YaHei UI", 9))
+        self.lbl_shift_range.setStyleSheet("color: #475569;")
+        self.lbl_clock = QLabel("08:00")
+        self.lbl_clock.setFont(QFont("Consolas", 22, QFont.Weight.Black))
+        self.lbl_clock.setStyleSheet("color: #0F172A;")
+        clock_row.addWidget(self.lbl_shift_range, alignment=Qt.AlignmentFlag.AlignBottom)
+        clock_row.addSpacing(10)
+        clock_row.addWidget(self.lbl_clock, alignment=Qt.AlignmentFlag.AlignBottom)
+        ctrl_col.addLayout(clock_row)
+
+        header.addLayout(ctrl_col)
+        root.addLayout(header)
+
+        # 分隔线
+        line = QFrame()
+        line.setFrameShape(QFrame.Shape.HLine)
+        line.setStyleSheet("color: #94A3B8; background: #94A3B8; max-height: 1.5px;")
+        root.addWidget(line)
+
+        # 2. 中部主区（左 43% 叙事与海龟汤交互区，右 57% 值班总览看板）
+        mid = QHBoxLayout()
+        mid.setSpacing(16)
+
+        # 左侧滚动容器
+        self.left_scroll = QScrollArea()
+        self.left_scroll.setWidgetResizable(True)
+        self.left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.left_panel = QWidget()
+        self.left_panel.setStyleSheet("background: transparent;")
+        self.left_layout = QVBoxLayout(self.left_panel)
+        self.left_layout.setContentsMargins(2, 2, 10, 8)
+        self.left_layout.setSpacing(10)
+        self.left_scroll.setWidget(self.left_panel)
+
+        mid.addWidget(self.left_scroll, stretch=43)
+
+        # 右侧值班总览看板
+        self.board_container = QWidget()
+        self.board_container.setStyleSheet("background: transparent;")
+        self.board_layout = QVBoxLayout(self.board_container)
+        self.board_layout.setContentsMargins(0, 0, 0, 0)
+        self.board_layout.setSpacing(10)
+
+        mid.addWidget(self.board_container, stretch=57)
+        root.addLayout(mid, stretch=1)
+
+        # 3. 底部危险等级标题 + 32 级表情光谱条 + 免责声明
+        bottom_meta = QHBoxLayout()
+        self.lbl_progress = QLabel("值班进度：0 / 12")
+        self.lbl_progress.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_progress.setStyleSheet("color: #334155;")
+
+        self.lbl_tier_banner = QLabel("平稳可控")
+        self.lbl_tier_banner.setFont(QFont("Microsoft YaHei UI", 13, QFont.Weight.Black))
+        self.lbl_tier_banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.lbl_score_summary = QLabel("完美处置：0  |  致命踩坑：0")
+        self.lbl_score_summary.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_score_summary.setStyleSheet("color: #334155;")
+
+        bottom_meta.addWidget(self.lbl_progress)
+        bottom_meta.addStretch(1)
+        bottom_meta.addWidget(self.lbl_tier_banner)
+        bottom_meta.addStretch(1)
+        bottom_meta.addWidget(self.lbl_score_summary)
+        root.addLayout(bottom_meta)
+
+        self.spectrum_bar = SpectrumBarWidget(self.severity)
+        root.addWidget(self.spectrum_bar)
+
+        footer = QHBoxLayout()
+        lbl_disc = QLabel("虚构教学案例 · 面向普通人的日常急救科普，紧急情况请第一时间拨打 120，不替代专业医疗诊断")
+        lbl_disc.setFont(QFont("Microsoft YaHei UI", 8))
+        lbl_disc.setStyleSheet("color: #64748B;")
+        self.lbl_guideline = QLabel("依据 AHA 2025 / 红十字会 / 中国临床急救科普指南")
+        self.lbl_guideline.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_guideline.setStyleSheet("color: #64748B;")
+        footer.addWidget(lbl_disc)
+        footer.addStretch(1)
+        footer.addWidget(self.lbl_guideline)
+        root.addLayout(footer)
+
+    # ------------------------------------------------------------------ 题库与状态管理
+    def _clear_layout(self, layout):
+        while layout.count():
+            item = layout.takeAt(0)
+            w = item.widget()
+            if w is not None:
+                w.deleteLater()
+            elif item.layout() is not None:
+                self._clear_layout(item.layout())
+
+    def _sample_shift_cases(self, pack: PackData, randomize: bool = True) -> List[CaseData]:
+        """从题库中按分区均衡随机抽题并打乱来电顺序，确保每次值班场景与顺序都充满未知感。"""
+        all_cases = list(pack.cases)
+        if not randomize:
+            return all_cases[: self.shift_size] if len(all_cases) > self.shift_size else all_cases
+
+        if len(all_cases) <= self.shift_size:
+            random.shuffle(all_cases)
+            return all_cases
+
+        # 按分区均衡抽样，保证每个场景分区都有代表病例
+        by_zone: Dict[str, List[CaseData]] = {z.id: [] for z in pack.zones}
+        for c in all_cases:
+            by_zone.setdefault(c.zone, []).append(c)
+        for lst in by_zone.values():
+            random.shuffle(lst)
+
+        picked: List[CaseData] = []
+        zone_ids = [z.id for z in pack.zones]
+        while len(picked) < self.shift_size:
+            progressed = False
+            for zid in zone_ids:
+                if by_zone.get(zid) and len(picked) < self.shift_size:
+                    picked.append(by_zone[zid].pop())
+                    progressed = True
+            if not progressed:
+                break
+        random.shuffle(picked)
+        return picked
+
+    def _get_stage_clues(self, case: CaseData, stage_idx: int) -> List[Tuple[str, object]]:
+        """
+        逐阶段海龟汤演进核心（修复 P0-1）：
+        - 若 stage 自身定义了 clues，则只返回本阶段专属线索；
+        - 否则仅在所有“未自定义 stage.clues”的阶段之间均分 case.clues，绝不吞没第 1 阶段线索。
+        """
+        if stage_idx < len(case.stages) and case.stages[stage_idx].clues:
+            return [(f"s{stage_idx}_c{i}", cl) for i, cl in enumerate(case.stages[stage_idx].clues)]
+
+        unassigned = [i for i, s in enumerate(case.stages) if not s.clues]
+        if stage_idx not in unassigned or not case.clues:
+            return []
+        pos = unassigned.index(stage_idx)
+        n = len(unassigned)
+        total_clues = len(case.clues)
+        start = (pos * total_clues) // n
+        end = ((pos + 1) * total_clues) // n if pos < n - 1 else total_clues
+        return [(f"c{i}", case.clues[i]) for i in range(start, end)]
+
+    @staticmethod
+    def _advance_clock_str(base_time: str, add_minutes: int) -> str:
+        try:
+            hh, mm = [int(x) for x in base_time.strip().split(":")]
+            total = (hh * 60 + mm + add_minutes) % (24 * 60)
+            return f"{total // 60:02d}:{total % 60:02d}"
+        except Exception:
+            return base_time
+
+    def _load_pack(self, pack: PackData, auto_start: bool = True, randomize: bool = True):
+        self.current_pack = pack
+        self._shift_finished = False
+        self.lbl_main_title.setText(pack.title)
+        self.lbl_shift_range.setText(f"{pack.shift_label} · 题库共{len(pack.cases)}题")
+
+        self.active_cases = self._sample_shift_cases(pack, randomize=randomize)
+        self.case_states.clear()
+        self.case_cards.clear()
+        self._clear_layout(self.board_layout)
+
+        for c in self.active_cases:
+            init_score = self.severity.resolve_initial_score(
+                initial_score=c.initial_score,
+                severity_key=c.initial_severity_key,
+                red_flags=c.initial_red_flags,
+            )
+            choice_orders = []
+            for st_obj in c.stages:
+                order = list(range(len(st_obj.choices)))
+                if randomize:
+                    random.shuffle(order)
+                choice_orders.append(order)
+            self.case_states[c.id] = CaseRuntimeState(
+                unlocked=False,
+                completed=False,
+                score=init_score,
+                title=c.initial_title,
+                summary=c.initial_summary,
+                status_badge="待来电",
+                active_red_flags=list(c.initial_red_flags),
+                choice_orders=choice_orders,
+            )
+
+        # 按分区构建右侧看板（复刻原版“病房 / 急诊”双黑框分区）
+        for zone in pack.zones:
+            zone_cases = [c for c in self.active_cases if c.zone == zone.id]
+            if not zone_cases:
+                continue
+            zone_frame = QFrame()
+            zone_frame.setObjectName("ZoneFrame")
+            zone_frame.setStyleSheet(
+                "QFrame#ZoneFrame { background: #F0FAFC; border: 2px solid #0F172A; border-radius: 6px; }"
+            )
+            z_lay = QVBoxLayout(zone_frame)
+            z_lay.setContentsMargins(0, 0, 0, 8)
+            z_lay.setSpacing(6)
+
+            header_lbl = QLabel(zone.name)
+            header_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            header_lbl.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+            header_lbl.setStyleSheet(
+                "background: #7FA5B5; color: #0F172A; padding: 5px; border: none; border-bottom: 2px solid #0F172A;"
+            )
+            z_lay.addWidget(header_lbl)
+
+            grid = QGridLayout()
+            grid.setContentsMargins(8, 2, 8, 2)
+            grid.setSpacing(8)
+            cols = 4 if len(zone_cases) >= 4 else max(1, len(zone_cases))
+            for i, c in enumerate(zone_cases):
+                card = CaseCardWidget(c, self.severity)
+                card.clicked.connect(self._on_card_clicked)
+                self.case_cards[c.id] = card
+                grid.addWidget(card, i // cols, i % cols)
+            z_lay.addLayout(grid)
+            row_weight = max(1, (len(zone_cases) + cols - 1) // cols)
+            self.board_layout.addWidget(zone_frame, stretch=row_weight)
+
+        if auto_start and self.active_cases:
+            self._activate_case(self.active_cases[0].id, play_ring=True)
+        else:
+            self._refresh_board()
+
+    def _get_case(self, case_id: str) -> CaseData:
+        for c in self.active_cases:
+            if c.id == case_id:
+                return c
+        for c in self.current_pack.cases:
+            if c.id == case_id:
+                return c
+        raise KeyError(case_id)
+
+    def _activate_case(self, case_id: str, play_ring: bool = False):
+        case = self._get_case(case_id)
+        st = self.case_states[case_id]
+        was_locked = not st.unlocked
+        st.unlocked = True
+        if was_locked:
+            st.status_badge = "突发病情"
+        self.current_case_id = case_id
+
+        if play_ring and was_locked:
+            self.audio.play_sfx("phone_ring")
+        else:
+            self.audio.play_sfx("card_flip")
+
+        elapsed = sum(s.time_advance_min for s in case.stages[: min(st.stage_index, max(0, len(case.stages) - 1))])
+        self.lbl_clock.setText(self._advance_clock_str(case.time_str, elapsed))
+        self.lbl_call_pill.setText(f"☎ {case.slot_label}来电 · {case.scene}")
+        self.lbl_guideline.setText(case.debrief.guideline_ref)
+
+        self._sync_audio_and_spectrum()
+        self._refresh_board()
+        self._render_left_panel()
+        self.left_scroll.verticalScrollBar().setValue(0)
+
+    def _sync_audio_and_spectrum(self):
+        if not self.current_case_id:
+            return
+        st = self.case_states[self.current_case_id]
+        snap = self.severity.evaluate(
+            score=st.score,
+            active_red_flags=st.active_red_flags,
+            expression_override=st.expression_override,
+            bgm_override=st.bgm_override,
+        )
+        tier = snap.tier
+
+        self.spectrum_bar.set_active_expression(snap.expression_index)
+        self.lbl_tier_banner.setText(f"{tier.name}（危险度 {snap.score} · 表情 #{snap.expression_index:02d}）")
+        self.lbl_tier_banner.setStyleSheet(
+            f"color: {tier.badge_bg if tier.tier < 7 else '#DC2626'}; font-weight: 900;"
+        )
+
+        if self._shift_finished:
+            self.audio.play_bgm(self.severity.debrief_bgm)
+        else:
+            self.audio.play_bgm(snap.bgm_rel_path)
+
+    def _refresh_board(self):
+        done = 0
+        perfect = 0
+        fatals = 0
+        deaths = 0
+        for c in self.active_cases:
+            st = self.case_states[c.id]
+            if st.completed:
+                done += 1
+                if st.fatal_mistakes == 0 and not st.deceased:
+                    perfect += 1
+            if st.deceased:
+                deaths += 1
+            fatals += st.fatal_mistakes
+            card = self.case_cards.get(c.id)
+            if card is not None:
+                card.update_state(st, selected=(c.id == self.current_case_id))
+
+        self.lbl_progress.setText(f"本班进度：{done} / {len(self.active_cases)}（随机抽题）")
+        self.lbl_score_summary.setText(f"安全化解：{perfect}  |  抢救无效：{deaths}  |  致命踩坑：{fatals}")
+
+    # ------------------------------------------------------------------ 左侧叙事与交互渲染
+    def _render_left_panel(self):
+        self._clear_layout(self.left_layout)
+        if not self.current_case_id:
+            return
+
+        case = self._get_case(self.current_case_id)
+        st = self.case_states[self.current_case_id]
+        snap = self.severity.evaluate(
+            score=st.score,
+            active_red_flags=st.active_red_flags,
+            expression_override=st.expression_override,
+            bgm_override=st.bgm_override,
+        )
+        tier = snap.tier
+
+        # 顶行：难度徽章 + 场景与危险度分值
+        meta_row = QHBoxLayout()
+        d_text, d_bd, d_bg, d_fg = DIFFICULTY_META.get(
+            case.difficulty, ("⚪ 自定义", "#64748B", "#F1F5F9", "#334155")
+        )
+        lbl_diff = QLabel(d_text)
+        lbl_diff.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_diff.setStyleSheet(
+            f"background: {d_bg}; color: {d_fg}; border: 1px solid {d_bd}; padding: 2px 8px; border-radius: 5px;"
+        )
+        lbl_loc = QLabel(f"{case.slot_label} · {case.scene} · {case.person}")
+        lbl_loc.setWordWrap(True)
+        lbl_loc.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_loc.setStyleSheet("color: #334155;")
+
+        lbl_score = QLabel(f"{st.title}：{st.score}")
+        lbl_score.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_score.setStyleSheet(
+            f"background: {tier.badge_bg}; color: {tier.badge_fg}; padding: 3px 8px; border-radius: 6px;"
+        )
+        meta_row.addWidget(lbl_diff)
+        meta_row.addSpacing(4)
+        meta_row.addWidget(lbl_loc, stretch=1)
+        meta_row.addWidget(lbl_score)
+        self.left_layout.addLayout(meta_row)
+
+        # 若触发临床红旗体征，展示醒目红旗胶囊
+        if st.active_red_flags:
+            rf_row = QHBoxLayout()
+            rf_row.setSpacing(6)
+            for rf_key in dict.fromkeys(st.active_red_flags):
+                rf_info = self.severity.red_flag_floors.get(rf_key, {})
+                rf_lbl = QLabel(f"🚩 红旗预警：{rf_info.get('label', rf_key)}")
+                rf_lbl.setFont(QFont("Microsoft YaHei UI", 8, QFont.Weight.Bold))
+                rf_lbl.setStyleSheet(
+                    "background: #7F1D1D; color: #FEE2E2; padding: 2px 8px; border-radius: 4px;"
+                )
+                rf_row.addWidget(rf_lbl)
+            rf_row.addStretch(1)
+            self.left_layout.addLayout(rf_row)
+
+        # 超醒目引号原话
+        quote_box = QFrame()
+        quote_box.setObjectName("QuoteBox")
+        quote_box.setStyleSheet(
+            "QFrame#QuoteBox { background: #FFFFFF; border-left: 5px solid #0F172A; border-radius: 6px; }"
+        )
+        q_lay = QVBoxLayout(quote_box)
+        q_lay.setContentsMargins(14, 12, 14, 12)
+        q_lay.setSpacing(6)
+
+        lbl_quote = QLabel(case.opening_quote)
+        lbl_quote.setWordWrap(True)
+        lbl_quote.setFont(QFont("Microsoft YaHei UI", 15, QFont.Weight.Black))
+        lbl_quote.setStyleSheet("color: #0F172A; background: transparent;")
+
+        lbl_surf = QLabel(case.soup_surface)
+        lbl_surf.setTextFormat(Qt.TextFormat.MarkdownText)
+        lbl_surf.setWordWrap(True)
+        lbl_surf.setFont(QFont("Microsoft YaHei UI", 10))
+        lbl_surf.setStyleSheet("color: #334155; background: transparent;")
+
+        q_lay.addWidget(lbl_quote)
+        q_lay.addWidget(lbl_surf)
+
+        if case.background_story:
+            lbl_bg = QLabel(case.background_story)
+            lbl_bg.setTextFormat(Qt.TextFormat.MarkdownText)
+            lbl_bg.setWordWrap(True)
+            lbl_bg.setFont(QFont("Microsoft YaHei UI", 9))
+            lbl_bg.setStyleSheet(
+                "color: #1E293B; background: #F8FAFC; border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 2px;"
+            )
+            q_lay.addWidget(lbl_bg)
+
+        if case.initial_vitals:
+            lbl_v0 = QLabel(f"📊 初始体征 / 现场数据：{case.initial_vitals}")
+            lbl_v0.setWordWrap(True)
+            lbl_v0.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
+            lbl_v0.setStyleSheet(
+                "color: #0F172A; background: #E0F2FE; border-radius: 4px; padding: 5px 8px; margin-top: 2px;"
+            )
+            q_lay.addWidget(lbl_v0)
+
+        if case.illustration:
+            self._append_illustration(q_lay, case.illustration)
+
+        self.left_layout.addWidget(quote_box)
+
+        # 逐阶段演进展示：若患者已死亡，仅渲染至死亡发生的阶段，绝不继续渲染后续康复阶段
+        if st.completed:
+            max_visible_stage = max(0, len(st.stage_history) - 1)
+        else:
+            max_visible_stage = st.stage_index
+        for s_idx in range(max_visible_stage + 1):
+            stage_obj = case.stages[s_idx]
+            stage_clues = self._get_stage_clues(case, s_idx)
+            is_current_stage = (not st.completed) and (s_idx == st.stage_index)
+
+            # 第 2 阶段及以后，若有完整病情演进叙事、最新体征或配图，先渲染醒目的临床演进卡
+            if s_idx > 0 and (stage_obj.evolution_text or stage_obj.vitals or stage_obj.illustration):
+                elapsed = sum(s.time_advance_min for s in case.stages[:s_idx])
+                evo_time = self._advance_clock_str(case.time_str, elapsed)
+                evo_box = QFrame()
+                evo_box.setObjectName("EvoBox")
+                evo_box.setStyleSheet(
+                    "QFrame#EvoBox { background: #F1F5F9; border-left: 4px solid #0284C7; border-radius: 6px; }"
+                )
+                el = QVBoxLayout(evo_box)
+                el.setContentsMargins(12, 9, 12, 9)
+                el.setSpacing(4)
+                eh = QLabel(f"⏱ {evo_time} · 病情演进与最新回报（第 {s_idx + 1} 阶段）")
+                eh.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Black))
+                eh.setStyleSheet("color: #0369A1; background: transparent;")
+                el.addWidget(eh)
+                if stage_obj.evolution_text:
+                    et = QLabel(stage_obj.evolution_text)
+                    et.setTextFormat(Qt.TextFormat.MarkdownText)
+                    et.setWordWrap(True)
+                    et.setFont(QFont("Microsoft YaHei UI", 9))
+                    et.setStyleSheet("color: #0F172A; background: transparent;")
+                    el.addWidget(et)
+                if stage_obj.vitals:
+                    ev = QLabel(f"📈 最新体征 / 化验：{stage_obj.vitals}")
+                    ev.setWordWrap(True)
+                    ev.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
+                    ev.setStyleSheet(
+                        "color: #991B1B; background: #FEE2E2; border-radius: 4px; padding: 4px 8px;"
+                    )
+                    el.addWidget(ev)
+                if stage_obj.illustration:
+                    self._append_illustration(el, stage_obj.illustration)
+                self.left_layout.addWidget(evo_box)
+
+            if stage_clues:
+                if is_current_stage:
+                    clue_title = QLabel(
+                        f"🔍 第 {s_idx + 1}/{len(case.stages)} 阶段现场追问（做出抉择后病情将演进，再解锁后续排查）"
+                    )
+                else:
+                    clue_title = QLabel(f"📋 第 {s_idx + 1} 阶段已查体征")
+                clue_title.setWordWrap(True)
+                clue_title.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                clue_title.setStyleSheet("color: #0369A1; margin-top: 4px;")
+                self.left_layout.addWidget(clue_title)
+
+                for clue_key, clue in stage_clues:
+                    if clue_key in st.revealed_clues:
+                        c_box = QFrame()
+                        c_box.setObjectName("ClueBox")
+                        c_box.setStyleSheet(
+                            "QFrame#ClueBox { background: #FFF7ED; border: 1.5px solid #FB923C; border-radius: 6px; }"
+                        )
+                        cl = QVBoxLayout(c_box)
+                        cl.setContentsMargins(10, 8, 10, 8)
+                        cl.setSpacing(3)
+                        t_lbl = QLabel(f"✓ {clue.label}  (危险度 {clue.score_delta:+d})")
+                        t_lbl.setWordWrap(True)
+                        t_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        t_lbl.setStyleSheet("color: #9A3412; background: transparent;")
+                        d_lbl = QLabel(clue.detail)
+                        d_lbl.setTextFormat(Qt.TextFormat.MarkdownText)
+                        d_lbl.setWordWrap(True)
+                        d_lbl.setFont(QFont("Microsoft YaHei UI", 9))
+                        d_lbl.setStyleSheet("color: #1E293B; background: transparent;")
+                        cl.addWidget(t_lbl)
+                        cl.addWidget(d_lbl)
+                        self.left_layout.addWidget(c_box)
+                    elif is_current_stage:
+                        btn = QPushButton(f"🔍 {clue.label}")
+                        btn.setCursor(Qt.CursorShape.PointingHandCursor)
+                        btn.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        btn.setStyleSheet(
+                            """
+                            QPushButton {
+                                text-align: left;
+                                background: #FFFFFF;
+                                border: 1.5px dashed #0284C7;
+                                color: #0369A1;
+                                padding: 8px 12px;
+                            }
+                            QPushButton:hover { background: #E0F2FE; }
+                            """
+                        )
+                        btn.clicked.connect(
+                            lambda checked=False, ck=clue_key, cl_obj=clue: self._on_reveal_clue(ck, cl_obj)
+                        )
+                        self.left_layout.addWidget(btn)
+
+            # 若本阶段已完成，紧接着渲染本阶段的抉择反馈卡片（真实时间线演进！）
+            if s_idx < len(st.stage_history):
+                h = st.stage_history[s_idx]
+                grade = h["grade"]
+                if grade == "best":
+                    bg, bd, fg, tag = "#ECFDF5", "#10B981", "#065F46", f"✅ 第 {s_idx + 1} 步 · 黄金救命决策"
+                elif grade == "suboptimal":
+                    bg, bd, fg, tag = "#FFFBEB", "#F59E0B", "#92400E", f"⚠ 第 {s_idx + 1} 步 · 次优 / 延误风险"
+                else:
+                    bg, bd, fg, tag = "#FEF2F2", "#EF4444", "#991B1B", f"☠ 第 {s_idx + 1} 步 · 致命误区警报"
+
+                f_box = QFrame()
+                f_box.setObjectName("FeedbackBox")
+                f_box.setStyleSheet(f"QFrame#FeedbackBox {{ background: {bg}; border: 1.5px solid {bd}; border-radius: 7px; }}")
+                fl = QVBoxLayout(f_box)
+                fl.setContentsMargins(12, 9, 12, 9)
+                fl.setSpacing(4)
+
+                hl = QLabel(f"{tag}（危险度 {h['score_delta']:+d}）· 你的选择：{h['choice_text']}")
+                hl.setWordWrap(True)
+                hl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                hl.setStyleSheet(f"color: {fg}; background: transparent;")
+
+                bl = QLabel(h["feedback"])
+                bl.setWordWrap(True)
+                bl.setFont(QFont("Microsoft YaHei UI", 9))
+                bl.setStyleSheet("color: #1E293B; background: transparent;")
+
+                fl.addWidget(hl)
+                fl.addWidget(bl)
+                self.left_layout.addWidget(f_box)
+
+        # 当前待决策阶段 OR 终极复盘卡
+        if not st.completed and st.stage_index < len(case.stages):
+            stage = case.stages[st.stage_index]
+            prompt_lbl = QLabel(f"⚡ 第 {st.stage_index + 1}/{len(case.stages)} 步抉择：{stage.prompt}")
+            prompt_lbl.setWordWrap(True)
+            prompt_lbl.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+            prompt_lbl.setStyleSheet("color: #B91C1C; margin-top: 6px;")
+            self.left_layout.addWidget(prompt_lbl)
+
+            order = (
+                st.choice_orders[st.stage_index]
+                if st.stage_index < len(st.choice_orders)
+                else list(range(len(stage.choices)))
+            )
+            for disp_i, orig_ci in enumerate(order):
+                ch = stage.choices[orig_ci]
+                btn = ChoiceButton(chr(65 + disp_i), ch.text)
+                btn.clicked.connect(lambda choice_idx=orig_ci: self._on_choose(choice_idx))
+                self.left_layout.addWidget(btn)
+        else:
+            # 终极救命复盘卡（若患者因致命误操作死亡，展示专属“抢救无效 · 死因与避免方式”总结卡）
+            deb = case.debrief
+            deb_box = QFrame()
+            deb_box.setObjectName("DebriefBox")
+            if st.deceased:
+                deb_box.setStyleSheet(
+                    "QFrame#DebriefBox { background: #181014; border: 2.5px solid #EF4444; border-radius: 8px; }"
+                )
+            else:
+                deb_box.setStyleSheet(
+                    "QFrame#DebriefBox { background: #0F172A; border: 2px solid #00D2D3; border-radius: 8px; }"
+                )
+            dl = QVBoxLayout(deb_box)
+            dl.setContentsMargins(14, 12, 14, 12)
+            dl.setSpacing(6)
+
+            if st.deceased:
+                d_dead = QLabel(f"☠ 抢救无效 · 临床死亡（死亡时间：{st.death_time or case.time_str}）")
+                d_dead.setWordWrap(True)
+                d_dead.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+                d_dead.setStyleSheet("color: #F87171; background: transparent;")
+                dl.addWidget(d_dead)
+
+                d_cause = QLabel(f"💔 直接致死原因：{st.death_reason}")
+                d_cause.setWordWrap(True)
+                d_cause.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_cause.setStyleSheet("color: #FECACA; background: transparent;")
+                dl.addWidget(d_cause)
+
+                if st.death_avoid_action:
+                    d_avoid = QLabel(f"🛡 本可如何避免（本步正确处置）：{st.death_avoid_action}")
+                    d_avoid.setWordWrap(True)
+                    d_avoid.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                    d_avoid.setStyleSheet("color: #6EE7B7; background: transparent;")
+                    dl.addWidget(d_avoid)
+
+            d_head = QLabel(f"🩺 真实诊断：{deb.diagnosis}")
+            d_head.setFont(QFont("Microsoft YaHei UI", 11 if st.deceased else 12, QFont.Weight.Black))
+            d_head.setStyleSheet("color: #00D2D3; background: transparent;")
+
+            d_tag = QLabel(f"💡 保命口诀：{deb.tagline}")
+            d_tag.setWordWrap(True)
+            d_tag.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+            d_tag.setStyleSheet("color: #F8FAFC; background: transparent;")
+
+            d_myth = QLabel(f"🚫 避坑红线：{deb.myth_buster}")
+            d_myth.setWordWrap(True)
+            d_myth.setFont(QFont("Microsoft YaHei UI", 9))
+            d_myth.setStyleSheet("color: #FCA5A5; background: transparent;")
+
+            d_120 = QLabel(f"📞 120 / 急诊沟通话术：{deb.call_120_script}")
+            d_120.setWordWrap(True)
+            d_120.setFont(QFont("Microsoft YaHei UI", 9))
+            d_120.setStyleSheet("color: #A7F3D0; background: transparent;")
+
+            dl.addWidget(d_head)
+            dl.addWidget(d_tag)
+            dl.addWidget(d_myth)
+            dl.addWidget(d_120)
+            self.left_layout.addWidget(deb_box)
+
+            # 下一床来电 / 交班总结按钮
+            next_id = self._find_next_uncompleted_case()
+            if next_id is not None:
+                next_case = self._get_case(next_id)
+                btn_next = QPushButton(f"☎ 接听下一床来电：{next_case.slot_label}（{next_case.scene}） →")
+                btn_next.setCursor(Qt.CursorShape.PointingHandCursor)
+                btn_next.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+                btn_next.setStyleSheet(
+                    """
+                    QPushButton {
+                        background: #0284C7;
+                        color: #FFFFFF;
+                        padding: 12px 16px;
+                        border: none;
+                    }
+                    QPushButton:hover { background: #0369A1; }
+                    """
+                )
+                btn_next.clicked.connect(lambda: self._activate_case(next_id, play_ring=True))
+                self.left_layout.addWidget(btn_next)
+            else:
+                btn_summary = QPushButton("🏆 08:00 交班完成 · 查看本班救命战报与复盘笔记")
+                btn_summary.setCursor(Qt.CursorShape.PointingHandCursor)
+                btn_summary.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+                btn_summary.setStyleSheet(
+                    """
+                    QPushButton {
+                        background: #059669;
+                        color: #FFFFFF;
+                        padding: 12px 16px;
+                        border: none;
+                    }
+                    QPushButton:hover { background: #047857; }
+                    """
+                )
+                btn_summary.clicked.connect(self._show_shift_summary)
+                self.left_layout.addWidget(btn_summary)
+
+        self.left_layout.addStretch(1)
+
+    # ------------------------------------------------------------------ 交互事件处理
+    def _append_illustration(self, target_layout, rel_path: str):
+        p = self.assets_dir / rel_path
+        if not p.exists():
+            return
+        pm = QPixmap(str(p))
+        if pm.isNull():
+            return
+        lbl = QLabel()
+        lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lbl.setPixmap(
+            pm.scaledToWidth(480, Qt.TransformationMode.SmoothTransformation)
+        )
+        lbl.setStyleSheet("background: transparent; margin-top: 4px; border-radius: 6px;")
+        target_layout.addWidget(lbl)
+
+    def _on_card_clicked(self, case_id: str):
+        st = self.case_states[case_id]
+        if not st.unlocked:
+            # 允许玩家提前点开任意未接诊事件（像急诊随机接诊一样刺激）
+            self._activate_case(case_id, play_ring=True)
+        else:
+            self._activate_case(case_id, play_ring=False)
+
+    def _on_reveal_clue(self, clue_key, clue_obj=None):
+        if not self.current_case_id:
+            return
+        case = self._get_case(self.current_case_id)
+        st = self.case_states[self.current_case_id]
+        # 兼容旧整数索引调用（如 smoke test）
+        if isinstance(clue_key, int):
+            stage_clues = self._get_stage_clues(case, st.stage_index)
+            if clue_key >= len(stage_clues):
+                return
+            clue_key, clue_obj = stage_clues[clue_key]
+
+        if clue_key in st.revealed_clues or clue_obj is None:
+            return
+
+        clue = clue_obj
+        st.revealed_clues.append(clue_key)
+        for rf in clue.red_flags:
+            if rf not in st.active_red_flags:
+                st.active_red_flags.append(rf)
+        st.score = self.severity.apply_event(
+            current_score=st.score,
+            score_delta=clue.score_delta,
+            target_severity_key=clue.target_severity_key,
+            new_red_flags=clue.red_flags,
+            allow_recovery=False,
+        )
+        if clue.expression_override is not None:
+            st.expression_override = clue.expression_override
+        if clue.bgm_override is not None:
+            st.bgm_override = clue.bgm_override
+        self.audio.play_sfx("clue_reveal")
+
+        self._sync_audio_and_spectrum()
+        self._refresh_board()
+        self._render_left_panel()
+
+    def _on_choose(self, choice_idx: int):
+        if not self.current_case_id:
+            return
+        case = self._get_case(self.current_case_id)
+        st = self.case_states[self.current_case_id]
+        if st.completed or st.stage_index >= len(case.stages):
+            return
+
+        stage = case.stages[st.stage_index]
+        choice: Choice = stage.choices[choice_idx]
+
+        is_good = choice.grade == "best"
+        if not is_good:
+            for rf in choice.red_flags:
+                if rf not in st.active_red_flags:
+                    st.active_red_flags.append(rf)
+        st.score = self.severity.apply_event(
+            current_score=st.score,
+            score_delta=choice.score_delta,
+            target_severity_key=choice.target_severity_key,
+            new_red_flags=choice.red_flags,
+            allow_recovery=is_good,
+        )
+        st.expression_override = choice.expression_override
+        st.bgm_override = choice.bgm_override
+        st.status_badge = choice.new_status
+        st.summary = choice.new_summary
+        if choice.grade == "best":
+            st.perfect_choices += 1
+            self.audio.play_sfx("choice_good")
+        elif choice.grade == "suboptimal":
+            self.audio.play_sfx("choice_warn")
+        else:
+            st.fatal_mistakes += 1
+            self.audio.play_sfx("choice_fatal")
+
+        st.stage_history.append(
+            {
+                "choice_text": choice.text,
+                "grade": choice.grade,
+                "score_delta": choice.score_delta,
+                "feedback": choice.feedback,
+            }
+        )
+
+        # 判定是否触发“操作直接致死”结局（target_severity_key == 'fatal' 或危险度跌穿 -100）
+        triggers_death = (choice.target_severity_key == "fatal") or (st.score <= -100)
+        if triggers_death:
+            elapsed = sum(s.time_advance_min for s in case.stages[: st.stage_index + 1])
+            death_clock = self._advance_clock_str(case.time_str, elapsed)
+            st.score = -100
+            st.deceased = True
+            st.completed = True
+            st.death_time = death_clock
+            st.death_reason = choice.feedback
+            best_choice = next((ch for ch in stage.choices if ch.grade == "best"), None)
+            st.death_avoid_action = best_choice.text if best_choice else case.debrief.tagline
+            st.title = case.debrief.diagnosis
+            st.status_badge = "☠ 抢救无效"
+            st.summary = f"抢救无效 · {death_clock}"
+            if not st.bgm_override:
+                st.bgm_override = self.severity.pick_bgm_for_expression(32, fallback=self.severity.get_tier(-100).bgm)
+            self.lbl_clock.setText(death_clock)
+        else:
+            st.stage_index += 1
+            # 病情演进：模拟时钟推进，强化临床实时紧迫感
+            if st.stage_index < len(case.stages):
+                elapsed = sum(s.time_advance_min for s in case.stages[: st.stage_index])
+                self.lbl_clock.setText(self._advance_clock_str(case.time_str, elapsed))
+            if st.stage_index >= len(case.stages):
+                st.completed = True
+                st.title = case.debrief.diagnosis
+                if st.fatal_mistakes == 0 and st.score < -15:
+                    st.score = max(st.score, -12)
+
+        if self._find_next_uncompleted_case() is None:
+            self._shift_finished = True
+
+        self._sync_audio_and_spectrum()
+        self._refresh_board()
+        self._render_left_panel()
+
+    def _find_next_uncompleted_case(self) -> Optional[str]:
+        for c in self.active_cases:
+            if not self.case_states[c.id].completed:
+                return c.id
+        return None
+
+    def _on_pack_changed(self, index: int):
+        if 0 <= index < len(self.packs):
+            self.audio.play_sfx("ui_click")
+            self._load_pack(self.packs[index], auto_start=True)
+
+    def _toggle_mute(self):
+        self.audio.set_muted(not self.audio.muted)
+        self.btn_mute.setText("🔇 已静音" if self.audio.muted else "🔊 声音开")
+
+    def _on_volume_changed(self, val: int):
+        self.audio.set_volume(val / 100.0)
+
+    def _restart_shift(self):
+        self.audio.play_sfx("ui_click")
+        self._load_pack(self.current_pack, auto_start=True)
+
+    # ------------------------------------------------------------------ 交班战报与导出
+    def _build_report_markdown(self) -> str:
+        total = len(self.active_cases)
+        zero_fatal = sum(
+            1 for c in self.active_cases if self.case_states[c.id].fatal_mistakes == 0 and not self.case_states[c.id].deceased
+        )
+        deaths = sum(1 for c in self.active_cases if self.case_states[c.id].deceased)
+        total_fatals = sum(self.case_states[c.id].fatal_mistakes for c in self.active_cases)
+        ratio = zero_fatal / max(1, total)
+
+        if ratio >= 0.92 and total_fatals == 0 and deaths == 0:
+            rank = "S 级 · 黄金四分钟守护神"
+        elif ratio >= 0.75 and deaths == 0:
+            rank = "A 级 · 冷静救命官"
+        elif ratio >= 0.50:
+            rank = "B 级 · 合格急救员"
+        else:
+            rank = "C 级 · 急需复习避坑清单"
+
+        lines = [
+            f"# {self.current_pack.title} · 值班交班复盘笔记",
+            f"- 交班时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
+            f"- 综合评级：**{rank}**",
+            f"- 零致命失误化解：**{zero_fatal} / {total}**  |  抢救无效死亡：**{deaths} 例**  |  致命踩坑：**{total_fatals} 次**",
+            "",
+            "---",
+            "",
+        ]
+        for c in self.active_cases:
+            st = self.case_states[c.id]
+            if st.deceased:
+                mark = f"☠ 抢救无效（{st.death_time}）"
+            elif st.fatal_mistakes == 0:
+                mark = "✅ 安全化解"
+            else:
+                mark = f"⚠ 踩坑 {st.fatal_mistakes} 次"
+            lines.append(f"## {c.slot_label} · {c.debrief.diagnosis}（{mark}）")
+            lines.append(f"- **保命口诀**：{c.debrief.tagline}")
+            lines.append(f"- **避坑红线**：{c.debrief.myth_buster}")
+            lines.append(f"- **120 话术**：{c.debrief.call_120_script}")
+            lines.append("")
+        return "\n".join(lines)
+
+    def _show_shift_summary(self):
+        self.audio.play_bgm(self.severity.debrief_bgm)
+        md = self._build_report_markdown()
+
+        dlg = QDialog(self)
+        dlg.setWindowTitle("08:00 交班战报 · 普通人救命复盘笔记")
+        dlg.resize(740, 620)
+        lay = QVBoxLayout(dlg)
+
+        browser = QTextBrowser()
+        browser.setMarkdown(md)
+        browser.setFont(QFont("Microsoft YaHei UI", 10))
+        lay.addWidget(browser)
+
+        btns = QHBoxLayout()
+        btn_export = QPushButton("💾 导出 Markdown 复盘笔记")
+        btn_export.setStyleSheet("background: #0284C7; color: #FFFFFF; font-weight: bold; padding: 8px 16px;")
+        btn_restart = QPushButton("↻ 再值一班")
+        btn_restart.setStyleSheet("background: #0F172A; color: #FFFFFF; font-weight: bold; padding: 8px 16px;")
+        btn_close = QPushButton("关闭")
+
+        def do_export():
+            path, _ = QFileDialog.getSaveFileName(
+                dlg, "导出救命复盘笔记", "普通人救命复盘笔记.md", "Markdown (*.md)"
+            )
+            if path:
+                Path(path).write_text(md, encoding="utf-8")
+                QMessageBox.information(dlg, "导出成功", f"已保存至：\n{path}")
+
+        btn_export.clicked.connect(do_export)
+        btn_restart.clicked.connect(lambda: (dlg.accept(), self._restart_shift()))
+        btn_close.clicked.connect(dlg.accept)
+
+        btns.addWidget(btn_export)
+        btns.addStretch(1)
+        btns.addWidget(btn_restart)
+        btns.addWidget(btn_close)
+        lay.addLayout(btns)
+        dlg.exec()
+
+    def closeEvent(self, event):
+        self.audio.shutdown()
+        super().closeEvent(event)

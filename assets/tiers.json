@@ -1,0 +1,204 @@
+{
+  "version": "2.1",
+  "debrief_bgm": "audio/bgm/bgm_debrief_chill.ogg",
+  "expression_count": 32,
+  "tiers": [
+    {
+      "tier": 1,
+      "key": "benign",
+      "name": "平稳可控",
+      "min_score": -10,
+      "max_score": 0,
+      "card_bg": "#D6F5EA",
+      "card_fg": "#0F172A",
+      "badge_bg": "#10B981",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier1_calm.ogg",
+      "expr_range": [
+        1,
+        10
+      ]
+    },
+    {
+      "tier": 2,
+      "key": "low_risk",
+      "name": "较低难度",
+      "min_score": -20,
+      "max_score": -11,
+      "card_bg": "#FACDAA",
+      "card_fg": "#1E293B",
+      "badge_bg": "#F59E0B",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier2_mild.ogg",
+      "expr_range": [
+        11,
+        14
+      ]
+    },
+    {
+      "tier": 3,
+      "key": "moderate",
+      "name": "中等难度",
+      "min_score": -32,
+      "max_score": -21,
+      "card_bg": "#C9BBE6",
+      "card_fg": "#1E1B4B",
+      "badge_bg": "#7C3AED",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier3_caution.ogg",
+      "expr_range": [
+        14,
+        17
+      ]
+    },
+    {
+      "tier": 4,
+      "key": "misleading_red_flag",
+      "name": "中高难度",
+      "min_score": -45,
+      "max_score": -33,
+      "card_bg": "#8D5B65",
+      "card_fg": "#FFFFFF",
+      "badge_bg": "#BE123C",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier3b_mystery.ogg",
+      "expr_range": [
+        18,
+        19
+      ]
+    },
+    {
+      "tier": 5,
+      "key": "high_risk",
+      "name": "高难度",
+      "min_score": -58,
+      "max_score": -46,
+      "card_bg": "#7A423A",
+      "card_fg": "#FFFFFF",
+      "badge_bg": "#DC2626",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier4_tense.ogg",
+      "expr_range": [
+        20,
+        21
+      ]
+    },
+    {
+      "tier": 6,
+      "key": "very_high",
+      "name": "很高难度",
+      "min_score": -74,
+      "max_score": -59,
+      "card_bg": "#655778",
+      "card_fg": "#FFFFFF",
+      "badge_bg": "#991B1B",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier5_high.ogg",
+      "expr_range": [
+        22,
+        24
+      ]
+    },
+    {
+      "tier": 7,
+      "key": "critical",
+      "name": "极高难度",
+      "min_score": -85,
+      "max_score": -75,
+      "card_bg": "#14181E",
+      "card_fg": "#F8FAFC",
+      "badge_bg": "#EF4444",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier6_severe.ogg",
+      "expr_range": [
+        25,
+        26
+      ]
+    },
+    {
+      "tier": 8,
+      "key": "near_death",
+      "name": "濒危急症",
+      "min_score": -95,
+      "max_score": -86,
+      "card_bg": "#0F1017",
+      "card_fg": "#FCA5A5",
+      "badge_bg": "#991B1B",
+      "badge_fg": "#FECACA",
+      "bgm": "audio/bgm/bgm_tier7_critical.ogg",
+      "expr_range": [
+        27,
+        29
+      ]
+    },
+    {
+      "tier": 9,
+      "key": "moribund",
+      "name": "最高难度 · 鬼门关",
+      "min_score": -99,
+      "max_score": -96,
+      "card_bg": "#09090D",
+      "card_fg": "#F87171",
+      "badge_bg": "#7F1D1D",
+      "badge_fg": "#FEE2E2",
+      "bgm": "audio/bgm/bgm_tier9_abyss.ogg",
+      "expr_range": [
+        30,
+        31
+      ]
+    },
+    {
+      "tier": 10,
+      "key": "fatal",
+      "name": "最高难度 · 致命结局",
+      "min_score": -100,
+      "max_score": -100,
+      "card_bg": "#FFFFFF",
+      "card_fg": "#111827",
+      "badge_bg": "#111827",
+      "badge_fg": "#FFFFFF",
+      "bgm": "audio/bgm/bgm_tier8_fatal.ogg",
+      "expr_range": [
+        32,
+        32
+      ]
+    }
+  ],
+  "expression_bgm": {
+    "1": "audio/bgm/bgm_e01_06_serene.ogg",
+    "2": "audio/bgm/bgm_e01_06_serene.ogg",
+    "3": "audio/bgm/bgm_e01_06_serene.ogg",
+    "4": "audio/bgm/bgm_e01_06_serene.ogg",
+    "5": "audio/bgm/bgm_e01_06_serene.ogg",
+    "6": "audio/bgm/bgm_e01_06_serene.ogg",
+    "7": "audio/bgm/bgm_e07_08_recover.ogg",
+    "8": "audio/bgm/bgm_e07_08_recover.ogg",
+    "9": "audio/bgm/bgm_e09_12_mild.ogg",
+    "10": "audio/bgm/bgm_e09_12_mild.ogg",
+    "11": "audio/bgm/bgm_e09_12_mild.ogg",
+    "12": "audio/bgm/bgm_e09_12_mild.ogg",
+    "13": "audio/bgm/bgm_e13_14_blue.ogg",
+    "14": "audio/bgm/bgm_e13_14_blue.ogg",
+    "15": "audio/bgm/bgm_e15_16_purple.ogg",
+    "16": "audio/bgm/bgm_e15_16_purple.ogg",
+    "17": "audio/bgm/bgm_e17_red.ogg",
+    "18": "audio/bgm/bgm_e18_chest.ogg",
+    "19": "audio/bgm/bgm_e19_hyponat.ogg",
+    "20": "audio/bgm/bgm_e20_edema.ogg",
+    "21": "audio/bgm/bgm_e21_flame.ogg",
+    "22": "audio/bgm/bgm_e22_blueflame.ogg",
+    "23": "audio/bgm/bgm_e23_redflame.ogg",
+    "24": "audio/bgm/bgm_e24_pneumo.ogg",
+    "25": "audio/bgm/bgm_e25_coma.ogg",
+    "26": "audio/bgm/bgm_e26_dissection.ogg",
+    "27": "audio/bgm/bgm_e27_redeye.ogg",
+    "28": "audio/bgm/bgm_e28_tamponade.ogg",
+    "29": "audio/bgm/bgm_e29_herniation.ogg",
+    "30": "audio/bgm/bgm_e30_abyss.ogg",
+    "31": "audio/bgm/bgm_e31_trollge.ogg",
+    "32": [
+      "audio/bgm/bgm_e32_death100.ogg",
+      "audio/bgm/bgm_e32_death_piano.ogg"
+    ]
+  }
+}

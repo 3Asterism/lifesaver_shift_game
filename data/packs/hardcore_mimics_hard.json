@@ -1,0 +1,2205 @@
+{
+  "pack_id": "hardcore_mimics_hard",
+  "title": "硬核急诊陷阱 · 困难篇",
+  "subtitle": "高阶误导病例与致命临床重叠 · 22 道真实文献级生死考题",
+  "difficulty": "hard",
+  "shift_label": "次日 00:00 — 08:00",
+  "zones": [
+    {
+      "id": "vascular",
+      "name": "心血管与神经急危陷阱"
+    },
+    {
+      "id": "toxic_meta",
+      "name": "毒理、感染与代谢迷局"
+    }
+  ],
+  "cases": [
+    {
+      "id": "hard_aortic_dissection_stemi_mimic",
+      "slot_label": "H01",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "01:18",
+      "scene": "急诊胸痛中心 · 高度伪装",
+      "person": "54岁 · 高血压未规律服药男性",
+      "opening_quote": "“胸口和肩胛骨之间像被人拿刀活活撕开一样！刚才一瞬间疼到顶峰！”",
+      "soup_surface": "患者突发剧烈胸背痛伴大汗，120 车上心电图赫然显示【下壁导联 II、III、aVF ST 段弓背抬高】，急救团队正准备按“急性下壁心梗”一键启动阿司匹林+替格瑞洛+肝素抗凝直冲导管室！",
+      "background_story": "**病史与现场记录**：高血压史 12 年未规律服药，平时收缩压常年 170–185 mmHg。半小时前搬重物时突发胸骨后剧痛，起病瞬间即达顶峰并向肩胛间区延伸，120 心电图见下壁 ST 段抬高。",
+      "initial_vitals": "右臂 BP 196/108 mmHg | 左臂 BP 148/82 mmHg | HR 114次/分 | 心电图 II/III/aVF ST段抬高",
+      "illustration": "illustrations/aortic_dissection_map.png",
+      "initial_severity_key": "very_high",
+      "initial_title": "拟诊下壁 ST 抬高心梗",
+      "initial_summary": "突发剧痛 · 拟抗凝溶栓",
+      "clues": [
+        {
+          "label": "追问疼痛曲线并立刻测量【双侧上肢血压】",
+          "detail": "疼痛是“一开始就达到 10/10 撕裂样顶峰”并向腰背部游走！更恐怖的是：右上肢血压 **196/108 mmHg**，左上肢血压仅 **148/82 mmHg**（双臂压差高达 48 mmHg）！",
+          "score_delta": -20,
+          "red_flags": [
+            "aortic_catastrophe"
+          ]
+        },
+        {
+          "label": "用床旁心脏超声（POCUS）快扫一眼主动脉根部",
+          "detail": "主动脉根部明显增宽并可见随血流飘动的内膜撕裂片+ 少量心包积液！这是撕裂逆行累及右冠脉口的Stanford A 型急性主动脉夹层——伪装成了下壁 STEMI！",
+          "score_delta": -8,
+          "red_flags": [
+            "aortic_catastrophe"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【生死一念】急救车已备齐双抗、肝素与降压药，结合双臂血压差与床旁超声，你立刻下达哪项医嘱？",
+          "choices": [
+            {
+              "text": "及时大喊暂停一切抗血小板、抗凝与溶栓药物，紧急控心率控血压，急查主动脉 CTA 并通知心外科急诊开胸手术",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "神级排雷！在未排除主动脉夹层前若误把抗凝/双抗/溶栓推下去，夹层假腔会疯狂渗血破入心包瞬间心包压塞死亡！你一眼识破了急诊最凶险的“心梗伪装者”！",
+              "new_status": "拦截抗凝 · 急诊CTA",
+              "new_summary": "心外科绿色通道启动"
+            },
+            {
+              "text": "时间就是心肌，心电图明明就是下壁 STEMI，立刻嚼服 300mg 阿司匹林+替格瑞洛+肝素推去溶栓/导管室",
+              "grade": "fatal",
+              "score_delta": -15,
+              "feedback": "灾难性误治！抗凝与双抗瞬间击溃主动脉破口止血屏障，血液高压冲入心包腔引发致命心脏压塞，患者数分钟内电机械分离抢救无效！",
+              "new_status": "心包压塞骤停",
+              "new_summary": "误用抗凝致夹层大破裂",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "立即静脉泵入强效扩血管药硝普钠单药快速降压至 100/60 mmHg 以减轻管壁张力，暂缓使用 β 受体阻滞剂",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "药理陷阱！未先用 β 受体阻滞剂压住心率就单用扩血管药，会引发反射性心动过速和心肌收缩力增强（dP/dt 飙升），反而加速撕裂血管内膜！",
+              "new_status": "剪切力飙升",
+              "new_summary": "反射性心率加快加重撕裂"
+            }
+          ]
+        },
+        {
+          "prompt": "对于普通人/家属，在家里遇到“一开始就撕裂样剧痛、向后背/腰部放射、甚至双臂脉搏强弱不一”的突发胸痛时，最该记住哪条救命原则？",
+          "choices": [
+            {
+              "text": "及时平卧制动打 120，切忌在未确诊前盲目给患者狂吃阿司匹林或反复含服硝酸甘油，主动告诉医生“像撕裂一样且串到后背”",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "核心金句！普通人常以为“胸痛就先吞一把阿司匹林”，但若遇主动脉夹层，擅自吃阿司匹林会让随后的急诊开胸大手术大出血风险倍增！",
+              "new_status": "急诊主动脉修复成功",
+              "new_summary": "避免误治 · 手术顺利"
+            },
+            {
+              "text": "不管是心梗还是夹层，家里先嚼服 300mg 阿司匹林肯定百利无一害",
+              "grade": "fatal",
+              "score_delta": -20,
+              "feedback": "大错！未排除主动脉夹层和消化道大出血前，院外自行乱吃大剂量阿司匹林可能造成致命出血！",
+              "new_status": "术中难以止血",
+              "new_summary": "院外盲服双抗埋下大雷"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Stanford A 型急性主动脉夹层（伪装为下壁 STEMI）",
+        "tagline": "胸痛“一开始就撕裂样顶峰 + 串向后背 + 双臂血压差 >20 mmHg”= 警惕主动脉夹层！严禁盲目抗凝溶栓，先控心率再降压！",
+        "myth_buster": "高达 30% 伴心电图缺血表现的主动脉夹层曾被初诊误判为心梗；普通人遇到撕裂样胸背痛切勿自行乱嚼阿司匹林。",
+        "call_120_script": "“XX地址，54岁高血压男性突发撕裂样胸背痛即刻达顶峰，双臂脉搏明显不等，高度怀疑主动脉夹层，请直送有心外科急诊手术能力的三甲中心！”",
+        "guideline_ref": "依据 2022 ACC/AHA 主动脉疾病诊治指南 & IRAD 国际急性主动脉夹层注册研究文献"
+      }
+    },
+    {
+      "id": "hard_foodborne_botulism",
+      "slot_label": "H02",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "02:30",
+      "scene": "急诊神经科会诊 · 自制发酵罐头后 24 小时",
+      "person": "31岁 · 美食博主",
+      "opening_quote": "“昨天吃自制真空臭豆腐拉了两次肚子，今天怎么眼皮完全撑不开、看东西全是重影、吞口水都呛……”",
+      "soup_surface": "患者神志 100% 清醒、完全不发烧、四肢痛觉触觉正常，但双侧眼睑对称下垂、声音嘶哑、脖子抬不起来，急诊初诊以为是“急性胃肠炎脱水”或“熬夜突发重症肌无力”。",
+      "initial_severity_key": "high_risk",
+      "initial_title": "腹泻后眼睑下垂复视",
+      "initial_summary": "不发烧 · 意识极清醒",
+      "clues": [
+        {
+          "label": "梳理神经麻痹的解剖顺序（关键海龟汤汤底！）",
+          "detail": "麻痹呈极其典型的对称性、自上而下（下行性）弛缓性瘫痪：先眼肌复视/瞳孔散大 → 再咽喉吞咽发音困难 → 现在双臂开始无力，而感觉完全正常！与“从脚往上瘫”的吉兰-巴雷综合征正好相反！",
+          "score_delta": -24,
+          "red_flags": [
+            "airway_compromise",
+            "toxic_organ_failure"
+          ]
+        },
+        {
+          "label": "追问食物史与呼吸肌力量",
+          "detail": "两天前吃了家里室温密封发酵、未彻底煮沸的自制豆豉/臭豆腐！肺活量正在肉眼可见地下降。",
+          "score_delta": -10,
+          "red_flags": [
+            "airway_compromise"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "实验室毒素检测需要 3–5 天才能出结果，而患者呼吸越来越浅但人还极度清醒！此刻唯一正确的救命决策是？",
+          "choices": [
+            {
+              "text": "不等实验室确诊报告，立即按临床拟诊向疾控/急诊紧急调拨注射多价肉毒抗毒素，同时提前在 ICU 准备气管插管与机械通气支持",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "满分临床决断！肉毒抗毒素只能中和血液里尚未结合神经末梢的游离毒素，越早打越能拦住呼吸肌瘫痪；且患者死因 90% 是呼吸衰竭，提前气道保护就是保命！",
+              "new_status": "抗毒素+呼吸支持",
+              "new_summary": "及时中和游离毒素"
+            },
+            {
+              "text": "先等 4 天后疾控中心出粪便/血清毒素阳性报告确诊了，再申请打肉毒抗毒素",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "致命官僚思维！等 4 天报告出来时，毒素早就全部死死锁进神经末梢，患者早已膈肌麻痹缺氧窒息！",
+              "new_status": "膈肌麻痹呼吸骤停",
+              "new_summary": "坐等化验错过抗毒素窗",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "既然是细菌引起的，先快速输注大剂量氨基糖苷类抗生素（如庆大霉素）杀菌就行",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "双重踩雷！食源性肉毒中毒是直接吃进了预制毒素，抗生素杀不了毒素；更要命的是氨基糖苷类抗生素本身会加重神经肌肉接头阻滞，直接把患者推向呼吸骤停！",
+              "new_status": "药物加重肌麻痹",
+              "new_summary": "误用氨基糖苷诱发呼衰",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "关于日常生活预防“地球上毒性最强的生物毒素之一”肉毒毒素，普通人最该记住哪条铁律？",
+          "choices": [
+            {
+              "text": "警惕家庭自制密闭发酵食品；肉毒毒素不耐热，100℃ 彻底煮沸 10 分钟以上可破坏毒素",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "精准科普！肉毒芽孢耐热但肉毒毒素怕热，家庭自制发酵食品吃前彻底高温煮沸 + 严禁给 1 岁以下婴儿喂蜂蜜，能避开绝大部分悲剧！",
+              "new_status": "ICU脱机康复",
+              "new_summary": "成功撤除呼吸机出院"
+            },
+            {
+              "text": "只要放冰箱冷藏室或者闻起来没有发臭，真空自制食物就绝对不会有肉毒毒素",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "危险误区！肉毒毒素无色无味，污染食物往往闻起来完全正常，且部分菌株在低温缺氧真空袋里照样产毒！",
+              "new_status": "认知误区留存",
+              "new_summary": "忽视无味缺氧产毒风险"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "食源性肉毒杆菌毒素中毒（Foodborne Botulism）",
+        "tagline": "不发烧 + 意识清醒 + 对称性“从眼皮往下瘫”（复视、吞咽呛咳、呼吸肌无力）= 肉毒中毒！绝不等化验，立刻上抗毒素+护呼吸！",
+        "myth_buster": "肉毒中毒常被误诊为胃肠炎、重症肌无力或中风；严禁给 1 岁以下婴儿喂蜂蜜；自制发酵/胀袋真空食品务必高温彻底煮沸。",
+        "call_120_script": "“急诊，31岁患者进食自制发酵食品后突发对称眼睑下垂、复视、吞咽困难伴呼吸费力，无发热意识清，高度疑似肉毒中毒，需紧急气道保护与抗毒素！”",
+        "guideline_ref": "依据 CDC Clinical Guidelines for Diagnosis and Treatment of Botulism (MMWR 2021)"
+      }
+    },
+    {
+      "id": "hard_ectopic_pregnancy",
+      "slot_label": "H03",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "03:12",
+      "scene": "合租公寓卫生间 · 深夜突发",
+      "person": "25岁 · 职场女性",
+      "opening_quote": "“我只是痛经加拉肚子想上厕所……怎么站起来突然眼前一黑摔倒了，肚子好胀……”",
+      "soup_surface": "年轻女性半夜突发下腹撕裂样剧痛后在马桶旁晕倒，面色蜡白、冷汗淋漓，她说“前两天刚来了一点暗红色大姨妈，肯定不是怀孕，就是吃坏肚子加低血糖”。",
+      "initial_severity_key": "high_risk",
+      "initial_title": "青年女性腹痛晕厥",
+      "initial_summary": "自认痛经 · 面色惨白",
+      "clues": [
+        {
+          "label": "仔细追问“这次月经”的细节与体感",
+          "detail": "其实平时月经很准，这次推迟了 16 天，而且出血量极少、淋漓不尽（假月经假象）！更关键的是她总觉得**肛门像坠着石头一样想大便却拉不出来**（腹腔内大出血积聚在直肠子宫陷凹的典型刺激征）！",
+          "score_delta": -28,
+          "red_flags": [
+            "shock"
+          ]
+        },
+        {
+          "label": "查生命体征：脉搏与血压",
+          "detail": "心率飙升到 126 次/分，血压跌至 82/48 mmHg，下腹压痛反跳痛明显。",
+          "score_delta": -10,
+          "red_flags": [
+            "shock"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "“所有育龄期女性不明原因腹痛或晕厥，在排除之前都必须警惕宫外孕！”面对休克倾向的她，此刻第一步怎么做？",
+          "choices": [
+            {
+              "text": "拨打 120 声明“育龄女性突发下腹剧痛晕厥、低血压休克貌，高度疑似宫外孕破裂腹腔内出血”，平卧保暖抬高下肢，避免吃喝准备急诊手术",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "救命直觉！宫外孕破裂可在短短一两小时内把全身一半血液漏进腹腔，禁食禁水方便到达医院后秒做尿/血 hCG + 床旁超声直奔急诊腹腔镜止血手术！",
+              "new_status": "急诊妇科手术通道",
+              "new_summary": "备血+超声直奔手术室"
+            },
+            {
+              "text": "给她泡一大杯红糖姜茶、吃两颗布洛芬止痛药，拿热水袋捂着小腹睡到天亮",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "双重致命！止痛药掩盖腹膜刺激症状，热水袋扩张盆腔血管加速腹腔大出血，睡过去就是不可逆失血性休克死亡！",
+              "new_status": "失血性休克崩溃",
+              "new_summary": "热敷+止痛掩盖腹腔大出血",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "因为她说“刚来过一点血”，先排除怀孕，按普通急性肠胃炎吃蒙脱石散观察",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "经典妇产科陷阱！宫外孕常伴有少量不规则暗红色阴道流血，极易被患者本人误当成“不正常的例假”而强烈否认怀孕！",
+              "new_status": "漏诊腹腔大出血",
+              "new_summary": "轻信假月经致休克进展",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "急诊医生为什么不管患者口头怎么保证“我肯定没怀孕”，只要是育龄女性突发腹痛晕厥都坚持查一个几分钟出结果的尿/血 hCG？",
+          "choices": [
+            {
+              "text": "假月经与避孕失败常让本人不知怀孕，而漏诊宫外孕破裂极易短时休克致命",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "完全理解了急诊医学的底线思维！医生不是不信任你，而是用最便宜、最快的检查守住生命红线！",
+              "new_status": "腹腔镜止血脱险",
+              "new_summary": "清除积血1500mL · 平安脱险"
+            },
+            {
+              "text": "尿 hCG 可同步评估盆腔炎症与阑尾穿孔程度，是腹痛急诊的常规炎症指标",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "hCG 是妊娠相关激素，并非炎症指标，急查它的唯一核心目的就是排除致命宫外孕。",
+              "new_status": "指标意义混淆",
+              "new_summary": "未抓住宫外孕排雷目的"
+            },
+            {
+              "text": "只要近两周有过阴道流血即可排除宫外孕，查 hCG 仅用于排查早孕先兆流产",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "致命误区！宫外孕极常表现为少量不规则阴道流血（假月经），绝不能因此排除！",
+              "new_status": "轻信假月经漏诊",
+              "new_summary": "忽视宫外孕假月经伪装"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "异位妊娠（宫外孕）破裂致失血性休克",
+        "tagline": "育龄女性“月经推迟/异常少量出血 + 突发下腹剧痛 + 肛门坠胀感 + 晕厥面色苍白”= 立刻 120 急排宫外孕破裂！",
+        "myth_buster": "宫外孕常伪装成“量少推迟的大姨妈”或“痛经肠胃炎”；切忌用止痛药和热水袋硬扛腹腔内出血。",
+        "call_120_script": "“XX小区，25岁女性突发下腹撕裂痛伴晕厥、肛门坠胀、面色惨白、血压82/48，疑似宫外孕破裂腹腔内出血，已平卧禁食水，请火速派车！”",
+        "guideline_ref": "依据 ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy & 急诊失血性休克救治指南"
+      }
+    },
+    {
+      "id": "hard_meningococcemia",
+      "slot_label": "H04",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "04:05",
+      "scene": "大学生宿舍 · 凌晨突发高热",
+      "person": "19岁 · 大一新生",
+      "opening_quote": "“头要炸开了……灯太刺眼了快关掉……腿上这些小红点怎么按下去也不变白……”",
+      "soup_surface": "军训/开学季集体宿舍，新生 6 小时前还好好的，突然寒战高烧 39.8℃、剧烈头痛畏光、呕吐，小腿和躯干冒出大片紫红色小瘀点，大家以为是“流感发烧起过敏疹”。",
+      "initial_severity_key": "very_high",
+      "initial_title": "高热头痛伴紫红皮疹",
+      "initial_summary": "畏光呕吐 · 疑流感过敏",
+      "clues": [
+        {
+          "label": "做经典的【透明玻璃杯压诊试验（Glass Test）】",
+          "detail": "拿透明玻璃杯底用力紧压腿上紫红色皮疹——隔着杯底看，**皮疹完全没有褪色变白**！说明这是皮下血管破裂出血（瘀点/瘀斑），不是普通过敏风团！",
+          "score_delta": -20,
+          "red_flags": [
+            "shock",
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "检查颈部僵硬程度与精神状态",
+          "detail": "他的脖子僵硬得下巴根本贴不到胸口（颈项强直），并且开始胡言乱语、手脚花斑湿冷。",
+          "score_delta": -10,
+          "red_flags": [
+            "shock",
+            "altered_consciousness"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "脑膜炎球菌败血症进展像野火一样快（从发病到休克死亡可短至 12–24 小时）！此刻你怎么做？",
+          "choices": [
+            {
+              "text": "立即 120 送抢救室，不等腰穿培养即静推头孢曲松抗休克，并做好飞沫防护",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "绝对神救援！早 1 小时静推头孢曲松就能极大拉高存活率，且绝不因等腰穿而延迟首剂抗生素！",
+              "new_status": "1小时黄金抗生素",
+              "new_summary": "急诊抗休克+隔离防护"
+            },
+            {
+              "text": "先急诊完成腰椎穿刺留取脑脊液培养，明确致病菌后再精准选用窄谱抗生素",
+              "grade": "fatal",
+              "score_delta": -14,
+              "feedback": "严重违背急救原则！暴发性流脑/细菌性脑膜炎绝不能因等待腰穿或培养结果而延迟首剂静脉抗生素！",
+              "new_status": "延误首剂抗生素",
+              "new_summary": "败血症风暴失控",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "高热伴紫红皮疹先予退热药与抗过敏激素静滴，待体温平稳后转感染科排查",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "极其致命！按压不褪色的是出血性瘀点不是过敏疹，拖延抗生素数小时内即进展为 DIC 与休克死亡！",
+              "new_status": "暴发休克与DIC",
+              "new_summary": "错失黄金抢救窗口",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "送走患者后，同寝室密切接触的 3 名室友应该怎么处理？",
+          "choices": [
+            {
+              "text": "及时向学校医务室和当地疾控中心报备，遵医嘱及时服用预防性抗生素（如利福平/环丙沙星等）并自我监测体温皮疹",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "满分公卫意识！高校集体宿舍是流脑聚集高危场所，密切接触者 24 小时内规范预防用药能彻底斩断传播链！",
+              "new_status": "患者获救 · 宿舍零扩散",
+              "new_summary": "精准阻断暴发风险"
+            },
+            {
+              "text": "仅需对宿舍开窗通风、用 84 消毒液擦拭地面，密接室友口服板蓝根观察两周即可，无需抗生素干预",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "流脑是致命性乙类传染病，板蓝根无法清除鼻咽部带菌，密接必须按疾控规范进行药物预防！",
+              "new_status": "密接暴发隐患",
+              "new_summary": "未落实传染病防控"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "流行性脑脊髓膜炎（脑膜炎球菌败血症）",
+        "tagline": "高热 + 剧烈头痛呕吐 + 透明玻璃杯按压【不褪色】的紫红瘀点 = 最高级流脑警报！立刻 120 急诊静推抗生素！",
+        "myth_buster": "普通过敏疹按压会褪色变白，出血性瘀点按压绝不褪色！绝不可当“感冒起疹子”睡到天亮。",
+        "call_120_script": "“XX大学宿舍，19岁新生突发高烧39.8℃、剧烈头痛畏光、颈部僵硬、全身出现按压不褪色紫红瘀点伴胡言乱语，高度疑似暴发性流脑，请火速派车并做好防护！”",
+        "guideline_ref": "依据 NICE Meningitis (bacterial) and Meningococcal Disease Guideline (NG240, 2024)"
+      }
+    },
+    {
+      "id": "hard_vertebral_dissection",
+      "slot_label": "H05",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "05:15",
+      "scene": "加班后按摩店门口 · 清晨",
+      "person": "29岁 · 程序员",
+      "opening_quote": "“刚让师傅猛掰了一下脖子发出‘咔哒’一声，怎么现在天旋地转、喝口水直呛，右半边脸麻、左半边身子麻……”",
+      "soup_surface": "长期低头加班落枕，去路边按摩店做了暴力颈椎旋转复位，下床不到 10 分钟突然剧烈眩晕呕吐、走路往右边倾倒，说话声音变嘶哑，他以为是“颈椎病犯了或耳石症”。",
+      "initial_severity_key": "high_risk",
+      "initial_title": "颈部推拿后突发眩晕",
+      "initial_summary": "自认耳石症 · 喝水呛咳",
+      "clues": [
+        {
+          "label": "识别极其罕见却致命的【交叉性感觉障碍】",
+          "detail": "一查体大惊失色：**右半边脸痛温觉消失，但左半边躯干和手脚痛温觉消失**！再加上声音嘶哑、吞咽呛咳、右眼瞳孔略小眼睑微垂（Horner 征）。",
+          "score_delta": -28,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "关联刚才的“暴力掰脖子”病史",
+          "detail": "暴力旋转颈部直接把穿过颈椎横突孔的椎动脉内膜撕裂（椎动脉夹层），血栓顺着血流堵死了供给脑干的血管！普通头颅平扫 CT 早期往往显示“完全正常”！",
+          "score_delta": -10,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "按摩店老板赔笑说“正常反应，我再帮你往反方向掰回去复位一下就好了”，你立刻怎么做？",
+          "choices": [
+            {
+              "text": "制止任何二次掰脖子和按摩，及时平卧制动颈部、禁食禁水防呛咳，打 120 直送卒中中心急查头颈部 CTA / 脑干 MRI",
+              "grade": "best",
+              "score_delta": 32,
+              "feedback": "满分神经科思维！再掰一下会把原本部分撕裂的椎动脉彻底扯断导致致命脑干大面积梗死或蛛网膜下腔出血！后循环卒中早期 CT 常阴性，必须靠 CTA/MRI 确诊！",
+              "new_status": "卒中中心急诊CTA",
+              "new_summary": "确诊椎动脉夹层 · 及时干预"
+            },
+            {
+              "text": "让按摩师赶紧往反方向再“咔哒”掰一下，把错位的骨头复原回去",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "毁灭性补刀！二次暴力旋转瞬间撕裂夹层血栓涌向基底动脉，患者直接陷入不可逆“闭锁综合征”甚至脑干呼吸骤停！",
+              "new_status": "基底动脉闭塞",
+              "new_summary": "二次推拿致脑干大梗死",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "按常见良性位置性眩晕（耳石症）立即辅助患者行 Epley 翻身复位手法，并给予口服止晕药观察",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "严重误判！单纯耳石症绝不会出现喝水呛咳、声音嘶哑和交叉麻木（中枢脑干体征）；猛烈甩头会加重夹层撕裂，喝水更会直接呛入气管！",
+              "new_status": "夹层恶化+吸入窒息",
+              "new_summary": "把脑干卒中误当耳石症",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "如何一眼区分普通外周性“耳石症/美尼尔眩晕”和致命的“中枢脑干/小脑卒中眩晕”？",
+          "choices": [
+            {
+              "text": "记住“5D”脑干红旗：眩晕伴随复视、构音/吞咽困难、共济失调站不稳或交叉麻木，及时按卒中打 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "硬核干货！记住：真正的良性耳石症只管“天旋地转几秒钟”，绝不带“呛咳、重影、口齿不清、半边脸/身麻木”！",
+              "new_status": "卒中救治平稳康复",
+              "new_summary": "保住脑干功能 · 避免瘫痪"
+            },
+            {
+              "text": "只要 30 岁以下年轻人，头晕肯定都是颈椎病或耳石症，不可能中风",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "致命刻板印象！颈动脉/椎动脉夹层正是 45 岁以下青年人缺血性脑卒中最主要的原因之一（约占 15–25%）！",
+              "new_status": "青年卒中认知盲区",
+              "new_summary": "低估颈部推拿血管风险"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "创伤性椎动脉夹层致后循环脑干卒中（Wallenberg 综合征）",
+        "tagline": "拒绝暴力“咔哒”掰脖子！推拿后突发眩晕 + 喝水呛咳/声音嘶哑/复视/交叉麻木 = 脑干卒中，立刻 120 查 CTA/MRI！",
+        "myth_buster": "颈动脉/椎动脉夹层是青年卒中头号元凶之一；不要把带中枢红旗的眩晕当耳石症自己做复位操；早期头颅平扫 CT 正常不能排除脑干梗死。",
+        "call_120_script": "“XX路，29岁男性颈部暴力推拿后突发剧烈眩晕、喝水呛咳、声音嘶哑伴右侧面部和左侧躯体交叉麻木，高度疑似椎动脉夹层后循环卒中，请直送卒中中心！”",
+        "guideline_ref": "依据 AHA/ASA Scientific Statement: Cervical Arterial Dissections and Association With Cervical Manipulative Therapy (Stroke)"
+      }
+    },
+    {
+      "id": "hard_dka_potassium_trap",
+      "slot_label": "H06",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "06:30",
+      "scene": "急诊内科抢救室 · 代谢急症陷阱",
+      "person": "23岁 · 1型糖尿病自行停针青年",
+      "opening_quote": "“前两天感冒没胃口我就自己停了胰岛素……现在肚子绞痛、喘得像拉风箱，室友说我嘴里有股烂苹果味……”",
+      "soup_surface": "青年因感冒吃不下饭擅自停用胰岛素 3 天，被室友以为“胃肠炎加喝醉酒”送来急诊，皮肤干瘪眼窝深陷、呼吸又深又快（Kussmaul 呼吸），指尖血糖爆表显示 `HI（>33.3 mmol/L）`！",
+      "initial_severity_key": "very_high",
+      "initial_title": "血糖爆表深大呼吸",
+      "initial_summary": "自行停针 · 烂苹果气味",
+      "clues": [
+        {
+          "label": "看一眼急诊血气与血酮结果",
+          "detail": "动脉血 pH 低至 **7.08**、血酮体强阳性（6.2 mmol/L），化验与体征高度异常重度糖尿病酮症酸中毒（DKA）！全身严重脱水缺水约 4–6 升！",
+          "score_delta": -16,
+          "red_flags": [
+            "shock",
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "盯住一张最容易要命的化验单：【血钾（K+）】",
+          "detail": "急诊电解质回报：血钾仅 **3.0 mmol/L**（已低于 ADA/EASD 2024 共识规定的 **3.5 mmol/L** 绝对红线）！DKA 患者全身总钾早已被渗透性利尿掏空！",
+          "score_delta": -12,
+          "red_flags": [
+            "malignant_arrhythmia"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【急诊内科头号经典考题】血糖 >33.3 mmol/L，但血钾仅 3.0 mmol/L！此刻抢救最核心的先后顺序是？",
+          "choices": [
+            {
+              "text": "先快速静滴生理盐水扩容并积极补钾至 >3.5 mmol/L，再启动小剂量胰岛素泵入",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "教科书级神操作！ADA/EASD 2024 共识明确：血钾 <3.5 时直接推胰岛素会把血钾砸穿诱发致命室颤，“先补液、补钾过 3.5、再小剂量胰岛素”是铁律！",
+              "new_status": "补液补钾后启胰岛素",
+              "new_summary": "避开低钾室颤致命陷阱"
+            },
+            {
+              "text": "血糖都爆表成 HI 了，立刻大剂量静脉推注普通胰岛素，把血糖一小时内快速降至 6.0",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "双重致命操作！①血钾 3.0 直接上大剂量胰岛素会瞬间引发恶性低血钾室颤猝死；②血糖降得太快还会诱发渗透压剧变导致致命脑水肿！",
+              "new_status": "低钾室颤心脏骤停",
+              "new_summary": "盲目推胰岛素致血钾崩盘",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "酸中毒 pH 7.08 太吓人了，不用补液先快速输注大量碳酸氢钠把酸碱度尽快纠正至 7.40",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "常见临床误区！ADA/EASD 2024 共识仅在 pH <7.0 时才谨慎考虑补碱，盲目大剂量补碱会加重细胞内酸中毒并进一步压低血钾！",
+              "new_status": "脑水肿与低钾加重",
+              "new_summary": "滥用碳酸氢钠适得其反"
+            }
+          ]
+        },
+        {
+          "prompt": "回归日常生活，为什么 1 型糖尿病患者在“生病发烧、吃不下饭”的时候反而绝对不能擅自彻底停掉基础胰岛素？",
+          "choices": [
+            {
+              "text": "生病应激时体内升糖激素飙升，彻底停用基础胰岛素会让脂肪疯狂分解产酮，短短一两天就会冲进致命的 DKA，必须遵医嘱执行“生病日管理”并勤测血糖血酮",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "满分糖友救命铁律！“吃不下饭就停胰岛素”是 1 型糖友反复进 ICU 的头号原因，生病期必须保持基础胰岛素、多喝水、勤测酮体！",
+              "new_status": "酸中毒纠正平安出院",
+              "new_summary": "掌握生病日防酮症铁律"
+            },
+            {
+              "text": "不吃饭血糖肯定不会高，所以生病没胃口时先将所有胰岛素全停最安全",
+              "grade": "fatal",
+              "score_delta": -20,
+              "feedback": "彻底反了！哪怕一口饭不吃，缺乏基础胰岛素时肝脏仍会疯狂产糖、脂肪疯狂产酮，直接诱发 DKA！",
+              "new_status": "复发 DKA 高危",
+              "new_summary": "错误停针埋下复发雷区"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "重度糖尿病酮症酸中毒（DKA）合并严重低钾风险",
+        "tagline": "糖友生病绝不擅停基础胰岛素！突发腹痛呕吐+深大呼吸+烂苹果味 = DKA；抢救铁律：先补液、补钾至 >3.5、再小剂量胰岛素！",
+        "myth_buster": "DKA 常伪装成“急性胃肠炎/急腹症”或“醉酒昏迷”；低血钾状态下直接推胰岛素会诱发致命室颤。",
+        "call_120_script": "“XX地址，23岁1型糖尿病青年停用胰岛素3天后突发剧烈腹痛、呼吸深快伴烂苹果味、血糖仪爆表HI，疑似重度DKA，请火速送急诊！”",
+        "guideline_ref": "依据 ADA/EASD 2024 成人高血糖危象（DKA/HHS）国际共识报告 (Diabetes Care 2024)"
+      }
+    },
+    {
+      "id": "hard_sah_thunderclap",
+      "slot_label": "H07",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "01:48",
+      "scene": "急诊内科 · 深夜头痛陷阱",
+      "person": "41岁 · 长期熬夜高管女性",
+      "opening_quote": "“刚用力打了个喷嚏，后脑勺像被闪电劈开一样一秒钟疼到顶峰！我这辈子从没这么疼过……”",
+      "soup_surface": "患者突发剧烈头痛伴短暂晕厥 10 秒与一次呕吐，来院时神志清醒、四肢活动完全正常、也不发烧。她平时偶尔有偏头痛，陪诊家人以为是“老毛病偏头痛犯了”。",
+      "initial_severity_key": "very_high",
+      "initial_title": "雷击样头痛伴短暂晕厥",
+      "initial_summary": "自认偏头痛 · 四肢正常",
+      "clues": [
+        {
+          "label": "抓住最致命的病史关键词：【雷击样头痛】",
+          "detail": "偏头痛是几十分钟慢慢涨起来的，而她的疼痛在 **<1 分钟内瞬间达到 10/10 巅峰**（Thunderclap Headache）且伴随颈部僵硬畏光。",
+          "score_delta": -20,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "面对顶级临床陷阱：发病 14 小时后急诊头颅 CT 竟显示“未见明显出血”！",
+          "detail": "头颅平扫 CT 在发病 6 小时内诊断 SAH 敏感度接近 98–100%，但超过 6–12 小时后敏感度会明显下降！此时如果直接放她回家，**24 小时内动脉瘤二次大破裂死亡率高达 70%**！",
+          "score_delta": -10,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【急诊神经科考题】发病 14 小时后的普通头颅 CT 显示阴性，患者要求止痛离院，你如何决策？",
+          "choices": [
+            {
+              "text": "避免直接放走，更避免给阿司匹林止痛，立即留观严格控血压防再出血，并及时安排腰椎穿刺查脑脊液黄变或急诊头颅 CTA 排查颅内动脉瘤",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "教科书级神排雷！普通 CT 超过 6 小时不能完全排除 SAH，腰穿发现脑脊液均匀血性/黄变或 CTA 查出前交通动脉瘤后急诊介入栓塞，直接拦下了致命的二次爆裂！",
+              "new_status": "腰穿/CTA 确诊动脉瘤",
+              "new_summary": "拦截致命二次破裂"
+            },
+            {
+              "text": "既然头颅平扫 CT 已排除颅内出血，可按重度偏头痛给予阿司匹林联合曲普坦类药物止痛并嘱回家静养",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "灾难性漏诊！回家后动脉瘤发生二次灾难性破裂出血，叠加阿司匹林抗血小板作用根本止不住血，患者凌晨深昏迷抢救无效！",
+              "new_status": "动脉瘤二次爆裂",
+              "new_summary": "误当偏头痛放走酿成惨剧",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "暂予口服非甾体止痛药缓解症状，嘱患者居家静养一周后预约神经内科门诊行头颅核磁",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "“前哨头痛（Sentinel Headache）”后的最初 24–72 小时是再破裂最高危窗口，等一周等于判了死刑！",
+              "new_status": "前哨出血后大破裂",
+              "new_summary": "错失介入栓塞窗口",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "在等待神经外科急诊处理 SAH 期间，除了控制收缩压，还需要特别注意哪项细节？",
+          "choices": [
+            {
+              "text": "绝对卧床静养、保持情绪平稳、避免用力排便咳嗽，并在医生指导下使用尼莫地平预防脑血管痉挛",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "专业满分！防再破裂（安静控压）+ 防迟发性脑血管痉挛（尼莫地平）是 SAH 救治的两大支柱！",
+              "new_status": "弹簧圈栓塞成功",
+              "new_summary": "动脉瘤闭塞 · 平安脱险"
+            },
+            {
+              "text": "让她多下床走动透透气，用力深呼吸排解头痛",
+              "grade": "fatal",
+              "score_delta": -20,
+              "feedback": "活动和血压波动极易诱发脆弱的动脉瘤破口再次喷血！",
+              "new_status": "血压波动诱发再出血",
+              "new_summary": "未绝对卧床酿成危象"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "动脉瘤性蛛网膜下腔出血（SAH）",
+        "tagline": "“一生中最剧烈、一瞬间达顶峰的雷击样头痛”= 最高级 SAH 警报！绝不当普通偏头痛忍，发病超 6 小时 CT 阴性仍需腰穿/CTA 排雷！",
+        "myth_buster": "不要给突发雷击样头痛患者随便吃阿司匹林；不要因为神志清醒、手脚能动就排除脑出血。",
+        "call_120_script": "“XX地址，41岁女性突发一生中最剧烈的雷击样炸裂头痛伴短暂晕厥呕吐，高度疑似蛛网膜下腔出血，已绝对平卧，请火速派车直送神外中心！”",
+        "guideline_ref": "依据 2023 AHA/ASA Guideline for Aneurysmal Subarachnoid Hemorrhage (Stroke)"
+      }
+    },
+    {
+      "id": "hard_tension_pneumothorax",
+      "slot_label": "H08",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "02:05",
+      "scene": "网吧/办公室深夜 · 瘦高青年突发",
+      "person": "21岁 · 瘦高体型男生",
+      "opening_quote": "“刚大笑一声右边胸口像扎了刀子一样疼……怎么越喘越吸不进气，眼前全黑了……”",
+      "soup_surface": "瘦高个男生原本只是轻微右胸痛，半小时内急剧恶化为极度呼吸困难、嘴唇青紫、冷汗淋漓、烦躁濒死感！",
+      "initial_severity_key": "critical",
+      "initial_title": "瘦高青年突发窒息休克",
+      "initial_summary": "右胸剧痛 · 血氧骤降",
+      "clues": [
+        {
+          "label": "迅速查体：听右侧呼吸音 + 摸颈部气管位置 + 看颈静脉",
+          "detail": "右侧胸廓饱满、**右侧呼吸音完全消失、叩诊鼓音**！更致命的是：气管被高压气体硬生生**推歪向了左侧**，颈静脉怒张，血压暴跌至 **72/44 mmHg**。",
+          "score_delta": -14,
+          "red_flags": [
+            "airway_compromise",
+            "shock"
+          ]
+        },
+        {
+          "label": "理解它为什么几分钟就能致命（阻塞性休克机制）",
+          "detail": "肺裂口形成单向活瓣：每吸一口气空气只进不出，右胸腔变成高压气球，把心脏和上下腔静脉死死挤扁，心脏彻底抽不到血，几分钟内就会心脏骤停！",
+          "score_delta": -6,
+          "red_flags": [
+            "shock"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "结合单侧呼吸音消失、气管向对侧偏移与血压 72/44，此刻首要措施是？",
+          "choices": [
+            {
+              "text": "不等影像学检查，立即在床旁行患侧胸腔穿刺针排气减压，随后衔接胸腔闭式引流",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "绝对教科书金律！“张力性气胸是临床诊断，不是影像学诊断！”推去放射科拍胸片的 5 分钟就是死神收命的 5 分钟；一针穿刺听到“呲——”的放气声，血压瞬间回弹！",
+              "new_status": "立即穿刺减压成功",
+              "new_summary": "纵隔复位 · 血压瞬间回升"
+            },
+            {
+              "text": "迅速护送至放射科优先完成立位胸片与胸部 CT 明确压缩比例，再精准定位行穿刺引流",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "急诊科头号反面教材！患者在去放射科的电梯里就因纵隔极度受压回心血量归零，发生无脉性电活动（PEA）心脏骤停抢救无效！",
+              "new_status": "拍片途中阻塞性休克骤停",
+              "new_summary": "盲等胸片酿成致命悲剧",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "立即佩戴无创正压通气面罩（BiPAP）高压力给氧纠正低氧血症，同时静脉补液升压",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命补刀！在未做胸腔引流减压前给气胸患者上正压通气，只会把更多高压空气通过单向裂口泵进胸膜腔，瞬间压扁心脏！",
+              "new_status": "正压通气瞬间压扁心脏",
+              "new_summary": "未引流上正压通气致死",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "对于瘦高体型年轻人，在日常生活中遇到突发一侧胸痛+憋气时，正确自救认知是？",
+          "choices": [
+            {
+              "text": "停止活动取半卧位，避免用力屏气咳嗽，憋气加重或头晕即拨打 120",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "满分！瘦高青年肺尖肺大疱破裂是自发性气胸高发群体，早识别、早制动送医就能轻松化解！",
+              "new_status": "闭式引流肺复张",
+              "new_summary": "呼吸顺畅 · 平安出院"
+            },
+            {
+              "text": "缓慢深吸气后屏气 5 秒再用力吐气，借肺复张训练把胸腔积气压回肺内",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "越用力深吸气和屏气，漏进胸膜腔的空气越多，直接把普通气胸变成致命张力性气胸！",
+              "new_status": "加重漏气风险",
+              "new_summary": "深吸气屏气加速肺压缩"
+            },
+            {
+              "text": "先口服非甾体止痛药平卧休息半小时，若胸痛缓解即可次日预约胸外科",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "平卧加止痛药会掩盖肺持续压缩与纵隔移位进展，风险极高！",
+              "new_status": "掩盖气胸进展",
+              "new_summary": "延误胸腔闭式引流"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧张力性气胸（Tension Pneumothorax）",
+        "tagline": "张力性气胸（单侧呼吸音消失 + 气管偏移 + 休克）是临床诊断！绝不等拍胸片，立刻穿刺排气减压！",
+        "myth_buster": "未减压前严禁给气胸上正压通气；瘦高青年突发单侧胸痛憋气千万别当“岔气”去做深呼吸扩胸。",
+        "call_120_script": "“XX地址，21岁瘦高男生突发右侧胸痛、极度呼吸困难伴嘴唇发紫头晕，高度疑似张力性气胸，请火速派车！”",
+        "guideline_ref": "依据 ATLS 10th Edition & 2023 BTS 胸膜疾病指南"
+      }
+    },
+    {
+      "id": "hard_aosc_reynolds",
+      "slot_label": "H09",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "03:40",
+      "scene": "高速服务区 / 急诊外科 · 深夜",
+      "person": "62岁 · 胆结石病史大叔",
+      "opening_quote": "“右上腹疼得打滚、高烧冷得直打摆子……刚才眼睛怎么发黄，现在开始说胡话听不清人叫了……”",
+      "soup_surface": "有多年胆结石史，晚饭吃油腻后突发右上腹绞痛、寒战高热 39.8℃，家属起初以为“老毛病胆囊炎又犯了”，拖了 6 小时才送医，到院时已眼白发黄、胡言乱语！",
+      "initial_severity_key": "critical",
+      "initial_title": "腹痛高热黄疸伴胡言乱语",
+      "initial_summary": "自认老胆囊炎 · 意识模糊",
+      "clues": [
+        {
+          "label": "凑齐普外科最高危的【Reynolds 五联征】",
+          "detail": "腹痛 + 寒战高热 + 黄疸（Charcot 三联征）+ **血压骤降 76/44 mmHg（休克）+ 意识模糊（中枢抑制）** 。",
+          "score_delta": -14,
+          "red_flags": [
+            "shock",
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "看透单纯打抗生素为什么救不了他",
+          "detail": "胆总管被结石死死堵死，里面全是高压臭脓液，细菌和内毒素正被高压不断压进肝脏血管引发暴发性脓毒性休克！**不把塞子拔掉减压，再顶级的抗生素也进不去高压脓腔！**",
+          "score_delta": -6,
+          "red_flags": [
+            "shock"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【普外科顶级急救原则】抗休克与强效广谱抗生素已经挂上，但血压仍在升压药下摇摇欲坠！此刻唯一能逆转生死的决定性手段是？",
+          "choices": [
+            {
+              "text": "及时在抗休克支持下争分夺秒施行紧急胆道减压引流，先放脓救命",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "外科精髓！东京指南（TG18）明确规定：重度急性胆管炎必须在抗休克同时紧急胆道减压（ERCP/PTCD），高压脓液一引出来，毒素入血立刻截断、休克迅速逆转！",
+              "new_status": "急诊 ERCP 胆道减压",
+              "new_summary": "高压脓液引出 · 休克逆转"
+            },
+            {
+              "text": "患者现在血压太低做操作风险大，先在病房保守输抗生素观察 3 天，等退烧血压完全正常了再考虑取石",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命悖论！休克的根源就是胆管高压化脓，不减压血压永远不可能靠输液好转，保守等 3 天必然迅速进展为不可逆脓毒性休克和多脏器衰竭死亡！",
+              "new_status": "脓毒性休克衰竭",
+              "new_summary": "未及时减压致毒素风暴",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "给他吃两粒消炎利胆片配止痛针，压住肚子疼就能扛过去",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "荒谬且致命！胆管已经彻底堵死化脓休克，利胆排石药反而增加胆汁分泌进一步推高胆道压力加速脓毒症入血！",
+              "new_status": "胆道高压爆表",
+              "new_summary": "盲用利胆药雪上加霜",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "对普通胆结石患者及家属来说，区分“普通胆绞痛”与“要命的急性化脓性胆管炎”最关键的 3 个预警信号是？",
+          "choices": [
+            {
+              "text": "腹痛一旦叠加寒战高热 + 眼白/皮肤发黄，特别是出现精神萎靡/胡言乱语/头晕冷汗，不是普通胃痛胆囊炎，及时 120 急诊",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "满分记住 Charcot 三联征与 Reynolds 五联征，关键时刻能救家里老人一命！",
+              "new_status": "胆道减压顺利康复",
+              "new_summary": "感染受控 · 择期取石"
+            },
+            {
+              "text": "只要吃止痛药肚子不那么疼了，眼睛发黄发高烧可以等周末再去医院",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "止痛药掩盖病情，黄疸+高热寒战是胆道化脓感染的铁证，拖延必致休克！",
+              "new_status": "延误胆道感染",
+              "new_summary": "错失急诊引流时机"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性梗阻性化脓性胆管炎（AOSC · Reynolds 五联征）",
+        "tagline": "腹痛 + 寒战高热 + 黄疸 + 休克/意识模糊 = 化脓性胆管炎！单打抗生素不够，必须紧急 ERCP/PTCD 胆道减压引流！",
+        "myth_buster": "切忌因“血压低怕风险”而推迟胆道减压，减压本身才是抗休克最根本的手段。",
+        "call_120_script": "“XX地址，62岁胆结石老人突发右上腹剧痛、高烧39.8℃寒战、眼白发黄并开始胡言乱语、四肢湿冷，高度疑似急性化脓性胆管炎休克，请直送有ERCP能力的急诊！”",
+        "guideline_ref": "依据 Tokyo Guidelines 2018 (TG18) 急性胆管炎诊断分级与紧急胆道引流指南"
+      }
+    },
+    {
+      "id": "hard_amniotic_fluid_embolism",
+      "slot_label": "H10",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "04:40",
+      "scene": "产房观察室 · 分娩瞬间危机",
+      "person": "30岁 · 刚破膜分娩产妇",
+      "opening_quote": "“医生我突然好冷、喘不上气……（话音未落一声呛咳，嘴唇瞬间青紫、血压归零！）”",
+      "soup_surface": "破膜后产妇毫无征兆地剧烈寒战、呛咳一声，短短 30 秒血氧从 99% 断崖跌至 60%、意识丧失、心率骤停，同时静脉留置针眼和产道开始渗出完全不凝固的鲜血！",
+      "initial_severity_key": "moribund",
+      "initial_title": "分娩期突发青紫骤停大出血",
+      "initial_summary": "30秒缺氧休克 · 血液不凝",
+      "clues": [
+        {
+          "label": "识别产科“死神三联征”：【羊水栓塞（AFE）】",
+          "detail": "破膜/分娩期突发：①**急性严重低氧呼吸衰竭** + ②**断崖式心源性/过敏样休克骤停** + ③**瞬间爆发弥散性血管内凝血（DIC，针眼和产道狂渗不凝血）**！",
+          "score_delta": -2,
+          "red_flags": [
+            "cardiac_arrest",
+            "shock"
+          ]
+        },
+        {
+          "label": "看清临床抢救的残酷真相：有没有“抽血确诊指标”？",
+          "detail": "羊水栓塞**没有任何一项急诊化验能立刻确诊**（靠在母体血里找胎儿鳞状上皮早已淘汰）！它是纯临床排他性诊断，**等化验确诊 = 100% 死亡**！",
+          "score_delta": -1,
+          "red_flags": [
+            "cardiac_arrest"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【产科最高级别红色代码】产妇突发骤停合并全血不凝，团队 10 秒内必须启动的核心抢救策略是？",
+          "choices": [
+            {
+              "text": "不等任何实验室确诊，及时拉响全院多学科抢救警报：高质量心肺复苏、气管插管高浓度给氧、启动 1:1:1 大量输血协议对抗 DIC 与肺动脉高压",
+              "grade": "best",
+              "score_delta": 38,
+              "feedback": "产科教科书级巅峰抢救！羊水栓塞是过敏样风暴而非简单机械堵塞，第一时间“高质量呼吸循环支持 + 1:1:1 血制品/冷沉淀/氨甲环酸狂补凝血因子”是把产妇从鬼门关硬拉回来的唯一道路！",
+              "new_status": "多学科联合复苏成功",
+              "new_summary": "大量输血纠正DIC · 恢复循环"
+            },
+            {
+              "text": "先抽血送病理科仔细寻找羊水有形成分，等 2 小时确诊羊水栓塞后再决定要不要输血浆和抢救",
+              "grade": "fatal",
+              "score_delta": -5,
+              "feedback": "致命错误！羊水栓塞抢救以秒计算，坐等毫无意义的化验只会让产妇在几分钟内因严重缺氧与 DIC 全身大出血丧命！",
+              "new_status": "抢救无效死亡",
+              "new_summary": "坐等化验错失全部生机",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "既然全身狂流血不止，先只快速输注普通生理盐水把血压维持稳定，不急着输血浆、血小板和纤维蛋白原",
+              "grade": "fatal",
+              "score_delta": -5,
+              "feedback": "致命误区！大量晶体盐水会疯狂稀释本就耗竭的凝血因子，诱发更猛烈的稀释性凝血病和急性肺水肿！",
+              "new_status": "稀释性凝血崩盘",
+              "new_summary": "未补充凝血因子致大出血",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "面对极其凶险的羊水栓塞，作为普通人/家属在科普认知上最该理解的是？",
+          "choices": [
+            {
+              "text": "羊水栓塞无法通过产检提前预测且起病极凶险，选择具备完善急救与血库支持的正规医院分娩、遇危机全力信任配合医生团队至关重要",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "理性而温暖的认知！随着现代多学科抢救、大量输血协议与 ECMO 的进步，正规医院的羊水栓塞抢救成功率已大幅提升！",
+              "new_status": "转入ICU稳步脱离危险",
+              "new_summary": "母婴平安 · 创造医学奇迹"
+            },
+            {
+              "text": "只要产检全部正常、选择剖宫产就绝对不会发生羊水栓塞",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "误区！顺产和剖宫产均可能发生羊水栓塞（甚至剖宫产切口暴露静脉窦风险并不更低），目前尚无产检手段可提前预测。",
+              "new_status": "科普认知偏差",
+              "new_summary": "误以为剖宫产可完全避免"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "羊水栓塞（Amniotic Fluid Embolism）",
+        "tagline": "分娩期突发“寒战呛咳 → 断崖低氧骤停 → 全身不凝血 DIC”= 羊水栓塞！绝不等确诊，立刻多学科心肺复苏 + 1:1:1 抗 DIC 大量输血！",
+        "myth_buster": "羊水栓塞无法靠产检预测、剖宫产也不能杜绝；临床抢救靠的是多学科团队秒级响应与充足血源。",
+        "call_120_script": "高危产妇分娩务必选择有完善血库与重症抢救能力的正规医院；若院外急产突发呼吸困难大出血，立刻拨打 120 声明产科危重症！",
+        "guideline_ref": "依据 Society for Maternal-Fetal Medicine (SMFM) Consult Series #9: Amniotic Fluid Embolism"
+      }
+    },
+    {
+      "id": "hard_nms_rigidity",
+      "slot_label": "H11",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "05:35",
+      "scene": "急诊抢救室 · 高热僵硬迷局",
+      "person": "28岁 · 近期调整精神科用药青年",
+      "opening_quote": "“他换了新药才四天，怎么突然高烧 40.3℃、全身硬得像一块铁板掰都掰不动，大汗淋漓叫不醒了……”",
+      "soup_surface": "患者高热 40.3℃、血压忽高忽低、心率 138、大汗、意识模糊，初诊被怀疑为“病毒性脑炎”或“重症热射病”，但室外温度只有 15℃！",
+      "initial_severity_key": "critical",
+      "initial_title": "高热 40.3℃ 全身铅管僵硬",
+      "initial_summary": "低温环境高热 · 肌强直",
+      "clues": [
+        {
+          "label": "检查四肢肌张力并翻看最近一周药单",
+          "detail": "掰动四肢呈现极度均匀的铅管样肌强直（Lead-pipe Rigidity），反射减弱而非亢进；药盒里赫然是 4 天前刚加量的**多巴胺受体拮抗剂（抗精神病药如氟哌啶醇/奥氮平）**！急诊 CK 飙破 15,000！",
+          "score_delta": -14,
+          "red_flags": [
+            "altered_consciousness",
+            "toxic_organ_failure"
+          ]
+        },
+        {
+          "label": "精准鉴别：为什么不是 5-羟色胺综合征？",
+          "detail": "5-羟色胺综合征（SSRI/SNRI 过量）常在数小时内发作、表现为下肢为主的**腱反射亢进与阵挛（Clonus）**；而多巴胺阻滞导致的神经阻滞剂恶性综合征（NMS）常在数天内起病、呈全身**铅管样强直 + 反射减弱**！",
+          "score_delta": -6,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "结合近期调药史、40.3℃ 高热与全身铅管样肌强直，首要处置方案是？",
+          "choices": [
+            {
+              "text": "停用致病抗精神病药，启动物理降温、静脉补液护肾与镇静，重症加用丹曲林或溴隐亭",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "巅峰毒理抢救！立即停掉元凶药物 + 降温水化 + 丹曲林/溴隐亭直击病根，成功把高热和肌强直压了下去！",
+              "new_status": "停药降温+特效药救治",
+              "new_summary": "体温下降 · 肌强直缓解"
+            },
+            {
+              "text": "考虑原有精神症状急性加重伴谵妄，静脉追加小剂量氟哌啶醇控制躁动后物理降温",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命反杀！追加多巴胺阻滞剂等于往火堆里倒汽油，高热飙破 41.5℃ 瞬间引发多脏器衰竭、重度横纹肌溶解高钾骤停！",
+              "new_status": "药物加量致高热衰竭",
+              "new_summary": "误当精神病发作补刀致死",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "按常规中枢性高热给予对乙酰氨基酚联合冰毯降温，维持原精神科药物剂量避免戒断",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "NMS 的高热源自肌肉持续剧烈强直产热和下丘脑多巴胺失调，普通退烧药完全无效，不停药必死无疑！",
+              "new_status": "持续超高热衰竭",
+              "new_summary": "未停致病药退烧无效",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "对于正在服用精神科药物的患者及家属，日常最该记住的警示红线是？",
+          "choices": [
+            {
+              "text": "避免擅自加量或混吃多种精神类药物；调药期一旦出现“不明原因高热 + 全身肌肉僵硬发紧 + 大汗意识模糊”，及时带齐药盒冲急诊",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "满分安全意识！带齐所有药盒能让急诊医生几分钟内识破药源性危象，少走无数弯路！",
+              "new_status": "ICU 监护平稳康复",
+              "new_summary": "避开脏器衰竭 · 顺利好转"
+            },
+            {
+              "text": "只要按时吃感冒退烧药，调药期间发高烧僵硬在家观察几天就能耐受过去",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "NMS 死亡率高达 10%–20%，绝不是能靠忍耐“耐受过去”的普通副作用！",
+              "new_status": "延误危象救治",
+              "new_summary": "错失早期停药降温窗"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "神经阻滞剂恶性综合征（NMS）",
+        "tagline": "抗精神病药调药期“高热 + 全身铅管样肌强直 + 意识模糊 + 自主神经紊乱”= NMS！立刻停药、带药盒冲急诊强力降温补液！",
+        "myth_buster": "绝不可把 NMS 的意识混乱误当成精神病加重而追加氟哌啶醇等抗精神病药！普通退烧药对肌肉强直产热无效。",
+        "call_120_script": "“XX地址，28岁青年4天前调整抗精神病药物后突发高烧40.3℃、全身肌肉极度僵硬、大汗意识模糊，疑似恶性综合征，已带齐药盒，请火速派车！”",
+        "guideline_ref": "依据 Berman, Neurohospitalist / UpToDate Neuroleptic Malignant Syndrome (NMS) 临床综述"
+      }
+    },
+    {
+      "id": "hard_ethylene_glycol",
+      "slot_label": "H12",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "07:05",
+      "scene": "汽修车间/私家车后备箱 · 误饮 6 小时后",
+      "person": "35岁 · 自驾车主",
+      "opening_quote": "“口渴抓起后备箱矿泉水瓶灌了两口蓝色甜味饮料……怎么像喝醉一样走路晃，现在腰剧痛、尿不出来了……”",
+      "soup_surface": "修车师傅把汽车防冻液随手灌进了蓝色运动饮料瓶里，车主误饮后前 2 小时只是像微醺喝醉一样傻笑犯困，6 小时后突然剧烈深大呼吸、腰痛少尿、抽搐昏迷！",
+      "initial_severity_key": "very_high",
+      "initial_title": "误饮甜味蓝液后酸中毒少尿",
+      "initial_summary": "先似醉酒 · 后深大呼吸",
+      "clues": [
+        {
+          "label": "立刻核查血气与尿沉渣镜检（毒理经典铁证！）",
+          "detail": "血气呈现极其恐怖的**高阴离子间隙代谢性酸中毒 + 高渗透压间隙**，显微镜下尿液里满是信封状/针状的草酸钙结晶。",
+          "score_delta": -18,
+          "red_flags": [
+            "toxic_organ_failure",
+            "altered_consciousness"
+          ]
+        },
+        {
+          "label": "为什么刚喝完像喝醉，几小时后才突然毁肾要命？",
+          "detail": "乙二醇本身像酒精一样只让人微醺，但被肝脏醇脱氢酶（ADH）代谢成乙醇酸与草酸后，会疯狂酸中毒并形成海量草酸钙结石直接把双肾彻底堵死坏死！",
+          "score_delta": -8,
+          "red_flags": [
+            "toxic_organ_failure"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【急诊毒理决策】结合高阴离子间隙酸中毒与尿草酸钙结晶，此刻最决定生死的抢救组合是？",
+          "choices": [
+            {
+              "text": "及时送有血液透析能力的三甲急诊，尽快启用醇脱氢酶抑制剂甲吡唑或医用乙醇阻断产酸，同时纠酸补钙并尽早启动紧急血液透析彻底清毒",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "满分毒理大师！和甲醇中毒一样，第一时间用甲吡唑/乙醇锁死肝脏醇脱氢酶 + 血液透析直接洗出乙二醇和乙醇酸，能同时保住命和双肾！",
+              "new_status": "抗毒+急诊血透清毒",
+              "new_summary": "阻断草酸生成 · 保住双肾"
+            },
+            {
+              "text": "立即给予大量口服牛奶与活性炭保护胃黏膜，配合静脉利尿剂积极利尿加速未代谢液体经肾排出",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "致命等待！成人仅喝 100mL 乙二醇即可致死，等睡一觉时草酸钙已经把双肾彻底结晶堵死并引发致命低钙抽搐与酸中毒昏迷！",
+              "new_status": "不可逆肾衰酸中毒",
+              "new_summary": "草酸结晶彻底摧毁双肾",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "逐步给已经抽搐昏迷的患者灌大量温盐水抠喉催吐",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "双重致命！6 小时后毒物早已被肠道吸收干净，且给意识障碍/抽搐患者灌水催吐只会瞬间诱发窒息性误吸！",
+              "new_status": "误吸窒息+毒物未清",
+              "new_summary": "昏迷催吐雪上加霜",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "prompt": "如何从源头杜绝这种在急诊室屡见不鲜的“矿泉水瓶致命误饮悲剧”（防冻液/洁厕灵/百草枯）？",
+          "choices": [
+            {
+              "text": "绝对铁律：任何化学品、防冻液、消毒水、农药不装进饮料瓶/矿泉水瓶，一旦误饮及时带原包装冲医院，不心存侥幸",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "救命居家铁律！急诊科每年都有无数惨剧仅仅因为“顺手把有毒液体倒进了矿泉水瓶”！",
+              "new_status": "血透清毒顺利康复",
+              "new_summary": "肾功能完全恢复出院"
+            },
+            {
+              "text": "只要在矿泉水瓶上用圆珠笔写两个小字标注一下，放后备箱里就完全安全了",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "极不安全！天黑、口渴或老人小孩拿起来根本不会看小字，唯一安全原则是严禁用食品饮料瓶分装任何有毒化学品！",
+              "new_status": "仍存误饮高危隐患",
+              "new_summary": "食品瓶装毒液隐患极大"
+            }
+          ],
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性乙二醇（汽车防冻液）中毒",
+        "tagline": "严禁用饮料瓶装任何化学品！误饮防冻液先似醉酒后致命伤肾，带原瓶冲能做血透的大医院，早用甲吡唑/乙醇阻断+透析！",
+        "myth_buster": "千万别被乙二醇微甜口感和早期“喝醉感”迷惑，它代谢生成的草酸可在 24 小时内彻底摧毁双肾。",
+        "call_120_script": "“XX地址，35岁男性6小时前误饮约两口蓝色汽车防冻液，现出现深大呼吸、腰痛少尿与意识模糊，高度疑似乙二醇中毒，请直送有血透能力的三甲急诊！”",
+        "guideline_ref": "依据 Kraut & Kurtz, NEJM 2018 Toxic Alcohols & AACT Practice Guidelines on Ethylene Glycol Poisoning"
+      }
+    },
+    {
+      "id": "hard_verapamil_wct_error",
+      "slot_label": "H13",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "01:05",
+      "scene": "急诊抢救室 · 真实给错药名例",
+      "person": "52岁 · 陈旧性心梗史男性",
+      "opening_quote": "“心跳突然快得像要炸开，眼前一阵阵发黑，胸口闷得慌……”",
+      "soup_surface": "患者突发持续心悸大汗，心电监护显示心率 **188 次/分**、**QRS 波宽大畸形（宽 QRS 心动过速，QRS 160ms）**。值班住院医看他还能说话，怀疑是“室上速伴差异性传导”，手已经拿起了**维拉帕米（异搏定）**准备静脉推注！",
+      "background_story": "**病史与现场记录**：3 年前有前壁心肌梗死病史。半小时前突发剧烈心悸、冷汗、眼前发黑，心电监护示心率 188 次/分、QRS 波宽大畸形（160ms），值班医生正准备静脉推注维拉帕米。",
+      "initial_vitals": "HR 188次/分（宽QRS 160ms） | BP 94/60 mmHg | 胸闷大汗 | 拟静推维拉帕米",
+      "initial_severity_key": "critical",
+      "initial_title": "宽QRS心动过速拟推维拉帕米",
+      "initial_summary": "HR 188 · 致命给错药边缘",
+      "clues": [
+        {
+          "label": "立刻核查：给宽 QRS 室速/预激房颤静推维拉帕米会发生什么？",
+          "detail": "维拉帕米（非二氢吡啶钙阻滞剂）兼具强烈**负性肌力（压垮心肌）+ 扩张血管（砸穿血压）+ 阻断房室结（逼迫旁路狂传触发室颤）**！推下去 2 分钟内极易瞬间引发难治性低血压休克与室颤骤停！",
+          "score_delta": -10,
+          "red_flags": [
+            "malignant_arrhythmia"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【急诊心电图生死拦药】心率 188 次/分、宽 QRS 心动过速、血压 94/60 伴胸闷大汗，你立刻喊停维拉帕米并执行哪套方案？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "避免推维拉帕米/地高辛，按“未明宽 QRS 心动过速一律先当室速处理”铁律：若血流动力学不稳定立即镇静下同步直流电复律，稳定者首选静脉胺碘酮或普鲁卡因胺",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "教科书级神拦药！同步电复律或静脉胺碘酮安全高效把心律转回窦性，彻底避开了急诊心内最著名的“维拉帕米秒杀室速”医疗差错！",
+              "new_status": "拦停维拉帕米 · 成功复律",
+              "new_summary": "转复窦律 · 血压回升 122/76"
+            },
+            {
+              "text": "先静脉推注维拉帕米 5mg 试探性终止室上速伴差传，若无效再考虑电复律",
+              "grade": "fatal",
+              "score_delta": -12,
+              "feedback": "真实文献级医疗惨剧重演！维拉帕米推完不到 90 秒，患者血压断崖跌至 50/30、意识丧失并瞬间恶化为室颤心脏骤停！",
+              "new_status": "给错药致室颤骤停",
+              "new_summary": "维拉帕米诱发循环崩溃",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "立刻静脉推注西地兰（洋地黄）联合美托洛尔双管齐下强力阻断房室结降心率",
+              "grade": "fatal",
+              "score_delta": -12,
+              "feedback": "同样致命！洋地黄与房室结阻滞剂对室速无效且加重心肌缺血，若遇预激房颤更会直接加速旁路传导瞬间诱发室颤！",
+              "new_status": "房室结阻滞诱发室颤",
+              "new_summary": "误用洋地黄导致恶性室颤",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "10 分钟后：镇静下予 100J 同步电复律一次成功！监护仪恢复整齐的窦性心律 76 次/分，血压稳回 122/76 mmHg，胸闷瞬间消失！",
+          "vitals": "窦性心律 HR 76次/分 | BP 122/76 mmHg | SpO2 99%",
+          "clues": [
+            {
+              "label": "牢记全球 ACLS 对宽 QRS 心动过速的终极底线",
+              "detail": "任何来源不明的宽 QRS 心动过速，**在 100% 证实之前，永远按室性心动过速（VT）处理**；绝不用维拉帕米去“试探性诊断”！",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为什么“拿维拉帕米试探宽 QRS 心动过速”被称为心内科的禁忌雷区？",
+          "choices": [
+            {
+              "text": "宽 QRS 多为室速或预激房颤，维拉帕米易致低血压休克甚至室颤，风险极高",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "硬核满分！安全边际思维是顶尖急诊医生的核心素养！",
+              "new_status": "转入CCU进一步评估",
+              "new_summary": "排查冠脉缺血与ICD指征"
+            },
+            {
+              "text": "维拉帕米静脉起效速度慢于洋地黄，难以在 10 分钟内把心室率压至 100 以下",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "偏题！问题不是起效慢，而是严重的负性肌力与房室结阻滞直接诱发休克与室颤。",
+              "new_status": "机制理解偏差",
+              "new_summary": "忽视电生理致死机制"
+            },
+            {
+              "text": "维拉帕米易诱发冠状动脉痉挛，主要禁用于合并哮喘或慢阻肺的心动过速患者",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "混淆了 β 阻滞剂与钙拮抗剂的禁忌！维拉帕米其实扩冠，但严禁用于未明宽 QRS 心动过速。",
+              "new_status": "药理禁忌混淆",
+              "new_summary": "混淆钙拮抗剂与β阻滞剂"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "宽 QRS 室性心动过速（禁忌误用维拉帕米名例）",
+        "tagline": "来源不明的宽 QRS 心动过速一律当室速治！严禁静推维拉帕米/洋地黄试探，不稳定立刻同步电复律，稳定首选胺碘酮！",
+        "myth_buster": "千万别因为患者还清醒能说话，就把宽 QRS 室速当成良性室上速去推维拉帕米，几分钟就能把人推成室颤。",
+        "call_120_script": "有陈旧心梗或心脏病史者突发剧烈心慌、眼前发黑大汗，立刻原地卧倒拨打 120 请求带除颤仪急救车！",
+        "guideline_ref": "依据 AHA ACLS Tachycardia Algorithm & Rankin et al., Verapamil-induced collapse in VT case reports"
+      }
+    },
+    {
+      "id": "hard_wernicke_glucose_thiamine",
+      "slot_label": "H14",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "02:55",
+      "scene": "急诊抢救室 · 酒精中毒循证反转考题",
+      "person": "47岁 · 长期酗酒营养不良男性",
+      "opening_quote": "“他连喝了一周白酒几乎没吃饭，刚才在路边晕倒叫不醒，指尖血糖只有 1.6 mmol/L！”",
+      "soup_surface": "长期酗酒消瘦男子昏迷送来急诊，指尖血糖危急值 **1.6 mmol/L**，双眼隐约可见水平眼震。护士手头已经抽好了 50% 葡萄糖注射液，但药房配送静脉**维生素 B1（硫胺素）**还需要等 15 分钟才能送到！",
+      "background_story": "**病史与现场记录**：长期大量饮酒史，近一周几乎未进主食，路边晕倒送医。查体消瘦、昏迷、双眼水平眼震，指尖血糖 1.6 mmol/L；静脉葡萄糖就在手边，但药房送来静脉维生素 B1 还需 15 分钟。",
+      "initial_vitals": "指尖血糖 1.6 mmol/L（致命低血糖） | 昏迷 | 双眼水平眼震 | 硫胺素尚需 15 分钟送达",
+      "initial_severity_key": "near_death",
+      "initial_title": "酗酒重度低血糖伴眼震",
+      "initial_summary": "血糖 1.6 · 糖与B1的生死顺序",
+      "clues": [
+        {
+          "label": "核对现代急诊医学对【葡萄糖 vs 硫胺素顺序】的最新循证共识",
+          "detail": "现代急诊临床共识（*Annals of Emergency Medicine* / *EFNS*）明确纠偏：①**绝不因等待硫胺素而延迟抢救致命低血糖**（低血糖几分钟就死脑细胞！）。",
+          "score_delta": -4,
+          "red_flags": [
+            "altered_consciousness"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【急诊循证神考题】血糖 1.6 昏迷，静脉葡萄糖在手边，但硫胺素还要 15 分钟才到！此刻唯一正确的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "及时静脉推注葡萄糖抢救致命低血糖，同时催促药房，硫胺素一到及时给予大剂量静脉输注覆盖韦尼克脑病",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "现代循证急诊满分！既守住了“绝不延误救命低血糖”的底线，又第一时间补足大剂量静脉维生素 B1 拦住了韦尼克脑病进展为永久性科萨科夫遗忘综合征！",
+              "new_status": "即刻推糖+大剂量静注B1",
+              "new_summary": "保住大脑 · 拦截韦尼克脑病"
+            },
+            {
+              "text": "严格死守“先 B1 后推糖”旧教条，宁可让血糖维持在 1.6 昏迷干等 15 分钟，等硫胺素推完再推葡萄糖",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "僵化教条害命！血糖 1.6 拖延 15 分钟足以造成不可逆低血糖脑死亡和癫痫持续状态！现代循证医学早已明确：单次救命推糖绝不能因为等 B1 而延迟！",
+              "new_status": "低血糖不可逆脑损伤",
+              "new_summary": "死守教条延误救命推糖",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "立刻推完高糖唤醒后，既然血糖恢复正常且意识好转，先让患者回家口服普通复合维生素片即可，无需静脉大剂量硫胺素",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "严重漏治！酗酒者肠道根本吸收不了口服维生素 B1，持续输糖不给静脉大剂量硫胺素会在 24–48 小时内彻底引爆韦尼克-科萨科夫脑病，导致终身丧失近事记忆！",
+              "new_status": "爆发韦尼克-科萨科夫脑病",
+              "new_summary": "漏给静脉B1致永久痴呆"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后：推糖 3 分钟患者即转醒，15 分钟后静脉泵入 500mg 硫胺素，双眼水平眼震和意识模糊在 24 小时内完全消退！",
+          "vitals": "血糖 6.4 mmol/L | 意识清晰 | 眼震逐渐消退",
+          "clues": [
+            {
+              "label": "警惕哪些非酗酒人群也会悄悄中招【韦尼克脑病】？",
+              "detail": "不仅酗酒者！**妊娠剧吐数周的孕妇、减肥手术后反复呕吐者、长期只输葡萄糖不进食的住院病人**，体内 B1 储备仅够 2–3 周，同样高发韦尼克脑病！",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "记住韦尼克脑病最经典的三大预警体征（Wernicke 三联征），以便早识别早给静脉 B1：",
+          "choices": [
+            {
+              "text": "营养不良/酗酒/剧吐者一旦出现眼球震颤或复视（眼肌麻痹）+ 走路不稳（共济失调）+ 意识模糊健忘，及时急诊静脉大剂量补充维生素 B1",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "满分神内干货！静脉维生素 B1 极度安全便宜，疑似即给能挽救一颗即将永久失忆的大脑！",
+              "new_status": "神志眼震全愈出院",
+              "new_summary": "彻底避开永久遗忘症"
+            },
+            {
+              "text": "只要不喝酒，剧吐孕妇或长期禁食住院病人绝不会缺乏维生素 B1",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "大错！妊娠剧吐和长期只挂糖水不补维生素的住院病人是临床漏诊韦尼克脑病的重灾区！",
+              "new_status": "非酒精型认知盲区",
+              "new_summary": "低估B1储备极短特性"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "酒精性重度低血糖合并韦尼克脑病预警",
+        "tagline": "低血糖昏迷绝不干等 B1，立刻推糖救命！但推糖后务必紧跟大剂量静脉维生素 B1（硫胺素），防永久性韦尼克脑病！",
+        "myth_buster": "“绝对先 B1 后推糖”不能凌驾于致命低血糖之上；口服 B1 对酗酒者吸收极差，必须静脉大剂量给药。",
+        "call_120_script": "酗酒者昏迷倒地切勿当“喝醉睡一觉”，立刻打 120 急测血糖并提醒医生长期酗酒史！",
+        "guideline_ref": "依据 Schabelman & Kuo, J Emerg Med 2012 (Thiamine before glucose myth) & EFNS Wernicke Encephalopathy Guidelines"
+      }
+    },
+    {
+      "id": "hard_cardiac_vs_bronchial_asthma",
+      "slot_label": "H15",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "03:50",
+      "scene": "急诊抢救室 · 满肺哮鸣音鉴别陷阱",
+      "person": "68岁 · 高血压+陈旧心梗+慢支大爷",
+      "opening_quote": "“半夜突然憋醒躺不平，大口喘气嘴里带血沫子，听肺里全是‘嘶嘶’哨音……”",
+      "soup_surface": "大爷凌晨 3 点端坐大喘气、大汗淋漓、双肺布满响亮哮鸣音，血氧 82%。因为哮鸣音极其明显，初诊差点直接按“支气管哮喘急性发作”推注大剂量肾上腺素和氨茶碱！",
+      "background_story": "**病史与现场记录**：既往高血压、陈旧性心梗及慢性支气管炎史。凌晨 3 点突发憋醒被迫端坐，大汗、咳粉红色泡沫痰，双肺满布响亮哮鸣音及肺底湿啰音，血压 194/112、血氧 82%。",
+      "initial_vitals": "BP 194/112 mmHg | HR 128次/分 | SpO2 82% | 双肺满布哮鸣音 + 肺底湿啰音 + 粉红泡沫痰",
+      "initial_severity_key": "near_death",
+      "initial_title": "凌晨端坐哮鸣音伴血氧82%",
+      "initial_summary": "双肺哮鸣 · 心衰还是哮喘？",
+      "clues": [
+        {
+          "label": "30 秒床旁超声（POCUS）+ 痰液与血压铁证鉴别",
+          "detail": "咳出典型**粉红色泡沫痰**，双肺底满布湿啰音，血压飙至 **194/112**，床旁肺超声全肺弥漫密集 B 线（肺水肿铁证）+ 心超提示左室射血分数极低。",
+          "score_delta": -6,
+          "red_flags": [
+            "airway_compromise",
+            "shock"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "结合 BP 194/112、SpO2 82%、粉红泡沫痰及床旁肺超声密集 B 线，首选抢救组合是？",
+          "time_advance_min": 18,
+          "choices": [
+            {
+              "text": "协助端坐垂腿，启动无创正压通气、静脉泵入硝酸甘油降负荷并配合静脉呋塞米利尿",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "巅峰心肺抢救！高血压型急性肺水肿（SCAPE）最核心的是“无创正压通气 + 静脉硝酸甘油快速卸掉心脏前/后负荷”，15 分钟内就能把溺在肺里的水逼回去！",
+              "new_status": "无创通气+硝酸甘油卸负荷",
+              "new_summary": "血压回落 · 血氧飙回 96%"
+            },
+            {
+              "text": "针对满肺高调哮鸣音，给予皮下注射肾上腺素 0.5mg 联合大剂量沙丁胺醇雾化解痉平喘",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "致命误治！BP 194/112、HR 128 的急性左心衰推肾上腺素，瞬间把血压推破 240、心率飙破 160，直接诱发大面积心梗与恶性室颤骤停！",
+              "new_status": "肾上腺素引爆室颤",
+              "new_summary": "误把心衰当哮喘致心脏崩溃",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "鉴于患者大汗淋漓伴明显低氧，先快速静脉滴注 1000mL 生理盐水扩容改善外周灌注",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "往已经淹水的肺里再灌 1 升水，瞬间诱发窒息性暴发肺水肿！",
+              "new_status": "肺水肿溺水窒息",
+              "new_summary": "盲目补液彻底淹死双肺",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "18 分钟后：无创正压通气叠加静脉硝酸甘油微泵后，大爷血压平稳降至 142/84 mmHg，肺部湿啰音和哮鸣音奇迹般消退大半，血氧升至 96%！",
+          "vitals": "BP 142/84 mmHg | HR 96次/分 | SpO2 96% | 呼吸明显平稳",
+          "clues": [
+            {
+              "label": "记住区分“心源性哮喘”与“支气管哮喘”的 3 个床旁硬线索",
+              "detail": "①**粉红色泡沫痰 + 双肺底湿啰音**偏向心衰；②**床旁超声满肺 B 线 + BNP 爆表**一锤定音；③老年高血压/冠心病夜间突发端坐喘憋，先疑心衰再疑哮喘！",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "如果在院前（家里或救护车上）遇到老人半夜突然憋醒、咳粉红泡沫痰、大汗，等待 120 时最该让他保持什么体位？",
+          "choices": [
+            {
+              "text": "及时协助老人端坐位、双腿自然下垂床边，不强迫平躺，同时拨打 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "救命体位！端坐垂腿相当于免费的“物理降前负荷”，能立刻帮老人多撑出宝贵的呼吸空间！",
+              "new_status": "肺水肿消退转入心内",
+              "new_summary": "精准鉴别救回一命"
+            },
+            {
+              "text": "立刻让老人完全平躺并把双腿垫高 30 度，增加回心血量防止休克",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "彻底反了！平躺抬腿会把下肢血液全灌回本就淹水的左心和肺里，老人几分钟内就会彻底窒息！",
+              "new_status": "回心血量激增窒息",
+              "new_summary": "错误体位加重急性肺水肿"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性左心衰竭肺水肿（心源性哮喘）",
+        "tagline": "不是所有哮鸣音都是哮喘！老人夜间端坐喘憋 + 粉红泡沫痰 + 高血压 = 急性左心衰！端坐垂腿打 120，急诊无创通气+硝酸甘油，绝不乱推肾上腺素！",
+        "myth_buster": "误把心源性哮喘当真哮喘推肾上腺素是急诊经典致死陷阱；急性肺水肿严禁平躺抬腿。",
+        "call_120_script": "“XX地址，68岁高血压冠心病老人半夜突发端坐喘憋、咳粉红泡沫痰、大汗，高度疑似急性左心衰肺水肿，已坐位垂腿，请火速派车！”",
+        "guideline_ref": "依据 2021 ESC Acute Heart Failure Guidelines & SCAPE (Sympathetic Crashing Acute Pulmonary Edema) 急诊管理共识"
+      }
+    },
+    {
+      "id": "hard_variceal_bleed_restrictive",
+      "slot_label": "H16",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "04:55",
+      "scene": "消化内科/ICU · 过度输血反致再出血名例",
+      "person": "56岁 · 乙肝肝硬化食管静脉曲张男性",
+      "opening_quote": "“刚吐了一大盆鲜血，血压掉到 85/50……医生快多输几袋红细胞和盐水把血压拉回 130 吧！”",
+      "soup_surface": "肝硬化门脉高压患者突发食管胃底静脉曲张破裂大呕血，血红蛋白跌至 64 g/L、血压 86/52。家属和年轻医生急着狂输 3000mL 盐水和 6 袋红细胞想把血压一口气拉回 135/85！",
+      "background_story": "**病史与现场记录**：乙肝肝硬化食管静脉曲张史。半小时前突发大口呕鲜血约 600mL，血压跌至 86/52、血红蛋白 64 g/L，值班团队正准备双通道快速输注 3000mL 盐水与 6 袋红细胞将血压拉回 135/85。",
+      "initial_vitals": "BP 86/52 mmHg | HR 118次/分 | Hb 64 g/L | 肝硬化腹水 | 刚呕鲜血 600mL",
+      "initial_severity_key": "near_death",
+      "initial_title": "肝硬化食管曲张静脉大呕血",
+      "initial_summary": "Hb 64 · 输血目标藏致命陷阱",
+      "clues": [
+        {
+          "label": "核对国际指南对肝硬化大出血的【限制性输血与降门脉压三板斧】",
+          "detail": "权威研究（*NEJM* 2013）证实：**限制性输血策略（Hb <70 才输，目标维持在 70–90 g/L，收缩压维持 90–100 即可）**比“积极猛输血（目标 >100）”的生存率显著更高、再出血率暴跌！同时第一时间静注 **特利加压素/奥曲肽** 收缩内脏血管降门脉压 + 预防性抗生素 + 12 小时内急诊胃镜套扎！",
+          "score_delta": -6,
+          "red_flags": [
+            "shock"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "prompt": "【消化急诊里程碑考题】面对肝硬化曲张静脉大呕血（BP 86/52、Hb 64），以下哪套综合救治方案存活率最高？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "保护气道防窒息 + 谨慎限制性补液与输血+ 立即静脉给特利加压素或奥曲肽降门脉压 + 预防性抗生素 + 急诊内镜套扎止血",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "世界级消化急诊水准！精准控制门脉压力不冲破血痂 + 降压药 + 抗生素防自发性腹膜炎 + 急诊套扎，堪称教科书完美闭环！",
+              "new_status": "限制性输血+急诊套扎",
+              "new_summary": "门脉压受控 · 成功止血"
+            },
+            {
+              "text": "大出血必须越饱越好，立刻双通道快速输注 3000mL 生理盐水加 6 袋红细胞，力争 1 小时内把血红蛋白拉回 115 g/L、血压拉回 135/85",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "真实临床反面教材！过度扩容猛输血瞬间推高门静脉压力，半小时后食管曲张静脉破口像高压水枪一样二次喷射大呕血，患者误吸窒息合并休克抢救无效！",
+              "new_status": "门脉反跳二次大呕血",
+              "new_summary": "过度输液冲破血痂致死",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "先口服大量冰盐水加云南白药止血，等第二天上班时间再预约普通胃镜检查",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "食管静脉曲张破裂是高压血管大出血，必须绝对禁食禁水防呕血窒息并立即启动静脉降门脉压药物与急诊内镜！",
+              "new_status": "呕血窒息+失血休克",
+              "new_summary": "错失急诊套扎黄金窗",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "30 分钟后：限制性输注 2 袋红细胞后 Hb 稳在 78 g/L、BP 96/60，奥曲肽持续泵入，急诊胃镜顺利完成 5 枚皮圈套扎彻底封住破口！",
+          "vitals": "BP 96/60 mmHg | HR 90次/分 | Hb 78 g/L | 急诊套扎止血成功",
+          "clues": [
+            {
+              "label": "日常预防肝硬化曲张静脉爆破的最简单饮食红线",
+              "detail": "肝硬化患者食管里布满纸一样薄的高压血管，一口**硬鱼刺、脆骨头、坚果干脆面或暴饮烈酒**就能直接划破血管引爆大呕血！",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "家人若在家里突发大口呕血，等待 120 期间最致命的隐形杀手及对应保命体位是？",
+          "choices": [
+            {
+              "text": "最大即刻杀手是呕血呛入气管窒息，及时让患者侧卧或坐位低头把血彻底吐出、绝对禁食禁水，尽早拨打 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "救命体位！无数大呕血患者不是死于失血，而是仰卧时一口大血块直接闷死了气管！",
+              "new_status": "出血彻底控制平安出院",
+              "new_summary": "细软饮食 · 定期内镜随访"
+            },
+            {
+              "text": "立刻让患者平躺仰卧并赶紧喝几大口温白开水把喉咙里的血冲进胃里",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "极其致命！仰卧+喝水会瞬间诱发剧烈呕吐与大块血凝块误吸窒息！",
+              "new_status": "呕血误吸窒息",
+              "new_summary": "错误体位与饮水酿惨剧"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "肝硬化食管静脉曲张破裂大出血（限制性输血名例）",
+        "tagline": "肝硬化大呕血切忌过度猛输液把血压拉太高（冲破血痂再出血）！院前侧卧吐血禁食水，急诊限制性输血（Hb 70-80）+ 降门脉压 + 急诊套扎！",
+        "myth_buster": "“流血越多输得越满越好”在肝硬化门脉高压大出血中是致命误区（NEJM 2013 里程碑证实）。",
+        "call_120_script": "“XX地址，56岁肝硬化患者突发大口呕鲜血、血压偏低，已侧卧防窒息禁食水，请直送有急诊内镜止血能力的三甲医院！”",
+        "guideline_ref": "依据 Villanueva et al., NEJM 2013 (Transfusion Strategies for Acute Upper GI Bleeding) & Baveno VII 共识"
+      }
+    },
+    {
+      "id": "hard_cocaine_beta_blocker",
+      "slot_label": "H17",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "03:05",
+      "scene": "急诊胸痛中心 · 青年突发高血压胸痛",
+      "person": "26岁 · 派对后突发胸痛青年",
+      "opening_quote": "“胸口压得喘不过气、心跳快得像要炸出来，脑子嗡嗡响……”",
+      "soup_surface": "26 岁无心脏病史青年深夜派对归来突发剧烈压榨性胸痛、极度烦躁大汗、双侧瞳孔显著散大，血压飙升至 204/118 mmHg、心率 146 次/分。",
+      "background_story": "**同伴私下补充**：患者在派对上吸食了不明白色粉末状兴奋剂（高度疑似可卡因/苯丙胺类拟交感物质）。心电图见胸前导联广泛 ST 段压低。",
+      "initial_vitals": "BP 204/118 mmHg | HR 146次/分 | 双侧瞳孔散大 | 极度躁动大汗 | 胸痛",
+      "initial_severity_key": "critical",
+      "initial_title": "青年派对后高血压146心率胸痛",
+      "initial_summary": "瞳孔散大躁动 · 拟交感风暴",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估心脏交感风暴与冠脉痉挛机制",
+              "detail": "兴奋剂在突触间隙疯狂阻断去甲肾上腺素再摄取，同时猛烈激活冠脉上的 α 收缩受体与心脏 β 受体，诱发剧烈冠脉痉挛与心肌缺血。",
+              "score_delta": -10,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "面对兴奋剂诱发的 BP 204/118、HR 146、剧烈躁动与胸痛，急诊一线首选药物组合是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立刻静脉给予苯二氮䓬类（如地西泮/劳拉西泮）源头压制中枢交感风暴，联合静脉硝酸甘油解痉降压",
+              "grade": "best",
+              "score_delta": 34,
+              "feedback": "急诊毒理与心内双料满分！苯二氮䓬类从大脑源头一键关掉交感狂飙开关（血压心率躁动同步回落），联合硝酸甘油或酚妥拉明强力舒张痉挛冠脉！",
+              "new_status": "苯二氮䓬+硝酸甘油解痉",
+              "new_summary": "交感风暴平息 · 胸痛缓解"
+            },
+            {
+              "text": "立刻静脉推注非选择性 β 受体阻滞剂（如普萘洛尔）单药强力压制 146 次/分的极速心率与高血压",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "药理学百年经典反杀（无拮抗 α 受体激动效应）！堵死舒张血管的 β2 受体后，海量去甲肾上腺素全部冲向收缩血管的 α 受体，导致冠脉瞬间彻底痉挛闭塞与血压爆表脑出血！",
+              "new_status": "无拮抗α风暴致冠脉闭塞",
+              "new_summary": "误用普萘洛尔引发急性心梗",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "优先单用大剂量强心药西地兰减慢心室率，并予物理约束带固定四肢暂不给任何镇静药物",
+              "grade": "fatal",
+              "score_delta": -14,
+              "feedback": "洋地黄对交感风暴无效且极易诱发室颤，硬绑躁动患者更会诱发超高热与重度横纹肌溶解！",
+              "new_status": "躁动超高热+恶性室律",
+              "new_summary": "未阻断中枢交感风暴",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后：静注劳拉西泮联合硝酸甘油微泵后，青年躁动平息，血压降至 136/82 mmHg、心率 96 次/分，胸痛与 ST 段压低完全缓解。",
+          "vitals": "BP 136/82 mmHg | HR 96次/分 | 胸痛缓解 | ST段回落",
+          "clues": [
+            {
+              "label": "核对急诊年轻无基础病患者突发胸痛的必问病史",
+              "detail": "对于 35 岁以下无高血压/糖尿病史却突发剧烈胸痛伴瞳孔散大、极度高血压心动过速者，必须私密询问兴奋剂/减肥药/麻黄碱类暴露史。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为何兴奋剂/可卡因诱发的急性胸痛与高血压危象，经典药理禁忌单用非选择性 β 受体阻滞剂？",
+          "choices": [
+            {
+              "text": "阻断 β2 舒张受体后会留下无拮抗的 α 受体强烈收缩效应，反而加重冠脉痉挛与血压飙升",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "受体药理学教科书级理解！α 与 β 受体之间的跷跷板平衡是无数临床用药禁忌的底层秘密。",
+              "new_status": "心肌保全平稳出院",
+              "new_summary": "远离非法兴奋剂与违禁药"
+            },
+            {
+              "text": "因为非选择性 β 受体阻滞剂会直接和兴奋剂发生中和反应生成剧毒氰化物",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "不会生成氰化物，真正机制是阻断 β2 后引发的“无拮抗 α 受体冠脉剧烈痉挛”。",
+              "new_status": "药理机制误解",
+              "new_summary": "未抓住α/β受体平衡机制"
+            },
+            {
+              "text": "因为年轻患者心脏 β 受体尚未发育成熟，所有 β 受体阻滞剂在 30 岁以下人群均无降心率作用",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "年轻人的 β 受体非常敏感，禁用原因纯粹是无拮抗 α 效应加重冠脉痉挛。",
+              "new_status": "生理认知偏差",
+              "new_summary": "忽视受体药理交互作用"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "拟交感兴奋剂（可卡因等）诱发急性冠脉痉挛与高血压危象",
+        "tagline": "青年突发胸痛 + 瞳孔散大 + 躁动极度高血压心动过速 = 警惕拟交感中毒！一线苯二氮䓬+硝酸甘油，禁忌单用非选择性 β 阻滞剂（防无拮抗 α 冠脉痉挛）！",
+        "myth_buster": "遇到心跳 146 血压 200 切忌无脑推普萘洛尔，必须先搞清背后是不是拟交感兴奋剂风暴。",
+        "call_120_script": "急诊务必如实告知医生可能接触的药物/兴奋剂成分（医生严守医疗保密），隐瞒病史极易导致给错药致命！",
+        "guideline_ref": "依据 AHA Scientific Statement: Management of Cocaine-Associated Chest Pain and Myocardial Infarction (Circulation)"
+      }
+    },
+    {
+      "id": "hard_cardiac_tamponade",
+      "slot_label": "H18",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "05:50",
+      "scene": "急诊心内科 · Beck 三联征现场",
+      "person": "51岁 · 肺癌术后突发憋气休克男性",
+      "opening_quote": "“喘不上气、眼前发黑，刚才一吸气护士说我手腕脉搏竟然摸不到了！”",
+      "soup_surface": "患者突发极度呼吸困难、大汗休克，但听诊双肺呼吸音却极其清晰无湿啰音；脖子两侧静脉鼓得像蚯蚓一样粗，听诊器贴胸口心音遥远微弱。",
+      "background_story": "**查体与超声所见**：存在显著奇脉（吸气时收缩压骤降 22 mmHg）；床旁心脏超声见大量心包积液把右心室舒张期彻底压瘪塌陷。",
+      "initial_vitals": "BP 76/50 mmHg | HR 132次/分 | 颈静脉怒张 + 心音遥远 + 奇脉 | 双肺呼吸音清",
+      "initial_severity_key": "near_death",
+      "initial_title": "休克伴颈静脉怒张与心音遥远",
+      "initial_summary": "奇脉阳性 · 心室舒张期被压瘪",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "观察床旁心超下心脏跳动的受限形态",
+              "detail": "厚厚一层液性暗区紧紧包裹整个心脏，右心房和右心室在舒张期被外部高压液体压得向内凹陷，心脏完全张不开吸不进血。",
+              "score_delta": -6,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "面对大量心包积液压瘪右心室、BP 76/50 濒临骤停，决定生死的急诊救命操作是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "在适量补液维持前负荷过渡的同时，立刻在超声引导下行急诊心包穿刺抽液减压，哪怕抽出 50mL 即可迅速稳压",
+              "grade": "best",
+              "score_delta": 36,
+              "feedback": "心内急诊神级一针！心包腔弹性极差，往往只要抽出最初的 30–50mL 积液，心包内压就会断崖暴跌、心脏瞬间重新张开跳动，血压立刻弹回正常！",
+              "new_status": "急诊超声引导心包穿刺",
+              "new_summary": "抽出积液 · 血压瞬间弹回"
+            },
+            {
+              "text": "鉴于颈静脉高度怒张提示心脏负荷过重，立即静脉推注大剂量呋塞米利尿并静滴硝酸甘油扩血管",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "极其致命的误判！颈静脉怒张不是水太多，而是心包把心脏死死攥住血进不去；此时利尿和硝酸甘油抽干前负荷，心脏彻底失去充盈压力瞬间电机械分离骤停！",
+              "new_status": "前负荷归零心脏骤停",
+              "new_summary": "误用利尿扩血管致循环崩溃",
+              "target_severity_key": "fatal"
+            },
+            {
+              "text": "因患者极度喘憋，立即给予深度镇静肌松并行高压力机械正压通气改善低氧，明日再行心包穿刺",
+              "grade": "fatal",
+              "score_delta": -10,
+              "feedback": "正压通气会进一步压高胸腔内压、彻底阻断静脉回心血流，未穿刺减压前盲目正压插管极易当场诱发心跳骤停！",
+              "new_status": "正压通气诱发循环骤停",
+              "new_summary": "未减压行正压通气致死",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "15 分钟后：超声引导剑突下穿刺顺利抽出 120mL 血性心包积液，抽出不到 50mL 时监护仪血压瞬间从 76/50 弹回 118/74 mmHg，憋气立解！",
+          "vitals": "BP 118/74 mmHg | HR 92次/分 | 颈静脉塌陷 | 呼吸顺畅",
+          "clues": [
+            {
+              "label": "牢记识别心脏压塞的经典【Beck 三联征】",
+              "detail": "①低血压休克；②颈静脉怒张（血回不去心脏）；③心音低钝遥远（隔着厚厚积液）——且双肺往往清亮无湿啰音，以此与急性左心衰区分！",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "为什么面对心包压塞导致的“颈静脉怒张”，反而绝对禁止使用平时治心衰的呋塞米和硝酸甘油？",
+          "choices": [
+            {
+              "text": "心脏已被外部积液攥紧，必须靠高静脉充盈压勉强把血挤进心室，利尿扩血管抽干充盈压会瞬间骤停",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "血流动力学巅峰理解！这是区分“左心衰肺水肿”和“心包压塞阻塞性休克”最救命的一道分水岭。",
+              "new_status": "置管引流平稳转入病房",
+              "new_summary": "送检积液明确原发肿瘤"
+            },
+            {
+              "text": "因为呋塞米会直接刺激心包间皮细胞在短时间内分泌更多积液，加重心脏受压",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "利尿剂不会刺激分泌心包积液，真正致命的是它会迅速抽干维系心室充盈的静脉前负荷。",
+              "new_status": "机制理解偏差",
+              "new_summary": "未抓住阻塞性休克前负荷核心"
+            },
+            {
+              "text": "因为穿刺抽液时必须一次性把心包内全部 1000mL 积液在 1 分钟内抽干，否则利尿剂会失效",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "一次过快抽干海量积液反而可能诱发心包减压综合征，通常先抽出 50–200mL 稳住血压再缓慢留管引流。",
+              "new_status": "减压操作认知偏差",
+              "new_summary": "忽视过快抽液减压风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性心脏压塞（Cardiac Tamponade · Beck 三联征）",
+        "tagline": "低血压 + 颈静脉怒张 + 心音遥远（且双肺清亮）= 心脏压塞！严禁利尿和硝酸甘油抽干前负荷，立刻超声引导心包穿刺减压救命！",
+        "myth_buster": "不是所有颈静脉怒张都能打利尿剂；在心脏压塞里，一针呋塞米就可能抽干最后一点回心血量致死。",
+        "call_120_script": "肿瘤或心包炎患者突发憋气休克、脖子青筋暴起但双肺不呛水，急诊即刻要求床旁心脏超声排查心包压塞！",
+        "guideline_ref": "依据 2015 ESC Guidelines for the Diagnosis and Management of Pericardial Diseases"
+      }
+    },
+    {
+      "id": "hard_diabetic_silent_mi",
+      "slot_label": "H19",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "07:20",
+      "scene": "急诊内科普通诊室 · 老人恶心胃胀",
+      "person": "68岁 · 2 型糖尿病 18 年病史男性",
+      "opening_quote": "“半夜起就开始胃胀恶心、一直打嗝，浑身出凉汗没劲儿，不过胸口一点也不疼，开点胃药就行……”",
+      "soup_surface": "68 岁男性清晨因“上腹闷胀、反复呃逆、恶心乏力及冷汗”步行走进急诊内科，全程坚称“胸口完全不疼不闷”，仅想输点护胃药回家。",
+      "background_story": "既往 2 型糖尿病 18 年（伴明显周围神经麻木与糖尿病肾病）、高血压 12 年。昨晚未进食生冷变质食物，家中其他人无胃肠不适。自感爬上诊查床时喘气明显变粗。",
+      "initial_vitals": "BP 102/66 mmHg | HR 106次/分 | RR 24次/分 | SpO2 94% | 血糖 15.8 mmol/L | 皮肤微湿冷",
+      "initial_severity_key": "high_risk",
+      "initial_title": "胃胀打嗝冷汗但胸口完全不痛",
+      "initial_summary": "18 年糖尿病史 · 皮肤微湿冷",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急诊补拉床旁 12 导联心电图",
+              "detail": "心电图回报：**II、III、aVF 导联 ST 段弓背向上抬高 0.25–0.35 mV**，伴 I、aVL 导联镜像压低，偶发室性早搏。患者仍自述“只有胃口发沉”。",
+              "score_delta": -18,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "面对无胸痛但心电图提示急性下壁 ST 段抬高的糖尿病老人，最稳妥的决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即按急性 ST 段抬高心梗启动胸痛中心绿色通道，予心电监护抗栓并筹备急诊冠脉介入",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "长期糖尿病引发的**心脏自主神经病变**会彻底“剪断痛觉报警线”，导致老糖友的急性心梗常常表现得像“胃肠炎”——**恶心、打嗝、上腹闷、莫名冷汗乏力、气短**，完全没有典型胸痛！加上下壁心肌紧贴膈肌刺激迷走神经更易呕吐呃逆。只要立刻拉心电图抓到 ST 抬高，直奔导管室急诊 PCI 就能抢回一命！",
+              "new_status": "启动胸痛绿色通道",
+              "new_summary": "识破无痛下壁心梗伪装"
+            },
+            {
+              "text": "因老人明确否认胸痛且恶心打嗝明显，先按急性胃肠炎开胃复安与抑酸药回家卧床休息",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "这是急诊夜班最常见的惨剧之一：把糖尿病无痛下壁心梗当胃肠炎放回家！患者往往在离院回家途中或刚躺上床就突发完全性房室传导阻滞或室颤猝死。",
+              "new_status": "院外恶性心律失常猝死",
+              "new_summary": "漏识自主神经屏蔽痛觉"
+            },
+            {
+              "text": "暂缓介入通道，先按每五分钟一片连含三片硝酸甘油试验，再预约下周平板负荷试验",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "急性下壁 STEMI 常合并右室心梗（前负荷极度依赖），未拉右室导联 V3R–V5R 且血压已仅 102/66 时盲目连含硝酸甘油，极易引发灾难性低血压休克；而安排运动平板试验更是直接致死禁忌。",
+              "new_status": "右室低灌注休克骤停",
+              "new_summary": "错失 PCI 且误用硝酸酯"
+            }
+          ]
+        },
+        {
+          "evolution_text": "导管室紧急开通完全闭塞的右冠状动脉并植入支架，老人冷汗呃逆迅速缓解；术前加做 V4R 导联确有轻微抬高，团队避开了硝酸甘油与过度利尿，顺利保住心肌。",
+          "vitals": "BP 118/74 mmHg | HR 72次/分 | SpO2 98% | 转入 CCU 严密监护",
+          "clues": [
+            {
+              "label": "核对老年及糖尿病非典型心梗的识别要点",
+              "detail": "临床数据显示，高龄老人、女性及长期糖尿病患者发生**胸痛等效症状心梗（过去常称“非典型”）**的比例高达约三成。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "经历此次险情后，对于家里长辈“突然胃胀恶心出冷汗”，哪项就医直觉最能救命？",
+          "choices": [
+            {
+              "text": "糖尿病及高龄者突发原因不明上腹闷、恶心呃逆伴冷汗气短，优先急诊做心电图排查心脏",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "记住急诊科的黄金铁律：**“肚脐以上、下巴以下，尤其伴有冷汗、气短或糖尿病人突发的不舒服，第一张检查永远先做心电图！”** 仅需 3 分钟就能拦下无数假装胃病的无痛心梗。",
+              "new_status": "建立无痛心梗警惕",
+              "new_summary": "先查心电图再谈胃药"
+            },
+            {
+              "text": "只要心电图已经做了支架手术且胸口不疼，今后出现不明冷汗与牙痛也无需担心再次梗死",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "心脏自主神经病变并不会因为放了支架就长好，下一次再梗依然很可能以牙痛、背沉、恶心冷汗等无痛形式卷土重来。",
+              "new_status": "忽略再梗非典型表现",
+              "new_summary": "低估神经病变持续存在"
+            },
+            {
+              "text": "只有胸骨正中出现像大石头压住一样的剧痛才需要叫救护车，单纯胃不适打车看消化科即可",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "死板套用教科书典型胸痛模板正是糖尿病与老年女性心梗延误率居高不下的首要原因。",
+              "new_status": "陷入典型胸痛盲区",
+              "new_summary": "延误急救呼救时机"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "糖尿病无痛性急性下壁 ST 段抬高型心肌梗死（STEMI）",
+        "tagline": "老糖友胃胀打嗝冒冷汗，不疼也先做心电图再拿胃药",
+        "myth_buster": "糖尿病神经病变不只让你脚麻，更会悄悄剪断心脏的痛觉电线；“假胃炎”是下壁心梗最常穿的外套。",
+        "call_120_script": "68 岁糖尿病男性突发上腹闷胀、恶心呃逆伴冷汗气短，心电图示 II/III/aVF ST 段弓背抬高，请立即启动胸痛中心绿色通道。",
+        "guideline_ref": "2023 ESC Guidelines for Acute Coronary Syndromes (Chest Pain-Equivalent Symptoms in Diabetes)"
+      }
+    },
+    {
+      "id": "hard_spinal_epidural_abscess",
+      "slot_label": "H20",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "15:10",
+      "scene": "急诊内科与脊柱外科联诊 · 发烧腰痛",
+      "person": "59岁 · 2 型糖尿病控制不佳男性",
+      "opening_quote": "“腰背正中像针扎似的疼了一周，躺着也疼还发低烧，昨晚开始两条腿有点抬不起来……”",
+      "soup_surface": "59 岁男性近 7 天持续中线腰背剧痛，夜间及平卧丝毫不能缓解，已按“腰肌劳损”贴膏药理疗无改善，近 12 小时逐渐出现双下肢发沉无力及排尿费力。",
+      "background_story": "既往 2 型糖尿病 10 年（糖化血红蛋白 9.8%）。仔细追问近期感染史得知：**3 周前**右上臂曾生过一个“**大疖子（化脓性毛囊炎）**”并自行挤破流脓；此外前天在社区诊所做过一次猛烈腰背推拿按摩，之后痛感骤增。",
+      "initial_vitals": "T 38.4℃ | HR 104次/分 | BP 126/78 mmHg | 胸腰段棘突中线明显叩击痛 | 双下肢肌力 3–4 级",
+      "initial_severity_key": "very_high",
+      "initial_title": "中线静息腰背痛发热配下肢乏力",
+      "initial_summary": "三周前挤破疖肿 · 叩痛伴排尿费力",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对血象、炎症指标与紧迫影像选择",
+              "detail": "WBC **16.8×10^9/L**，CRP **142 mg/L**，ESR **88 mm/h**；双下肢膝腱反射减弱（考虑急性期脊髓休克或累及脊髓圆锥/马尾）、痛温觉减退平面位于脐下，膀胱残余尿增多。",
+              "score_delta": -14,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "结合“发热 + 中线背痛 + 神经功能进行性减退”及疖肿史，眼下最紧迫的安排是？",
+          "time_advance_min": 35,
+          "choices": [
+            {
+              "text": "立即急查脊柱增强磁共振并留取双套血培养，联系脊柱外科评估减压引流并启动静脉抗感染",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "发热、中线剧烈脊柱背痛、进行性双下肢无力/大小便障碍，是**脊髓硬膜外脓肿（SEA）**经典却极易被漏诊的三联征！多数病人经血源播散起病（如糖尿病患者挤破皮肤疖肿、静脉药瘾或近期侵袭操作）。一旦压迫脊髓缺血，数小时内就会发展为**永久截瘫甚至败血症休克**。首选急诊**脊柱增强 MRI**，留血培养后即刻广谱抗感染与外科急诊减压！",
+              "new_status": "急查 MRI 并筹备减压",
+              "new_summary": "拦截脊髓受压不可逆截瘫"
+            },
+            {
+              "text": "先按腰椎间盘突出急性期予非甾体止痛药及口服肌松剂，预约一周后普通门诊复查腰片",
+              "grade": "fatal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "普通腰突绝不会伴随发热 38.4℃ 与 CRP 142/ESR 88，更经不起整整一周拖延！等一周后脓肿压死脊髓并波及全身菌血症，往往留下终身瘫痪与多器官感染重症风险。",
+              "new_status": "不可逆截瘫与脓毒风险",
+              "new_summary": "误当腰突拖延一周"
+            },
+            {
+              "text": "安排再次腰背推拿正骨理疗松解筋膜并热敷观察，待体温自然退后再考虑完善神经检查",
+              "grade": "fatal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "盲目按压推拿正中脊柱不仅会加剧化脓性脓肿对脆弱脊髓的挤压致当场瘫痪，还会把细菌猛烈挤入血流引爆重度脓毒症！",
+              "new_status": "加重脊髓挤压与菌血症",
+              "new_summary": "禁忌推拿按压感染脊柱"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊增强 MRI 明确胸 10–腰 1 节段硬膜外脓肿重度压迫硬膜囊！血培养报金黄色葡萄球菌阳性，脊柱外科当日急诊椎板减压清除脓液并联合长期敏感静脉抗菌药，双下肢肌力逐渐恢复至 4+ 级。",
+          "vitals": "T 37.1℃ | CRP 降至 34 mg/L | 肌力逐步恢复 | 康复训练中",
+          "clues": [
+            {
+              "label": "核对普通腰肌劳损与“红旗腰背痛”的核心区分",
+              "detail": "并非所有腰疼都能先在家贴膏药推拿，急诊科总结了几条绝对不能忽视的腰背痛警报信号。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "面对日常生活中出现的腰背痛，哪组特征提示绝不能再当普通劳损去按摩贴膏药？",
+          "choices": [
+            {
+              "text": "合并发热盗汗、夜间平卧静息痛加重、近期皮肤感染史或出现下肢无力及排尿控制障碍",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "普通腰肌劳损“动则痛、静则缓”，而**发热、静息夜间痛、中线棘突叩击痛、不明体重下降以及任何腿脚发软/会阴麻木/大小便异常**都是典型的腰背痛红旗，必须立刻上医院查 MRI 排除感染、肿瘤或马尾压迫。",
+              "new_status": "掌握腰背痛红旗清单",
+              "new_summary": "及时识破脊髓急症信号"
+            },
+            {
+              "text": "只要此前没有搬过重物或受到车祸外伤撞击，所有腰背痛均可放心先连续按摩两周观察",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "恰恰是没有外伤诱因却持续加重的静息腰背痛最需要警惕感染、脓肿、主动脉夹层或脊柱转移瘤！",
+              "new_status": "漏判非外伤高危背痛",
+              "new_summary": "忽略静息痛危险信号"
+            },
+            {
+              "text": "早期普通腰椎 X 线平片如果未见骨折或骨刺，就可以彻底排除脊髓硬膜外脓肿或压迫",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "普通 X 线根本看不见椎管内的软组织脓肿与早期脊髓受压，唯有**增强 MRI**才是金标准。",
+              "new_status": "检查盲信普通平片",
+              "new_summary": "低估增强 MRI 价值"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "脊髓硬膜外脓肿（Spinal Epidural Abscess, SEA）",
+        "tagline": "发烧配腰背正中痛还腿没劲，别去按摩快查增强 MRI",
+        "myth_buster": "挤个疖子细菌真能顺血流跑进脊柱里化脓！普通 X 线查不出硬膜外脓肿，发热 + 静息中线背痛 + 腿无力就是绝对红旗。",
+        "call_120_script": "59 岁糖尿病男性三周前疖肿破溃，现发热 38.4℃、中线腰背叩击痛伴双下肢无力及排尿费力，CRP 142，请急诊增强 MRI 排查脊髓脓肿。",
+        "guideline_ref": "2015 IDSA Clinical Practice Guidelines: Native Vertebral Osteomyelitis in Adults (Berbari et al., Clin Infect Dis 2015;61:e26–e46)"
+      }
+    },
+    {
+      "id": "hard_pheochromocytoma_crisis",
+      "slot_label": "H21",
+      "zone": "vascular",
+      "difficulty": "hard",
+      "time_str": "19:50",
+      "scene": "急诊抢救室 · 阵发性高血压危象",
+      "person": "39岁 · 反复“偏头痛发作”女性",
+      "opening_quote": "“隔几天就突然心跳飙到一百四、头快炸开了、浑身浇了水似的大汗，刚才胃里恶心还想吐……”",
+      "soup_surface": "39 岁女性突发剧烈搏动性头痛、心悸、面色苍白大汗淋漓及恶心干呕。测得血压骤飙至 226/128 mmHg，心率 136 次/分，半小时前她仅弯腰提了一桶洗衣液。",
+      "background_story": "近 1 年反复类似发作 6 次，每次持续 15–30 分钟后自行缓解，发作间期血压基本正常（120/76 mmHg）。外院一直按“焦虑惊恐发作/偏头痛”治疗，本次因伴呕吐险些先被开具止吐药。",
+      "initial_vitals": "BP 226/128 mmHg | HR 136次/分 | RR 24次/分 | SpO2 97% | 大汗面色苍白 | 血糖 11.4 mmol/L（无糖尿病史）",
+      "initial_severity_key": "near_death",
+      "initial_title": "头痛心悸大汗伴血压骤飙 226/128",
+      "initial_summary": "间歇期血压正常 · 提重物诱发飙升",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对病史线索与急诊快速排查",
+              "detail": "患者否认口服任何兴奋剂或拟交感药物；追问近期曾做腹超提示“右侧肾上腺区疑似约 **4.2 cm 占位**”，但当时未予重视。急诊心电图示窦性心动过速伴左室高电压。",
+              "score_delta": -6,
+              "red_flags": [
+                "aortic_catastrophe"
+              ]
+            }
+          ],
+          "prompt": "结合经典三联征（头痛心悸大汗）、肾上腺占位与 226/128 高压，最安全的急诊降压与处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即静脉予酚妥拉明平稳控压，避开胃复安及单用 β 阻滞剂并查游离甲氧基肾上腺素",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "阵发性“头痛 + 心悸 + 大汗”三联征、面色苍白、无糖尿病却应激高血糖以及肾上腺占位，锁定致命内分泌急症——**嗜铬细胞瘤危象**！它狂喷肾上腺素/去甲肾上腺素。降压顺序铁律：**必须先用 α 阻滞剂（急诊酚妥拉明，择期酚苄明/多沙唑嗪）**打开收缩的血管！切忌单用 β 阻滞剂，更绝不能乱打止吐药甲氧氯普胺（胃复安）。",
+              "new_status": "先用 α 阻滞剂稳控风暴",
+              "new_summary": "化解儿茶酚胺高血压危象"
+            },
+            {
+              "text": "见心率飙至一百三十六优先单用静脉普萘洛尔压低心率，待心率回落后再考虑降压药物",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "这是药理学最著名的致死顺序陷阱！嗜铬细胞瘤危象时若**在未用 α 阻滞剂前单独阻断 β 受体**，不仅关掉了 β2 介导的血管舒张缓冲阀，更让狂飙的儿茶酚胺全部倾泻在无人牵制的 α1 受体上，导致外周阻力暴增、血压炸表引发致命脑出血或急性肺水肿死亡！",
+              "new_status": "单用 β 阻滞引爆脑出血",
+              "new_summary": "α 受体无拮抗剧烈缩血管"
+            },
+            {
+              "text": "先静脉注射甲氧氯普胺（胃复安）止住患者恶心干呕，同时待头痛自行缓解后约普通超声",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "甲氧氯普胺（多巴胺 D2 受体拮抗剂）是著名的**嗜铬细胞瘤危象引爆剂**，会直接刺激肿瘤细胞大量倾泻儿茶酚胺，在数分钟内将血压推向极危引发主动脉夹层、脑出血或心脏骤停死亡。",
+              "new_status": "胃复安点燃儿茶酚胺风暴",
+              "new_summary": "误用禁忌止吐药致死"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉酚妥拉明滴定后血压平稳降至 **152/94 mmHg**，头痛与大汗显著减轻；后续查血浆游离甲氧基肾上腺素类（MN/NMN，即游离变肾上腺素类）显著飙升数十倍，明确右肾上腺嗜铬细胞瘤。",
+          "vitals": "BP 144/88 mmHg | HR 92次/分 | 拟内分泌科术前准备",
+          "clues": [
+            {
+              "label": "核对拟行手术切除前为何不能“明天就开刀”",
+              "detail": "医生解释，即便血压在急诊暂时稳住了，术前通常仍需要 **1–2 周甚至更久** 的规范准备才能安全上手术台。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于已确诊的嗜铬细胞瘤患者，择期手术切除前最核心的药理准备顺序是？",
+          "choices": [
+            {
+              "text": "先充分使用 α 阻滞剂并配合适当补水盐扩充血容量，必要时再谨慎加用 β 阻滞剂稳心率",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "长期狂飙的儿茶酚胺把患者血管长期“拧紧”导致严重血容量不足。术前务必遵循 **“先 α 阻滞 1–2 周 → 补液补盐扩容 → 必要时再加 β 阻滞控心率”**，才能避免麻醉切瘤瞬间血压断崖崩盘。",
+              "new_status": "掌握术前经典准备铁律",
+              "new_summary": "先 α 后 β 并充分扩容"
+            },
+            {
+              "text": "为缩短住院时间尽快手术，停用全部降压药直接安排次日晨间急诊腹腔镜切除此肿瘤",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "未经充分 α 阻滞与扩容就贸然碰触肿瘤，麻醉诱导与气腹压迫极易当场激发恶性心律失常与致死性高血压风暴，围术期死亡率极高。",
+              "new_status": "术中风暴致死高危",
+              "new_summary": "跳过术前 α 阻滞扩容"
+            },
+            {
+              "text": "术前应严格限水限盐并大剂量口服呋塞米脱水减负荷，以确保切瘤后血压不会突然升高",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "嗜铬细胞瘤患者血管内本身严重低容量，限水限盐加利尿剂会在肿瘤血管离断瞬间诱发灾难性顽固休克。",
+              "new_status": "加剧术中休克风险",
+              "new_summary": "忽视儿茶酚胺缩容特性"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "嗜铬细胞瘤危象（Pheochromocytoma Crisis）",
+        "tagline": "阵发头痛心悸大汗飙高压，禁单用 β 阻滞与胃复安，先 α 后 β",
+        "myth_buster": "嗜铬细胞瘤常被当成“惊恐发作/偏头痛”；在没上 α 阻滞剂前乱打普萘洛尔或胃复安，会把人直接推向脑出血和心脏骤停！",
+        "call_120_script": "39 岁女性已知右肾上腺占位，突发头痛心悸大汗 BP 226/128、HR 136，疑似嗜铬细胞瘤危象，请备酚妥拉明并避免单用 β 阻滞及胃复安。",
+        "guideline_ref": "Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma"
+      }
+    },
+    {
+      "id": "hard_otogenic_brain_abscess",
+      "slot_label": "H22",
+      "zone": "toxic_meta",
+      "difficulty": "hard",
+      "time_str": "21:15",
+      "scene": "神经内科与耳鼻喉联诊 · 头痛嗜睡",
+      "person": "44岁 · 慢性中耳炎病史男性",
+      "opening_quote": "“这十来天右半边头越来越胀疼，今天还吐了一回，奇怪的是流了八年的耳朵脓这几天突然干了……”",
+      "soup_surface": "44 岁男性近 10 天持续右侧颞部渐进性胀痛，伴低热、精神变差、呕吐一次及轻度计算力下降。家属觉得右耳流脓终于“自己好转”，只是感冒引发偏头痛。",
+      "background_story": "既往右侧慢性化脓性中耳炎 8 年，偶有臭味脓液流出，从未规范耳科手术治疗。**约 2 周前**起右耳外耳道流脓突然停止，随即出现越来越重的同侧头痛。",
+      "initial_vitals": "T 37.9℃ | BP 146/90 mmHg | HR 58次/分（相对偏慢） | 轻度嗜睡、对答稍迟缓 | 右耳道深部见干痂阻塞",
+      "initial_severity_key": "very_high",
+      "initial_title": "八年流脓突停后渐进头痛呕吐",
+      "initial_summary": "低热 · 心率偏慢 58 伴轻度嗜睡",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "神经查体与颅内压预警体征核对",
+              "detail": "查体见轻度颈项强直（右乳突区伴压痛），眼底检查提示**双侧视乳头水肿**，左侧肢体轻度肌力下降（4+ 级），WBC 13.8×10^9/L，CRP 62 mg/L。心率仅 58 次/分伴血压偏高。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合流脓突停、视乳头水肿、慢心率偏高及局灶体征，眼下绝对优先且安全的顺序是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "严禁直接行腰椎穿刺，立即急查头颅与颞骨增强 CT 或 MRI 并启动广谱穿透血脑屏障抗感染",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "记住耳鼻喉与神经科的经典名言：**“慢性化脓性中耳炎流脓突然停止、同侧头痛随即加重，高度警惕脓液逆行破骨侵入颅内形成脑脓肿！”** 视乳头水肿 + 血压升 + 心率慢（库欣反应预警）+ 肢体偏瘫说明颅内高压已极危。**在增强 CT/MRI 排除颅内占位前直接做腰穿，脑脊液压力骤降会在数分钟内诱发致命枕骨大孔脑疝死亡！**",
+              "new_status": "避开腰穿急查增强影像",
+              "new_summary": "锁定耳源性脑脓肿防疝"
+            },
+            {
+              "text": "怀疑普通病毒性脑膜炎，在影像排班前立即床旁快速完成腰椎穿刺测压并留取脑脊液化验",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在已经存在视乳头水肿、嗜睡和局灶性神经体征（对侧肌力下降）的脑脓肿占位患者身上贸然腰穿放液，上下颅腔压力差会瞬间把颞叶海马钩或小脑扁桃体压进枕骨大孔，引发不可逆脑疝与呼吸心跳骤停死亡！",
+              "new_status": "腰穿诱发急性脑疝死亡",
+              "new_summary": "未排占位盲目行腰穿"
+            },
+            {
+              "text": "欣慰中耳炎流脓自愈，按普通发热偏头痛予口服布洛芬止痛药及滴耳液嘱回家静养观察",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "“流脓突然停了”不是好转，往往是干痂堵死向外排脓的出口迫使脓液向上穿透颅底骨质侵入颞叶大脑！口服止痛药回家拖延，脑脓肿破入脑室或引发致命脑疝几乎必死无疑。",
+              "new_status": "脓肿破溃与脑疝致死",
+              "new_summary": "误将引流受阻当自愈"
+            }
+          ]
+        },
+        {
+          "evolution_text": "增强头颅 CT 清晰显影右侧颞叶约 **3.4 cm 环形强化脓肿** 伴周围大片水肿与中线轻移，同时证实右中耳乳突骨质破坏。神经外科与耳鼻喉团队迅速启动广谱抗厌氧菌治疗、脱水降颅压并择期引流病灶，患者顺利脱险。",
+          "vitals": "神志转清 | 脱水抗感染稳步起效 | 筹备根除中耳感染源",
+          "clues": [
+            {
+              "label": "核对慢性中耳炎患者的日常根治与警惕原则",
+              "detail": "医生指出，约三成至近半数脑脓肿并非神秘传染，而是源于周边未根治的**慢性中耳炎、化脓性鼻窦炎或牙源性感染**。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于存在多年慢性化脓性中耳炎病史的患者，哪项日常就医理念最保命？",
+          "choices": [
+            {
+              "text": "规范至耳鼻喉科评估乳突 CT 与根治治疗，若遇耳脓骤停或新发头痛呕吐发烧应及时急诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "中耳紧贴颅底颞叶与小脑，长期发炎腐蚀骨壁就会悄悄打通“向大脑输脓的暗道”。切勿听信“耳朵流脓习惯了不用管”，早评估早根治才能拆掉颅内定时炸弹。",
+              "new_status": "建立耳源并发症警觉",
+              "new_summary": "及时拆弹防颅内感染"
+            },
+            {
+              "text": "只要耳朵流脓时没有明显发烧，就可以一直靠棉签堵住外耳道防止流脓弄脏枕套安心睡觉",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "堵塞外耳道引流出口等于强行把细菌和臭脓憋在封闭腔内，大幅提升向乳突与颅内破溃的危险。",
+              "new_status": "堵死引流加速破骨",
+              "new_summary": "加重颅内逆行感染"
+            },
+            {
+              "text": "脑脓肿治愈后只要不发烧就说明耳内骨质已自然长合，此后可完全停止耳鼻喉科专科随访",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "原发的慢性胆脂瘤型或化脓性中耳炎病灶若未彻底清除，未来随时可能二次向颅内播散复发致命脑脓肿。",
+              "new_status": "忽略原发灶根治防复发",
+              "new_summary": "未拆除耳部根本隐患"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "耳源性右颞叶脑脓肿（伴颅内高压与脑疝高危）",
+        "tagline": "慢性耳流脓突然停了还头痛呕吐，严禁直接腰穿快查增强 CT",
+        "myth_buster": "“耳朵不流脓了是不是好了？”如果是伴着同侧头痛加重、低热和嗜睡，反而是脓液堵死出口窜进大脑的头号报警！",
+        "call_120_script": "44 岁男性慢性中耳炎流脓 8 年两周前骤停，现持续头痛呕吐、轻度嗜睡、心率 58 伴视乳头水肿，请严禁直接腰穿并急查头颅增强 CT。",
+        "guideline_ref": "ESCMID Guideline on Brain Abscess Diagnosis & Management (Clin Microbiol Infect 2024)"
+      }
+    }
+  ]
+}

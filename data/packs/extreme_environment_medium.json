@@ -1,0 +1,1463 @@
+{
+  "pack_id": "extreme_environment_medium",
+  "title": "极端环境急症 · 现场篇",
+  "subtitle": "高温/运动与低温/高原/水下 14 道现场推理 · 附急诊指标解读",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "heat_exertion",
+      "name": "高温与耐力赛场"
+    },
+    {
+      "id": "cold_altitude_dive",
+      "name": "低温 · 高原 · 水下"
+    }
+  ],
+  "cases": [
+    {
+      "id": "env_exertional_heat_stroke",
+      "slot_label": "E01",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "09:10",
+      "scene": "城市马拉松 · 完赛通道",
+      "person": "26岁 · 业余马拉松跑者男性",
+      "opening_quote": "“他刚冲过终点就喊头晕，然后开始说胡话，身上烫得吓人……”",
+      "soup_surface": "33℃、湿度 78% 的上午，他冲过终点线后脚步突然踉跄，被扶到路边时已经认不清人。皮肤滚烫，先前满身的汗现在几乎干了。",
+      "background_story": "平时体健，无慢性病，也不服药。为备战首个全程马拉松，最近三个月每周跑量 60 公里。昨晚只睡了 4 小时，今早餐后喝了两杯咖啡；赛前 6 小时几乎没喝水。队友说他在最后 2 公里配速明显掉，还说“眼前发黑，身上像着了火”。",
+      "initial_vitals": "耳温 40.6℃ | 肛温 41.3℃ | HR 148次/分 | BP 96/58 mmHg | RR 30次/分 | 意识模糊、步态不稳",
+      "initial_severity_key": "very_high",
+      "initial_title": "冲线后突然神志模糊",
+      "initial_summary": "体温 41℃ · 意识模糊",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "测肛温并观察皮肤出汗",
+              "detail": "直肠温度 **41.3℃**。皮肤灼热、出汗明显减少；呼之能睁眼，却不能正确说出自己的名字，四肢偶有抽动。血压 96/58 mmHg，心率 148 次/分。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "他刚被扶到路边。结合现场体征，最合适的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "在保护气道的前提下脱去衣物，将颈部以下浸入冰水并持续搅动，同时呼叫 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "劳力性热射病是体温调节失衡，不是感染性发热。肛温 41.3℃ 加意识改变已构成最危险信号，**冰水浸泡（保护气道）是首选降温**：目标是在 30 分钟内把核心温度降到 39℃ 以下。降温越早，脑损伤和多器官衰竭越轻；转运应与降温同时进行。",
+              "new_status": "冰水浸泡 · 同步转运",
+              "new_summary": "核心体温开始下降"
+            },
+            {
+              "text": "先口服布洛芬 400mg 退热，移到阴凉处用风扇吹风，等体温降至 39℃ 后再送医",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "布洛芬这类退烧药对“体温调定点正常、只是散热失败”的热射病无效，还会在已有肝损伤和凝血障碍上添乱。只吹风不把核心温度迅速降下来，会错过黄金半小时。",
+              "new_status": "退热药无效 · 降温延迟",
+              "new_summary": "核心高温持续"
+            },
+            {
+              "text": "让患者平卧保暖并喂热糖水，盖上外套等待出汗退热，等救护车到达后再考虑降温",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "这是把“中暑”当“着凉”的反向处理：盖被和喝热水继续蓄热，意识模糊者喝水还易误吸。持续高热会迅速推向脑水肿、横纹肌溶解、DIC 和多器官衰竭，可致死亡。",
+              "new_status": "继续蓄热 · 病情骤崩",
+              "new_summary": "捂汗加重热射病",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "20 分钟后冰水浸泡使肛温降至 **38.9℃**，转运途中他仍嗜睡。入院化验：**CK 16 200 U/L，血钾 5.6 mmol/L，肌酐 168 μmol/L，ALT 210 U/L，血小板 82×10⁹/L，INR 1.4**。家属问：温度降下来了，是不是可以回家？",
+          "vitals": "肛温 38.9℃ | HR 108次/分 | BP 104/66 mmHg | CK 16 200 U/L | K 5.6 mmol/L | Cr 168 μmol/L | PLT 82×10⁹/L | INR 1.4",
+          "clues": [
+            {
+              "label": "看尿色、尿量并复查肌酶与血钾",
+              "detail": "导尿见 **浓茶色尿**，过去 6 小时尿量不足 100 mL。复查 CK 19 800 U/L，血钾 5.9 mmol/L；心电图示 T 波高尖；血肌红蛋白 720 μg/L。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合最新化验与尿色变化，下一步的处置重点是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "收入 ICU 监护，继续降温并积极补液，处理高钾、酸中毒与凝血异常，动态复查肌酶和肾功能",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "热射病的器官损伤常在体温下降后继续进展。**读值**：CK 16 200 U/L（>5000 提示横纹肌溶解）、浓茶色尿和少尿提示肌红蛋白尿与急性肾损伤；血钾 5.6→5.9 mmol/L 伴 T 波高尖可诱发恶性心律失常；PLT 82×10⁹/L、INR 1.4 提示凝血异常。须 ICU 多器官支持与动态复查。",
+              "new_status": "ICU 多器官监护",
+              "new_summary": "肌溶解与高钾处理中"
+            },
+            {
+              "text": "静脉滴注碳酸氢钠碱化尿液后留急诊观察 2 小时，体温正常即可回家，明日门诊复查肝功",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "体温正常不代表器官损伤结束。CK 已超过 16 000 U/L，处于横纹肌溶解向急性肾损伤进展的高峰期，离院会漏掉高钾、少尿和 DIC。",
+              "new_status": "过早离院 · 漏掉高危",
+              "new_summary": "器官损伤仍在进展"
+            },
+            {
+              "text": "静脉推注呋塞米 60mg 利尿冲刷浓茶色尿，再口服布洛芬退热后转普通病房观察",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "少尿和浓茶色尿提示肌红蛋白堵塞肾小管并伴血容量不足；再用呋塞米会加重肾前性低灌注，布洛芬又抑制前列腺素收缩入球小动脉并增加肝损伤。持续高钾可致室颤、心跳骤停。应积极补液、监测并处理高钾，而不是强行利尿。",
+              "new_status": "肾损伤恶化 · 高钾风险",
+              "new_summary": "利尿加重 AKI",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "劳力性热射病（Exertional Heat Stroke, EHS）",
+        "tagline": "核心温度 >40℃ + 意识改变 = 热射病：先冰水降温，别等退烧药，也别等“送到医院再说”。",
+        "myth_buster": "热射病不是普通发烧，对乙酰氨基酚/布洛芬退不了这种高温；捂汗、喝热水、盖被会继续蓄热。体温正常后仍需盯 CK、血钾、肌酐、血小板和凝血。",
+        "call_120_script": "马拉松终点一名 26 岁男性，意识模糊、肛温 41.3℃、皮肤灼热，正在保护气道下冰水浸泡，请派救护车并准备降温和器官支持。",
+        "guideline_ref": "Eifling KP, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2024 Update. Wilderness Environ Med 2024;35(1_suppl):112S-127S. DOI 10.1177/10806032241227924；Expert Consensus on the Diagnosis and Treatment of Heat Stroke in China. Mil Med Res 2020;7(1):1. PMID 31928528"
+      }
+    },
+    {
+      "id": "env_exercise_hyponatremia",
+      "slot_label": "E02",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "10:40",
+      "scene": "50 公里越野赛 · 山腰补给点",
+      "person": "29岁 · 越野跑女性",
+      "opening_quote": "“她说头越来越痛，刚才还把补给站的志愿者认成同事……”",
+      "soup_surface": "她花 4 个多小时跑完前半程，经过每个补给点都灌下两大杯白水，说怕脱水。现在她坐在椅子上，头痛、恶心、反应慢半拍，手有些发抖。",
+      "background_story": "平时体健，无慢性病和长期用药，也没有头痛或抽搐史。今天气温 22℃、湿度不高；4 个多小时里累计喝白水约 **4.5 L**，没额外补盐，只吃了几口香蕉。她说一路尿色都很清；同行的朋友发现她比出发前重了约 1 kg。",
+      "initial_vitals": "HR 88次/分 | BP 112/72 mmHg | RR 18次/分 | SpO2 97% | 指尖血糖 5.2 mmol/L | 尿比重 1.002 | 尿色清亮",
+      "initial_severity_key": "high_risk",
+      "initial_title": "越野跑后头痛、反应变慢",
+      "initial_summary": "喝了很多水 · 尿色清亮",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "测指尖血气和血钠",
+              "detail": "便携血气：血钠 **121 mmol/L**，血钾 3.6 mmol/L，血糖 5.2 mmol/L；尿比重 1.002，尿色清亮。她还能说出名字，但回答问题要停顿，反复问同一句话。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合饮水量与便携血气结果，当前最关键的处置是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即停止继续饮水，呼叫 120 并建立静脉通路，10 分钟内静推 3% 高渗盐水 100 mL",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "运动相关低钠血症是长时间耐力运动中“补水远多于失盐”的稀释性低钠。**读值**：血钠正常 135–145 mmol/L，<130 为中度低钠，<125 且伴意识改变属重度。有症状者用 3% 高渗盐水 100 mL 于 10 分钟内静推，可重复（通常最多再 2 次），直至症状缓解或血钠回升至约 130 mmol/L；同时停止进水并呼叫救援。",
+              "new_status": "停水 · 高渗盐水",
+              "new_summary": "阻止脑细胞水肿"
+            },
+            {
+              "text": "停止饮水，让其口服 0.9% 生理盐水 1L 并平卧休息，等症状自行缓解后继续比赛",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "口服生理盐水吸收慢，无法在脑水肿进展时快速提高血钠；继续等待会出现抽搐、意识障碍甚至脑疝。",
+              "new_status": "补钠太慢 · 病情拖延",
+              "new_summary": "脑水肿风险仍高"
+            },
+            {
+              "text": "继续口服大量白开水并加服呋塞米 40mg 利尿，尽快把体内多余的水排出来，再送医院",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "继续大量饮白水会进一步稀释血钠；呋塞米在运动相关低钠血症中禁用，会让低钠和低血容量同时恶化，诱发抽搐、脑疝甚至呼吸骤停死亡。",
+              "new_status": "低钠加重 · 抽搐风险",
+              "new_summary": "稀释与利尿雪上加霜",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "3% 盐水推注后 10 分钟，她的头痛减轻，不再重复问话。复测血钠 **124 mmol/L**，没有发生抽搐。队友问：还能喝完这瓶水接着跑吗？",
+          "vitals": "血钠 124 mmol/L | HR 84次/分 | BP 114/74 mmHg | 神志转清 | 尿量 60 mL/h",
+          "clues": [
+            {
+              "label": "复核体重与全程饮水补盐",
+              "detail": "体重仍比比赛前增加 1.2 kg；过去 2 小时只排过一次尿，尿色清；她承认每个补给站都喝到饱，全程没有吃含盐补给。",
+              "score_delta": -3
+            }
+          ],
+          "prompt": "症状缓解后，关于补液和能否继续比赛，最恰当的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "停止比赛并限制饮水，以口渴为度，复测血钠，待血钠正常、症状完全消失后再逐步恢复训练",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "症状缓解不等于可以继续比赛。恢复期应停止运动、按需限量饮水并复测血钠。EAH 属急性低钠，治疗终点是症状缓解（血钠通常回升至 130 mmol/L 左右即可），不要强行升至 135 以上。24 小时升幅 10–12 mmol/L 的上限来自慢性低钠，急性 EAH 的 ODS 风险很低，但仍应避免过度纠正。恢复训练要等症状完全消失、血钠稳定。",
+              "new_status": "停止比赛 · 复测血钠",
+              "new_summary": "安全恢复中"
+            },
+            {
+              "text": "停止高渗盐水后可以随意大量饮水，只要不再头痛，就由同伴陪同继续慢跑完剩余赛程",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "继续大量饮水可能让低钠复发；症状消失后立刻继续跑，补水又补不出盐，风险仍在。",
+              "new_status": "继续比赛风险未除",
+              "new_summary": "低钠可能复发"
+            },
+            {
+              "text": "立即把 3% 高渗盐水 500 mL 快速滴完，把血钠升到 135 mmol/L 以上后继续比赛",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "EAH 是急性低钠；3% 盐水 100 mL 小弹丸式推注是为了缓解脑水肿，治疗终点是症状消退、血钠约回到 130 mmol/L，而不是升到 135 以上。一次性 500 mL 快速静滴还继续比赛，可造成血钠过度波动或高钠，也可让饮水和失盐紊乱继续，再次诱发脑水肿、抽搐甚至死亡。",
+              "new_status": "纠正过快 · 神经损伤",
+              "new_summary": "血钠过冲风险",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "运动相关低钠血症（Exercise-Associated Hyponatremia, EAH）",
+        "tagline": "长跑别猛灌白水：水多盐少会让脑细胞水肿。血钠 <130 要警惕，<125 或意识改变立刻呼叫 120。",
+        "myth_buster": "“多喝水防脱水”不是越多越好；运动饮料也挡不住过量饮水。出现头痛、恶心、反应慢时先停水测血钠，而不是继续灌水或用利尿剂。”",
+        "call_120_script": "越野赛补给点一名 29 岁女性，头痛恶心、反应迟钝，4 小时饮白水约 4.5 升，便携血钠 121 mmol/L，请急救支援并备 3% 高渗盐水。",
+        "guideline_ref": "Hew-Butler T, et al. Statement of the Third International Exercise-Associated Hyponatremia Consensus Development Conference, Carlsbad, California, 2015. Clin J Sport Med 2015;25(4):303-320. DOI 10.1097/JSM.0000000000000221"
+      }
+    },
+    {
+      "id": "env_commotio_cordis",
+      "slot_label": "E03",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "14:20",
+      "scene": "高中棒球场 · 夏季训练",
+      "person": "17岁 · 高中棒球队男生",
+      "opening_quote": "“球打中他胸口，他往前走了两步就倒下了，现在怎么叫都没反应……”",
+      "soup_surface": "击球练习中，一颗棒球正面砸中他左胸。他当时还能站稳，约两三秒后突然向前倒地，手里的球棒滑落。",
+      "background_story": "平时体健，赛前体检无异常，无心脏病史。今天天气闷热，训练已经进行 40 分钟，他说有点累，但没有胸闷。场边没有校医，最近的 AED 放在体育馆值班室，距离约 200 米。",
+      "initial_vitals": "呼之不应 | 无自主呼吸 | 颈动脉搏动未触及 | 左侧胸壁见圆形红印 | 口唇发紫",
+      "initial_severity_key": "near_death",
+      "initial_red_flags": [
+        "cardiac_arrest"
+      ],
+      "initial_title": "胸前挨了一球后倒地",
+      "initial_summary": "叫不醒 · 摸不到脉搏",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "拍肩呼喊并摸颈动脉搏动",
+              "detail": "拍肩呼喊无反应，胸廓无起伏，10 秒内摸不到颈动脉搏动；嘴唇发紫，左胸心尖附近有一处直径约 3 cm 的圆形红印。",
+              "score_delta": -4,
+              "red_flags": [
+                "cardiac_arrest"
+              ]
+            }
+          ],
+          "prompt": "面对这名刚倒地、无呼吸无脉搏的学生，现场第一步应做什么？",
+          "time_advance_min": 3,
+          "choices": [
+            {
+              "text": "让人取 AED，同时开始胸外按压 100–120 次/分，AED 到位后按语音提示除颤",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "胸部钝性撞击后即刻倒地，最危险的机制是撞击落在心室复极易损期诱发**心室颤动**。心震荡的存活关键是立即 CPR + 尽早 AED 除颤；每延迟 1 分钟，室颤生存率明显下降。胸外按压不能代替及时除颤。",
+              "new_status": "立即 CPR · AED 除颤",
+              "new_summary": "室颤被电击终止"
+            },
+            {
+              "text": "先检查有无肋骨骨折和脊柱损伤，将其轻轻翻成侧卧位，等校医到场并完成评估后再决定是否按压",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "先查肋骨、摆体位会耽误按压和除颤；无反应、无正常呼吸的突然倒地者应按心脏骤停立即处理，颈椎保护可在按压时兼顾。",
+              "new_status": "流程拖延 · 按压延迟",
+              "new_summary": "室颤时间窗流逝"
+            },
+            {
+              "text": "先等 120 到场并连接监护确认心律，再开始胸外按压，以免对仍有心跳者造成肋骨损伤",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "等待监护确认会浪费室颤的黄金除颤时间，可致不可逆脑损伤或死亡。目击突然倒地、无反应且无正常呼吸者，应立即开始 CPR 并取 AED；不要等专业人员到场。",
+              "new_status": "等待监护 · 错过除颤",
+              "new_summary": "室颤持续 · 脑缺氧",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "AED 第一轮分析显示室颤，给予一次 200J 电击并继续按压 2 分钟后，他恢复了自主脉搏和呼吸。急诊心电图未见 ST 段抬高，肌钙蛋白正常，床旁超声心动图未见明显结构异常。家长问：以后还能不能打球？",
+          "vitals": "ROSC | BP 118/72 mmHg | HR 102次/分 | SpO2 96% | 体温 37.2℃ | 12 导联心电图无缺血性改变 | 肌钙蛋白阴性",
+          "clues": [
+            {
+              "label": "追问撞击细节与既往心脏病史",
+              "detail": "他自述从小学打棒球，历年体检心电图正常，无晕厥史，家族里没有年轻人猝死。球打在左胸心尖附近；他倒下前没有胸痛、心悸或头晕。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "他生命体征已稳定。关于这次倒地的原因与今后运动，最恰当的建议是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "复查经胸超声心动图和心电图，必要时行动态心电或心脏 MRI，在 AED 可及并有急救预案时逐步恢复运动",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "心震荡多发生在心脏结构正常的青少年，撞击恰好落在 T 波上升支前的易损窗，诱发室颤。幸存者应复查心电图、经胸超声心动图，必要时行动态心电、心脏 MRI 或运动负荷试验排除基础心脏病；恢复运动前要有 AED 可及、急救预案和渐进训练。",
+              "new_status": "完成评估 · 渐进复运",
+              "new_summary": "明确心震荡并康复"
+            },
+            {
+              "text": "心电图和肌钙蛋白都正常，出院后即可立刻恢复高强度训练，也无需再评估其他心脏问题或告知学校",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "心震荡的心电图和心肌酶可以正常，仍需排除肥厚型心肌病、长 QT 等基础问题；无评估直接回高强度训练并不稳妥，也不能不作防护。",
+              "new_status": "未排除基础心脏病",
+              "new_summary": "复发与急救准备不足"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "心震荡（Commotio Cordis）致心室颤动",
+        "tagline": "胸前被钝击后突然倒地：立刻 CPR + AED；不能等、不能扶起来喝水。",
+        "myth_buster": "胸部被球击中后还能走两步，不等于没事。心震荡可发生在心脏结构正常的年轻人，撞击恰好落在心室复极易损期就会触发室颤。",
+        "call_120_script": "XX 学校棒球场，17 岁男生被棒球击中左胸后倒地，无呼吸无脉搏，已开始胸外按压，AED 正取来，请马上派救护车。",
+        "guideline_ref": "Maron BJ, Estes NAM 3rd. Commotio Cordis. N Engl J Med 2010;362(10):917-927. DOI 10.1056/NEJMra0910111；AHA 2020 Guidelines Part 3: Adult Basic and Advanced Life Support. Circulation 2020;142(16_suppl_2):S366-S468"
+      }
+    },
+    {
+      "id": "env_exercise_anaphylaxis",
+      "slot_label": "E04",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "07:15",
+      "scene": "河堤步道 · 晨跑途中",
+      "person": "22岁 · 大学生女性",
+      "opening_quote": "“她跑步时突然说喉咙发紧，我一看，手臂全是风团……”",
+      "soup_surface": "她晨跑约 1 公里后停下，弯腰喘气，脖子上很快起了一片红色风团；她弯腰的动作越来越快，说话只能挤出单个字，嘴唇也肿了。",
+      "background_story": "有变应性鼻炎史，平时吃虾没有不适。今早 6 点吃了两个虾仁包子，6 点 50 分开始晨跑；这是她第一次在进食虾后运动。停跑时脸色苍白、额角出汗，说眼前一黑、胸闷、喉咙堵。",
+      "initial_vitals": "BP 76/44 mmHg | HR 132次/分 | RR 28次/分 | SpO2 88% (未吸氧) | 全身风团 | 口唇舌肿胀",
+      "initial_severity_key": "critical",
+      "initial_red_flags": [
+        "shock"
+      ],
+      "initial_title": "晨跑后全身风团、喉咙发紧",
+      "initial_summary": "血压 76/44 · 嘴唇肿胀",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "看口腔咽喉并回忆早餐内容",
+              "detail": "今早 6 点吃过两个虾仁包子，6 点 50 分开始晨跑。张口可见 **舌体、悬雍垂明显肿胀**，声音嘶哑；双肺可闻及哮鸣音。她仍能点头，但吸气费力。",
+              "score_delta": -8,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "结合查体与进餐史，此刻最该立即使用的药物是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "让其取半坐位并呼叫 120，同时肌内注射 0.5 mg 肾上腺素到大腿前外侧中段",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "严重过敏反应的首选药是**肾上腺素**，不是抗组胺药或激素。青少年及成人 0.5 mg（1 mg/mL 制剂 0.5 mL）肌注大腿前外侧中段，5–15 分钟可重复。她血压 76/44、SpO2 88%，同时有舌体和悬雍垂肿胀，属于气道与循环的双重威胁。呼吸困难时取半坐位，主要低血压且能耐受时平卧抬腿；立即呼叫救援。",
+              "new_status": "肾上腺素肌注 · 呼叫 120",
+              "new_summary": "气道与循环支持中"
+            },
+            {
+              "text": "先口服氯雷他定 10 mg 并含冰水缓解喉头水肿，观察 10 分钟无改善再呼叫 120",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "氯雷他定与冰水起效慢，无法逆转喉头水肿和低血压；等待 10 分钟可能错过肾上腺素的最佳时机。抗组胺药只能改善皮肤症状。",
+              "new_status": "延误肾上腺素",
+              "new_summary": "喉头水肿继续加重"
+            },
+            {
+              "text": "静脉缓推地塞米松 10 mg 加氨茶碱，等皮疹消退后再考虑使用肾上腺素，同时扶其坐起喝水",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "激素起效要数小时，氨茶碱与激素都不能替代肾上腺素；坐着喝水还可能误吸并加重气道梗阻。气道已肿胀时延误肾上腺素可致窒息或心脏骤停。",
+              "new_status": "气道梗阻 · 休克加深",
+              "new_summary": "延误肾上腺素",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "肌注肾上腺素 5 分钟后，喉头紧迫感减轻，血压回到 **98/62 mmHg**，SpO2 94%，能说出完整句子。她说“我好了”，想自己走回宿舍。",
+          "vitals": "BP 98/62 mmHg | HR 112次/分 | SpO2 94% | RR 22次/分 | 声嘶减轻 | 全身风团仍可见",
+          "clues": [
+            {
+              "label": "问清进食与运动的先后顺序",
+              "detail": "虾仁包子在晨跑前约 50 分钟吃完；她以前吃虾没有不适，这是第一次吃完虾后运动。近 3 天没有感冒、服药或饮酒。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "症状已缓解。下一步处置和今后的预防建议是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "仍需呼叫 120 送院观察数小时以防双相反应，今后避免吃虾后 2–4 小时内运动，随身携带肾上腺素笔",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "严重过敏反应可双相复发，约一半发生在初始反应后 6–12 小时内，少数可更晚；严重反应或需多次肾上腺素者应延长留观，时长个体化。食物依赖运动诱发过敏需避免“致敏食物 + 运动”的组合，肾上腺素自动注射笔要随身携带并让同伴知晓。",
+              "new_status": "留院观察 · 避免组合",
+              "new_summary": "双相反应风险受控"
+            },
+            {
+              "text": "症状已经缓解，可以自行回宿舍，今后只要不在跑步前吃虾即可，也无需携带或学习使用肾上腺素笔",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "自行离开会漏掉双相反应；只记住“不吃虾”也不够，运动、饮酒、感染等都可能是协同因素。肾上腺素笔是再次发作时的救命工具，必须随身携带。",
+              "new_status": "自行离开观察不足",
+              "new_summary": "再次发作无急救准备"
+            },
+            {
+              "text": "回家后口服氯雷他定一周作为预防，下次跑步前再吃一次虾仁包子，确认是否真的对虾过敏并记录",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "氯雷他定不能预防过敏性休克；在明确有致敏可能后主动复吃是危险的激发试验，下一次可能直接喉头水肿、过敏性休克，甚至窒息死亡。",
+              "new_status": "再次激发 · 过敏复发",
+              "new_summary": "自行试验致敏食物",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "食物依赖运动诱发过敏性休克（Food-Dependent Exercise-Induced Anaphylaxis, FDEIA）",
+        "tagline": "运动中出现风团、喉紧、声嘶或晕厥：立刻肌注肾上腺素 0.5 mg 到大腿外侧，再打 120；呼吸困难取半坐位。",
+        "myth_buster": "吃虾平时没事不等于安全；进食过敏原后 2–4 小时内运动可能诱发休克。抗组胺药和激素不能替代肾上腺素，症状缓解后仍要留院观察。",
+        "call_120_script": "河堤步道一名 22 岁女大学生晨跑中突发全身风团、舌肿声嘶、血压 76/44，已肌注肾上腺素 0.5 mg，请派救护车。",
+        "guideline_ref": "Cardona V, et al. World Allergy Organization Anaphylaxis Guidance 2020. World Allergy Organ J 2020;13(10):100472. DOI 10.1016/j.waojou.2020.100472"
+      }
+    },
+    {
+      "id": "env_exercise_asthma",
+      "slot_label": "E05",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "06:20",
+      "scene": "大学操场 · 寒风中晨跑",
+      "person": "23岁 · 大学生女性",
+      "opening_quote": "“她一跑起来就说喘不上气，现在坐都坐不直了……”",
+      "soup_surface": "清晨 4℃ 的操场上，她跑了两圈后停下，双手撑膝，胸口起伏得很急。同学给她披上外套、递来热水，她却只摇头，说不了完整的话。",
+      "background_story": "幼年有反复喘息，发作时用沙丁胺醇可缓解；近一年没有急性发作，也未规律使用吸入激素。昨晚熬夜，今晨没有热身就直接快跑，出门只带了一支沙丁胺醇气雾剂，吸了两喷没有缓解。",
+      "initial_vitals": "RR 36次/分 | HR 130次/分 | SpO2 86% (未吸氧) | 只能连说 1–2 个字 | 双肺呼吸音极低 | 端坐、双手撑膝",
+      "initial_severity_key": "critical",
+      "initial_title": "晨跑后喘到说不出话",
+      "initial_summary": "呼吸音极低 · 血氧 86%",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "看她说话、数呼吸并听双肺",
+              "detail": "她只能断续说出“胸……闷”，不能连成一句；锁骨上窝和肋间肌明显凹陷，**双肺几乎听不到哮鸣音**，SpO2 86%（未吸氧），心率 130 次/分。她能点头对答。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合她的呼吸状态和双肺听诊，现场先做什么？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "取前倾坐位并面罩吸氧，用储雾罐吸入沙丁胺醇 4–8 喷，每 20 分钟可重复，同时呼叫 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "这是重症哮喘的危险信号：**不能说整句话、辅助呼吸肌动用、双肺呼吸音极低（沉默肺）、SpO2 86%**。应立即坐位吸氧、经储雾罐反复吸入 SABA（沙丁胺醇），并呼叫 120；院内还会加异丙托溴铵、全身激素，必要时硫酸镁。",
+              "new_status": "坐位吸氧 · SABA 重复",
+              "new_summary": "支气管痉挛开始缓解"
+            },
+            {
+              "text": "扶她回宿舍平卧休息、喝热水，等喘不上气明显加重后再吸 2 喷沙丁胺醇并继续观察",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "平卧和热水不能缓解支气管痉挛；呼吸音低不是轻，而是气流极少的危险信号。等待加重会延误，应坐位吸氧并反复使用支气管扩张剂。",
+              "new_status": "延误支气管扩张",
+              "new_summary": "呼吸肌疲劳加重"
+            },
+            {
+              "text": "先吸入沙丁胺醇 2 喷并观察 10 分钟，喘憋稍缓后由同学扶回宿舍平卧休息，不必吸氧或呼叫 120",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "沙丁胺醇后短暂缓解不代表脱离危险；重症哮喘可在数分钟内进展为呼吸肌疲劳、沉默肺和呼吸停止。她 SpO2 86%、不能连成一句话，应坐位吸氧、重复吸入 SABA 并呼叫 120，不能只吸 2 喷后回宿舍。",
+              "new_status": "漏判重症 · 呼吸衰竭",
+              "new_summary": "短暂缓解后擅自回宿舍",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "吸入沙丁胺醇 6 喷并吸氧 10 分钟后，SpO2 只升到 **91%**，呼吸仍急。120 到达后给予雾化沙丁胺醇、异丙托溴铵并静脉甲泼尼龙。她哭着问：以后是不是不能跑步了？",
+          "vitals": "RR 30次/分 | HR 118次/分 | SpO2 91% (吸氧 6 L/min) | 可断续说短句 | 双肺可闻及哮鸣音",
+          "clues": [
+            {
+              "label": "补问平时控制用药与诱发因素",
+              "detail": "她平时只在喘时吸沙丁胺醇，从不用吸入激素；这次发病前没有感冒发热，也没有呛咳或新接触宠物。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "病情部分缓解后，接下来的处理与长期管理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "送院继续吸入支气管扩张剂、全身激素和氧疗；稳定后规律吸入激素控制，运动前充分热身并按医嘱预吸沙丁胺醇",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "运动诱发性支气管痉挛常见于冷、干空气刺激；急救用 SABA，重症要全身激素并住院观察。长期管理核心是**规律吸入激素控制气道炎症**，运动前热身、必要时按医嘱预吸支气管扩张剂；哮喘控制良好后大多数运动可以做。",
+              "new_status": "住院强化治疗 · 长期控制",
+              "new_summary": "气道炎症得到控制"
+            },
+            {
+              "text": "症状缓解后即可回家，今后避免一切运动，只在哮喘发作时按需使用沙丁胺醇，不需要吸入激素",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "只靠急救喷雾、不用控制药物会让气道炎症持续，下一次发作更危险。缓解后应就诊评估、规范控制治疗，而不是禁止所有运动。",
+              "new_status": "只靠急救 · 不控制炎症",
+              "new_summary": "再次发作风险高"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "运动诱发性支气管痉挛（EIB）致重度哮喘急性发作",
+        "tagline": "运动后胸闷喘息、说不出整句话、双肺听不到声音：立即坐位吸氧 + 吸入沙丁胺醇，重者呼叫 120；控制药不能只靠急救喷雾。",
+        "myth_buster": "“能忍就没事”和“运动前吸一口沙丁胺醇就够了”都危险。规律吸入激素控制气道炎症才是根本，冷空气、干燥空气是常见诱因。",
+        "call_120_script": "大学操场一名 23 岁女生哮喘发作，端坐呼吸、只能说到单个字、血氧 86%、双肺呼吸音极低，已吸入沙丁胺醇，请马上派救护车。",
+        "guideline_ref": "Parsons JP, et al. An Official American Thoracic Society Clinical Practice Guideline: Exercise-Induced Bronchoconstriction. Am J Respir Crit Care Med 2013;187(9):1016-1027. DOI 10.1164/rccm.201303-0437ST；Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention 2024"
+      }
+    },
+    {
+      "id": "env_child_heat_stroke",
+      "slot_label": "E06",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "15:40",
+      "scene": "商场露天停车场 · 暴晒轿车内",
+      "person": "4岁 · 男童",
+      "opening_quote": "“我就下车买个东西，回来看到他连头都抬不起来，浑身烫得吓人……”",
+      "soup_surface": "下午 3 点多，车停在露天停车场，室外 36℃。孩子被发现时独自在车里，车窗留了一条缝，座椅上全是汗渍。他软软地靠在安全座椅上，脸通红，叫他只哼了两声。",
+      "background_story": "孩子平时健康，最近没有发烧或咳嗽。妈妈下车前给他留了一瓶矿泉水，想着“就十几分钟”。当天停车时车内温度计显示 42℃，40 多分钟后返回时孩子已叫不醒，水瓶只喝了两口。无已知先天性心脏病、癫痫史。",
+      "initial_vitals": "肛温 41.6℃ | HR 158次/分 | RR 32次/分 | BP 84/50 mmHg | 皮肤灼热干燥 | 意识模糊",
+      "initial_severity_key": "near_death",
+      "initial_title": "暴晒车厢里叫不醒的孩子",
+      "initial_summary": "肛温 41.6℃ · 皮肤灼热",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "测核心体温并看意识和皮肤",
+              "detail": "肛温 **41.6℃**，皮肤灼热干燥；压眶有反应但不会叫爸妈，四肢发软；嘴唇干裂，眼窝略凹，呼吸急促。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "孩子刚从车里抱出，最合适的现场降温与急救措施是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即脱去衣物，移至阴凉通风处，用常温水喷洒并扇风，冰袋敷颈、腋窝和腹股沟，同时呼叫 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "经典型热射病是散热失败，体温调定点并没有上调，退热药无效；儿童体温上升比成人快。应立即移离热源、脱衣，用蒸发和传导降温（常温水喷洒 + 扇风 + 冰袋敷大血管处），同时呼叫 120。目标是在 30 分钟内把核心温度降到 39℃ 以下；现场有条件可测血糖，低血糖需立即静脉补糖。",
+              "new_status": "脱衣 · 蒸发传导降温",
+              "new_summary": "核心体温开始下降"
+            },
+            {
+              "text": "先口服布洛芬 5mg/kg 退热，再盖薄被等待体温降到 38.5℃ 以下后再送医院",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "布洛芬和对乙酰氨基酚不能降低环境性高热，还可能增加肝损伤；盖被继续蓄热。意识模糊的患儿更不应口服喂药，防误吸。",
+              "new_status": "退热药无效 · 降温延迟",
+              "new_summary": "核心高温持续"
+            },
+            {
+              "text": "先盖厚被保暖并喂热糖水发汗，等体温自行下降后再离开现场送医，途中再报警求助",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "盖被捂汗会继续蓄热；意识模糊患儿不可喂水，随时有误吸风险。持续高热会推向脑水肿、横纹肌溶解、DIC 和多器官衰竭，可致死亡。",
+              "new_status": "持续蓄热 · 器官损伤",
+              "new_summary": "捂汗加重热射病",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "物理降温 20 分钟后，肛温降到 **38.9℃**，孩子仍嗜睡。急诊化验：**CK 12 000 U/L，血钾 5.7 mmol/L，血糖 3.0 mmol/L，ALT 260 U/L，肌酐 112 μmol/L，血小板 96×10⁹/L**。家属问：已经退烧了，能回家了吗？",
+          "vitals": "肛温 38.9℃ | HR 142次/分 | BP 92/58 mmHg | 血糖 3.0 mmol/L | 血钾 5.7 mmol/L | CK 12 000 U/L | Cr 112 μmol/L",
+          "clues": [
+            {
+              "label": "看尿色、尿量并复查肌酶与血糖",
+              "detail": "导尿袋里只有约 15 mL 深茶色尿；血肌红蛋白 530 μg/L，CK 14 300 U/L，血钾 5.9 mmol/L，心电图见 T 波高尖；ALT 280 U/L，INR 1.3，血糖 3.0 mmol/L。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "结合最新化验，下一步处置与对孩子家长的交代是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "收入儿童 ICU 监护，持续降温并纠正低血糖、高钾，按需补液，动态监测肌红蛋白尿、肾功能和凝血",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "**读值**：血糖 3.0 mmol/L 是低血糖，需静脉补糖；血钾 5.7→5.9 mmol/L 伴 T 波改变需心电监护与降钾；CK >5000 U/L 提示横纹肌溶解；浓茶色尿、少尿、肌酐升高提示急性肾损伤；血小板和 INR 异常提示凝血障碍。体温下降不等于器官损伤结束，应 ICU 多器官支持。",
+              "new_status": "儿童 ICU 多器官支持",
+              "new_summary": "器官损伤被及时处理"
+            },
+            {
+              "text": "体温已低于 39℃，说明危险已经过去，可以离院回家多喝水，改天再复查肝肾功能",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "体温正常不代表器官损伤修复。CK 已超过 12 000 U/L，正处于横纹肌溶解向急性肾损伤进展的高峰期，离院会漏掉高钾、低血糖和凝血异常。",
+              "new_status": "过早离院 · 漏掉高危",
+              "new_summary": "器官损伤仍在进展"
+            },
+            {
+              "text": "仅按 1 mg/kg 静脉推注呋塞米利尿把血钾排出，口服对乙酰氨基酚退热后转普通病房继续观察",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "浓茶色尿、少尿提示肌红蛋白堵塞肾小管并伴血容量不足；再用呋塞米会加重肾前性低灌注，延误高钾和急性肾损伤处理。血钾继续升高可致室颤或心脏骤停。应 ICU 监护、纠正低血糖和电解质，不是单靠利尿。",
+              "new_status": "肾损伤恶化 · 高钾风险",
+              "new_summary": "利尿加重肾损伤",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "经典型热射病（Classic Heat Stroke）· 儿童暴晒车内高温",
+        "tagline": "孩子被困暴晒车内：哪怕车窗留缝、只离开十几分钟也要立刻救出；先脱衣降温再送医，退烧药无效。",
+        "myth_buster": "“孩子在车里待一会儿没事”“开了窗缝就安全”都是常见误解。儿童体温上升比成人快；热射病是环境性高热，不是感染性发热，退烧药和捂汗都没用。",
+        "call_120_script": "停车场一辆暴晒轿车内发现 4 岁男童，叫不醒、皮肤灼热、肛温 41.6℃，已移出车外开始水雾降温，请立即派救护车。",
+        "guideline_ref": "Eifling KP, et al. WMS Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2024 Update. Wilderness Environ Med 2024. DOI 10.1177/10806032241227924；Bouchama A, Knochel JP. Heat Stroke. N Engl J Med 2002;346(25):1978-1988. DOI 10.1056/NEJMra011089"
+      }
+    },
+    {
+      "id": "env_accidental_hypothermia",
+      "slot_label": "E07",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "23:30",
+      "scene": "老旧居民楼 · 寒潮深夜",
+      "person": "81岁 · 独居高血压男性",
+      "opening_quote": "“我爸手凉得像冰，叫不醒，心跳慢得很，家里暖气坏了……”",
+      "soup_surface": "寒潮夜室温只有 6℃，老人倒在卧室地板上，身下的凉席还湿了一片。邻居说他晚上 6 点还来借过暖手宝，之后一直没开灯。",
+      "background_story": "高血压十年，平素服氨氯地平；有轻度认知障碍，近两天咳嗽流涕，食欲差。家里电暖器昨晚坏了，他穿一件薄棉衣，盖着旧毯子。家属今晚上门发现他躺在地上，呼唤只睁了一下眼。",
+      "initial_vitals": "肛温 30.4℃ | HR 42次/分 | BP 86/54 mmHg | RR 8次/分 | SpO2 88% (未吸氧) | 呼之能睁眼、不能对答",
+      "initial_severity_key": "critical",
+      "initial_title": "寒潮夜里叫不醒的老人",
+      "initial_summary": "体温 30℃ · 脉搏 42 次/分",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "测肛温并做心电图",
+              "detail": "肛温 **30.4℃**，四肢冰冷；心电图：窦性心动过缓 42 次/分，QRS 增宽，**J 点抬高（Osborn 波）**；指脉氧 88%，呼吸很浅。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "老人仍在现场。最妥当的处置顺序是？",
+          "time_advance_min": 120,
+          "choices": [
+            {
+              "text": "避免剧烈搬动，轻柔移至温暖处，脱去湿衣并加盖保温毯，有条件用暖风机和加温输液，同时呼叫 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "**读值**：核心温度 <35℃ 为低体温，<32℃ 可出现意识改变和寒战消失，<28℃ 室颤风险高。他的肛温 30.4℃、心率 42、呼吸 8，属中重度。处理要轻柔、缓慢主动复温（保温毯、暖风、加温输液）；严重者需转 ECMO 中心。Osborn 波是低体温心电图特征。",
+              "new_status": "轻柔保温 · 主动复温",
+              "new_summary": "核心温度缓慢回升"
+            },
+            {
+              "text": "把室温调到 30℃ 并加两床棉被，让老人自己慢慢复温，等体温回到 35℃ 以上再决定是否送医",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "被动保温只适合轻度低体温；肛温 30.4℃ 伴心动过缓和呼吸抑制，等待自行复温会延误，复温并发症和心律失常风险都高。",
+              "new_status": "复温不足 · 延误",
+              "new_summary": "核心温度仍低"
+            },
+            {
+              "text": "扶老人进 45℃ 热水浴快速泡热全身并揉搓四肢，待体温回升到 36℃ 后再自行开车送医院",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "45℃ 热水会让外周血管扩张，把冷血和酸性代谢产物推回核心，诱发复温性休克和恶性心律失常；揉搓还会损伤冻伤组织。低体温心脏易激惹，粗暴搬动和快速外周复温都可致心脏骤停。",
+              "new_status": "复温性休克 · 心律失常",
+              "new_summary": "热水浴加重低体温风险",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "保温毯和车载暖风复温 2 小时后，老人肛温升到 **33.8℃**，打了个寒战，能含糊说出“冷”。复温中出现一次短阵室性心动过速，自行转复。血钾 **4.2 mmol/L**，血糖 5.8 mmol/L，肌钙蛋白略高。",
+          "vitals": "肛温 33.8℃ | HR 58次/分 | BP 102/64 mmHg | RR 14次/分 | SpO2 94% (吸氧) | 血钾 4.2 mmol/L | 血糖 5.8 mmol/L",
+          "clues": [
+            {
+              "label": "追问复温过程与基础病",
+              "detail": "复温时出现寒战，心率一度 96 次/分；邻居说卧室窗户开着一条缝，房间只有 6℃；老人平时服氨氯地平，今天没有吃，也没有甲状腺手术或甲减病史。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "复温到 33.8℃ 时，下一步最恰当的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "继续在监护下缓慢主动复温，持续监测心电、血钾和核心体温，转送上级医院评估是否需要体外复温",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "复温期间仍可能出现心律失常和复温性休克，血钾、血糖的监测很重要。应持续心电监护、缓慢主动复温到 35℃ 以上，并评估是否需 ECMO/体外复温；体温稳定后还要查复温后低钾、低磷和肌钙蛋白。",
+              "new_status": "持续监护 · 缓慢复温",
+              "new_summary": "体温平稳回升"
+            },
+            {
+              "text": "体温已经回到 33.8℃，可给热水澡结束复温，回家开暖气并自行口服氨氯地平即可",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "33.8℃ 仍未复温完成（目标 >35℃），刚出现过室性心动过速；自行回家会漏掉复温后心律失常和电解质变化。",
+              "new_status": "未达复温目标",
+              "new_summary": "心律失常风险未解除"
+            },
+            {
+              "text": "立即快速静脉输注 45℃ 生理盐水 2L 并用热水袋敷贴四肢，同时口服硝苯地平把血压降到 120/80",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "快速大剂量输注和局部高温加热会加重血流动力学波动，硝苯地平又会加重低血压；可致肺水肿、恶性心律失常和心脏骤停。应缓慢、受控地核心复温。",
+              "new_status": "血流动力学波动",
+              "new_summary": "不当快速复温",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "意外低体温（Accidental Hypothermia，中度，肛温 30.4℃，Osborn 波）",
+        "tagline": "低体温先量核心温度（肛温）：<35℃ 即低体温，<32℃ 可神志改变；轻柔保温、慢复温，严重者送 ECMO 中心。",
+        "myth_buster": "低体温不是喝白酒、搓手脚、猛泡热水澡就能解决；外周急剧扩张可能把核心温度拉得更低，甚至诱发心律失常。心电图 Osborn 波和心率慢是重要线索。",
+        "call_120_script": "老旧居民楼内 81 岁老人倒地，肛温 30.4℃、心率 42、呼吸浅，已轻柔保温并呼叫救护车，请派急救并提醒途中持续复温。",
+        "guideline_ref": "Dow J, et al. Wilderness Medical Society Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia: 2019 Update. Wilderness Environ Med 2019;30(4S):S47-S69. DOI 10.1016/j.wem.2019.10.002；Paal P, et al. Accidental Hypothermia: 2021 Update. Int J Environ Res Public Health 2022;19(1):501. DOI 10.3390/ijerph19010501"
+      }
+    },
+    {
+      "id": "env_high_altitude_pulmonary_edema",
+      "slot_label": "E08",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "16:20",
+      "scene": "川西高原 · 4300 米徒步营地",
+      "person": "35岁 · 徒步男性",
+      "opening_quote": "“他越走越慢，说胸口像压了块石头，刚才还咳出粉红色的泡沫痰……”",
+      "soup_surface": "他坐飞机到 3800 米后当天就开始徒步，第二天被同伴架着走进营地。人很清醒，但嘴唇发紫，呼吸急促，坐在石头上一动不动。",
+      "background_story": "平时坚持健身，无心脏病或肺病史；没有服过乙酰唑胺。昨晚开始干咳，自行吃了感冒冲剂，今晨走上一个缓坡就喘得厉害，自测指脉氧 76%。他今天只喝了两小口水，脚踝略肿。",
+      "initial_vitals": "RR 32次/分 | HR 126次/分 | BP 132/84 mmHg | SpO2 68% (未吸氧) | T 36.9℃ | 双肺湿啰音",
+      "initial_severity_key": "critical",
+      "initial_title": "高原徒步后越走越喘",
+      "initial_summary": "静息血氧 68% · 粉红泡沫痰",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "听诊双肺并咳痰观察",
+              "detail": "双肺中下野可闻及对称性细湿啰音，咳出少量粉红色泡沫痰；嘴唇发绀，指脉氧 68%；他神志清楚、四肢活动对称，体温 36.9℃。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合高原暴露和当前体征，最优先的处置是？",
+          "time_advance_min": 120,
+          "choices": [
+            {
+              "text": "停止上升并立即下撤至少 300–1000 米，途中持续吸氧，联系救援；无法下撤时口服硝苯地平并考虑便携高压氧舱",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "高原肺水肿是缺氧引起肺小动脉收缩、肺毛细血管压升高所致的非心源性肺水肿。治疗核心是**下撤 + 吸氧**；无法立刻下撤时可用缓释硝苯地平（如 30 mg 每 12 小时一次，遵医嘱）降低肺动脉压，便携高压氧舱可争取时间。呋塞米会加重脱水，激素对 HAPE 无益。",
+              "new_status": "下撤 · 吸氧 · 硝苯地平",
+              "new_summary": "肺动脉压下降"
+            },
+            {
+              "text": "让患者原地平卧休息，口服呋塞米 40mg 利尿以减轻肺部渗出，观察 1 小时再决定是否下撤",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "呋塞米在 HAPE 中不但无助，还可能因低血容量和脱水加重病情；安静平卧也不能代替下撤和吸氧。",
+              "new_status": "利尿加重脱水",
+              "new_summary": "低氧持续"
+            },
+            {
+              "text": "口服地塞米松 8mg 后让他在营地卧床休息，等天亮再看是否气促，暂不下撤也不吸氧，继续观察",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "地塞米松并不是 HAPE 的治疗药；继续留在 4300 米、不吸氧会让低氧加重，几小时内可进展到昏迷和死亡。",
+              "new_status": "低氧加重 · 病情骤崩",
+              "new_summary": "滞留高海拔延误",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "下撤 600 米并吸氧 2 小时后，他的指脉氧回升到 **86%**，心率降到 104 次/分，粉红色泡沫痰明显减少，但活动后仍气促。离这里最近的高压氧舱在 3 小时车程外。同行者问：现在好点了，要不要再爬回去？",
+          "vitals": "SpO2 86% (吸氧 4L/min) | HR 104次/分 | RR 24次/分 | BP 128/80 mmHg | 静息气促减轻 | 仍有咳嗽白痰",
+          "clues": [
+            {
+              "label": "复查胸片并回看上升速度",
+              "detail": "胸片示双肺门周围斑片状渗出影；血白细胞 9.8×10⁹/L，CRP 28 mg/L，体温 36.9℃；他 2 天前才从平原直飞 3800 米，昨夜开始干咳。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "吸氧后症状有所缓解，接下来最恰当的决定是？",
+          "time_advance_min": 40,
+          "choices": [
+            {
+              "text": "继续留在低海拔处观察并转运至医院，至少 24 小时内不要回升至高海拔；症状反复时立即返回急诊",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "SpO2 86% 仍偏低，HAPE 必须在低海拔继续观察；吸氧只是争取时间。回升高海拔前应确认静息 SpO2、症状和影像改善，且不要再次快速上升。",
+              "new_status": "低海拔留观 · 暂勿回升",
+              "new_summary": "氧合逐步改善"
+            },
+            {
+              "text": "症状已明显改善，可当晚返回 4300 米营地休息，次日若不再气促就无需就诊",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "过早返回高海拔可复发甚至加重；下撤后氧合尚未完全恢复，应继续观察至少 24 小时。",
+              "new_status": "过早回升高海拔",
+              "new_summary": "肺水肿可能复发"
+            },
+            {
+              "text": "既然吸氧有效，可留在原地口服地塞米松并继续上升，观察身体能否逐渐适应高海拔",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "HAPE 不是“适应一下就好”；继续上升会让肺动脉压再度升高，可迅速进展为重度肺水肿、昏迷和死亡。地塞米松不能治疗 HAPE，吸氧有效也不是继续上升的理由。",
+              "new_status": "继续上升 · 肺水肿恶化",
+              "new_summary": "适应判断错误",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高原肺水肿（High-Altitude Pulmonary Edema, HAPE）",
+        "tagline": "高原上静息气促、咳粉红泡沫痰、血氧骤降 = 立刻下撤 + 吸氧；硝苯地平可作无法下撤时的辅助，不要用呋塞米。",
+        "myth_buster": "以为“只是高原反应/感冒”就会错过。高原反应靠休息，HAPE 必须下撤；吸氧只是争取时间，不是继续上升的通行证。",
+        "call_120_script": "4300 米营地一名 35 岁男性，静息气促、双肺湿啰音、粉红泡沫痰、SpO2 68%，已吸氧，请协调下撤并派救护车。",
+        "guideline_ref": "Luks AM, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention, Diagnosis, and Treatment of Acute Altitude Illness: 2024 Update. Wilderness Environ Med 2024. DOI 10.1016/j.wem.2023.05.013"
+      }
+    },
+    {
+      "id": "env_high_altitude_cerebral_edema",
+      "slot_label": "E09",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "13:05",
+      "scene": "青藏高原 · 4700 米垭口",
+      "person": "42岁 · 自驾游客女性",
+      "opening_quote": "“她一早说头痛得厉害，刚才站起来走路像喝醉酒一样，连话都说不清了……”",
+      "soup_surface": "他们昨晚刚翻过 4700 米的垭口，在车里睡了一夜。今天她说头越来越痛，吐了两次，自己下车后扶着车门站着，同伴发现她脚步踉跄，连鞋带都系不上。",
+      "background_story": "平时体健，无高血压、糖尿病，无偏头痛或癫痫史。前一天还在海拔 800 米，12 小时内升到 4700 米；昨晚开始头痛，吃了两片布洛芬没缓解。她没吸氧，也没服药预防。",
+      "initial_vitals": "BP 138/86 mmHg | HR 102次/分 | RR 24次/分 | SpO2 76% (未吸氧) | T 37.4℃ | 指鼻试验不准 | 步态不稳",
+      "initial_severity_key": "critical",
+      "initial_title": "4700 米过夜后头痛、走路踉跄",
+      "initial_summary": "呕吐 · 走不了直线",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "做直线行走和指鼻试验",
+              "detail": "让她脚跟接脚尖走直线，向右跌倒；指鼻试验明显偏离；问她今天日期答不上来，但能说出自己名字；双肺呼吸音清，无发热。",
+              "score_delta": -10,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合快速上升史与神经查体，最优先的处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即下撤至低海拔，全程吸氧，并肌注或静注地塞米松 8mg，之后每 6 小时给 4mg，同时联系救援转运",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "高原脑水肿是低氧引起脑水肿，典型表现是近期快速上升后出现**共济失调、意识改变**。治疗是**下撤 + 吸氧 + 地塞米松**：地塞米松 8 mg 起始，随后 4 mg 每 6 小时；无法立即下撤可用便携高压氧舱。",
+              "new_status": "下撤 · 吸氧 · 地塞米松",
+              "new_summary": "脑水肿进展受控"
+            },
+            {
+              "text": "先口服布洛芬止痛并在原地吸氧休息一晚，等天亮后再看是否下撤，途中不追加任何药物或处理",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "单纯止痛和“等一晚”会延误脑水肿进展；共济失调是 HACE 的早期标志，不是普通高原反应。",
+              "new_status": "原地观察 · 延误下撤",
+              "new_summary": "脑水肿继续进展"
+            },
+            {
+              "text": "先肌注咪达唑仑 5mg 让其安静入睡，同时静脉输注甘露醇 250mL，等清醒后再决定是否下撤",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "镇静药会掩盖意识变化、加重呼吸抑制；甘露醇不能替代下撤和地塞米松。等待清醒可能发展到脑疝、呼吸停止甚至死亡。",
+              "new_status": "呼吸抑制 · 脑疝风险",
+              "new_summary": "镇静掩盖意识恶化",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "下撤途中吸氧并肌注地塞米松 8mg，20 分钟后她头痛略减，SpO2 升到 **84%**，但仍步态不稳、答非所问。救护车 40 分钟后能到。同伴说：要不要等她休息好，明早再自己开车下山？",
+          "vitals": "SpO2 84% (吸氧 4L/min) | HR 96次/分 | BP 142/88 mmHg | RR 22次/分 | 仍嗜睡、步态不稳",
+          "clues": [
+            {
+              "label": "复查血糖和神经系统体征",
+              "detail": "指尖血糖 5.6 mmol/L；双侧瞳孔等大等圆、对光反射存在，无口角歪斜，四肢肌力对称；共济失调明显；无头部外伤，也没有一氧化碳暴露。",
+              "score_delta": -2,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "下一步最恰当的决策与转运原则是？",
+          "time_advance_min": 40,
+          "choices": [
+            {
+              "text": "不要等待症状自行缓解，继续下撤并由救护车转运，途中持续吸氧、继续地塞米松治疗并监测意识",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "SpO2 84% 仍低，意识改变和共济失调是 HACE 的严重表现。应在吸氧、地塞米松下尽快下撤和转运，途中持续监测意识、呼吸和血氧；不能等“休息好”。",
+              "new_status": "继续下撤 · 救护车转运",
+              "new_summary": "正在转运至低海拔"
+            },
+            {
+              "text": "继续原地吸氧并口服地塞米松，等天亮后再自己开车下山，避免夜间行路的风险",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "症状没有完全缓解就原地等待，脑水肿可能继续进展；HACE 的确定性治疗是下撤，不能为了避开夜路而拖延。",
+              "new_status": "等待天亮再下撤",
+              "new_summary": "脑水肿进展风险"
+            },
+            {
+              "text": "给她口服艾司唑仑帮助入睡，暂停吸氧，待明天清醒后再决定是否下撤并叫救护车",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "镇静药会抑制呼吸并掩盖意识变化；暂停吸氧让低氧加重，可能迅速发展为昏迷、脑疝、呼吸停止甚至死亡。",
+              "new_status": "呼吸抑制 · 脑疝风险",
+              "new_summary": "镇静与停氧延误",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高原脑水肿（High-Altitude Cerebral Edema, HACE）",
+        "tagline": "高原 + 严重头痛 + 走路不稳/意识改变 = HACE：立刻下撤 + 吸氧 + 地塞米松 8mg，别等睡醒。",
+        "myth_buster": "头痛呕吐不是普通高原反应；出现共济失调、意识改变就要按脑水肿处理。只吸氧不下撤、用镇静药“休息”会延误脑疝风险。",
+        "call_120_script": "4700 米垭口一名 42 岁女性，剧烈头痛呕吐、步态共济失调、意识模糊、SpO2 76%，已吸氧并地塞米松 8mg，请尽快派车并协调下撤。",
+        "guideline_ref": "Luks AM, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention, Diagnosis, and Treatment of Acute Altitude Illness: 2024 Update. Wilderness Environ Med 2024. DOI 10.1016/j.wem.2023.05.013"
+      }
+    },
+    {
+      "id": "env_decompression_illness",
+      "slot_label": "E10",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "11:05",
+      "scene": "热带海岛 · 潜水返航船上",
+      "person": "30岁 · 休闲潜水员男性",
+      "opening_quote": "“他上船后一直说右边肩膀里面酸痛，现在左手开始发麻，走路还撞到舱门……”",
+      "soup_surface": "上午第一潜，他下到 30 米，停留约 40 分钟后上浮。上船时还和大家说笑，20 分钟后却懒懒靠在船舷边，右肩不敢动，手指也有点不听使唤。",
+      "background_story": "潜水 8 年、持进阶证，无高血压糖尿病；这次行程连潜 3 天，今天第一潜 30 米 40 分钟，气瓶余压 40 bar 时直接上升，未做安全停留。上船后只喝了一瓶水，午饭没吃。",
+      "initial_vitals": "BP 130/82 mmHg | HR 92次/分 | RR 20次/分 | SpO2 98% (未吸氧) | 右肩疼痛 | 左上肢麻木 | 步态稍不稳",
+      "initial_severity_key": "very_high",
+      "initial_title": "潜水返船后右肩痛、手发麻",
+      "initial_summary": "刚上岸 20 分钟 · 步态不稳",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "问潜水剖面并做神经查体",
+              "detail": "下潜 30 米、底部 40 分钟后直接上升，未做安全停留；上岸约 20 分钟后出现右肩酸痛、左手指麻木；让他在甲板走直线时偏向右侧，左前臂痛觉减退。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合潜水过程和神经查体，现场最优先的急救措施是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即给予 100% 氧气（非重复呼吸面罩）并保持平卧，补充等渗液体，同时联系有高压氧舱的医院紧急转运",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "减压病是溶解在组织中的氮气在快速上浮时形成气泡，可累及关节、脊髓和脑。现场首要措施是 **100% 常压氧、平卧、等渗液体**，尽快送高压氧舱再加压；吸氧能缩小气泡、改善组织缺氧。",
+              "new_status": "100% 吸氧 · 急诊转运",
+              "new_summary": "气泡缩小 · 缺氧改善"
+            },
+            {
+              "text": "给布洛芬止痛并在甲板平卧观察 1 小时，若麻木自行消退则无需再进一步就诊或继续吸氧",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "等症状自行消退会延误；吸氧和再加压治疗越早越好。布洛芬不能替代高压氧，也不能逆转神经损伤。",
+              "new_status": "观察延误 · 未吸氧",
+              "new_summary": "神经损伤可能进展"
+            },
+            {
+              "text": "让同伴带他重新下潜到 30 米做一次水中再加压，等症状消失后再缓慢上浮，不必联系医院",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "无专业设备的水中再加压可能溺水、低体温、氧中毒，且没有氧供监测，可致死；应就地 100% 吸氧并紧急转运至高压氧舱。",
+              "new_status": "水中再加压风险",
+              "new_summary": "无保护再潜可致命",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "持续吸氧 30 分钟后，右肩疼痛稍缓解，但左手麻木和走路偏斜还在。船距最近港口 1.5 小时，当地医院没有高压氧舱。船长问：要不要现在直接坐水上飞机去有高压氧舱的中心？",
+          "vitals": "SpO2 99% (100% 氧气) | HR 88次/分 | BP 126/78 mmHg | 右肩痛缓解 | 左手麻木仍存 | 步态不稳",
+          "clues": [
+            {
+              "label": "复查感觉平面与平衡功能",
+              "detail": "右肩疼痛已减轻，但左上肢针刺觉较右侧迟钝，指鼻试验偏斜，Romberg 征不能站稳；无胸痛、咳嗽或咯血；当地潜水教练建议先返港补液休息。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "在等待转运时，正确的转运与衔接是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "持续吸氧并静脉补液，经地面救护车或低空飞行尽快转至高压氧舱中心，途中平卧并有人陪同",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "神经型减压病需要紧急再加压。吸氧、补液应持续到抵达高压氧舱；转运时尽量减少海拔（地面救护车或低空飞行），避免普通民航客机的高空低舱压，途中监测意识和神经体征。",
+              "new_status": "持续吸氧 · 低空转舱",
+              "new_summary": "抵达高压氧舱再加压"
+            },
+            {
+              "text": "既然吸氧后症状减轻，就返港休息一晚，明早再看是否需要去医院做高压氧治疗",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "吸氧后暂时减轻不代表气泡已消失；神经症状仍在，延误再加压可能留下永久脊髓损伤。",
+              "new_status": "延误再加压",
+              "new_summary": "神经损伤残留风险"
+            },
+            {
+              "text": "立即带他乘普通民航客机直飞回家，落地后再到当地医院检查，机上不需继续吸氧",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "普通民航客机的低舱压会增大气泡体积、加重神经系统损伤，可致截瘫或死亡；还应避免在再加压治疗前飞行。",
+              "new_status": "低舱压 · 气泡增大",
+              "new_summary": "高空飞行加重减压病",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "减压病（Decompression Sickness, DCS）· 神经型减压病",
+        "tagline": "潜水后 30 分钟内出现关节痛、麻木、步态不稳：立刻 100% 吸氧、平卧补液、急送高压氧舱；不要等症状消失，不要坐民航机。",
+        "myth_buster": "“上岸后关节痛是累了”会错过再加压时间。吸氧只是缓解，高压氧才是根本治疗；神经症状即使好转也要急诊评估。",
+        "call_120_script": "海岛返航船上一名 30 岁男潜水员，30 米潜水后 20 分钟出现右肩痛、左手麻木、步态不稳，已用 100% 氧气面罩，请协调最近高压氧舱。",
+        "guideline_ref": "Vann RD, Butler FK, Mitchell SJ, Moon RE. Decompression illness. Lancet 2011;377(9760):153-164. DOI 10.1016/S0140-6736(10)61085-9；Mitchell SJ, et al. Pre-hospital management of decompression illness: expert review of key principles and controversies. Diving Hyperb Med 2018;48(1):45-55. DOI 10.28920/dhm48.1.45-55"
+      }
+    },
+    {
+      "id": "env_lightning_strike",
+      "slot_label": "E11",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "17:30",
+      "scene": "郊外山脊 · 雷雨后",
+      "person": "16岁 · 研学营男生",
+      "opening_quote": "“刚才一道白光，他们三个一起倒在草地上，一个人没呼吸了，另外两个还在喊……”",
+      "soup_surface": "雷雨来得很快，四名学生在山脊的一棵大树下躲雨。闪电过后，三人倒在草地上：一人不动、没呼吸；一人坐起来说耳朵嗡嗡响；还有一人手臂发麻，鞋子裂开一道口子。",
+      "background_story": "四名高二学生参加研学，当时刚下过小雨，山脊空旷，他们跑到一棵孤立的大树下。目击者说闪电击中树梢后，三人几乎同时倒地。剩下的一名同学只是被吓到，没有受伤。雷声还在远处。",
+      "initial_vitals": "无呼吸者：呼之不应 | 无自主呼吸 | 颈动脉搏动未触及 | 另一人清醒、双耳耳鸣 | 第三人左上肢麻木 | 现场仍有雷声",
+      "initial_severity_key": "near_death",
+      "initial_red_flags": [
+        "cardiac_arrest"
+      ],
+      "initial_title": "雷雨后三名学生倒地",
+      "initial_summary": "一人无呼吸 · 两人清醒",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "快速检伤分类：谁先救",
+              "detail": "树下的男生仍无呼吸、无脉搏；坐着的男生能哭喊“耳朵像进水”，前臂有树枝状红斑；手臂发麻的男生能站立，左鞋底有圆形破洞。远处仍有闪电。",
+              "score_delta": -4,
+              "red_flags": [
+                "cardiac_arrest"
+              ]
+            }
+          ],
+          "prompt": "现场三人倒地、雷雨仍在继续。此刻的优先顺序应是？",
+          "time_advance_min": 5,
+          "choices": [
+            {
+              "text": "在确保现场安全后，立即为无呼吸者做胸外按压并取 AED，同时让其他人远离大树、拨打 120",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "雷击可造成心室停搏、室颤和呼吸暂停。现场多人倒地时要**反向检伤**：先救没有呼吸心跳的，再救呻吟/清醒的。雷击伤员身上不带电，可以安全接触；只要现场安全，立即 CPR 并使用 AED。",
+              "new_status": "反向检伤 · CPR+AED",
+              "new_summary": "心跳呼吸有望恢复"
+            },
+            {
+              "text": "先给还能喊叫的两名同学分别检查外耳道和鼓膜，确认没有出血后再处理无呼吸的同学",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "先处理还能喊叫的轻伤员会错过心脏骤停者的黄金时间；反向检伤原则是先救没有呼吸心跳的。",
+              "new_status": "检伤顺序颠倒",
+              "new_summary": "心脏骤停者被延误"
+            },
+            {
+              "text": "先把所有伤员抬到大树下避雨，等雷声完全停了再开始胸外按压，以免救援者被雷击",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "雷雨未结束站在大树下本身就是雷击高危；等待会让可逆的室颤变成不可逆的心脏骤停，救援者也可能再次被雷击致死。应先脱离危险环境、在安全处开始 CPR。",
+              "new_status": "雷击风险中延误复苏",
+              "new_summary": "现场二次雷击风险",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "胸外按压并使用 AED 后，无呼吸的男生在第二次电击后恢复了自主心跳和呼吸，被救护车送往医院。另两人只有耳鸣和手臂麻木，拒绝上救护车。老师说：他们能走能说，应该没事吧？",
+          "vitals": "ROSC | BP 108/70 mmHg | HR 96次/分 | SpO2 96% | 双耳耳鸣 | 左上肢麻木 | 左鞋底破洞",
+          "clues": [
+            {
+              "label": "查鼓膜与神经体征并追问经过",
+              "detail": "清醒的两名学生鼓膜均完整，但都主诉耳鸣；其中一人左上肢针刺觉减退、走路略不稳；两人都记不清闪电后的一两分钟发生了什么。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "关于这两名“看起来没事”的同学，下一步处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "全部送医院急诊评估：查心电图、心肌酶、听力与神经系统并留观，雷击后可能延迟出现心律失常",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "雷击伤可导致心律失常、心肌损伤、鼓膜穿孔、神经损伤和白内障等，部分表现会延迟出现。即使能走能说，也应送急诊查心电图、心肌酶、听力和神经体征并留观。",
+              "new_status": "全员急诊评估 · 留观",
+              "new_summary": "排查延迟性损伤"
+            },
+            {
+              "text": "让两名同学先回营地休息、多喝水，若明天耳鸣仍不缓解再自行去医院检查听力与神经",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "耳鸣和局灶麻木是神经/耳部损伤线索，延迟评估可能漏掉心律失常或神经损伤。",
+              "new_status": "症状被轻视",
+              "new_summary": "延迟性损伤漏诊"
+            },
+            {
+              "text": "给两人口服止痛药后送回宿舍，告诉他们雷击不会留后遗症，明天各自照常去上课和考试",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "雷击可导致延迟性心律失常、心肌损伤和神经听力损伤；把有神经症状的伤员直接送回会漏诊，严重心律失常可猝死。",
+              "new_status": "延迟性损伤被漏掉",
+              "new_summary": "潜在心律失常风险",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "雷击伤（Lightning Injury）· 院外心跳骤停合并电击伤",
+        "tagline": "雷击现场多人倒地：先救“没呼吸”的，不是先救喊得响的——反向检伤；心跳骤停者立即 CPR + 除颤。",
+        "myth_buster": "雷击伤者身上不带电，可以安全触碰；“还能走能说”不代表没事，所有雷击伤员都要急诊评估，耳鸣、麻木和心律失常常常延迟出现。",
+        "call_120_script": "山脊雷击现场三名学生倒地，一人无呼吸无脉搏已开始 CPR 并用 AED，另两人耳鸣、上肢麻木，请立即派救护车。",
+        "guideline_ref": "Davis C, et al. Wilderness Medical Society Practice Guidelines for the Prevention and Treatment of Lightning Injuries: 2014 Update. Wilderness Environ Med 2014;25(4 Suppl):S86-S95. DOI 10.1016/j.wem.2014.08.011；AHA 2020 Guidelines Part 3: Adult Basic and Advanced Life Support. Circulation 2020;142(16_suppl_2):S366-S468"
+      }
+    },
+    {
+      "id": "env_frostbite",
+      "slot_label": "E12",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "04:50",
+      "scene": "北方雪山 · 营地帐篷外",
+      "person": "28岁 · 登山队员男性",
+      "opening_quote": "“他的手套丢了一只，手指现在白得像蜡，硬邦邦的，没有知觉……”",
+      "soup_surface": "睡前他去帐篷外整理装备，在 -18℃ 的大风里待了约 40 分钟，只戴了一只薄手套。回来时右手手指苍白、发硬，鼻尖也发白，他说“冻麻木了，不疼”。",
+      "background_story": "平时健康，无糖尿病、周围血管病或吸烟史。今天没吃饱，没喝热水；这几天队伍连续行进，手脚已有麻木。帐篷里有炉子但没有烧水。",
+      "initial_vitals": "T 36.2℃ | HR 88次/分 | BP 118/76 mmHg | SpO2 98% | 右手第 2–5 指苍白蜡样、冰凉无感觉 | 鼻尖同样改变",
+      "initial_severity_key": "high_risk",
+      "initial_title": "雪夜整理装备后手指蜡白",
+      "initial_summary": "手指冰凉 · 麻木无痛",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "轻压指端并对比两侧颜色",
+              "detail": "右手第 2–5 指从指尖到掌指关节皮肤蜡白、发硬，按压后不褪色；回温 5 分钟仍不恢复，痛觉测不出。鼻尖约 1 cm 范围同样苍白。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "在帐篷里，当前最恰当的复温方法是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "尽快把患指浸入 37–39℃ 温水中 15–30 分钟，至皮肤变红变软，同时温敷鼻尖并保温躯干送医",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "冻伤复温的黄金方法：**37–39℃ 温水浸泡 15–30 分钟**，直到指端变红变软；鼻尖可用温水纱布温敷。不要用雪擦、火烤、电热直吹或搓揉；若还有再次冻结风险，暂不复温。复温会很痛，可给止痛药，并尽快送医。",
+              "new_status": "37–39℃ 温水复温",
+              "new_summary": "冻伤组织开始复温"
+            },
+            {
+              "text": "用雪反复搓揉患指直到发热变红，然后用厚被子裹住保暖，第二天再决定是否慢慢下撤就医",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "用雪搓揉会造成二次机械损伤；被动保暖不能复温冻伤组织，延迟复温会增加组织丢失风险。",
+              "new_status": "复温延迟 · 二次损伤",
+              "new_summary": "组织损伤加深"
+            },
+            {
+              "text": "把患指放在炉火边慢慢反复烘烤或持续贴暖宝宝加热，直到恢复知觉，再用热水冲洗患处并包扎",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "冻伤组织痛觉减退，干热难以控温，容易严重烫伤并加深坏死；快速加热还可引起复温性低血压。大面积坏死继发感染可致脓毒症、死亡。",
+              "new_status": "烫伤加深冻伤",
+              "new_summary": "干热加热造成坏死",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "温水复温 25 分钟后，患指变红、变软，但随即剧烈疼痛并出现多个紫红色水疱；指尖触觉仍迟钝。营地没有医院，距离最近的山下医院要 4 小时。",
+          "vitals": "T 36.4℃ | HR 92次/分 | BP 124/80 mmHg | SpO2 98% | 右手指端红肿、血疱 | 触觉减退",
+          "clues": [
+            {
+              "label": "核对复温经过并检查水疱",
+              "detail": "从手指受冻到开始复温约 50 分钟；复温后 30 分钟出现血性水疱，指端毛细血管充盈比正常侧慢；患指没有再次受冻。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "复温后出现水疱和疼痛，接下来最关键的处理是？",
+          "time_advance_min": 40,
+          "choices": [
+            {
+              "text": "保持患指清洁干燥，用无菌敷料包好并分开各指，抬高患肢全程保暖，尽快下撤到有血管评估和溶栓条件的医院",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "复温后冻伤组织脆弱，现场不要自行挑破水疱——血性水疱尤其应保留，清亮水疱的处理交医疗机构。用无菌敷料分开各指、抬高患肢并全程保暖避免再冻，尽快就医。严重冻伤在 24 小时内可能需要血管造影和动脉内 rtPA，48 小时内可考虑伊洛前列素等治疗。",
+              "new_status": "无菌包扎 · 尽快就医",
+              "new_summary": "保留组织 · 评估再灌注"
+            },
+            {
+              "text": "用消毒针挑破所有水疱放液，涂上冻疮膏后用纱布紧紧缠住，等下山以后再找医生处理水疱",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "挑破水疱会增加感染风险；绷带过紧会加重缺血。",
+              "new_status": "水疱处理不当",
+              "new_summary": "感染与缺血风险"
+            },
+            {
+              "text": "再把手指放进冰水冷敷止痛，并用雪水擦洗水疱，等疼痛消退后再自行慢慢下山找医院就医",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "再次冷却会造成二次冻伤；雪水不无菌，可能导致感染扩散、脓毒症甚至死亡；水疱应保留完整。",
+              "new_status": "二次冻伤 · 感染风险",
+              "new_summary": "错误冷敷加重坏死",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "重度冻伤（Frostbite，右手第 2–5 指及鼻尖）",
+        "tagline": "冻伤急救：37–39℃ 温水复温 15–30 分钟；别用雪搓、别烤火。复温后别挑水疱，尽快送有条件医院。",
+        "myth_buster": "“冻麻了不疼就没事”恰恰危险；冻伤复温后会出现剧痛、水疱、变黑。严重者 24 小时内可能需要血管造影和溶栓评估；现场不要自行挑破水疱，交医疗机构处理。",
+        "call_120_script": "雪山营地一名 28 岁男性，右手四指及鼻尖蜡白无感觉，已用 37–39℃ 温水复温 30 分钟，现出现血疱，请协调向山下医院转运。",
+        "guideline_ref": "McIntosh SE, et al. Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite: 2024 Update. Wilderness Environ Med 2024. DOI 10.1177/10806032231222359"
+      }
+    },
+    {
+      "id": "env_exercise_associated_collapse",
+      "slot_label": "E13",
+      "zone": "heat_exertion",
+      "difficulty": "medium",
+      "time_str": "12:05",
+      "scene": "城市马拉松 · 终点医疗帐篷外",
+      "person": "31岁 · 业余马拉松跑者男性",
+      "opening_quote": "“他冲线后走了十几步就坐倒在地，说眼前发黑，现在又说想吐……”",
+      "soup_surface": "今天 18℃、阴天。他跑完全程马拉松，冲线后走了十几步突然倒地，面色苍白、全身湿汗。被扶起时已能睁眼说话，自述一时头晕、恶心，没有胸痛或气促。",
+      "background_story": "平时体健，无慢性病和用药。这个冬天每周跑量约 50 公里，今天跑出个人最好成绩。全程约喝 2.5 L 水，按口渴喝，途中吃能量胶 3 支，没吃盐丸。最后 5 公里加速冲刺，过线后走了十几步，随即坐倒在终点。",
+      "initial_vitals": "肛温 38.7℃ | HR 118次/分 | BP 88/60 mmHg | RR 20次/分 | SpO2 98% | 神志清楚 | 皮肤湿凉",
+      "initial_severity_key": "moderate",
+      "initial_title": "冲线后突然晕倒，很快清醒",
+      "initial_summary": "血压 88/60 · 全身湿汗",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "平卧抬腿后再测血压与肛温",
+              "detail": "平卧抬高双腿 3 分钟后，血压升至 **104/68 mmHg**，心率降到 98 次/分；肛温 **38.7℃**；能对答，走直线稳；双肺呼吸音清，没有胸闷、抽搐。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "他刚被扶到路边，此时最合适的现场处置是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "移至阴凉处平卧并抬高双腿，测肛温并观察意识，能吞咽时少量多次口服含盐运动饮料",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "这是典型的**运动相关虚脱（exercise-associated collapse）**：停止运动后血液淤积在下肢、回心血量下降，导致体位性低血压。处理是平卧抬高下肢、降温补液、测核心温度。**读值**：肛温 38.7℃（<40℃）且神志清楚、对答正常，不支持热射病；若肛温 >40℃ 或出现意识障碍、共济失调，就按热射病冰水浸泡并呼叫 120。",
+              "new_status": "平卧抬腿 · 口服补液",
+              "new_summary": "回心血量恢复"
+            },
+            {
+              "text": "立即按热射病处理，脱去上衣后将颈部以下浸入冰水，并快速静推 4℃ 生理盐水 2L",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "他没到热射病的核心温度或意识改变标准；常规冰水浸泡和 2L 冰盐水快速静推属于过度处置，可造成低体温和容量、电解质紊乱。",
+              "new_status": "过度降温处置",
+              "new_summary": "低体温与容量风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "抬高下肢并口服含盐饮料 15 分钟后，他说头不晕了，复测血压 **112/70 mmHg**，HR 92 次/分，肛温 38.5℃。他想马上骑共享单车回酒店，晚上再跑 5 公里。",
+          "vitals": "BP 112/70 mmHg | HR 92次/分 | 肛温 38.5℃ | SpO2 98% | 能正常对答与行走 | 出汗减少",
+          "clues": [
+            {
+              "label": "核对赛前赛后体重与补液",
+              "detail": "赛前 70.0 kg，赛后 68.4 kg；全程饮水约 2.5 L，尿量少而黄；没有抽搐、胸痛，也没有黑便或呕血。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "症状缓解后，最恰当的恢复与离场建议是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "在医疗区继续观察并复测生命体征至少 30 分钟，口服补液，当天不驾车、不剧烈运动，症状复现及时就医",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "运动相关虚脱后需要继续观察和口服补液；体重下降 1.6 kg 提示出汗丢失水分，应缓慢补回。当天不要驾车或剧烈运动；若再次晕厥、胸痛、气促或意识改变，必须立即急诊。",
+              "new_status": "留观复测 · 安全离场",
+              "new_summary": "恢复平稳"
+            },
+            {
+              "text": "既然已经不晕，就可以自行骑车回酒店并照常训练，只是今晚多喝点白开水把体重补回来就够了",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "症状缓解不代表循环完全稳定；立即骑单车或剧烈运动可能再次晕厥。只补纯水也不如含电解质液体，需继续观察生命体征。",
+              "new_status": "过早离场运动",
+              "new_summary": "复发晕厥风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "运动相关虚脱 / 运动后体位性低血压（Exercise-Associated Collapse, EAC）",
+        "tagline": "冲线后晕倒先平卧抬腿 + 测肛温：神志清楚、肛温 <40℃ 多是 EAC；别一律冰水浸泡，更别给退烧药。",
+        "myth_buster": "不是所有马拉松晕倒都是热射病，也不是“醒了就没事”。肛温、神志、血压和补液史是关键；若核心温度 >40℃ 或出现意识改变、共济失调，就要按热射病处理。",
+        "call_120_script": "马拉松终点一名 31 岁男性，冲线后晕倒，现神志清楚、血压 88/60、肛温 38.7℃，平卧抬腿后好转，请派医疗点医师评估。",
+        "guideline_ref": "Asplund CA, O'Connor FG, Noakes TD. Exercise-associated collapse: an evidence-based review and primer for clinicians. Br J Sports Med 2011;45(14):1157-1162. DOI 10.1136/bjsports-2011-090378；Eifling KP, et al. WMS Heat Illness CPG: 2024 Update. Wilderness Environ Med 2024. DOI 10.1177/10806032241227924"
+      }
+    },
+    {
+      "id": "env_immersion_pulmonary_edema",
+      "slot_label": "E14",
+      "zone": "cold_altitude_dive",
+      "difficulty": "medium",
+      "time_str": "09:35",
+      "scene": "户外公开水域 · 铁人三项游泳赛段",
+      "person": "34岁 · 铁人三项运动员女性",
+      "opening_quote": "“她游到一半突然停下来抓着浮标，说胸口像灌了水，咳出的痰带粉红色……”",
+      "soup_surface": "海水 19℃，她入水游了约 800 米后速度掉下来，被救上桨板时嘴唇发紫、呼吸急促，反复咳嗽，咳出淡粉色泡沫痰。她说胸闷、吸不到气，但没有胸痛，也没呛水。",
+      "background_story": "训练 5 年，无高血压、心脏病或肺病；平时能轻松游完 1.5 公里。今天是她第一次在 19℃ 开放海水穿紧身胶衣游泳，起跳后一直用力快游。上水前没有恶心、呕吐或咽痛，赛前没有感冒。",
+      "initial_vitals": "RR 30次/分 | HR 118次/分 | BP 130/84 mmHg | SpO2 84% (未吸氧) | T 35.9℃ | 双肺湿啰音",
+      "initial_severity_key": "critical",
+      "initial_title": "公开水域游泳后咳粉红泡沫痰",
+      "initial_summary": "血氧 84% · 双肺湿啰音",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "听双肺并看咳痰和血氧",
+              "detail": "双肺满布湿啰音，SpO2 84%；她一直胸闷，不能平卧，咳淡粉色泡沫痰；心电示窦性心动过速，无 ST 段改变；没有双侧小腿肿胀或胸痛。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "她已离开水面，最优先的现场处置是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "停止比赛并取半坐位，立即高流量吸氧、呼叫 120，持续监测血氧和呼吸，不让她再次下水",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "浸水肺水肿（SIPE）是健康人在冷水加剧烈游泳时，肺毛细血管压骤升导致的**非心源性肺水肿**。现场先离开水、脱去湿衣擦干保暖、半坐位、高流量吸氧并呼叫 120；需急诊排除心梗、肺栓塞、哮喘和气胸。",
+              "new_status": "离水 · 半坐位吸氧",
+              "new_summary": "血氧开始回升"
+            },
+            {
+              "text": "给予沙丁胺醇气雾剂 4 喷并让其平卧休息 30 分钟，若气促好转就继续完成剩余赛程",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "沙丁胺醇只可能帮助支气管痉挛，不能替代吸氧和急诊评估；重新下水会再次诱发肺水肿。",
+              "new_status": "只按喘息处理",
+              "new_summary": "肺水肿持续缺氧"
+            },
+            {
+              "text": "口服呋塞米 40mg 利尿以减轻肺水肿，随后让她自行回酒店休息，不必吸氧或就医",
+              "grade": "fatal",
+              "score_delta": -18,
+              "feedback": "SIPE 属非心源性肺水肿，不是容量超负荷，利尿剂不但无效，还可致低血压和低灌注；延误氧疗可致严重低氧、呼吸衰竭甚至死亡。",
+              "new_status": "利尿误治 · 严重低氧",
+              "new_summary": "非心源性肺水肿延误",
+              "target_severity_key": "fatal"
+            }
+          ]
+        },
+        {
+          "evolution_text": "离开水并吸氧 10 分钟后，她的 SpO2 升到 **92%**，呼吸 24 次/分，粉红色痰减少，但仍咳嗽、胸闷。救护车送到急诊后，她坚持说只是喘到了，想回酒店休息。",
+          "vitals": "SpO2 92% (吸氧 6L/min) | HR 104次/分 | RR 24次/分 | BP 126/80 mmHg | 仍有咳嗽、轻微胸闷",
+          "clues": [
+            {
+              "label": "查看急诊胸片与心脏化验",
+              "detail": "床旁胸片示双肺斑片状渗出影；肌钙蛋白、BNP 正常；心电图无缺血改变；没有胸痛、咯血或单侧下肢肿胀。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "吸氧后症状改善。下一步最恰当的建议是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "在急诊继续观察并复查胸片和血氧，症状完全恢复前不要再游泳，之后恢复训练也要循序渐进",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "SIPE 的症状可反复或持续；即使吸氧后改善也应在急诊观察，排除肺栓塞、心梗、主动脉夹层等。肌钙蛋白和 BNP 正常支持非心源性，但不能替代观察。恢复训练需医生评估、循序渐进。",
+              "new_status": "急诊观察 · 暂停游泳",
+              "new_summary": "持续监测恢复"
+            },
+            {
+              "text": "血氧已回到 92%，可以自行离开急诊回酒店休息，明天若不再咳痰、胸闷就照常去训练",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "SpO2 92% 仍偏低，肺水肿可能反复；自行离开可能漏掉肺栓塞或心梗。",
+              "new_status": "自行离院观察不足",
+              "new_summary": "肺水肿可能反复"
+            },
+            {
+              "text": "把吸氧流量调低后让她返回赛场，再下水游完剩余赛程，以验证刚才的不适是否只是一时紧张",
+              "grade": "fatal",
+              "score_delta": -16,
+              "feedback": "症状未完全缓解时再次下水可让肺水肿复发或加重，导致严重低氧、意识丧失甚至溺水死亡。",
+              "new_status": "再次下水 · 肺水肿复发",
+              "new_summary": "严重低氧与溺水风险",
+              "target_severity_key": "fatal"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "浸水肺水肿 / 游泳相关肺水肿（Swimming-Induced Pulmonary Edema, SIPE）",
+        "tagline": "冷水中剧烈游泳后咳粉红泡沫痰、血氧低：立即离开水、半坐位高流量吸氧、叫 120；这是非心源性肺水肿，别当心衰用利尿剂。",
+        "myth_buster": "SIPE 不是“体力差、喘到了”，也不是心衰；健康游泳者也会发生。吸氧后好转也不能立刻回水里，需先急诊评估并休息。",
+        "call_120_script": "公开水域铁人三项一名 34 岁女性，游泳中突发气促、咳粉红泡沫痰，SpO2 84%、双肺湿啰音，已离水吸氧、SpO2 92%，请派救护车。",
+        "guideline_ref": "Grünig H, Nikolaidis PT, Moon RE, Knechtle B. Diagnosis of Swimming Induced Pulmonary Edema: A Review. Front Physiol 2017;8:652. DOI 10.3389/fphys.2017.00652；Peacher DF, et al. Immersion pulmonary edema and comorbidities: case series and updated review. Med Sci Sports Exerc 2015;47(6):1128-1134. DOI 10.1249/MSS.0000000000000524"
+      }
+    }
+  ]
+}
