@@ -1,6 +1,10 @@
 # Raw downloaded reference videos, extracted frames & smoke test screenshots
 assets_raw/
 
+# Temporary helper / staging scripts from external agents
+/_*.py
+/_staging_tmp/
+
 # Python caches & virtual environments
 __pycache__/
 *.py[cod]
