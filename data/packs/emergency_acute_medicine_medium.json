@@ -130,7 +130,8 @@
               "new_status": "用药不当",
               "new_summary": "地高辛加重旁路传导"
             }
-          ]
+          ],
+          "illustration": "illustrations/wpw_delta_wave_ecg.jpg"
         }
       ],
       "debrief": {
@@ -1503,7 +1504,8 @@
         "myth_buster": "“眼睛不疼、歇一会儿就好”会错过视网膜中央动脉阻塞。CRAO是眼科卒中，视网膜光感受器对缺血极敏感；突发无痛性视力丧失需立即急诊，排查房颤、颈动脉病变和卒中危险因素。",
         "call_120_script": "68 岁男性房颤患者突发右眼无痛性失明，眼底见视网膜苍白和黄斑樱桃红斑，请按视网膜中央动脉阻塞/急性卒中急诊转运并提前通知眼科和卒中中心。",
         "guideline_ref": "A review of the management of central retinal artery occlusion. Taiwan J Ophthalmol 2022（PMID 36248088）；ESO guideline on visual impairment in stroke. Eur Stroke J 2025（PMID 40401755）"
-      }
+      },
+      "illustration": "illustrations/crao_cherry_red_spot_fundus.jpg"
     },
     {
       "id": "eme_traumatic_hyphema",

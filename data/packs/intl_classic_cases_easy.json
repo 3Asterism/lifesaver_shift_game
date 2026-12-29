@@ -316,7 +316,8 @@
         "myth_buster": "游走性红斑是临床诊断，早期血清学可能阴性；不是所有蜱虫叮咬都会传播，但出现典型扩大的红斑应尽早就医，不要等关节痛或面瘫出现。",
         "call_120_script": "常规感染/皮肤科门诊；若出现高热头痛颈硬、面瘫、肢体无力、关节明显肿痛或心悸晕厥，尽快急诊。",
         "guideline_ref": "2020 IDSA/AAN/ACR Clinical Practice Guidelines for the Prevention, Diagnosis, and Treatment of Lyme Disease（Clin Infect Dis 2021;72(1):e1-e48）"
-      }
+      },
+      "illustration": "illustrations/lyme_erythema_migrans.jpg"
     },
     {
       "id": "intl_easy_dengue_travel_fever",

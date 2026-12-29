@@ -730,7 +730,8 @@
               "new_summary": "不当快速复温",
               "target_severity_key": "fatal"
             }
-          ]
+          ],
+          "illustration": "illustrations/hypothermia_osborn_wave_ecg.jpg"
         }
       ],
       "debrief": {

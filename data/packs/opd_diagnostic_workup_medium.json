@@ -563,7 +563,8 @@
               "new_status": "痰液潴留加重",
               "new_summary": "气道毁损不可逆"
             }
-          ]
+          ],
+          "illustration": "illustrations/bronchiectasis_hrct.jpg"
         }
       ],
       "debrief": {

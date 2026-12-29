@@ -675,7 +675,8 @@
               "new_summary": "未绝对卧床酿成危象"
             }
           ],
-          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。",
+          "illustration": "illustrations/sah_basal_cistern_ct.png"
         }
       ],
       "debrief": {
@@ -778,7 +779,8 @@
               "new_summary": "延误胸腔闭式引流"
             }
           ],
-          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
+          "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。",
+          "illustration": "illustrations/tension_pneumothorax_cxr.jpg"
         }
       ],
       "debrief": {

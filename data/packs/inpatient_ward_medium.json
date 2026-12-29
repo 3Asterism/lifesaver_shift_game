@@ -1418,7 +1418,8 @@
         "myth_buster": "QT间期延长和低钾、低镁是尖端扭转型室速的常见诱因；大环内酯类、氟喹诺酮类、部分抗精神病药和止吐药都可能延长QT。把晕厥当成“抗生素过敏”会漏掉恶性心律失常，需立即心电监护并纠正电解质。",
         "call_120_script": "66 岁女性肺炎住院期间反复头晕晕厥，心电图QTc 560 ms、短阵多形性室速，血钾2.7、血镁0.52，请按恶性心律失常急诊处理并备除颤。",
         "guideline_ref": "AHA/ACC/HRS 2017 Guideline for Management of Patients With Ventricular Arrhythmias and Prevention of Sudden Cardiac Death；2015 ESC Guidelines for the management of patients with ventricular arrhythmias；Al-Khatib SM 等. Circulation 2018"
-      }
+      },
+      "illustration": "illustrations/torsades_de_pointes_ecg.jpg"
     },
     {
       "id": "ward_fecal_impaction",

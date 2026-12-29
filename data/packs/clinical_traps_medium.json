@@ -1735,7 +1735,8 @@
               "new_status": "陷入民间谣言焦虑",
               "new_summary": "忽视规范抗病毒与营养"
             }
-          ]
+          ],
+          "illustration": "illustrations/herpes_zoster_dermatome.jpg"
         }
       ],
       "debrief": {
@@ -3122,7 +3123,8 @@
               "new_status": "误按冠心病用药",
               "new_summary": "混淆心包炎与心梗"
             }
-          ]
+          ],
+          "illustration": "illustrations/acute_pericarditis_ecg.jpg"
         }
       ],
       "debrief": {

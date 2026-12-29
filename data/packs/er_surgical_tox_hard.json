@@ -1174,7 +1174,8 @@
               "new_status": "继续 NSAIDs 且除菌随访延后",
               "new_summary": "复发和恶性溃疡风险被忽略"
             }
-          ]
+          ],
+          "illustration": "illustrations/pneumoperitoneum_free_air_xray.jpg"
         }
       ],
       "debrief": {
@@ -1590,7 +1591,8 @@
               "new_status": "卒中失防风险",
               "new_summary": "放弃复查与血栓风险评估"
             }
-          ]
+          ],
+          "illustration": "illustrations/chronic_subdural_hematoma_ct.png"
         }
       ],
       "debrief": {
