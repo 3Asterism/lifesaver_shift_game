@@ -1,0 +1,2034 @@
+{
+  "pack_id": "adult_missed_diagnosis_mixed",
+  "title": "易被漏诊的成人病例 · 混合篇",
+  "subtitle": "面向大学生及以上 · 18 道门诊、急诊、病房与现场推理海龟汤",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "er_internal",
+      "name": "急诊内科诊室"
+    },
+    {
+      "id": "opd_neuro",
+      "name": "神经内科门诊"
+    },
+    {
+      "id": "opd_surgery",
+      "name": "外科 / 骨科门诊"
+    },
+    {
+      "id": "er_surgery",
+      "name": "急诊外科 / 创伤诊室"
+    },
+    {
+      "id": "ward_internal",
+      "name": "内科综合病房"
+    },
+    {
+      "id": "ward_or",
+      "name": "手术室 / 麻醉恢复室"
+    },
+    {
+      "id": "field_public",
+      "name": "校园 / 职场 / 公共场所"
+    },
+    {
+      "id": "opd_derm",
+      "name": "皮肤性病科门诊"
+    },
+    {
+      "id": "er_resus",
+      "name": "急诊抢救室"
+    },
+    {
+      "id": "ward_oncology_heme",
+      "name": "肿瘤 / 血液病房"
+    },
+    {
+      "id": "ward_dialysis",
+      "name": "透析 / 日间病房"
+    },
+    {
+      "id": "opd_heme",
+      "name": "血液科门诊"
+    },
+    {
+      "id": "er_ent_eye",
+      "name": "急诊眼科 / 耳鼻喉"
+    },
+    {
+      "id": "opd_eye",
+      "name": "眼科门诊"
+    }
+  ],
+  "cases": [
+    {
+      "id": "miss_legionella_hyponatremia",
+      "slot_label": "M01",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "21:10",
+      "scene": "综合医院急诊内科诊室 · 夜班",
+      "person": "57岁 · 男性 · 2型糖尿病 · 写字楼物业",
+      "opening_quote": "“这两天发烧，退烧药吃了就退，过一会儿又烧起来，还拉了几次水样便。”",
+      "soup_surface": "患者自述贪凉吹了空调，先按肠胃炎吃了蒙脱石散与退烧药，仍发热乏力；同办公室有同事咳嗽。",
+      "background_story": "57岁男性，2型糖尿病5年，服二甲双胍0.5 g每日两次，平时未监测血糖。3天前起畏寒发热，最高39.6℃，伴乏力纳差，水样便每日3–4次，伴轻微干咳；家属称其昨晚说话糊涂。查体：T 39.4℃，BP 104/66 mmHg，HR 102次/分，RR 26次/分，SpO2 92%（未吸氧），烦躁，双下肺可闻及细湿啰音，腹软无压痛。",
+      "initial_vitals": "T 39.4 ℃ | BP 104/66 mmHg（参考 90–140/60–90）| HR 102 次/分（60–100）| RR 26 次/分（12–20）| SpO2 92%（未吸氧，参考 ≥95%）| 血钠 128 mmol/L（137–145）| 血钾 3.5 mmol/L（3.5–5.1）| WBC 13.8×10⁹/L（3.5–9.5）| CRP 86 mg/L（<10）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "发热腹泻三天伴言语糊涂",
+      "initial_summary": "腹泻只是表面·血钠偏低",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问环境暴露与吸烟史，并听诊双肺",
+              "detail": "患者负责一栋老写字楼的物业服务，楼内中央空调近两年未清洗；同办公室2名同事近日有低热咳嗽。吸烟20年，每日1包。查体：双下肺可闻及细湿啰音。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看血气分析、肝功与尿常规",
+              "detail": "未吸氧血气：pH 7.46（7.35–7.45），PaO2 58 mmHg（80–100），PaCO2 32 mmHg（35–45），乳酸 2.1 mmol/L（0.5–2.2）；ALT 92 U/L（9–50），AST 78 U/L（15–40）；尿常规见少量红细胞。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合患者病史与急查回报，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "收入抢救室给氧，留取血培养与尿抗原，并按社区获得性肺炎经验性覆盖非典型病原",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "低钠血症、腹泻、肝酶升高与肺部湿啰音并存的社区获得性肺炎，需警惕嗜肺军团菌等非典型病原；及时留取血培养与尿抗原、尽早经验性覆盖，可降低重症化风险。",
+              "new_status": "收治抢救室",
+              "new_summary": "经验性覆盖非典型病原"
+            },
+            {
+              "text": "先按急性胃肠炎留观补液并观察腹泻，等腹泻停止后再考虑胸片与呼吸道病原学检查及血常规",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "腹泻可以是军团菌肺炎的肺外表现，只按胃肠炎处理会延误氧疗与抗感染；患者的呼吸频率、血氧与血钠已经提示病情不轻。",
+              "new_status": "按胃肠炎留观",
+              "new_summary": "漏掉肺部感染线索"
+            },
+            {
+              "text": "给退烧药后转社区医院复诊，门诊口服抗菌药并三天后复查血常规与电解质",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "患者已出现意识改变、呼吸增快与低氧，属于重症肺炎高危人群；转诊降级会错过抢救窗口，应就地评估与处置。",
+              "new_status": "降级转诊",
+              "new_summary": "低估重症肺炎风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "留观后患者出现意识模糊，复查 T 39.8 ℃、BP 88/56 mmHg、RR 30 次/分、SpO2 88%（面罩吸氧 6 L/min，参考 ≥95%）。尿军团菌抗原阳性，胸片示右下肺大片实变，血钠 126 mmol/L（137–145）。",
+          "vitals": "T 39.8 ℃ | BP 88/56 mmHg（参考 90–140/60–90）| HR 118 次/分（60–100）| RR 30 次/分（12–20）| SpO2 88%（面罩吸氧 6 L/min）| 血钠 126 mmol/L（137–145）| 乳酸 3.4 mmol/L（0.5–2.2）",
+          "clues": [
+            {
+              "label": "复核近 8 小时尿量与乳酸",
+              "detail": "护士记录近 8 小时尿量约 200 mL；复查乳酸 3.4 mmol/L（0.5–2.2），血钠 126 mmol/L（137–145）。胸片：右下肺大片实变伴少量胸腔积液。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "患者出现血压下降与意识模糊，此时最合适的处置是？",
+          "choices": [
+            {
+              "text": "按脓毒症与重症社区获得性肺炎转抢救室液体复苏，经验性抗感染并留取培养",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "军团菌肺炎可快速进展为脓毒性休克与低氧性呼吸衰竭；需要按脓毒症流程液体复苏、升级氧疗并经验性覆盖非典型病原。",
+              "new_status": "转抢救室复苏",
+              "new_summary": "按脓毒症流程处理"
+            },
+            {
+              "text": "先按低钠血症限水并输注高渗盐水，暂缓抗菌药物的调整与升级治疗",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "低钠多为军团菌相关的抗利尿激素分泌异常；只纠正血钠而不控制感染会继续恶化，且快速输注高渗盐水有渗透性脱髓鞘风险。",
+              "new_status": "只纠正血钠",
+              "new_summary": "忽视感染源头"
+            },
+            {
+              "text": "继续留观并给退热止咳药，等胸片正式报告后再决定是否升级治疗",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "患者已出现休克与意识改变，等待报告会耽误抢救时机；脓毒症早期识别与快速处理明显改善预后。",
+              "new_status": "等待报告",
+              "new_summary": "错过抢救窗口"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "军团菌肺炎（嗜肺军团菌，社区获得性，重症）",
+        "tagline": "低钠腹泻加高烧，肺炎也能这样闹",
+        "myth_buster": "没有大量咳嗽咳痰不等于没有肺炎；军团菌肺炎常以腹泻、低钠血症和意识改变起病，追问暴露史和查血钠是关键。",
+        "call_120_script": "57岁男性发热3天伴腹泻、意识模糊，血压88/56 mmHg，血氧88%，血钠126 mmol/L，疑重症社区获得性肺炎，请速送急诊抢救室。",
+        "guideline_ref": "Open Forum Infect Dis 2024 肺军团菌病30天病死率分析（PMID 39319087）；2019 ATS/IDSA 社区获得性肺炎诊疗指南"
+      }
+    },
+    {
+      "id": "miss_hemichorea_hyperglycemia",
+      "slot_label": "M02",
+      "zone": "opd_neuro",
+      "zone_key": "opd_neuro",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "09:30",
+      "scene": "综合医院神经内科门诊 · 家属陪同",
+      "person": "68岁 · 女性 · 2型糖尿病",
+      "opening_quote": "“右手这两天老是不听使唤地扭来扭去，嘴巴也跟着歪，是不是要中风了？”",
+      "soup_surface": "右手与右侧面颊不自主扭动3天，白天明显、睡着后消失，走路稍欠稳，说话尚清楚；家属按脑卒中带她就诊。",
+      "background_story": "68岁女性，2型糖尿病8年，近期自行停用二甲双胍改服偏方，未监测血糖；高血压10年，服氨氯地平。3天前起右手不自主舞蹈样动作，累及右侧面颊；无言语含糊，四肢肌力正常。既往无脑血管病与家族舞蹈病史。",
+      "initial_vitals": "BP 168/86 mmHg（参考 90–140/60–90）| HR 92 次/分（60–100）| 随机血糖 22.8 mmol/L（随机 <11.1）| 糖化血红蛋白 11.9%（4.0–6.0）| 血酮 0.4 mmol/L（<0.6）| 血钠 132 mmol/L（137–145）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "右手不停扭动，家属担心中风",
+      "initial_summary": "白天出现 · 入睡即止",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "神经系统查体并追问动作的时间规律",
+              "detail": "右侧上肢及右侧面部不自主舞蹈样动作，入睡后消失；肌力5级，肌张力正常，病理征阴性，指鼻试验因不自主动作完成欠佳；无感觉减退。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看随机血糖、血酮与头颅 CT",
+              "detail": "随机血糖 22.8 mmol/L（随机 <11.1），血酮 0.4 mmol/L（<0.6），糖化血红蛋白 11.9%（4.0–6.0）；头颅 CT 未见出血，左侧基底节区见轻度高密度影。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合不自主运动的特点与急查血糖，下一步最稳妥的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "收住院积极平稳降糖并纠正电解质，完善头颅磁共振，暂不加用抗精神病药物",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "偏侧舞蹈样动作伴明显高血糖、无明显酮症，考虑非酮症高血糖性偏侧舞蹈症（糖尿病性纹状体病）；平稳降糖后症状多可缓解，无需抗精神病药物。",
+              "new_status": "收住院平稳降糖",
+              "new_summary": "先纠正高血糖"
+            },
+            {
+              "text": "按急性脑梗死启动静脉溶栓与抗血小板治疗，同时等待头颅磁共振",
+              "grade": "suboptimal",
+              "score_delta": -11,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "不合适的溶栓造成颅内出血，遗留永久性神经功能缺损。",
+              "feedback": "发病机制并非大血管闭塞，头颅 CT 无早期梗死征象而血糖显著升高；盲目溶栓会带来致命出血风险。",
+              "new_status": "误行溶栓",
+              "new_summary": "把代谢性动作当脑梗死"
+            },
+            {
+              "text": "先按焦虑或癔症处理，嘱回家休息观察，两周后门诊复查血糖与头颅 CT 结果",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "症状有明确的器质性基础（严重高血糖），按功能性运动障碍处理会延误降糖，血糖持续过高可诱发酮症酸中毒。",
+              "new_status": "按功能性处理",
+              "new_summary": "延误正确诊断"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉胰岛素治疗后血糖降至 11.2 mmol/L（随机 <11.1），右侧不自主扭动明显减轻；头颅 MRI 示左侧基底节 T1WI 高信号，DWI 无弥散受限。",
+          "vitals": "BP 152/84 mmHg | HR 86 次/分 | 随机血糖 11.2 mmol/L（随机 <11.1）| 血钠 136 mmol/L（137–145）| 血酮 0.3 mmol/L（<0.6）",
+          "clues": [
+            {
+              "label": "询问既往降糖方案与用药依从性",
+              "detail": "患者近半年自行停用二甲双胍，改服亲友推荐的“降糖偏方”，从未查过糖化血红蛋白；近1个月口渴多饮明显。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "症状明显减轻后，下一步最合适的处理是？",
+          "choices": [
+            {
+              "text": "继续平稳控糖并复查糖化血红蛋白，恢复正规降糖方案，门诊随访运动症状",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "高血糖纠正后舞蹈样动作通常可缓解，但需长期规范控糖并随访，防止复发与糖尿病其他并发症。",
+              "new_status": "继续规范控糖",
+              "new_summary": "建立长期血糖管理"
+            },
+            {
+              "text": "既然症状已经缓解，先停用胰岛素，嘱患者自服偏方并一个月后复查血糖水平",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "症状缓解来自住院期间血糖控制，停药并恢复偏方会导致血糖再度失控，症状可复发甚至出现高血糖危象。",
+              "new_status": "停用胰岛素",
+              "new_summary": "放纵血糖反弹"
+            },
+            {
+              "text": "长期口服氟哌啶醇控制舞蹈样症状，血糖无需再监测也不必复诊",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "该病的病因治疗是控制血糖而非抗精神病药；氟哌啶醇并不能替代降糖治疗，并可能掩盖病情。",
+              "new_status": "用抗精神病药",
+              "new_summary": "治标不治本"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "非酮症高血糖性偏侧舞蹈症（糖尿病性纹状体病）",
+        "tagline": "老人突然手舞足蹈，先测血糖别急溶栓",
+        "myth_buster": "偏侧舞蹈样的动作不一定是脑卒中：严重高血糖可引起基底节代谢紊乱，平稳降糖后多能缓解。",
+        "call_120_script": "68岁女性2型糖尿病，3天来右侧肢体不自主扭动，血糖22.8 mmol/L，无言语含糊，请送神经内科急诊评估。",
+        "guideline_ref": "J Int Med Res 2026 非酮症高血糖性偏侧舞蹈症病例报告（PMID 42396620）"
+      }
+    },
+    {
+      "id": "miss_vertebral_osteomyelitis",
+      "slot_label": "M03",
+      "zone": "opd_surgery",
+      "zone_key": "opd_surgery",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:20",
+      "scene": "综合医院骨科门诊 · 复诊",
+      "person": "62岁 · 男性 · 2型糖尿病",
+      "opening_quote": "“腰背痛了三个星期，晚上翻身疼得厉害，这两天还有点低烧。”",
+      "soup_surface": "腰背痛伴低热3周，按腰肌劳损理疗后反而加重；弯腰受限，躺平稍缓解。",
+      "background_story": "62岁男性，2型糖尿病10年，血糖控制不佳；3周前起腰背痛，夜间加重，伴盗汗、低热，体重下降3 kg；1个月前右足趾甲沟炎红肿，自行挑破后好转。查体：T 37.9 ℃，L3–L4 棘突压痛与叩击痛明显，双下肢肌力、感觉及反射正常。",
+      "initial_vitals": "T 37.9 ℃（参考 36.1–37.2）| BP 132/80 mmHg | HR 88 次/分 | ESR 78 mm/h（<15）| CRP 62 mg/L（<10）| WBC 9.8×10⁹/L（3.5–9.5）| 空腹血糖 11.6 mmol/L（3.9–6.1）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "腰背痛三周伴低热",
+      "initial_summary": "按腰肌劳损理疗反加重",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看腰椎 MRI 与血培养初报",
+              "detail": "腰椎 MRI：L3–L4 椎体及椎间盘 T2WI 高信号，椎旁见软组织影；血培养（需氧+厌氧）双瓶均报革兰阳性球菌。",
+              "score_delta": -3
+            },
+            {
+              "label": "复查脊柱叩压痛点与下肢神经功能",
+              "detail": "腰椎活动受限，L3 棘突叩压痛明显；双下肢肌力5级，感觉与反射对称，会阴区感觉正常；双直腿抬高试验阴性。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合腰背痛伴低热的特点与已回报检查，下一步最稳妥的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "收住院静脉抗感染，完善磁共振增强与血培养，请骨科评估穿刺活检",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "腰背痛伴发热、炎症指标升高与椎体椎间盘异常信号，需按化脓性椎体骨髓炎处理；先明确病原并尽早足疗程静脉抗感染。",
+              "new_status": "收住院抗感染",
+              "new_summary": "尽快明确病原学"
+            },
+            {
+              "text": "按腰椎间盘突出预约牵引理疗，口服非甾体抗炎药止痛，两周后复诊复查",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "患者有发热、夜间静息痛和炎症指标升高，推拿牵引不仅无效，还可能使感染扩散或促使椎体塌陷。",
+              "new_status": "按劳损理疗",
+              "new_summary": "耽误感染治疗"
+            },
+            {
+              "text": "按泌尿系结石给予解痉止痛药并做腹部平片，症状缓解即可回家",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "缺乏绞痛与血尿证据，且发热提示感染；只做对症治疗会延误骨髓炎诊断，可能并发硬膜外脓肿。",
+              "new_status": "按结石处理",
+              "new_summary": "方向错位延误诊断"
+            }
+          ]
+        },
+        {
+          "evolution_text": "血培养回报金黄色葡萄球菌；腰椎 MRI 增强示 L3–L4 椎体骨质破坏伴硬膜外脓肿压迫硬膜囊，双下肢肌力降至 4 级。",
+          "vitals": "T 38.4 ℃ | BP 128/78 mmHg | HR 96 次/分 | CRP 88 mg/L（<10）| ESR 86 mm/h（<15）| 双下肢肌力 4 级",
+          "clues": [
+            {
+              "label": "核对血培养药敏与神经功能变化",
+              "detail": "血培养为甲氧西林敏感金黄色葡萄球菌；双下肢肌力4级，腱反射减弱，会阴区感觉减退；MRI 报告硬膜外脓肿上下径约 4 个椎体。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "影像提示硬膜外脓肿并出现下肢肌力下降，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "急诊骨科会诊，尽快减压并取组织培养，静脉足疗程抗葡萄球菌治疗",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "出现神经功能缺损的硬膜外脓肿属于外科急症，需尽快减压并取材培养；拖延可致永久性截瘫。",
+              "new_status": "急诊减压",
+              "new_summary": "神经功能尚可挽救"
+            },
+            {
+              "text": "继续口服抗生素观察两周，若肌力继续下降再考虑手术减压治疗",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "硬膜外脓肿压迫脊髓过久，双下肢永久瘫痪且无法独立行走。",
+              "feedback": "已经出现肌力下降的硬膜外脓肿需急诊减压，拖延可造成不可逆的脊髓损伤。",
+              "new_status": "延误减压",
+              "new_summary": "脊髓压迫不可逆"
+            },
+            {
+              "text": "先做腰椎牵引与局部热敷，待炎症指标下降后再评估是否手术",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "牵引与热敷对脓性病变无益，且可能加重椎体破坏与脊髓受压；此时应争分夺秒进行评估与减压。",
+              "new_status": "牵引热敷",
+              "new_summary": "加重脊髓受压"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "化脓性椎体骨髓炎合并硬膜外脓肿（金黄色葡萄球菌，L3–L4）",
+        "tagline": "腰背痛加到夜里哭，低烧血沉别当劳损",
+        "myth_buster": "夜间加重的腰背痛伴发热、血沉和 CRP 升高，不能都当腰肌劳损；椎体骨髓炎需追问感染入口并尽早做血培养和 MRI。",
+        "call_120_script": "62岁男性2型糖尿病，腰背痛三周伴低热，血沉78 mm/h，MRI示L3–L4椎体破坏及硬膜外脓肿，双下肢肌力下降，请紧急转骨科。",
+        "guideline_ref": "2022 SPILF 成人椎间盘感染临床实践指南（Infect Dis Now 2023；PMID 36690329）"
+      }
+    },
+    {
+      "id": "miss_transverse_myelitis",
+      "slot_label": "M04",
+      "zone": "opd_neuro",
+      "zone_key": "opd_neuro",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "10:10",
+      "scene": "综合医院神经内科门诊 · 急诊转诊",
+      "person": "34岁 · 女性 · 公司文员",
+      "opening_quote": "“感冒好了没几天，两条腿越来越没劲，今天小便也解不出来了。”",
+      "soup_surface": "5天前流涕咽痛，2天前双足发麻，今日双下肢乏力伴排尿困难；家属认为感冒后体虚或腰椎间盘突出。",
+      "background_story": "34岁女性，办公室职员。5天前鼻塞、咽痛、低热，2天前起双足麻木并向胸部上升，今日双下肢站立不能、尿潴留，导尿800 mL。无外伤及腰背痛史。",
+      "initial_vitals": "T 37.6 ℃ | BP 126/80 mmHg | HR 78 次/分 | 双下肢肌力 3 级（参考 5 级）| 感觉平面 T4 | 尿潴留（导尿 800 mL）| 血常规未见异常",
+      "initial_severity_key": "high_risk",
+      "initial_title": "感冒后双下肢无力伴排尿困难",
+      "initial_summary": "感觉平面在胸骨角水平",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查体：神经定位体征",
+              "detail": "双下肢肌力3级，T4以下痛温觉减退，双下肢腱反射亢进，Babinski征阳性，脐下可叩出胀大膀胱；无颅神经异常。",
+              "score_delta": -2
+            },
+            {
+              "label": "急诊脊髓 MRI 与血清维生素 B12",
+              "detail": "脊髓 MRI：胸髓 T6–T9 节段 T2WI 高信号；头颅 MRI 正常；血清维生素 B12 与叶酸正常。",
+              "score_delta": -3
+            }
+          ],
+          "prompt": "结合双下肢无力和明确的感觉平面，下一步最稳妥的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "急诊收住院，完善脊髓磁共振与腰椎穿刺，请神经科会诊并评估免疫治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "急性横贯性脊髓炎可迅速进展致截瘫与尿便障碍，需急诊收住院，完成脊髓 MRI、腰穿及抗体筛查并尽早评估激素冲击。",
+              "new_status": "急诊收住院",
+              "new_summary": "尽快明确脊髓病变"
+            },
+            {
+              "text": "按腰椎间盘突出安排腰椎 CT，口服营养神经药后回家等结果",
+              "grade": "suboptimal",
+              "score_delta": -11,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "脊髓炎延误治疗遗留双下肢瘫痪，伴永久性排尿障碍。",
+              "feedback": "有明确的感觉平面（T4）且腱反射亢进、病理征阳性，提示脊髓病变而非神经根受压；不做急诊评估会造成不可逆神经损害。",
+              "new_status": "按腰突处理",
+              "new_summary": "延误治疗致截瘫"
+            },
+            {
+              "text": "按过度通气或焦虑症处理，补钾后留观，症状缓解即可回家休息",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "患者合并尿潴留与固定感觉平面，是器质性脊髓损伤的表现；按功能性疾病的处理会延误救治。",
+              "new_status": "按焦虑处理",
+              "new_summary": "忽视神经定位体征"
+            }
+          ]
+        },
+        {
+          "evolution_text": "腰椎穿刺：脑脊液白细胞 48×10⁶/L（0–5），蛋白 0.98 g/L（0.15–0.45），葡萄糖正常，寡克隆区带阳性；血清水通道蛋白4抗体送检。双下肢肌力降至 2 级。",
+          "vitals": "T 37.8 ℃ | BP 130/82 mmHg | HR 80 次/分 | 双下肢肌力 2 级 | 感觉平面 T4 | 尿潴留（留置导尿中）",
+          "clues": [
+            {
+              "label": "查看脑脊液与抗体结果",
+              "detail": "脑脊液白细胞 48×10⁶/L（0–5），以淋巴细胞为主，蛋白 0.98 g/L（0.15–0.45）；水通道蛋白4抗体送检中。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "脑脊液结果回报且肌力进一步下降，下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "尽快开始大剂量甲泼尼龙冲击治疗，并筛查水通道蛋白4抗体，配合康复",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "急性横贯性脊髓炎治疗窗短，需尽早大剂量糖皮质激素冲击并明确病因（脱髓鞘、感染、自身免疫等）。",
+              "new_status": "开始激素冲击",
+              "new_summary": "抓住治疗窗口"
+            },
+            {
+              "text": "等抗体结果回报后再决定是否用药，目前先口服维生素 B1 与 B12",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "等结果会错过急性期治疗窗口；维生素不能替代免疫治疗，拖延可致永久性神经功能缺损。",
+              "new_status": "等待抗体",
+              "new_summary": "延误免疫治疗"
+            },
+            {
+              "text": "按化脓性脑膜炎静脉用头孢曲松抗感染，未做免疫治疗评估与激素冲击",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "脑脊液以淋巴细胞为主、糖正常，更符合炎性脱髓鞘而非细菌性脑膜炎；误按感染治疗会遗漏激素冲击时机。",
+              "new_status": "误按感染治疗",
+              "new_summary": "漏用免疫治疗"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性横贯性脊髓炎（胸髓 T6–T9）",
+        "tagline": "感冒后腿无力有感觉平面，立马查脊髓 MRI",
+        "myth_buster": "感冒后的双下肢无力不要只想到腰突：有明确感觉平面、腱反射亢进和尿潴留，是脊髓病变的危险信号。",
+        "call_120_script": "34岁女性，感冒后双下肢肌力3级，T4感觉平面，尿潴留，脊髓MRI示胸髓T6–T9长T2信号，请急诊神经内科会诊。",
+        "guideline_ref": "急性横贯性脊髓炎诊断标准（Transverse Myelitis Consortium Working Group，Neurology 2002；PMID 12236201）"
+      }
+    },
+    {
+      "id": "miss_pyomyositis_thigh",
+      "slot_label": "M05",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "23:05",
+      "scene": "综合医院急诊外科诊室 · 夜间",
+      "person": "24岁 · 男性 · 健身爱好者",
+      "opening_quote": "“大腿这两天肿得厉害，碰一下就疼，还发烧，是不是练过了？”",
+      "soup_surface": "健身深蹲后右大腿酸痛，2天后明显肿胀、走路跛行，自认拉伤。",
+      "background_story": "24岁男性，公司职员，业余健身。5天前深蹲后右大腿前侧酸胀，2天后加重伴发热39℃；近1天不能单腿站立。查体：T 39.1 ℃，右大腿前内侧皮肤红热，可及约8×6 cm硬结，边界不清，压痛明显，无波动感。",
+      "initial_vitals": "T 39.1 ℃ | BP 110/70 mmHg | HR 104 次/分 | WBC 16.2×10⁹/L（3.5–9.5）| CK 210 U/L（40–200）| CRP 132 mg/L（<10）| 右大腿周径较对侧粗 4 cm",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "健身后大腿肿痛伴高热",
+      "initial_summary": "不像拉伤·局部红肿明显",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看右大腿查体与超声",
+              "detail": "右大腿前内侧皮肤红热，可及约 8×6 cm 硬结，压痛明显，无波动感；超声：右股四头肌肌层内见 4.5×3.0 cm 低回声区，内含点状液性暗区，周边血流丰富。",
+              "score_delta": -2
+            },
+            {
+              "label": "追问既往皮肤破损与感染史",
+              "detail": "患者一周前右小腿有蚊虫叮咬后抓破，已结痂；无糖尿病史，无服药史；血白细胞 16.2×10⁹/L（3.5–9.5），CRP 132 mg/L（<10）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合右大腿局部表现与已回报检查，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "收住院抽血培养并静脉抗感染，请外科评估穿刺引流，患肢制动抬高",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "发热、局部红肿热痛和超声低回声区提示肌内感染（化脓性肌炎）；需住院静脉抗感染并评估是否需要穿刺引流。",
+              "new_status": "收住院抗感染",
+              "new_summary": "按肌内感染评估"
+            },
+            {
+              "text": "按肌肉拉伤口服布洛芬止痛、局部冷敷，三天后门诊复查超声检查",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "深蹲后拉伤一般不会高热和白细胞升高；超声已有液性暗区，按拉伤处理会延误抗感染与引流。",
+              "new_status": "按拉伤处理",
+              "new_summary": "错把感染当拉伤"
+            },
+            {
+              "text": "口服泼尼松与抗生素，局部热敷促进吸收，不必住院观察",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "糖皮质激素会抑制免疫反应、掩盖感染；应尽早静脉抗感染并评估外科引流，而不是门诊激素治疗。",
+              "new_status": "激素加抗生素",
+              "new_summary": "掩盖感染进展"
+            }
+          ]
+        },
+        {
+          "evolution_text": "血培养回报金黄色葡萄球菌；右大腿红肿范围扩大，T 39.6 ℃，BP 100/62 mmHg，寒战；复查超声示脓肿壁增厚、内见流动液性暗区。",
+          "vitals": "T 39.6 ℃ | BP 100/62 mmHg | HR 116 次/分 | WBC 18.4×10⁹/L | CRP 168 mg/L | 右大腿周径较对侧粗 5 cm",
+          "clues": [
+            {
+              "label": "确认血培养结果并复查局部体征",
+              "detail": "血培养：金黄色葡萄球菌（甲氧西林敏感）；右大腿红肿范围较入院扩大，皮温高，压痛明显，超声示脓肿成熟。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "脓肿已形成，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "尽早行脓肿切开引流，脓液送培养，并继续静脉抗葡萄球菌治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "脓肿形成后必须外科引流，单纯抗生素难以渗透；引流液送培养指导后续用药，可避免复发与脓毒症。",
+              "new_status": "脓肿切开引流",
+              "new_summary": "引流加抗感染"
+            },
+            {
+              "text": "继续单纯静脉抗生素治疗，等体温正常后再决定是否引流",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "已形成的脓肿需要引流，单用抗生素常失败；发热拖延可能发展为脓毒症。",
+              "new_status": "继续单纯抗感染",
+              "new_summary": "延误脓肿引流"
+            },
+            {
+              "text": "在病房床旁反复局部穿刺抽吸，不放置引流，继续口服抗生素治疗",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "单纯反复穿刺难以充分引流脓腔，且口服抗生素达不到组织浓度，需规范切开引流。",
+              "new_status": "反复穿刺",
+              "new_summary": "引流不充分"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "化脓性肌炎（右大腿，金黄色葡萄球菌）",
+        "tagline": "健身后大腿肿痛还发烧，别只当肌肉拉伤",
+        "myth_buster": "运动后肌肉疼痛伴高热和局部红肿热痛，应想到化脓性肌炎，需要血培养、影像与外科引流。",
+        "call_120_script": "24岁男性，健身后右大腿肿痛3天伴39℃发热，白细胞16.2×10⁹/L，超声示肌内低回声区，请急诊外科评估。",
+        "guideline_ref": "Trop Med Int Health 2020 化脓性肌炎进展综述（PMID 32219926）"
+      }
+    },
+    {
+      "id": "miss_tuberculous_peritonitis",
+      "slot_label": "M06",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "15:40",
+      "scene": "综合医院消化内科病房 · 会诊",
+      "person": "26岁 · 女性 · 公司文员",
+      "opening_quote": "“肚子越来越胀，下午总是低烧，两个月瘦了十斤，是不是肠胃不好？”",
+      "soup_surface": "腹胀伴食欲差两月，腹围增大、腹壁紧绷，按消化不良吃过健胃消食片没有好转。",
+      "background_story": "26岁女性，公司文员，近2月腹胀、低热、盗汗、消瘦；否认肝病史及饮酒。查体：T 37.7 ℃，BP 110/72 mmHg，HR 88 次/分，腹膨隆，腹壁柔韧，移动性浊音阳性，全腹无压痛反跳痛。2年前曾去西北地区旅游。",
+      "initial_vitals": "T 37.7 ℃ | BP 110/72 mmHg | HR 88 次/分 | Hb 108 g/L（120–150）| 白蛋白 30 g/L（35–50）| CA125 186 U/L（<35）| 腹围 92 cm",
+      "initial_severity_key": "moderate",
+      "initial_title": "腹胀伴低热两月，人越来越瘦",
+      "initial_summary": "腹部膨隆 · 体重下降",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看腹水常规与腺苷脱氨酶",
+              "detail": "腹部超声：大量游离腹水，可见分隔；腹水检查：淡黄色渗出液，白细胞 680×10⁶/L（<100），淋巴细胞 82%，腺苷脱氨酶 ADA 46 U/L（<27）。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看结核菌素试验与胸部 CT",
+              "detail": "结核菌素试验硬结 18 mm（参考 <10）；胸部 CT 左上肺见钙化灶；血清 CA125 186 U/L（<35）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合腹水检查回报与既往史，下一步最稳妥的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "收住院行腹腔镜腹膜活检与结核分枝杆菌检测，并评估抗结核治疗指征",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "年轻女性、淋巴细胞为主的渗出性腹水伴 ADA 升高，需优先考虑结核性腹膜炎；应做腹腔镜活检与病原学检测明确诊断。",
+              "new_status": "收住院查因",
+              "new_summary": "取病理与病原学证据"
+            },
+            {
+              "text": "按肝硬化腹水处理，口服利尿剂并限盐，腹水消退后再复查超声与肝功。",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "患者无肝病基础，腹水为渗出液而非漏出液；按肝硬化处理会延误抗结核治疗，腹水还可反复加重。",
+              "new_status": "按肝硬化处理",
+              "new_summary": "误将渗出液当漏出液"
+            },
+            {
+              "text": "按卵巢恶性肿瘤转妇科，直接安排腹腔化疗与肿瘤标志物复查",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "CA125 在结核性腹膜炎中也可明显升高，不能据此直接诊断卵巢癌；贸然化疗会延误可治愈的感染性疾病。",
+              "new_status": "误按肿瘤处理",
+              "new_summary": "标志物假象导致误诊"
+            }
+          ]
+        },
+        {
+          "evolution_text": "腹腔镜探查：腹膜弥漫粟粒样结节，病理见干酪样坏死性肉芽肿；腹水 Xpert MTB/RIF 阳性。",
+          "vitals": "T 37.9 ℃ | BP 112/74 mmHg | HR 90 次/分 | 白蛋白 29 g/L（35–50）| ADA 52 U/L（<27）| 腹围 90 cm",
+          "clues": [
+            {
+              "label": "追问结核接触史并查看病原学报告",
+              "detail": "患者外婆曾患肺结核；PPD 硬结 18 mm；血 T-SPOT.TB 阳性；腹水 Xpert MTB/RIF 阳性。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "病原学确诊后，下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "规范抗结核治疗并监测肝功能与腹水变化，同时筛查肠结核与肺结核",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "结核性腹膜炎需足疗程规范抗结核；同时评估肠结核、肺结核等原发灶，并定期复查肝功能和腹水吸收情况。",
+              "new_status": "规范抗结核",
+              "new_summary": "足疗程联合用药"
+            },
+            {
+              "text": "单用糖皮质激素消退腹水，暂不启动抗结核治疗并继续观察",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "结核性腹膜炎的核心是抗结核治疗；单用激素会抑制免疫、导致结核播散。",
+              "new_status": "单用激素",
+              "new_summary": "延误抗结核治疗"
+            },
+            {
+              "text": "先手术切除受累腹膜，术后再决定是否进行抗结核治疗与复查随访。",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "未发生肠梗阻或穿孔时不需要手术；不规范用药与延误治疗会增加肠粘连肠梗阻风险。",
+              "new_status": "先行手术",
+              "new_summary": "治疗顺序颠倒"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "结核性腹膜炎（渗出型，腹腔镜确诊）",
+        "tagline": "腹水不是肝硬化，腺苷脱氨酶是关键",
+        "myth_buster": "年轻女性出现渗出性腹水，别只想到肝硬化或卵巢癌；ADA 升高与淋巴细胞为主提示结核性腹膜炎。",
+        "call_120_script": "26岁女性，腹胀低热两月，体重下降，腹部超声示大量游离腹水，腹水 ADA 46 U/L、淋巴细胞 82%，请消化内科会诊。",
+        "guideline_ref": "J Med Case Rep 2026 腹腔结核病例报告（PMID 42144658）"
+      }
+    },
+    {
+      "id": "miss_prosthetic_joint_infection",
+      "slot_label": "M07",
+      "zone": "ward_or",
+      "zone_key": "ward_or",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "08:30",
+      "scene": "综合医院骨科病房 · 关节外科查房",
+      "person": "68岁 · 女性 · 右全膝关节置换术后3个月",
+      "opening_quote": "“膝盖换了以后本来好了，这两天又肿又疼，不敢弯。”",
+      "soup_surface": "右全膝关节置换术后3个月，膝部肿胀疼痛伴低热，自行贴膏药并口服止痛药。",
+      "background_story": "68岁女性，3个月前因右膝骨关节炎行右全膝关节置换术，术后恢复良好；1周来右膝肿胀、疼痛、活动受限，T 37.8–38.2 ℃；伤口愈合良好，无渗液。无糖尿病史。",
+      "initial_vitals": "T 38.1 ℃ | BP 134/76 mmHg | HR 92 次/分 | WBC 8.8×10⁹/L（3.5–9.5）| CRP 42 mg/L（<10）| ESR 52 mm/h（<15）| 右膝皮温升高、浮髌试验阳性",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "换膝三个月后又肿又痛",
+      "initial_summary": "低热伴关节肿胀查因",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看右膝关节穿刺结果",
+              "detail": "右膝关节穿刺：关节液暗淡浑浊，白细胞 3200×10⁶/L（<200），多形核 82%；偏振光显微镜未见尿酸盐或焦磷酸钙结晶。",
+              "score_delta": -3
+            },
+            {
+              "label": "查看 X 线与局部查体",
+              "detail": "X线：假体位置良好，无松动；右膝周围软组织肿胀。查体：右膝皮温升高，浮髌试验阳性，伤口愈合良好。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "关节置换术后出现单关节红肿热痛，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "收住院行关节液培养（含厌氧）并请骨科评估，按假体周围感染流程处理",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "关节置换术后出现单关节红肿热痛伴低热，即使伤口看着愈合良好，也要考虑假体周围感染；需关节液培养与骨科评估。",
+              "new_status": "收住院评估",
+              "new_summary": "按假体周围感染流程"
+            },
+            {
+              "text": "按类风湿关节炎口服泼尼松与抗风湿药，膝部热敷后门诊复诊复查。",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "单关节、有假体植入史，更应首先排除感染；激素和免疫抑制剂会掩盖感染并加重病情。",
+              "new_status": "按风湿处理",
+              "new_summary": "免疫抑制加重感染"
+            },
+            {
+              "text": "关节腔内注射糖皮质激素镇痛抗炎，下周二再来门诊复查。",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "感染沿假体扩散致骨破坏，多次翻修后膝关节功能永久受限。",
+              "feedback": "假体周围感染时关节腔注射激素会抑制局部免疫、促感染扩散，导致假体周围骨破坏。",
+              "new_status": "关节腔注射激素",
+              "new_summary": "感染扩散假体毁损"
+            }
+          ]
+        },
+        {
+          "evolution_text": "关节液培养回报表皮葡萄球菌（甲氧西林耐药）；关节液白细胞 5600×10⁶/L（<200），多形核 88%。",
+          "vitals": "T 38.4 ℃ | BP 130/76 mmHg | HR 96 次/分 | CRP 66 mg/L（<10）| ESR 60 mm/h（<15）| 右膝肿胀加重",
+          "clues": [
+            {
+              "label": "核对培养药敏与炎症指标",
+              "detail": "关节液培养：表皮葡萄球菌，仅对万古霉素、利奈唑胺等敏感；血 CRP 66 mg/L（<10），ESR 60 mm/h（<15）。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "培养阳性后，下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "骨科与感染科联合清创或取出假体，并依据药敏给足疗程静脉抗生素",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "假体周围感染的治疗需要外科清创/假体取出与长疗程抗菌治疗联合，单靠口服药难以清除生物膜。",
+              "new_status": "联合清创治疗",
+              "new_summary": "外科与抗生素并重"
+            },
+            {
+              "text": "口服抗生素两周后复查，若疼痛不缓解再考虑手术治疗方案",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "口服抗生素对假体生物膜的渗透差，两周疗程远不足，容易复发并加重骨破坏。",
+              "new_status": "口服抗生素观察",
+              "new_summary": "疗程不足易复发"
+            },
+            {
+              "text": "在关节腔反复抽液并局部注射激素，继续观察随访复查病情",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "反复抽液与激素注射不能根治假体周围感染，还可能加重感染扩散。",
+              "new_status": "反复抽液",
+              "new_summary": "延误根治性手术"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右膝假体周围关节感染（表皮葡萄球菌，甲氧西林耐药）",
+        "tagline": "换过关节的地方又红又痛，先想感染再谈风湿",
+        "myth_buster": "关节置换术后数年内的单关节红肿热痛都要警惕假体周围感染；伤口愈合良好、X线“无松动”不能排除感染。",
+        "call_120_script": "68岁女性，右全膝关节置换术后3个月，右膝肿痛伴38.1℃发热，关节液白细胞3200×10⁶/L，请骨科急会诊。",
+        "guideline_ref": "Cureus 2024 全膝置换术后假体周围感染诊治更新（PMID 39655120）"
+      }
+    },
+    {
+      "id": "miss_needlestick_hbv_pep",
+      "slot_label": "M08",
+      "zone": "field_public",
+      "zone_key": "field_public",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "10:20",
+      "scene": "某三级医院病区 · 护士站",
+      "person": "24岁 · 女性 · 入职3个月护士",
+      "opening_quote": "“刚刚给一个乙肝病人拔针，手指被扎出血了，我该怎么办？”",
+      "soup_surface": "拔针后被针头刺伤左手食指，伤口约2 mm，在洗手间冲了一下，还没有报告。",
+      "background_story": "24岁女性护士，入职3个月；上午10点给患者拔除静脉留置针时被针头刺伤左手食指，可见少量出血；源患者 HBsAg 阳性、HBV DNA 3×10⁵ IU/mL；护士体检 HBsAg 阴性，抗-HBs 3 mIU/mL。",
+      "initial_vitals": "护士本人：T 36.5 ℃ | 无发热 | HBsAg 阴性 | 抗-HBs 3 mIU/mL（参考 ≥10 为有保护）| 源患者 HBsAg 阳性 | 源患者 HIV 抗体 阴性 | 源患者 HCV 抗体 阴性",
+      "initial_severity_key": "low_risk",
+      "initial_title": "拔针后手指被扎出血",
+      "initial_summary": "职业暴露 · 时机很关键",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估伤口与暴露后经过",
+              "detail": "针头刺入左手食指约2 mm，可见渗血；只自行按压并用清水冲洗1分钟，未报告院感科；距事发约20分钟。",
+              "score_delta": -2
+            },
+            {
+              "label": "核对源患者与护士的乙肝、HIV 血清学",
+              "detail": "源患者：HBsAg 阳性（+），HBV DNA 3×10⁵ IU/mL（<20），HBeAg 阳性（+），HIV 抗体阴性，HCV 抗体阴性。护士：HBsAg 阴性，抗-HBs 3 mIU/mL（参考 ≥10）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "面对这次职业暴露，下一步最稳妥的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "尽快冲洗消毒伤口并报告院感科，评估乙肝暴露，24 小时内用免疫球蛋白加疫苗",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "职业暴露后应尽快冲洗消毒、报告并评估：护士抗-HBs 不足且源患者 HBeAg 阳性，属乙肝高危暴露，需在24小时内注射乙肝免疫球蛋白并接种疫苗。",
+              "new_status": "按暴露流程处置",
+              "new_summary": "冲洗·报告·免疫预防"
+            },
+            {
+              "text": "先用 75% 酒精浸泡伤口 30 分钟，明天上班后再到院感科咨询处理。",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "酒精浸泡黏膜刺激大且无预防作用；暴露后处理有时间窗，拖延到明天会错过最佳预防时机。",
+              "new_status": "自行酒精浸泡",
+              "new_summary": "拖延暴露后处理"
+            },
+            {
+              "text": "先抽血查自己的乙肝抗体，等结果出来再决定是否报告与后续处理方案",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "抗体结果等待时间长，而乙肝免疫球蛋白应尽早给药；暴露后无需等待结果，应立即上报并由院感科评估。",
+              "new_status": "等待抗体结果",
+              "new_summary": "错过最佳预防窗口"
+            }
+          ]
+        },
+        {
+          "evolution_text": "院感科评估为乙肝暴露：护士抗-HBs 3 mIU/mL 属无保护，源患者 HBeAg 阳性、HBV DNA 3×10⁵ IU/mL；HIV 暴露风险低危。",
+          "vitals": "护士本人：T 36.5 ℃ | 抗-HBs 3 mIU/mL（参考 ≥10）| 源患者 HBsAg 阳性、HBeAg 阳性",
+          "clues": [
+            {
+              "label": "查看院感科暴露风险评估单",
+              "detail": "暴露分级：乙肝—经皮暴露、源患者高病毒载量、受者无保护 → 需要免疫球蛋白+疫苗；HIV — 低危，按流程是否需阻断由感染科评估；HCV — 无推荐预防用药，需随访。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "按暴露后处理流程，哪项最符合规范？",
+          "choices": [
+            {
+              "text": "尽快肌注乙肝免疫球蛋白并接种乙肝疫苗，按 0–1–6 月程序随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "对无保护者、HBsAg 阳性且高病毒载量源的经皮暴露，需乙肝免疫球蛋白与乙肝疫苗联合；并按 0、1、6 月完成接种与随访。",
+              "new_status": "启动联合免疫预防",
+              "new_summary": "免疫球蛋白加疫苗"
+            },
+            {
+              "text": "只接种乙肝疫苗即可，不必注射乙肝免疫球蛋白，也无需随访复查。",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "已暴露且无保护者单靠疫苗保护滞后，需联合乙肝免疫球蛋白提供被动免疫。",
+              "new_status": "未用免疫球蛋白",
+              "new_summary": "主动免疫来不及"
+            },
+            {
+              "text": "因为 HIV 抗体阴性，不需要任何后续随访与检查与复查",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "HIV 阴性不代表乙肝风险消失；暴露后仍需按流程完成乙肝疫苗接种与血清学随访。",
+              "new_status": "忽略乙肝随访",
+              "new_summary": "漏掉后续血清学复查"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "针刺伤后乙型肝炎病毒职业暴露（抗-HBs 无保护）",
+        "tagline": "针扎了先别慌，冲·报·免疫有时限",
+        "myth_buster": "被乙肝患者针头扎伤，关键是在时间窗内完成暴露后预防：冲洗消毒、报告院感科，并评估乙肝免疫球蛋白加疫苗。",
+        "call_120_script": "24岁护士拔针后被针头刺伤左手食指约2 mm，源患者HBsAg阳性、HBeAg阳性、HBV DNA 3×10⁵ IU/mL，请院感科评估。",
+        "guideline_ref": "2001 美国公共卫生署职业暴露 HBV/HCV/HIV 管理指南（MMWR Recomm Rep 2001；PMID 11442229）；2025 US PHS 职业暴露 HIV 管理更新（Infect Control Hosp Epidemiol 2025；PMID 41569270）"
+      }
+    },
+    {
+      "id": "miss_dress_allopurinol",
+      "slot_label": "M09",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "11:05",
+      "scene": "综合医院皮肤科门诊 · 上午",
+      "person": "45岁 · 男性 · 痛风病史",
+      "opening_quote": "“吃了三周降尿酸的药，全身起疹子，脸也肿了，还发烧。”",
+      "soup_surface": "全身红色皮疹伴瘙痒两天，按过敏吃氯雷他定无效；眼睑浮肿，颈部发硬。",
+      "background_story": "45岁男性，痛风病史；3周前因高尿酸开始服别嘌醇100 mg每日一次。近3天发热38.8 ℃，面颈部红斑水肿，躯干弥漫性斑丘疹；伴咽痛、尿量减少。查体：颜面水肿，颈部可及2 cm肿大淋巴结，肝肋下2 cm。",
+      "initial_vitals": "T 38.8 ℃ | BP 118/70 mmHg | HR 98 次/分 | WBC 13.5×10⁹/L（3.5–9.5）| 嗜酸性粒细胞 1.8×10⁹/L（0.02–0.52）| ALT 186 U/L（9–50）| AST 120 U/L（15–40）| 肌酐 148 μmol/L（62–106）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "服药三周后发热伴全身皮疹",
+      "initial_summary": "皮疹背后有器官受累",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问用药史并查体",
+              "detail": "近3周新用别嘌醇100 mg/d，症状在用药第18天出现，此前无药物过敏史。查体：躯干皮疹占体表面积约40%，颜面水肿，颈部淋巴结肿大，肝肋下2 cm。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看血常规、尿常规与腹部超声",
+              "detail": "血常规：嗜酸性粒细胞1.8×10⁹/L（0.02–0.52），异型淋巴细胞4%；尿常规蛋白1+；腹部超声：肝脾轻度肿大。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "新用药3周后出现发热、广泛皮疹与嗜酸粒细胞增多，下一步最稳妥的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "停用可疑药物并收住院，评估肝、肾等器官受累，避免同类药物再暴露",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "用药后迟发发热、皮疹、嗜酸粒细胞增多并伴肝肾功能异常，符合药超敏反应（DRESS）；首要措施是停用致敏药并评估脏器受累。",
+              "new_status": "停药并收住院",
+              "new_summary": "评估系统器官受累"
+            },
+            {
+              "text": "按普通药疹门诊口服氯雷他定，三周后皮肤科复诊观察皮疹变化与血象。",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "普通药疹没有发热、嗜酸粒细胞升高和多器官受累；按普通过敏处理会错过严重药超敏反应窗口。",
+              "new_status": "按普通药疹",
+              "new_summary": "漏诊严重药超敏反应"
+            },
+            {
+              "text": "继续原药并加用抗生素，考虑是药物热合并感染并观察病情变化",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "继续用致敏药会使超敏反应进展，并可致暴发性肝衰竭；此时需停药而非加抗生素。",
+              "new_status": "继续原药",
+              "new_summary": "持续暴露于致敏药"
+            }
+          ]
+        },
+        {
+          "evolution_text": "住院后出现巩膜黄染：ALT 486 U/L（9–50），AST 328 U/L（15–40），总胆红素 68 μmol/L（<21），肌酐 186 μmol/L（62–106）；胸部 CT 双下肺淡薄影。",
+          "vitals": "T 38.9 ℃ | BP 110/68 mmHg | HR 104 次/分 | ALT 486 U/L（9–50）| 总胆红素 68 μmol/L（<21）| 肌酐 186 μmol/L（62–106）",
+          "clues": [
+            {
+              "label": "复核器官受累情况与致敏药",
+              "detail": "ALT 486 U/L（9–50），总胆红素 68 μmol/L（<21），肌酐 186 μmol/L（62–106）；尿量 24 小时约 600 mL；胸片双下肺淡薄影。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "病情出现器官受累，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "静脉糖皮质激素并护肝支持，监测心、肺、肾、肝等器官功能，必要时转 ICU",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "伴肝、肾受累的严重药超敏反应需系统激素与器官支持并密切监测；病情进展时可考虑 ICU。",
+              "new_status": "激素加器官支持",
+              "new_summary": "密切监测多器官"
+            },
+            {
+              "text": "继续使用别嘌醇直至痛风症状完全缓解，并加用抗组胺药观察治疗与复查",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "药超敏反应持续进展致暴发性肝衰竭，需紧急肝移植评估。",
+              "feedback": "继续使用致敏药可使超敏反应进展为暴发性肝衰竭，必须立即停用并转入正规治疗。",
+              "new_status": "继续致敏药",
+              "new_summary": "进展为肝衰竭"
+            },
+            {
+              "text": "只用退热药对症观察，不做器官功能评估与专科随诊复查与治疗。",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "该病的关键是停用致敏药并监测内脏受累；只退热会延误抢救。",
+              "new_status": "只退热对症",
+              "new_summary": "忽略内脏受累"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "别嘌醇相关 DRESS 综合征（伴肝、肾受累）",
+        "tagline": "吃药三周发烧起疹子，先停药再查内脏",
+        "myth_buster": "药疹不都是轻微过敏：用药后迟发高热、皮疹、嗜酸粒细胞增多伴肝肾异常，可能是致命的药超敏反应。",
+        "call_120_script": "45岁男性服别嘌醇3周后高热、全身皮疹、颜面水肿，嗜酸粒细胞1.8×10⁹/L，ALT 186 U/L，请急诊皮肤科会诊。",
+        "guideline_ref": "Medeni Med J 2026 DRESS 综合征病例综述（PMID 43190523）"
+      }
+    },
+    {
+      "id": "miss_hereditary_angioedema_airway",
+      "slot_label": "M10",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "02:10",
+      "scene": "综合医院急诊抢救室 · 凌晨",
+      "person": "28岁 · 女性 · 反复面部肿胀 13 年",
+      "opening_quote": "“我从小就有这毛病，一累就肚子痛、手肿，今天喉咙发紧，说话声音也变了。”",
+      "soup_surface": "反复发作性腹痛与面部肿胀13年，多次按过敏治疗无效；今晚咽部发紧、声音变粗。",
+      "background_story": "28岁女性，自15岁起反复唇舌肿胀、面部及手足肿胀、剧烈腹痛伴呕吐；母亲有类似发作。多家医院按过敏治疗无效。昨晚疲劳后咽部发紧、吞咽困难、声音变粗。无高血压、无服药史。",
+      "initial_vitals": "T 36.8 ℃ | BP 124/78 mmHg | HR 106 次/分 | RR 24 次/分 | SpO2 94%（未吸氧）| 咽部黏膜水肿伴吸气性喉鸣",
+      "initial_severity_key": "very_high",
+      "initial_title": "反复腹痛肿胀多年，今夜喉咙发紧",
+      "initial_summary": "喉部水肿 · 气道警报",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看喉镜与补体检查",
+              "detail": "喉镜：会厌及杓状会厌皱襞明显水肿，声门裂隙变窄；补体C4 0.04 g/L（0.1–0.4），C1酯酶抑制物定量 0.05 g/L（0.21–0.39）。",
+              "score_delta": -2,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            },
+            {
+              "label": "追问家族史与既往治疗",
+              "detail": "母亲有类似反复水肿史；既往每次发作持续1–3天自行缓解，曾用抗组胺药和激素均无效；本次发作前熬夜。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "患者喉部水肿伴吸气性喉鸣，下一步最稳妥的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "保持坐位给氧，请麻醉与耳鼻喉科到场备气道，按遗传性血管性水肿用C1抑制剂",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "遗传性血管性水肿的喉水肿可迅速致气道阻塞；需保持气道、请麻醉与耳鼻喉到场，并尽快使用C1酯酶抑制物或缓激肽拮抗剂。",
+              "new_status": "备气道并特异治疗",
+              "new_summary": "C1 抑制剂加气道管理"
+            },
+            {
+              "text": "按过敏反应肌注肾上腺素留观，症状缓解后即可自行离院回家继续上班。",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "遗传性血管性水肿是缓激肽通路异常，抗组胺、激素、肾上腺素效果有限；喉水肿可能在数分钟至数十分钟内加重，留观不足。",
+              "new_status": "按过敏处理",
+              "new_summary": "误用肾上腺素通路"
+            },
+            {
+              "text": "让患者平卧休息并口服镇静药，观察喉头水肿是否可以自行消退情况。",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "喉部水肿时平卧与镇静会加重上气道塌陷并抑制呼吸；喉头水肿可在短时间内完全闭塞气道，患者常因窒息死亡。",
+              "new_status": "平卧镇静",
+              "new_summary": "气道闭合致窒息死亡"
+            }
+          ]
+        },
+        {
+          "evolution_text": "给予 C1 酯酶抑制物后30分钟喉鸣减轻，声音恢复；留观24小时转住院。补体C4持续偏低，C1酯酶抑制物功能约12%（参考≥50%）。",
+          "vitals": "T 36.8 ℃ | BP 122/76 mmHg | HR 92 次/分 | RR 18 次/分 | SpO2 98%（未吸氧）| 咽部水肿较前减轻",
+          "clues": [
+            {
+              "label": "查看补体功能与家族筛查",
+              "detail": "C1酯酶抑制物功能约12%（参考≥50%），C4 0.05 g/L（0.1–0.4）；母亲子女尚需家系筛查。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "喉水肿缓解后，下一步最合适的长期管理是？",
+          "choices": [
+            {
+              "text": "出院前评估并按需携带 C1 抑制剂，避免诱因，家系筛查与长期预防评估",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "遗传性血管性水肿有致命性喉水肿风险，需明确分型、家系筛查、识别诱因并制定按需用药与长期预防方案。",
+              "new_status": "制定长期管理方案",
+              "new_summary": "家系筛查加按需用药"
+            },
+            {
+              "text": "症状完全缓解即可停药，不需要再做评估与随访复查以及家系筛查。",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "喉水肿可反复发作并可致命，缓解后仍需进一步分型评估、家系筛查与长期管理。",
+              "new_status": "停止随访",
+              "new_summary": "遗留复发风险"
+            },
+            {
+              "text": "长期口服抗组胺药作为唯一预防手段，每年门诊复查一次即可。",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "抗组胺药对遗传性血管性水肿无效；应根据分型选择 C1 酯酶抑制物等特异性治疗。",
+              "new_status": "抗组胺预防",
+              "new_summary": "选错预防药物"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "遗传性血管性水肿（C1 酯酶抑制物缺乏，喉水肿发作）",
+        "tagline": "反复水肿抗过敏无效，先想补体通路",
+        "myth_buster": "反复发作的腹痛与喉水肿，抗组胺和激素无效时，要想到遗传性血管性水肿；C1 酯酶抑制物检测可确诊。",
+        "call_120_script": "28岁女性，反复颜面手足水肿5年，今晚咽部发紧、声音变粗，SpO2 94%，喉镜示喉部水肿，请麻醉科紧急备气道。",
+        "guideline_ref": "2025 WAO 遗传性血管性水肿分类诊治指南（World Allergy Organ J 2026；PMID 42165046）"
+      }
+    },
+    {
+      "id": "miss_toxic_shock_syndrome",
+      "slot_label": "M11",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "20:45",
+      "scene": "综合医院急诊抢救室 · 夜间",
+      "person": "22岁 · 女性 · 月经期第3天",
+      "opening_quote": "“来例假第三天开始高烧、吐，身上起了大片红疹，头很晕。”",
+      "soup_surface": "月经期出现高热、呕吐、腹泻、全身皮疹与头晕，自服退热药后仍加重。",
+      "background_story": "22岁女性，平素健康；月经第3天，使用高吸收性卫生棉条已8小时未更换；发热39.8 ℃，伴恶心呕吐、稀便、下腹不适；查体 T 39.2 ℃，BP 76/44 mmHg，HR 132次/分，RR 24次/分，全身弥漫性红斑样皮疹，结膜充血，阴道内见棉条。",
+      "initial_vitals": "T 39.2 ℃ | BP 76/44 mmHg（参考 90–140/60–90）| HR 132 次/分（60–100）| RR 24 次/分（12–20）| 血小板 78×10⁹/L（125–350）| 肌酐 152 μmol/L（62–106）| ALT 88 U/L（9–50）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "月经期高热伴皮疹和低血压",
+      "initial_summary": "全身红疹 · 血压偏低",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查体：皮疹分布与阴道内填塞物",
+              "detail": "查体：全身弥漫性红斑样皮疹，压之可褪色；结膜充血，口唇红；下腹轻压痛，阴道内可取出卫生棉条。血压 76/44 mmHg，四肢湿冷。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看血常规、肌酐与肌酸激酶",
+              "detail": "血常规：血小板 78×10⁹/L（125–350）；肌酐 152 μmol/L（62–106）；CK 512 U/L（40–200）；ALT 88 U/L（9–50）；白蛋白 28 g/L（35–50）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合月经期使用棉条与高热、低血压、皮疹的表现，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "取出阴道内棉条并留取培养，按脓毒性休克给液体复苏并经验性抗葡萄球菌治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "经期使用卫生棉条伴高热、弥漫性红斑疹、低血压与多器官受累，需考虑月经相关金黄色葡萄球菌中毒性休克综合征：去除填塞物、送培养、液体复苏并覆盖产毒株。",
+              "new_status": "取出棉条并复苏",
+              "new_summary": "按脓毒性休克处理"
+            },
+            {
+              "text": "按急性胃肠炎补液并口服止泻药，留观 4 小时后再复查血常规与电解质",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "呕吐腹泻可为中毒性休克综合征的伴随表现，患者已出现低血压与血小板下降，按胃肠炎处理会延误抗休克与抗感染。",
+              "new_status": "按胃肠炎处理",
+              "new_summary": "漏掉休克与皮疹警报"
+            },
+            {
+              "text": "按荨麻疹口服抗组胺药与糖皮质激素，皮疹消退后门诊复查随访病情",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "弥漫性红斑皮疹伴低血压和多器官损害不是荨麻疹；按过敏处理会错过抢救时机。",
+              "new_status": "按荨麻疹处理",
+              "new_summary": "误把休克皮疹当过敏"
+            }
+          ]
+        },
+        {
+          "evolution_text": "血培养回报金黄色葡萄球菌；阴道拭子同种菌；血压仍需血管活性药，尿量 20 mL/h，血小板 62×10⁹/L（125–350）。",
+          "vitals": "T 39.0 ℃ | BP 84/50 mmHg（去甲肾上腺素 0.1 μg/kg/min）| HR 128 次/分 | 尿量 20 mL/h | 血小板 62×10⁹/L（125–350）| 肌酐 196 μmol/L（62–106）",
+          "clues": [
+            {
+              "label": "查看血培养与尿量记录",
+              "detail": "血培养：金黄色葡萄球菌（甲氧西林敏感）；阴道拭子同种菌；近6小时尿量 20 mL/h；肌酐 196 μmol/L（62–106）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "血培养阳性伴循环不稳，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "转 ICU 继续液体复苏与去甲肾上腺素，抗感染并寻找感染灶及送培养",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "中毒性休克综合征常需 ICU 监护：积极液体复苏、血管活性药、静脉抗感染，并去除感染源（如填塞物）。",
+              "new_status": "转 ICU 监护",
+              "new_summary": "抗休克与抗感染并重"
+            },
+            {
+              "text": "停用抗生素，改用大剂量糖皮质激素控制皮疹并观察病情变化与血象",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "停用抗感染会致病情恶化；激素不是主要治疗，脓毒性休克需积极抗生素与复苏。",
+              "new_status": "停用抗生素",
+              "new_summary": "放弃关键抗感染"
+            },
+            {
+              "text": "转普通病房口服抗生素观察，等血压自行恢复后再复查血常规与肌酐",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "患者仍需血管活性药且有急性肾损伤，应在 ICU 或抢救室密切监护而非普通病房等待。",
+              "new_status": "转普通病房",
+              "new_summary": "监护级别不足"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "金黄色葡萄球菌中毒性休克综合征（月经相关，脓毒性休克）",
+        "tagline": "月经期高烧皮疹血压低，别忘记棉条",
+        "myth_buster": "月经期高热伴皮疹、低血压时，要想到中毒性休克综合征：去除填塞物、送培养并积极抗休克抗感染。",
+        "call_120_script": "22岁女性月经第3天，高热39.2℃，血压76/44 mmHg，全身弥漫红斑皮疹，血小板78×10⁹/L，请急诊抢救室接诊。",
+        "guideline_ref": "Clin Infect Dis 2022 经期中毒性休克综合征全国多中心回顾研究（PMID 33906228）"
+      }
+    },
+    {
+      "id": "miss_gas_gangrene_trauma",
+      "slot_label": "M12",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "03:20",
+      "scene": "综合医院急诊外科抢救区 · 凌晨",
+      "person": "52岁 · 男性 · 务农 · 2型糖尿病",
+      "opening_quote": "“昨天下午被铁锹划破小腿，晚上痛得越来越厉害，现在腿都肿黑了。”",
+      "soup_surface": "小腿小伤口1天后剧烈疼痛肿胀，皮肤紧绷发亮，家属认为是普通发炎。",
+      "background_story": "52岁男性，务农，2型糖尿病；约12小时前右小腿被生锈铁锹划伤约4 cm，自行用草木灰敷伤口；伤后10小时疼痛剧增、伤口溢液、小腿肿胀迅速加重。",
+      "initial_vitals": "T 39.5 ℃ | BP 86/54 mmHg（参考 90–140/60–90）| HR 128 次/分（60–100）| RR 28 次/分（12–20）| WBC 21.3×10⁹/L（3.5–9.5）| CK 1220 U/L（40–200）| 乳酸 4.6 mmol/L（0.5–2.2）",
+      "initial_severity_key": "very_high",
+      "initial_title": "小腿划伤一天后剧痛发黑",
+      "initial_summary": "小腿肿胀 · 疼痛剧烈",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看伤口查体与分泌物涂片",
+              "detail": "查体：右小腿肿胀至膝关节，皮肤青铜色并见血性水疱，可触及捻发音；伤口分泌物涂片见大量粗大革兰阳性杆菌。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看右小腿 X 线",
+              "detail": "X线：右小腿肌群内多发条状气体影。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "结合右小腿伤口表现与已回报检查，下一步最稳妥的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "急诊清创并留取组织培养，静脉大剂量青霉素联合克林霉素，尽快准备高压氧",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "创伤后剧痛、皮肤青铜色、捻发音与肌间气体提示梭菌性肌坏死（气性坏疽），需争分夺秒扩大清创、联合大剂量青霉素与克林霉素并考虑高压氧。",
+              "new_status": "急诊清创",
+              "new_summary": "立即手术并联合抗生素"
+            },
+            {
+              "text": "给口服抗生素与热敷抬高患肢，留观一晚再复查血象与伤口情况并复诊",
+              "grade": "suboptimal",
+              "score_delta": -11,
+              "feedback": "气性坏疽进展极快，几小时内可致脓毒症死亡；口服抗生素和热敷无法代替急诊清创。",
+              "new_status": "留观口服抗生素",
+              "new_summary": "延误清创时机"
+            },
+            {
+              "text": "在门诊换药室做局部换药并缝合伤口，之后口服抗生素回家观察",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "毒素扩散致广泛肌坏死，被迫高位截肢仍遗留永久残疾。",
+              "feedback": "缝合封闭伤口会把产气和毒素局限在深部，加速坏死扩散；需要开放清创而不可简单缝合。",
+              "new_status": "缝合伤口",
+              "new_summary": "封闭伤口加速坏死"
+            }
+          ]
+        },
+        {
+          "evolution_text": "术中见肌肉呈“熟肉样”坏死、恶臭，确认为坏死性肌炎；术后2小时血压 82/50 mmHg，尿量少，CK 1800 U/L（40–200）。",
+          "vitals": "T 39.2 ℃ | BP 82/50 mmHg | HR 120 次/分 | RR 26 次/分 | CK 1800 U/L（40–200）| 肌酐 162 μmol/L（62–106）",
+          "clues": [
+            {
+              "label": "查看术后生命体征与肌酸激酶",
+              "detail": "术后2小时血压 82/50 mmHg，尿量 15 mL/h，CK 1800 U/L（40–200），肌酐 162 μmol/L（62–106）。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "清创后病情仍进展，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "转入 ICU 监护，再次清创并调整抗生素，纠正休克与急性肾损伤",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "气性坏疽常需反复清创与 ICU 支持；休克、急性肾损伤与溶血需积极液体复苏与监测。",
+              "new_status": "转 ICU 再次清创",
+              "new_summary": "多学科联合抢救"
+            },
+            {
+              "text": "结扎后不再清创，等待伤口自然长出肉芽组织并复查伤口",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "病灶未控制时等待肉芽生长会使毒素继续吸收；应反复清创并全身支持。",
+              "new_status": "停止清创",
+              "new_summary": "残留坏死组织"
+            },
+            {
+              "text": "口服补液后回普通病房，停用静脉抗生素继续观察病情变化",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "患者存在休克与器官损害，停静脉抗生素与降级监护会导致病情反弹。",
+              "new_status": "降级治疗",
+              "new_summary": "放弃重症监护"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "气性坏疽（梭菌性肌坏死，右小腿创伤后）",
+        "tagline": "伤口剧痛加捻发音，气性坏疽要抢时",
+        "myth_buster": "创伤后伤口剧痛伴皮肤青铜色、血性水疱与捻发音，不是普通化脓；需急诊清创、联合青霉素与克林霉素。",
+        "call_120_script": "52岁男性糖尿病，右小腿铁锹划伤24小时，剧痛肿胀伴捻发音，血压86/54 mmHg，疑气性坏疽，请急诊外科紧急清创。",
+        "guideline_ref": "BMJ Case Rep 2017 产气荚膜梭菌脓毒症病例报告（PMID 28993363）"
+      }
+    },
+    {
+      "id": "miss_hlh_ebv",
+      "slot_label": "M13",
+      "zone": "ward_oncology_heme",
+      "zone_key": "ward_oncology_heme",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "08:10",
+      "scene": "综合医院血液科病房 · 晨会查房",
+      "person": "28岁 · 男性 · 公司技术员",
+      "opening_quote": "“高烧两个星期了，换了三种抗生素都不退，人越来越瘦。”",
+      "soup_surface": "发热2周，白细胞和血小板低，肝脾大；多种抗生素无效。",
+      "background_story": "28岁男性，公司技术员；反复高热39–40℃ 2周，伴乏力盗汗、纳差、体重下降5 kg；查体：脾肋下4 cm，肝肋下2 cm，颈部淋巴结肿大。曾在诊所按感染输液治疗无效。",
+      "initial_vitals": "T 39.7 ℃ | BP 102/64 mmHg | HR 112 次/分 | WBC 1.8×10⁹/L（3.5–9.5）| PLT 42×10⁹/L（125–350）| Hb 86 g/L（130–175）| 铁蛋白 15000 ng/mL（30–400）| 甘油三酯 3.8 mmol/L（<1.7）| 纤维蛋白原 1.1 g/L（2–4）",
+      "initial_severity_key": "very_high",
+      "initial_title": "高热两周，血细胞全低，脾大",
+      "initial_summary": "抗生素无效的发热待查",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看查体、sCD25 与 NK 细胞活性",
+              "detail": "脾肋下 4 cm，肝肋下 2 cm，颈部淋巴结肿大；sCD25 14200 U/mL（<2400），NK 细胞活性明显降低。",
+              "score_delta": -1
+            },
+            {
+              "label": "查看骨髓穿刺与 EBV 检测",
+              "detail": "骨髓穿刺：可见噬血现象；EBV-DNA 1.2×10⁵ copies/mL。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "持续高热伴血细胞减少与铁蛋白显著升高，下一步最稳妥的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "收住院完善骨髓检查与噬血相关指标，尽快启动针对噬血的联合治疗并查诱因",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "持续高热、血细胞减少、脾大、铁蛋白与 sCD25 显著升高，符合噬血细胞性淋巴组织细胞增多症（HLH）的线索，需尽快完善检查并治疗。",
+              "new_status": "收住院查噬血",
+              "new_summary": "尽快启动针对性治疗"
+            },
+            {
+              "text": "继续更换更高级别抗生素覆盖感染，两周后再复查血象与炎症指标",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "广谱抗生素无效且已有多系血细胞减少与脾大，说明不只是感染；继续抗感染会延误 HLH 的治疗。",
+              "new_status": "继续升级抗生素",
+              "new_summary": "延误噬血诊断"
+            },
+            {
+              "text": "按普通病毒性感冒对症退热，回家休息并多饮水观察三天时间左右",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "高热2周伴血细胞减少与脾大不是普通感冒；回家会耽误严重疾病的诊治。",
+              "new_status": "按感冒处理",
+              "new_summary": "忽略危险信号"
+            }
+          ]
+        },
+        {
+          "evolution_text": "骨髓细胞学见噬血现象；sCD25 14200 U/mL（<2400）；NK细胞活性 4%（≥15%）。",
+          "vitals": "T 39.5 ℃ | BP 100/60 mmHg | HR 110 次/分 | WBC 1.5×10⁹/L | PLT 36×10⁹/L | 铁蛋白 16800 ng/mL（30–400）",
+          "clues": [
+            {
+              "label": "查看噬血指标汇总",
+              "detail": "铁蛋白 16800 ng/mL（30–400），sCD25 14200 U/mL（<2400），NK 细胞活性 4%（≥15%），甘油三酯 3.8 mmol/L（<1.7），纤维蛋白原 1.1 g/L（2–4）。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "确诊后，下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "按噬血细胞性淋巴组织细胞增多症方案治疗，处理EBV等诱因，评估移植指征",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "EBV 相关 HLH 需按 HLH 方案（糖皮质激素、依托泊苷等）联合治疗并处理原发诱因，必要时造血干细胞移植评估。",
+              "new_status": "启动 HLH 方案",
+              "new_summary": "针对噬血联合治疗"
+            },
+            {
+              "text": "先用大剂量静脉抗生素继续观察 2 周，等培养结果再决定治疗方案",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "已确诊 HLH，继续抗生素等培养会延误免疫治疗，病情可迅速进展为多器官衰竭。",
+              "new_status": "继续抗生素",
+              "new_summary": "延误 HLH 治疗"
+            },
+            {
+              "text": "单用对乙酰氨基酚退热，门诊随访血常规与体温变化情况并观察",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "HLH 是需要血液科专科治疗的严重疾病，仅退热与门诊随访无法控制。",
+              "new_status": "仅退热",
+              "new_summary": "延误专科治疗"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "噬血细胞性淋巴组织细胞增多症（EBV 相关）",
+        "tagline": "高热不退脾又大，铁蛋白飙高要想它",
+        "myth_buster": "长期发烧伴两系血细胞减少、脾大、铁蛋白极高，不要只怪感染；血清铁蛋白是 HLH 的重要线索。",
+        "call_120_script": "28岁男性，持续高热2周，脾大，WBC 1.8×10⁹/L，PLT 42×10⁹/L，铁蛋白15000 ng/mL，请血液科会诊。",
+        "guideline_ref": "中华医学杂志 2026 版 HLH 诊疗指南（Zhonghua Yi Xue Za Zhi 2026；PMID 42763207）"
+      }
+    },
+    {
+      "id": "miss_scleroderma_renal_crisis",
+      "slot_label": "M14",
+      "zone": "ward_dialysis",
+      "zone_key": "ward_dialysis",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "22:30",
+      "scene": "综合医院肾内科病房 · 夜班",
+      "person": "52岁 · 女性 · 系统性硬化5年",
+      "opening_quote": "“这几天头顶痛、看东西模糊，手比以前更紧了，尿也少了。”",
+      "soup_surface": "系统性硬化患者突发高血压、头痛、少尿，曾被当作普通高血压急症处理。",
+      "background_story": "52岁女性，弥漫型系统性硬化5年，雷诺现象、双手皮肤紧绷；近1周血压从120/70升至210/120 mmHg，头痛、视物模糊、尿量300 mL/d。近3周因关节痛自行服用泼尼松30 mg/d。",
+      "initial_vitals": "BP 206/118 mmHg（参考 <140/90）| HR 96 次/分 | 血肌酐 342 μmol/L（62–106，2周前 86）| 尿素 18 mmol/L（2.9–8.2）| 血小板 68×10⁹/L（125–350）| 血红蛋白 82 g/L（120–150）| LDH 380 U/L（120–250）",
+      "initial_severity_key": "very_high",
+      "initial_title": "硬皮病患者突发高血压和少尿",
+      "initial_summary": "血压飙升·肌酐骤升",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看尿检、血涂片与乳酸脱氢酶",
+              "detail": "尿常规：蛋白 2+，红细胞 30/HP；外周血涂片：裂红细胞 3%；LDH 380 U/L（120–250）。",
+              "score_delta": -2
+            },
+            {
+              "label": "追问近期用药与皮肤查体",
+              "detail": "近3周因关节痛自行服用泼尼松 30 mg/d；查体：双手硬指，指端凹陷性瘢痕，血压 206/118 mmHg。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "系统性硬化患者出现急剧高血压与肾损伤，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "尽快启动短效ACE抑制剂并监测血压与肾功能，联系肾内科透析支持",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "弥漫型系统性硬化出现恶性高血压与急性肾损伤提示硬皮病肾危象，需立即使用短效ACE抑制剂，并评估透析指征。",
+              "new_status": "启动 ACE 抑制剂",
+              "new_summary": "争分夺秒控制肾危象"
+            },
+            {
+              "text": "先用大剂量利尿剂降压，等血压正常后再请肾内科会诊评估",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "硬皮病肾危象的关键是尽早用 ACE 抑制剂；单用利尿剂会减少肾灌注并可能加重肾损伤。",
+              "new_status": "只利尿降压",
+              "new_summary": "延误特异性治疗"
+            },
+            {
+              "text": "先做肾穿刺活检明确病理，再决定是否开始处理血压与用药",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "肾危象时不宜等待肾穿刺：高血压与肾损伤需要立刻处理，穿刺还有出血风险。",
+              "new_status": "等待肾穿刺",
+              "new_summary": "延误抢救窗口"
+            }
+          ]
+        },
+        {
+          "evolution_text": "加用卡托普利后血压降至 168/96 mmHg，尿量 200 mL/d，肌酐 412 μmol/L（62–106），双肺底湿啰音。",
+          "vitals": "BP 168/96 mmHg | HR 102 次/分 | 尿量 200 mL/d | 肌酐 412 μmol/L（62–106）| 血小板 62×10⁹/L（125–350）",
+          "clues": [
+            {
+              "label": "查看尿量与肾功能趋势",
+              "detail": "尿量 200 mL/d，肌酐 412 μmol/L（62–106），血钾 5.6 mmol/L（3.5–5.1），双肺底湿啰音。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "血压部分下降但肾功能继续恶化，下一步最合适的处置是？",
+          "choices": [
+            {
+              "text": "继续ACE抑制剂，评估透析指征并转肾内科与ICU联合治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "硬皮病肾危象即使肌酐升高也不能停 ACE 抑制剂；需继续用药、评估透析并多学科监护。",
+              "new_status": "继续 ACE 抑制剂",
+              "new_summary": "评估透析与联合治疗"
+            },
+            {
+              "text": "因肌酐升高而停用ACE抑制剂，改为钙通道阻滞剂降压治疗并观察",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "在硬皮病肾危象中停用 ACE 抑制剂会导致病情恶化；肌酐上升不是停药指征。",
+              "new_status": "停掉 ACE 抑制剂",
+              "new_summary": "错误停药加重肾衰"
+            },
+            {
+              "text": "加大激素剂量冲击治疗，不安排透析评估与肾内科随诊后",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "大剂量激素可能诱发或加重硬皮病肾危象；此时应透析支持而非冲击激素。",
+              "new_status": "激素冲击",
+              "new_summary": "加重肾危象风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "硬皮病肾危象（弥漫型系统性硬化）",
+        "tagline": "硬皮病患者血压飙、尿变少，快用 ACE 抑制剂",
+        "myth_buster": "系统性硬化患者出现恶性高血压与急性肾损伤，要马上想到硬皮病肾危象；ACE 抑制剂是救命药，不能停。",
+        "call_120_script": "52岁女性系统性硬化5年，血压206/118 mmHg，肌酐342 μmol/L，尿量300 mL/d伴头痛视物模糊，请肾内科急诊。",
+        "guideline_ref": "Best Pract Res Clin Rheumatol 2026 系统性硬化肾受累综述（PMID 41946628）"
+      }
+    },
+    {
+      "id": "miss_acute_intermittent_porphyria",
+      "slot_label": "M15",
+      "zone": "opd_heme",
+      "zone_key": "opd_heme",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "16:00",
+      "scene": "综合医院血液科门诊 · 下午",
+      "person": "26岁 · 女性 · 办公室职员",
+      "opening_quote": "“肚子痛得打滚，已经吐了好几次，尿的颜色也变红了，查了几次都没查出毛病。”",
+      "soup_surface": "剧烈腹痛伴呕吐、便秘3天，腹部软、无压痛，曾被疑为急性胃肠炎或癔症。",
+      "background_story": "26岁女性，办公室职员；近1年3次发作性剧烈腹痛，每次2–3天；本次已3天，伴恶心呕吐、便秘；近期因月经失调服避孕药；尿色深如浓茶。",
+      "initial_vitals": "T 36.9 ℃ | BP 156/96 mmHg | HR 118 次/分（60–100）| 血钠 124 mmol/L（137–145）| 血钾 3.2 mmol/L（3.5–5.1）| 尿色深褐",
+      "initial_severity_key": "high_risk",
+      "initial_title": "反复剧烈腹痛，尿色像浓茶",
+      "initial_summary": "腹部柔软·低钠伴心跳快",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查体：腹部体征与神经系统",
+              "detail": "查体：腹软，无固定压痛及反跳痛，肠鸣音减弱；四肢肌力4级，腱反射减弱。尿置阳光下后呈紫红色。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看血钠、血钾与尿卟胆原",
+              "detail": "血钠 124 mmol/L（137–145），血钾 3.2 mmol/L（3.5–5.1）；尿卟胆原定性阳性。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "结合反复剧烈腹痛与化验回报，下一步最稳妥的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "收住院停用可疑诱因药物，查尿卟胆原与电解质，按急性卟啉病评估治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "腹痛剧烈而腹部体征轻微，伴低钠、心动过速、尿色加深，需考虑急性间歇性卟啉病；应停用可疑诱发药并查尿卟胆原。",
+              "new_status": "收住院查卟胆原",
+              "new_summary": "停诱因并确诊"
+            },
+            {
+              "text": "按急性胃肠炎补液止吐，腹部 CT 平扫后回家休息观察去",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "腹部体征轻微与实际剧痛不符，且伴低钠与尿色改变；按胃肠炎处理会反复延误诊断。",
+              "new_status": "按胃肠炎处理",
+              "new_summary": "忽视神经系统与尿色"
+            },
+            {
+              "text": "按急性胆囊炎安排禁食与抗感染，等超声结果再决定治疗方案",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "无右上腹痛与墨菲征等证据；反复按急腹症处理仍无法解释发作性腹痛与低钠。",
+              "new_status": "按胆囊炎处理",
+              "new_summary": "误判为外科急腹症"
+            }
+          ]
+        },
+        {
+          "evolution_text": "尿卟胆原阳性（24h 排出 350 μmol，参考 <12）；血钠 122 mmol/L；患者出现双下肢无力、呼吸费力。",
+          "vitals": "T 37.0 ℃ | BP 160/98 mmHg | HR 124 次/分 | 血钠 122 mmol/L（137–145）| 血钾 3.0 mmol/L（3.5–5.1）| 呼吸 24 次/分",
+          "clues": [
+            {
+              "label": "查看尿卟胆原定量与神经症状",
+              "detail": "尿卟胆原 24h 排出 350 μmol（参考 <12）；双下肢肌力3级，呼吸 24 次/分，口唇轻度发绀。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "确诊后出现四肢无力与低钠，下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "静脉用高铁血红素并补充葡萄糖，纠正低钠与电解质，避免诱发药物",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "急性卟啉病首选静脉高铁血红素，同时补糖、纠正低钠，并停用可诱发发作的药物（巴比妥类、苯妥英等）。",
+              "new_status": "高铁血红素治疗",
+              "new_summary": "去除诱因并纠正电解质"
+            },
+            {
+              "text": "使用巴比妥类镇静与苯妥英止痛，症状缓解后再观察病情",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "巴比妥类与苯妥英是卟啉病的经典诱发药物，会加重神经症状与发作。",
+              "new_status": "用错诱发药物",
+              "new_summary": "加重卟啉病发作"
+            },
+            {
+              "text": "只口服止痛药，不静脉补液也不复查电解质与血钠情况",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "患者已出现低钠与神经精神症状，需积极静脉治疗和电解质纠正，不能只口服止痛。",
+              "new_status": "只口服止痛",
+              "new_summary": "延误特异性治疗"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性间歇性卟啉病（急性发作）",
+        "tagline": "腹痛剧烈腹却软，尿色变红想卟啉",
+        "myth_buster": "反复剧烈腹痛但腹部体征轻微，伴低钠、心动过速和尿色加深，要想到急性间歇性卟啉病。",
+        "call_120_script": "26岁女性，反复发作剧烈腹痛3天伴呕吐便秘，血钠124 mmol/L，尿色深褐，尿卟胆原阳性，请血液科急诊。",
+        "guideline_ref": "Lancet Haematol 2026 国际卟啉病网络急性卟啉病管理指南（PMID 42069412）"
+      }
+    },
+    {
+      "id": "miss_rhino_orbital_mucormycosis",
+      "slot_label": "M16",
+      "zone": "er_ent_eye",
+      "zone_key": "er_ent_eye",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "19:30",
+      "scene": "综合医院急诊耳鼻喉科 · 夜间",
+      "person": "63岁 · 男性 · 2型糖尿病12年",
+      "opening_quote": "“这两天右边鼻子堵得厉害，脸也肿了起来，看东西还发花。”",
+      "soup_surface": "糖尿病老人出现右侧鼻塞、面颊肿痛，诊所用抗生素滴鼻，仍加重。",
+      "background_story": "63岁男性，2型糖尿病12年，血糖控制差；3天前右侧鼻塞、脓血涕，右面颊肿痛麻木，体温38.1 ℃；查体右侧眶周肿胀、右眼外展受限、视力下降。",
+      "initial_vitals": "T 38.1 ℃ | BP 142/84 mmHg | HR 96 次/分 | 随机血糖 19.6 mmol/L（3.9–7.8）| HbA1c 10.8%（4.0–6.0）| WBC 11.5×10⁹/L（3.5–9.5）| 右眼视力 0.2（对侧 0.8）",
+      "initial_severity_key": "very_high",
+      "initial_title": "糖尿病老人鼻塞脸肿视力下降",
+      "initial_summary": "右侧鼻塞 · 眶周肿胀",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "鼻内镜与鼻窦 CT",
+              "detail": "鼻内镜：右侧鼻腔及鼻中隔见灰黑色坏死痂皮，中鼻甲黏膜苍白；右侧眶周肿胀，眼球外展受限。鼻窦 CT：右侧筛窦、上颌窦骨质破坏并眶内侵犯。",
+              "score_delta": -1
+            },
+            {
+              "label": "查看血糖、糖化血红蛋白与血酮",
+              "detail": "血糖 19.6 mmol/L（3.9–7.8），HbA1c 10.8%（4.0–6.0），血酮 0.5 mmol/L（<0.6）；尿酮体阴性。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "结合糖尿病史与鼻部查体所见，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "急诊收住院，取组织送病理与真菌培养，尽快启动抗毛霉真菌药并安排清创",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "糖尿病血糖控制差者出现鼻塞、面颊肿痛与鼻腔黑色坏死痂皮，高度提示鼻-眶-脑毛霉病；需急诊取材病理并尽早启动抗毛霉治疗与清创。",
+              "new_status": "急诊收住院",
+              "new_summary": "取病理并抗真菌清创"
+            },
+            {
+              "text": "按普通细菌性鼻窦炎口服阿莫西林克拉维酸钾，一周后复诊观察病情变化",
+              "grade": "suboptimal",
+              "score_delta": -11,
+              "feedback": "黑色坏死痂皮与眶周受累不是普通鼻窦炎；按细菌感染门诊治疗会延误致命性真菌感染。",
+              "new_status": "按鼻窦炎口服药",
+              "new_summary": "漏诊侵袭性真菌感染"
+            },
+            {
+              "text": "先调节血糖并开鼻用减充血剂，等鼻腔肿痛消退后再复查评估病情",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "真菌侵入眼眶与颅底，需眶内容物剜除并遗留右眼永久失明。",
+              "feedback": "毛霉病进展极快，可经眶侵颅；等待症状自行消退会错过抢救窗口，导致失明甚至死亡。",
+              "new_status": "仅降糖与鼻喷剂",
+              "new_summary": "延误抗真菌治疗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "组织病理：无分隔宽大呈直角分支的菌丝；培养回报根霉属。患者右眼视力降至0.05，眼球固定。",
+          "vitals": "T 38.3 ℃ | BP 140/82 mmHg | HR 100 次/分 | 随机血糖 17.8 mmol/L（3.9–7.8）| 右眼视力 0.05（对侧 0.8）",
+          "clues": [
+            {
+              "label": "查看病理与培养报告",
+              "detail": "病理：无分隔宽大呈直角分支的菌丝；培养：根霉属。右眼视力 0.05，眼球固定，眶周肿胀加重。",
+              "score_delta": -2
+            }
+          ],
+          "prompt": "病理确诊后下一步最合适的治疗是？",
+          "choices": [
+            {
+              "text": "两性霉素 B 脂质体静脉治疗加急诊清创（必要时眶内容物清除），控制血糖",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "毛霉病需两性霉素 B 脂质体等全身抗真菌治疗联合积极外科清创，同时严格控制血糖；延误常致失明或死亡。",
+              "new_status": "抗真菌加清创",
+              "new_summary": "联合治疗并控糖"
+            },
+            {
+              "text": "首选伏立康唑抗真菌治疗，不做外科清创，继续观察病情变化与影像",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "伏立康唑对毛霉目活性差；毛霉病需两性霉素 B 脂质体并联合外科清创。",
+              "new_status": "用错抗真菌药",
+              "new_summary": "选药错误延误治疗"
+            },
+            {
+              "text": "口服伊曲康唑后回家，等免疫力恢复后再复查评估病情与影像变化",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "口服伊曲康唑不能控制侵袭性毛霉病，回家等待会迅速恶化。",
+              "new_status": "口服药回家",
+              "new_summary": "放弃急诊救治"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "鼻-眶-脑毛霉病（根霉属，2型糖尿病）",
+        "tagline": "糖尿病鼻塞见黑痂，毛霉病来势比风快",
+        "myth_buster": "糖尿病血糖控制差者出现鼻塞、面颊肿痛和鼻腔黑色坏死痂皮，要想到毛霉病；不要按普通鼻窦炎处理。",
+        "call_120_script": "63岁男性2型糖尿病，右侧鼻塞脸肿3天，鼻腔黑色坏死痂皮，血糖19.6 mmol/L，右眼视力0.2，请急诊耳鼻喉眼科会诊。",
+        "guideline_ref": "2019 ECMM 全球毛霉病诊断与管理指南（Lancet Infect Dis 2019；PMID 31699664）"
+      }
+    },
+    {
+      "id": "miss_corneal_foreign_body_rust_ring",
+      "slot_label": "M17",
+      "zone": "opd_eye",
+      "zone_key": "opd_eye",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "10:40",
+      "scene": "综合医院眼科门诊 · 上午",
+      "person": "30岁 · 男性 · 装修工人",
+      "opening_quote": "“打磨的时候右眼被什么崩了一下，一直流泪睁不开。”",
+      "soup_surface": "右眼异物感伴流泪2小时，同事说吹一吹就好；既往戴框架眼镜。",
+      "background_story": "30岁男性，装修工人。2小时前用角磨机打磨金属时右眼进异物。既往近视，戴框架眼镜。",
+      "initial_vitals": "视力：右眼0.8，左眼1.0 | 右眼眼压16 mmHg（10–21）| 右眼流泪、畏光，眼睑痉挛",
+      "initial_severity_key": "low_risk",
+      "initial_title": "打磨后右眼异物感流泪",
+      "initial_summary": "右眼流泪 · 异物感明显",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "裂隙灯查看角膜损伤",
+              "detail": "裂隙灯：右眼角膜中央偏下方见1 mm金属异物，周围有棕黄色锈环，角膜上皮缺损1.5 mm；前房无积脓，瞳孔圆。",
+              "score_delta": -2
+            },
+            {
+              "label": "查看视力与眼压",
+              "detail": "视力 右 0.8，左 1.0；右眼眼压 16 mmHg（10–21）；眼球运动正常。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "结合眼科检查所见，下一步最稳妥的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "表麻下剔除异物与锈环，涂抗生素眼膏并覆盖眼垫，48 小时内眼科复查",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "角膜金属异物需在裂隙灯下表麻剔除并清除锈环，术后用抗生素眼膏并覆盖眼垫，按时复查角膜上皮愈合。",
+              "new_status": "剔除异物与锈环",
+              "new_summary": "规范处理并按时复查"
+            },
+            {
+              "text": "开抗生素滴眼液回家，嘱三天后若仍不舒服再来眼科门诊复诊检查",
+              "grade": "suboptimal",
+              "score_delta": -11,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "异物残留致角膜溃疡穿孔，遗留永久性角膜瘢痕与视力下降。",
+              "feedback": "异物与锈环不去除会持续侵蚀角膜，可致溃疡穿孔并留下永久瘢痕。",
+              "new_status": "未取异物",
+              "new_summary": "角膜溃疡穿孔风险"
+            },
+            {
+              "text": "用棉签自行把异物擦掉，再用自来水冲洗眼睛后继续工作观察",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "自行擦拭会加重角膜上皮损伤并可能带入感染；应到眼科裂隙灯下无菌操作。",
+              "new_status": "自行擦眼",
+              "new_summary": "加重角膜损伤"
+            }
+          ]
+        },
+        {
+          "evolution_text": "异物剔除第二天，右眼仍有异物感；复查见原处角膜上皮缺损1.5 mm，角膜基质轻度混浊，前房清。",
+          "vitals": "视力 右 0.7 | 右眼眼压 15 mmHg（10–21）| 角膜上皮缺损 1.5 mm（原异物处）",
+          "clues": [
+            {
+              "label": "查看复查裂隙灯与视力",
+              "detail": "右眼角膜上皮缺损 1.5 mm，角膜基质轻度混浊，前房清；视力 右 0.7，眼压 15 mmHg（10–21）。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "复查时角膜上皮仍缺损，下一步最合适的处理是？",
+          "choices": [
+            {
+              "text": "继续抗生素眼膏与促上皮修复药，告知勿揉眼，按期复查直至愈合",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "角膜上皮缺损需继续抗生素预防感染并促进修复，嘱勿揉眼、按时复查至上皮完全愈合。",
+              "new_status": "继续保护促修复",
+              "new_summary": "按期复查至上皮愈合"
+            },
+            {
+              "text": "加用强效糖皮质激素滴眼液长期点眼，不用复查，门诊随诊观察病情",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "角膜上皮缺损时用强效激素易导致感染扩散或延迟愈合，且需复查。",
+              "new_status": "加用激素滴眼",
+              "new_summary": "感染扩散延迟愈合"
+            },
+            {
+              "text": "戴隐形眼镜覆盖创面，继续工作，一周后不舒服再来医院复查",
+              "grade": "suboptimal",
+              "score_delta": -9,
+              "feedback": "角膜上皮缺损时戴隐形眼镜会显著增加感染风险，且不应继续工作接触粉尘。",
+              "new_status": "戴隐形眼镜遮盖",
+              "new_summary": "增加感染风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右眼角膜金属异物伴锈环、角膜上皮缺损",
+        "tagline": "眼里进了金属屑，别吹别揉快看眼科",
+        "myth_buster": "角膜异物不是吹一吹就好：金属异物常伴锈环，需在裂隙灯下无菌剔除并按时复查。",
+        "call_120_script": "30岁男性，角磨机打磨金属后右眼异物感流泪2小时，裂隙灯见角膜金属异物伴锈环，请眼科门诊接诊。",
+        "guideline_ref": "Clin Exp Optom 2026 基层角膜异物伤处理（PMID 40174878）"
+      }
+    },
+    {
+      "id": "miss_acute_paronychia",
+      "slot_label": "M18",
+      "zone": "opd_surgery",
+      "zone_key": "opd_surgery",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "09:05",
+      "scene": "综合医院普外科门诊 · 上午",
+      "person": "28岁 · 女性 · 美甲后",
+      "opening_quote": "“指甲边上肿起来了，一跳一跳地疼，好像有脓。”",
+      "soup_surface": "自己剪指甲剪得太深，手指红肿3天，热敷后更疼。",
+      "background_story": "28岁女性，美甲后右食指指甲侧缘红肿热痛3天，夜间跳痛，无发热，无糖尿病史。",
+      "initial_vitals": "T 36.8 ℃ | BP 118/72 mmHg | HR 78 次/分 | 右食指远节红肿，局部压痛（+），指端血运好",
+      "initial_severity_key": "benign",
+      "initial_title": "指甲边红肿跳痛三天",
+      "initial_summary": "指端红肿 · 跳痛明显",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看右食指局部查体",
+              "detail": "查体：右食指侧甲襞红肿、局部见黄色脓头，轻压有脓溢出；无沿指腹蔓延的肿胀，无高热，掌侧无波动感。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "结合局部查体所见，下一步最稳妥的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "局部消毒后行脓肿切开引流，必要时取脓液培养，并短程口服抗生素",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "甲沟脓肿已局限，规范处置是局部消毒后切开引流，必要时取脓液培养并短期口服抗生素。",
+              "new_status": "切开引流",
+              "new_summary": "引流并短期抗感染"
+            },
+            {
+              "text": "仅口服抗生素加温水浸泡，等脓点自行破溃后再来门诊复查换药",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "已形成脓头的甲沟脓肿单靠口服抗生素与浸泡效果差，需切开引流。",
+              "new_status": "只口服抗生素",
+              "new_summary": "引流不足延误愈合"
+            },
+            {
+              "text": "用力挤压脓头直到挤净，然后涂碘伏，回家观察伤口变化情况",
+              "grade": "suboptimal",
+              "score_delta": -8,
+              "feedback": "挤压脓头可能使感染向深部蔓延，甚至引起指头炎；应规范切开引流。",
+              "new_status": "自行挤压",
+              "new_summary": "感染向深部扩散"
+            }
+          ]
+        },
+        {
+          "evolution_text": "切开引流后第2天，红肿明显减轻，疼痛缓解，脓液培养阴性。",
+          "vitals": "T 36.7 ℃ | 右食指侧甲襞红肿较前消退，无脓性分泌物",
+          "clues": [
+            {
+              "label": "查看换药与伤口情况",
+              "detail": "第2天换药：红肿较前减轻，伤口无脓性分泌物，疼痛缓解；脓液培养阴性。",
+              "score_delta": -1
+            }
+          ],
+          "prompt": "引流后复查，下一步最合适的处理是？",
+          "choices": [
+            {
+              "text": "继续换药至伤口愈合，保持干燥；若红肿向上蔓延需及时复诊",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "甲沟炎引流后需继续换药保持干燥，观察红肿是否向指腹蔓延；出现红肿加重应及时复诊。",
+              "new_status": "继续换药",
+              "new_summary": "观察红肿有无蔓延"
+            },
+            {
+              "text": "症状减轻就停止换药，用创可贴把伤口包紧不进水即可，不用复诊",
+              "grade": "suboptimal",
+              "score_delta": -7,
+              "feedback": "症状缓解仍需继续换药至愈合，过早停止换药可导致复发或感染扩散。",
+              "new_status": "提前停止换药",
+              "new_summary": "复发与感染扩散"
+            },
+            {
+              "text": "用力修剪甲沟并剪掉指甲边缘的皮肤，继续观察伤口变化情况",
+              "grade": "suboptimal",
+              "score_delta": -7,
+              "feedback": "自行修剪甲沟会加重组织损伤与感染，应在愈合后正确修剪指甲并避免过深。",
+              "new_status": "自行修剪甲沟",
+              "new_summary": "加重组织损伤"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧食指急性甲沟炎（化脓性）",
+        "tagline": "甲沟化脓别硬挤，消毒切开放对路",
+        "myth_buster": "甲沟炎形成脓肿时，单靠口服抗生素或敷药不行，需要规范切开引流。",
+        "call_120_script": "28岁女性，美甲后右食指侧甲襞红肿伴脓点3天，无发热，请普外科门诊行切开引流。",
+        "guideline_ref": "Adv Emerg Nurs J 2026 急诊甲沟炎切开引流（PMID 42868612）"
+      }
+    }
+  ]
+}
