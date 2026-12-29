@@ -1,12 +1,12 @@
 # 假如你今天在普通人救命值班
 
 > 面向零医学基础大众的 **临床推理 / 海龟汤式桌面游戏**  
-> Python + PySide6 · 4 大真实医疗场景 · 44 个科室/地点区域 · 433 道病例（持续扩充中）
+> Python + PySide6 · 4 大真实医疗场景 · 44 个科室/地点区域 · 453 道病例（持续扩充中）
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![PySide6](https://img.shields.io/badge/GUI-PySide6-41CD52.svg)](https://doc.qt.io/qtforpython/)
-[![Cases](https://img.shields.io/badge/Cases-433-0F766E.svg)](data/packs/)
+[![Cases](https://img.shields.io/badge/Cases-453-0F766E.svg)](data/packs/)
 
 **仓库地址：** <https://github.com/3Asterism/lifesaver_shift_game>
 
@@ -34,7 +34,7 @@
   - 住院病房与手术室 · 住院篇：心内科病房、内科综合病房、神经/外科病房、ICU、手术室/麻醉恢复、产科病房等。
   - 院外与特殊环境 · 现场篇：居家/宿舍、校园/职场/公共场所、户外/运动现场、交通/旅行途中，以及高原、严寒、水域等特殊环境。
 - **简单 / 中等 / 困难分开抽题，另有混合难度**：默认进入「🎲 混合难度」，把当前场景的简单、中等、困难全部题目混在一起随机抽，开局就能遇到不同难度；也可以在下拉框主动筛选为简单、中等或困难。
-- **433 道病例、27 个源题库包**：涵盖成人门诊问诊、慢病共病（糖尿病、高血压、高脂血症、慢性肾病等）、急诊与抢救、住院与手术、院外与特殊环境、国际经典名例、中药与偏方安全等。源题库文件保留独立专题结构，启动时自动归并到 4 个场景。
+- **453 道病例、28 个源题库包**：涵盖成人门诊问诊、慢病共病（糖尿病、高血压、高脂血症、慢性肾病等）、急诊与抢救、住院与手术、院外与特殊环境、国际经典名例、中药与偏方安全等。源题库文件保留独立专题结构，启动时自动归并到 4 个场景。
 - **动态值班队列**：每个场景的全部病例进入候诊池，看板保持 8 个患者卡位。
   - 患者脱险、预后不良或抢救无效后，最终卡片先保留在看板展示最终表情与状态；点击“接听下一床来电”后才清走当前卡片并从候诊池补位；全部步骤选对时显示“完美医疗”提示。
   - 抢救无效患者的死亡卡同样保留至点击下一床；累计达到 **3 例**时本轮值班失败，弹窗确认后重新开始本轮。
@@ -80,8 +80,8 @@ python main.py --smoke-test
 
 | 项目 | 数值 |
 |---|---|
-| 源题库包 | 27 个 |
-| 病例总数 | 433 道 |
+| 源题库包 | 28 个 |
+| 病例总数 | 453 道 |
 | 玩家可见场景 | 4 个 |
 | 真实科室/地点区域 | 44 个 |
 | 当前默认场景/难度 | 门诊与社区医疗 · 🎲 混合难度（可选简单/中等/困难筛选） |
@@ -169,7 +169,7 @@ lifesaver_shift_game/
 │   ├── severity_rules.json       # 严重度预设与红旗规则
 │   ├── expressions/              # 32 张表情
 │   └── audio/                    # BGM 与音效
-├── data/packs/                   # 433 道源题库 JSON（自动归并）
+├── data/packs/                   # 453 道源题库 JSON（自动归并）
 ├── tools/
 │   ├── validate_pack.py          # 题库 JSON 校验
 │   ├── scene_report.py           # 场景/区域归并报告
@@ -186,7 +186,7 @@ lifesaver_shift_game/
 本次版本已执行：
 
 - `python -m py_compile`：全部修改的 Python 文件语法通过；
-- `python tools/validate_pack.py --all`：27 个源题库包、433 道病例全部通过校验；
+- `python tools/validate_pack.py --all`：28 个源题库包、453 道病例全部通过校验；
 - 本次新增的 `adult_consultation_medium.json` 与 `intl_classic_cases_easy.json`：0 报错、0 质量提示，并经过独立医学复核 subagent 审阅与修订；
 - 无界面队列模拟、场景/难度切换测试、看板自动滚动测试全部通过；
 - `python main.py --smoke-test` 通过并生成 5 张验收截图。

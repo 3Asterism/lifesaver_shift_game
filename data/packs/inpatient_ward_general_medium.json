@@ -1,0 +1,2221 @@
+{
+  "pack_id": "inpatient_ward_general_medium",
+  "title": "住院病房与手术室 · 成人住院安全篇 · 中等",
+  "subtitle": "面向大学生与陪护家属 · 20 道成人住院病历，覆盖心血管、内科、肿瘤血液、透析、ICU、手术麻醉、妇产与神经外科",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "ward_cardio",
+      "name": "心内科病房"
+    },
+    {
+      "id": "ward_internal",
+      "name": "内科综合病房"
+    },
+    {
+      "id": "ward_neuro_surgery",
+      "name": "神经 / 外科病房"
+    },
+    {
+      "id": "ward_oncology_heme",
+      "name": "肿瘤 / 血液病房"
+    },
+    {
+      "id": "ward_obgyn",
+      "name": "产科 / 妇科病房"
+    },
+    {
+      "id": "ward_icu",
+      "name": "重症监护室（ICU）"
+    },
+    {
+      "id": "ward_or",
+      "name": "手术室 / 麻醉恢复室"
+    },
+    {
+      "id": "ward_dialysis",
+      "name": "透析 / 日间病房"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gen_cardio_post_mi_vsd",
+      "slot_label": "S01",
+      "zone": "ward_cardio",
+      "scene_key": "inpatient",
+      "zone_key": "ward_cardio",
+      "difficulty": "medium",
+      "time_str": "09:20",
+      "scene": "心内科监护病房 · 急性前壁心梗介入术后第3天",
+      "person": "67岁 · 男性 · 急性前壁STEMI直接PCI术后",
+      "opening_quote": "“前两天胸口疼已经好多了，今天早上突然又觉得气不够用，躺下更喘，护士说血压掉到九十多。”",
+      "soup_surface": "患者急性前壁ST段抬高型心肌梗死行直接PCI后第3天，胸痛已缓解。今晨突发呼吸困难、不能平卧，血压下降，心尖区新出现粗糙全收缩期杂音，伴收缩期震颤。",
+      "background_story": "**既往**：高血压、2型糖尿病、吸烟。**本次**：前降支近段闭塞，行直接PCI植入支架1枚，术后第1天超声EF 45%。**用药**：阿司匹林、替格瑞洛、阿托伐他汀、美托洛尔、依诺肝素。**查体**：半卧位，双肺底湿啰音，心尖区全收缩期杂音，四肢偏凉。",
+      "initial_vitals": "T 36.8℃ | HR 112次/分 | BP 92/58 mmHg | RR 28次/分 | SpO2 92%（鼻导管3 L/min）| 心尖区4/6级全收缩期杂音，可触及收缩期震颤 | NT-proBNP 3,800 pg/mL（参考<125）| 乳酸 2.4 mmol/L（参考0.5–2.2）",
+      "initial_severity_key": "critical",
+      "initial_title": "心梗后第3天突发气促低血压",
+      "initial_summary": "新发杂音 · 血压92/58",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急诊复查床旁超声、心电图与心肌标志物",
+              "detail": "床旁超声：室间隔心尖段连续性中断约1.2 cm，彩色多普勒见左向右分流，左室EF 42%；心电图V1–V4导联ST段仍抬高；高敏肌钙蛋白I 18 ng/mL（参考<0.04）；胸片示肺淤血；血钾4.0 mmol/L，血肌酐96 μmol/L。",
+              "score_delta": -26,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "胸痛缓解后突发气促伴新发杂音，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "按心源性休克处理，复查床旁超声并请心外科急诊评估手术时机",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "急性前壁心梗后再灌注后出现新发全收缩期杂音、低血压和肺淤血，需考虑室间隔穿孔。应立即按心源性休克处理，给予循环支持、利尿和必要的IABP/血管活性药，急诊心外科评估修补时机；IABP可减少左向右分流并支持循环，但需避免不恰当的正性肌力药和过度降压。",
+              "new_status": "循环支持并请心外科",
+              "new_summary": "急诊评估机械并发症"
+            },
+            {
+              "text": "按心梗后肺淤血处理，加用呋塞米与硝酸酯后转普通病房观察",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "室间隔穿孔可迅速导致心源性休克和多器官低灌注。仅按肺淤血利尿、使用硝酸酯并转普通病房会延误机械循环支持和外科修补；硝酸酯还可能加重低血压。",
+              "new_status": "机械并发症延误",
+              "new_summary": "低灌注与休克风险"
+            },
+            {
+              "text": "先口服美托洛尔并限制活动，待次日复查心超再决定治疗方案",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "患者已低血压、肺淤血，口服β阻滞剂可能进一步降低心排量；等待次日复查会延误室间隔穿孔的手术评估。应尽快完成床旁超声和心外科会诊。",
+              "new_status": "心排量受损",
+              "new_summary": "延误手术评估"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予去甲肾上腺素、IABP及利尿，血压回升至106/64 mmHg，HR 102次/分；心外科会诊建议行室间隔穿孔修补。复查冠脉造影示前降支支架通畅，余血管无严重狭窄；患者及家属同意手术。",
+          "vitals": "BP 106/64 mmHg | HR 102次/分 | SpO2 95% | IABP辅助 | 室间隔缺损约1.2 cm，左向右分流 | EF 42% | 血钾 4.1 mmol/L（参考3.5–5.3）",
+          "clues": [
+            {
+              "label": "与心外科核对术前评估与冠脉病变",
+              "detail": "冠脉造影：前降支支架通畅，余血管无严重狭窄；超声：室间隔缺损约1.2 cm，左向右分流，EF 42%；血钾4.1 mmol/L，肌酐96 μmol/L；无发热；BP 106/64 mmHg，IABP辅助中。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "拟行室间隔穿孔修补，术前最合理的准备是？",
+          "choices": [
+            {
+              "text": "继续IABP与循环支持，纠正心衰和电解质，由心外科评估修补时机",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "室间隔穿孔修补需在循环相对稳定、器官灌注改善后由心外科评估。术前继续IABP、血管活性药和利尿，纠正电解质和酸中毒，避免低血压与低氧；若血流动力学难以维持，需急诊手术。",
+              "new_status": "术前循环优化",
+              "new_summary": "多学科确定修补时机"
+            },
+            {
+              "text": "先停用IABP并拔除静脉通路，等血压完全正常后再安排手术",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "停用IABP和拔除静脉通路会使患者失去循环支持，可能再次陷入休克；不应等血压完全正常才手术。应在机械循环支持下由心外科决定手术时机。",
+              "new_status": "机械支持撤除",
+              "new_summary": "循环再次恶化风险"
+            },
+            {
+              "text": "仅继续口服抗心衰药物，暂不安排外科会诊，等心功能完全恢复",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "室间隔穿孔通常需外科或介入封堵，单纯口服药物无法关闭缺损；等待心功能自行恢复会延误手术并增加死亡风险。",
+              "new_status": "外科会诊延迟",
+              "new_summary": "机械并发症未处理"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性前壁ST段抬高型心肌梗死合并室间隔穿孔（机械并发症）",
+        "tagline": "心梗后再发气促低血压伴新杂音，先查心超别只利尿",
+        "myth_buster": "急性心梗后再发呼吸困难、低血压并出现新的全收缩期杂音，要考虑室间隔穿孔、乳头肌断裂等机械并发症。利尿和扩血管不能替代急诊心超与心外科评估，延误可致心源性休克和多器官衰竭。",
+        "call_120_script": "67岁男性，急性前壁心梗PCI术后第3天突发气促、低血压92/58 mmHg，心尖区新出现粗糙全收缩期杂音，床旁超声示室间隔缺损约1.2 cm伴左向右分流，请按机械并发症紧急会诊。",
+        "guideline_ref": "2023 ESC Guidelines for the management of acute coronary syndromes（Eur Heart J. 2023;44:3720–3826）；Ventricular Septal Rupture After Myocardial Infarction: JACC Focus Seminar（J Am Coll Cardiol. 2024;83:1886–1901. PMID: 38719369）；病例参照：Cureus. 2026;18:e119377. PMID: 43168743"
+      }
+    },
+    {
+      "id": "gen_cardio_takotsubo_postop",
+      "slot_label": "S02",
+      "zone": "ward_cardio",
+      "scene_key": "inpatient",
+      "zone_key": "ward_cardio",
+      "difficulty": "medium",
+      "time_str": "21:30",
+      "scene": "心内科病房 · 择期手术后第1天夜间",
+      "person": "62岁 · 女性 · 腹腔镜肾囊肿去顶术后",
+      "opening_quote": "“手术挺顺利的，可昨晚开始胸口发闷、喘不上气，护士说心电图有点异常，抽血心肌酶也高了。”",
+      "soup_surface": "患者择期全麻术后第1天夜间出现胸痛、胸闷、气促，无发热。床旁心电图示胸前导联ST段抬高、T波倒置，肌钙蛋白升高；双肺底少量湿啰音。",
+      "background_story": "**既往**：高血压、焦虑症，绝经后；无冠心病史。**本次**：腹腔镜肾囊肿去顶术，手术顺利，术后疼痛。**用药**：氨氯地平；术后用对乙酰氨基酚镇痛。**查体**：T 36.7℃，HR 108次/分，BP 142/86 mmHg，双肺底湿啰音；心前区闷痛，无放射痛。",
+      "initial_vitals": "T 36.7℃ | HR 108次/分 | BP 142/86 mmHg | RR 24次/分 | SpO2 94%（鼻导管2 L/min）| 高敏肌钙蛋白I 0.86 ng/mL（参考<0.04）| NT-proBNP 1,900 pg/mL（参考<125）| 心电图：V2–V4导联ST段抬高0.1–0.2 mV，伴T波倒置",
+      "initial_severity_key": "very_high",
+      "initial_title": "术后夜间胸闷气促",
+      "initial_summary": "肌钙蛋白升高 · ST段抬高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急诊冠脉造影与左心室造影",
+              "detail": "冠脉造影：左前降支、回旋支及右冠脉均无显著狭窄；左心室造影：心尖部球形扩张、基底部代偿性收缩增强，EF 40%；床旁超声：心尖运动消失、基底部高动力，轻度二尖瓣反流；血乳酸1.4 mmol/L，D-二聚体0.6 mg/L（参考<0.5）。",
+              "score_delta": -24
+            }
+          ],
+          "prompt": "冠脉造影未见阻塞，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "按应激性心肌病支持治疗，控制心率血压与肺淤血，避免正性肌力药",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "术后应激性心肌病（Takotsubo综合征）可表现为胸痛、ST段抬高和肌钙蛋白升高，但冠脉无阻塞且左室造影见心尖气球样变。治疗以支持为主：控制心率、血压和肺淤血，避免儿茶酚胺和正性肌力药，尤其合并左室流出道梗阻时；多数患者心功能可逐渐恢复。",
+              "new_status": "支持治疗并避免儿茶酚胺",
+              "new_summary": "控制心率血压与肺淤血"
+            },
+            {
+              "text": "按急性前壁心梗给予溶栓并加用多巴酚丁胺，转普通病房观察",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "冠脉造影已排除阻塞性病变，溶栓无指征且增加出血风险；多巴酚丁胺可加重心尖-基底段收缩不同步和左室流出道梗阻，导致低血压。应支持治疗并避免正性肌力药。",
+              "new_status": "不恰当溶栓与正性肌力药",
+              "new_summary": "出血与流出道梗阻风险"
+            },
+            {
+              "text": "仅口服β阻滞剂后出院，2周后复查心超，暂不处理低氧与胸痛",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "患者仍有低氧、肺淤血和胸痛，不能仅口服β阻滞剂出院；需要住院监护、吸氧、利尿并评估心功能，逐渐滴定药物。",
+              "new_status": "未处理低氧与肺淤血",
+              "new_summary": "应在院监护治疗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予美托洛尔、依那普利及利尿，避免正性肌力药并吸氧；24小时后胸痛缓解，SpO2 96%，BP 124/78 mmHg，HR 92次/分；复查肌钙蛋白I 0.35 ng/mL，EF 44%；未行溶栓。",
+          "vitals": "BP 124/78 mmHg | HR 92次/分 | SpO2 96% | 高敏肌钙蛋白I 0.35 ng/mL（参考<0.04）| EF 44% | 血钾 4.0 mmol/L（参考3.5–5.3）",
+          "clues": [
+            {
+              "label": "与心内科核对心电演变与心功能",
+              "detail": "复查心电图ST段回落、T波倒置加深；肌钙蛋白I 0.28 ng/mL；EF 46%；无胸痛；血钾4.0 mmol/L；患者可平卧；计划1–3个月复查心超。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "症状缓解后，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续β阻滞剂与ACEI，随访心功能至恢复，并处理疼痛与焦虑",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "应激性心肌病需继续β阻滞剂、ACEI/ARB等，并根据血压和肺淤血调整利尿剂；避免儿茶酚胺和过度应激，治疗术后疼痛与焦虑。多数患者左室功能在数周至数月恢复，但需随访心超、心电和复发风险。",
+              "new_status": "继续心衰治疗与随访",
+              "new_summary": "处理疼痛焦虑、复查心超"
+            },
+            {
+              "text": "心功能一恢复即停用所有药物，不再复查心超、心电图与心肌标志物",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "心功能恢复后仍需随访和逐渐调整药物，过早停药可能导致心衰复发；应复查心超、心电图和心肌标志物，评估恢复情况。",
+              "new_status": "随访中断",
+              "new_summary": "复发与心衰风险"
+            },
+            {
+              "text": "长期使用正性肌力药维持血压，并严格限制所有活动与饮水",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "正性肌力药可能加重流出道梗阻和心肌损伤，不应长期使用；病情稳定后应逐步活动，过度限水也不利恢复。",
+              "new_status": "正性肌力药长期使用",
+              "new_summary": "肌力药与限水不当"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "术后应激性心肌病（Takotsubo综合征，心尖型）",
+        "tagline": "术后胸痛像心梗但冠脉通畅，别溶栓也别乱用正性肌力药",
+        "myth_buster": "术后突发胸痛、ST段抬高和肌钙蛋白升高不一定都是急性心梗。应激性心肌病常有明确应激或手术诱因，冠脉无阻塞、心尖气球样变；治疗以支持为主，避免溶栓和儿茶酚胺，尤其要警惕左室流出道梗阻。",
+        "call_120_script": "62岁女性，术后第1天夜间胸痛、气促，心电图胸前导联ST段抬高，肌钙蛋白0.86 ng/mL，冠脉造影无阻塞，左室造影心尖气球样变、EF 40%，请按应激性心肌病处理。",
+        "guideline_ref": "International Expert Consensus Document on Takotsubo Syndrome (Part I)（Eur Heart J. 2018;39:2032–2046. PMID: 29850871）；病例参照（二尖瓣术后同机制病例）：Int J Surg Case Rep. 2024;121:109960. PMID: 38971034"
+      }
+    },
+    {
+      "id": "gen_internal_liver_abscess",
+      "slot_label": "S03",
+      "zone": "ward_internal",
+      "scene_key": "inpatient",
+      "zone_key": "ward_internal",
+      "difficulty": "medium",
+      "time_str": "10:15",
+      "scene": "消化内科病房 · 发热右上腹痛住院第1天",
+      "person": "58岁 · 男性 · 2型糖尿病",
+      "opening_quote": "“发冷发热一周了，以为是感冒，右上腹越来越胀痛，恶心吃不下。”",
+      "soup_surface": "患者糖尿病，近1周发热、寒战、右上腹胀痛，伴食欲下降、乏力。查体体温38.9℃，右上腹压痛、肝区叩击痛，无明显黄疸。",
+      "background_story": "**既往**：2型糖尿病10年，血糖控制不佳；无胆道手术史。**用药**：二甲双胍、甘精胰岛素。**查体**：T 38.9℃，HR 108次/分，BP 112/68 mmHg；右上腹压痛，肝区叩击痛，墨菲征阴性，双肺呼吸音清。",
+      "initial_vitals": "T 38.9℃ | HR 108次/分 | BP 112/68 mmHg | RR 20次/分 | SpO2 96% | WBC 16.8×10⁹/L（参考3.5–9.5）| 中性粒细胞 86% | CRP 142 mg/L（参考<10）| ALT 86 U/L（参考7–40）| 总胆红素 26 μmol/L（参考3.4–20.5）| 血糖 13.2 mmol/L（参考3.9–6.1）",
+      "initial_severity_key": "very_high",
+      "initial_title": "发热寒战伴右上腹痛",
+      "initial_summary": "肝区叩击痛 · 血糖13.2",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善腹部增强CT与血培养",
+              "detail": "增强CT：肝右叶见7.5×6.0 cm低密度灶，周边环形强化，中心液化坏死，内见分隔及小气泡；未见胆管扩张及胆总管结石；血培养已送；甲胎蛋白 6 ng/mL（参考<7）；ALT 78 U/L，总胆红素22 μmol/L；乳酸1.6 mmol/L。",
+              "score_delta": -22
+            }
+          ],
+          "prompt": "影像与化验已回报，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "静脉广谱抗菌并控制血糖，请介入/外科评估穿刺引流，留取脓液培养",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "细菌性肝脓肿需静脉抗菌、控制血糖和感染源引流。脓肿较大（如>5 cm）或症状明显者应评估经皮穿刺引流并留取脓液培养；同时排查胆道来源、糖尿病等诱因。",
+              "new_status": "抗菌控糖并评估引流",
+              "new_summary": "留取脓液培养"
+            },
+            {
+              "text": "口服左氧氟沙星并继续原降糖方案，2周后再复查腹部增强CT",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "肝脓肿单靠口服抗菌药且不引流，感染难以控制；血糖控制不佳也增加感染风险。应静脉广谱抗菌、控制血糖，并评估经皮引流。",
+              "new_status": "感染源未控制",
+              "new_summary": "脓肿扩大与脓毒症风险"
+            },
+            {
+              "text": "先行经皮肝穿刺活检明确是否为肿瘤，暂不引流与抗感染",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "影像和感染表现支持肝脓肿，抗感染和引流不应等待活检；对液化脓肿直接穿刺引流既可诊断也可治疗。延迟抗感染会增加脓毒症风险。",
+              "new_status": "抗感染延迟",
+              "new_summary": "脓毒症风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予头孢曲松+甲硝唑静滴，胰岛素控制血糖，介入科行CT引导下肝脓肿穿刺引流，抽出黄白色脓液约80 mL；脓液培养回报肺炎克雷伯菌。24小时后体温37.8℃，WBC 12.0×10⁹/L，CRP 108 mg/L，引流管通畅。",
+          "vitals": "T 37.5℃ | BP 118/72 mmHg | HR 96次/分 | SpO2 97% | WBC 10.2×10⁹/L（参考3.5–9.5）| CRP 76 mg/L（参考<10）| 血糖 8.8 mmol/L（参考3.9–6.1）| 引流管在位，引流量50 mL/d",
+          "clues": [
+            {
+              "label": "与介入/外科核对引流、培养与血糖",
+              "detail": "引流液培养肺炎克雷伯菌，对头孢曲松敏感；引流量50 mL/d，色淡黄；T 37.5℃，WBC 10.2×10⁹/L，CRP 76 mg/L；血糖8.8 mmol/L；无腹痛；引流管在位。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "引流后病情改善，下一步最合理的是？",
+          "choices": [
+            {
+              "text": "继续静脉抗菌、血糖管理与引流，根据影像和临床反应决定拔管及抗菌疗程",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "肝脓肿引流后需继续静脉抗菌、血糖管理和引流管护理。抗菌疗程通常较长（数周），需根据影像吸收、临床症状和感染指标决定；引流管在脓腔缩小、引流量减少后逐步拔除，并复查影像。",
+              "new_status": "继续引流与抗菌",
+              "new_summary": "按影像与临床决定疗程"
+            },
+            {
+              "text": "体温正常即拔除引流管并停用抗菌药，1周后复查腹部增强CT",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "体温正常不代表脓腔已闭合，过早拔管和停药可导致脓肿复发或播散；应继续引流并按影像和临床反应完成疗程。",
+              "new_status": "引流过早拔除",
+              "new_summary": "脓肿复发风险"
+            },
+            {
+              "text": "长期保留引流管并使用广谱抗菌4周，不评估拔管时机与抗菌疗程",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "引流管和抗菌药的使用应基于影像、引流量和临床反应，不建议不评估地固定4周；长期广谱抗菌增加耐药和费用，长期留置引流也有感染和导管相关并发症。",
+              "new_status": "疗程与引流未评估",
+              "new_summary": "耐药与导管并发症风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "细菌性肝脓肿（肝右叶，肺炎克雷伯菌，2型糖尿病）",
+        "tagline": "糖尿病发热右上腹痛，肝脓肿要抗菌加引流",
+        "myth_buster": "糖尿病患者的发热、寒战和右上腹痛不要只当感冒或胆囊炎。肝脓肿常有肝区叩击痛和炎症指标升高，增强CT可见液化坏死和环形强化；治疗需静脉抗菌、控制血糖和感染源引流，不能只口服抗菌药等待。",
+        "call_120_script": "58岁男性，2型糖尿病，发热38.9℃、寒战、右上腹痛一周，肝区叩击痛，CT示肝右叶7.5 cm脓肿，请按细菌性肝脓肿处理并评估穿刺引流。",
+        "guideline_ref": "Lardiere-Deguelte S, Ragot E, Amroun K, et al. Hepatic abscess: Diagnosis and management. J Visc Surg. 2015;152(4):231–243. PMID: 25770745"
+      }
+    },
+    {
+      "id": "gen_internal_hap",
+      "slot_label": "S04",
+      "zone": "ward_internal",
+      "scene_key": "inpatient",
+      "zone_key": "ward_internal",
+      "difficulty": "medium",
+      "time_str": "14:40",
+      "scene": "内科病房 · 急性脑梗死住院第7天",
+      "person": "72岁 · 男性 · 脑梗死后卧床、留置鼻胃管",
+      "opening_quote": "“住院第六天开始有点咳嗽，今天体温三十八度三，痰多了，血氧也比前两天低。”",
+      "soup_surface": "患者因急性脑梗死卧床住院第7天，今晨出现咳嗽、咳黄痰、发热，呼吸较前急促，SpO2下降；双肺下野可闻及湿啰音。入院时胸片未见实变。",
+      "background_story": "**既往**：高血压、2型糖尿病、陈旧性脑梗死；本次急性脑梗死，洼田饮水试验3级，留置鼻胃管。**用药**：氨氯地平、二甲双胍、阿托伐他汀、奥美拉唑；住院第4天曾因泌尿系感染用头孢曲松3天，已停2天。**查体**：T 38.3℃，HR 104次/分，BP 128/76 mmHg，RR 24次/分，SpO2 92%；双下肺湿啰音；无腹泻、尿痛。",
+      "initial_vitals": "T 38.3℃ | HR 104次/分 | BP 128/76 mmHg | RR 24次/分 | SpO2 92%（鼻导管2 L/min）| WBC 14.6×10⁹/L（参考3.5–9.5）| CRP 118 mg/L（参考<10）| PCT 0.9 ng/mL（参考<0.5）| 胸片：右下肺新发斑片影（入院时胸片无实变）",
+      "initial_severity_key": "very_high",
+      "initial_title": "住院第7天发热咳嗽",
+      "initial_summary": "体温38.3℃ · 右下肺新发阴影",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "留取痰培养、血培养并评估耐药风险",
+              "detail": "痰涂片见革兰阴性杆菌及中性粒细胞；血培养已送；患者本次住院第4天曾静脉用头孢曲松3天；胸片右下肺实变；BP 124/70 mmHg，乳酸1.3 mmol/L；无胸腔积液；尿常规白细胞阴性。",
+              "score_delta": -20
+            }
+          ],
+          "prompt": "住院第7天新发肺部浸润，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "留取培养后按医院获得性肺炎经验性静脉抗菌，覆盖革兰阴性菌并评估耐药风险",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "住院≥48小时后新发肺部感染需考虑医院获得性肺炎（HAP）。应在留取培养后尽早经验性静脉抗菌，覆盖肠杆菌科和铜绿假单胞菌等革兰阴性菌；结合近期静脉抗菌药暴露、当地耐药谱和病情严重度评估是否升级，并根据培养降阶梯。",
+              "new_status": "经验性静脉抗感染",
+              "new_summary": "覆盖革兰阴性菌并评估耐药"
+            },
+            {
+              "text": "按普通感冒处理，口服退热药并继续观察胸片，等培养阳性再用药",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "患者有发热、黄痰、低氧和胸片新发实变，不能按感冒处理。等待培养阳性再用药会延误HAP经验性治疗，增加脓毒症和呼吸衰竭风险。",
+              "new_status": "治疗延误",
+              "new_summary": "低氧与脓毒症风险"
+            },
+            {
+              "text": "口服阿奇霉素单药，3天后复查胸片，不评估耐药风险与氧合状态",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "HAP常见革兰阴性菌，阿奇霉素单药覆盖不足；患者近期用过静脉抗菌药，需评估耐药风险。应经验性静脉广谱抗菌并监测氧合。",
+              "new_status": "抗菌覆盖不足",
+              "new_summary": "耐药菌感染风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予哌拉西林-他唑巴坦4.5 g q6h，48小时后痰培养回报肺炎克雷伯菌，对头孢曲松耐药、对哌拉西林-他唑巴坦敏感；血培养阴性；体温37.6℃，WBC 11.8×10⁹/L，CRP 86 mg/L；SpO2 95%（鼻导管2 L/min）；胸片部分吸收。",
+          "vitals": "T 37.6℃ | BP 126/74 mmHg | HR 92次/分 | SpO2 95%（鼻导管2 L/min）| WBC 11.8×10⁹/L（参考3.5–9.5）| CRP 86 mg/L（参考<10）| 痰培养：肺炎克雷伯菌",
+          "clues": [
+            {
+              "label": "与呼吸科/感染科核对培养、氧合与疗程",
+              "detail": "痰培养肺炎克雷伯菌，药敏同前；T 37.6℃，WBC 11.8×10⁹/L，CRP 86 mg/L；SpO2 95%（鼻导管2 L/min）；胸片浸润部分吸收；无新发空洞；血培养阴性。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "培养结果回报、症状改善，下一步抗菌治疗最合理的是？",
+          "choices": [
+            {
+              "text": "按药敏继续β-内酰胺类，评估临床稳定与疗程，尽早停广谱并活动",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "HAP抗菌治疗应基于培养和临床反应，通常疗程约7天，并根据感染严重度、病原和反应个体化。若培养无MRSA或铜绿假单胞菌证据，应及时降阶梯；同时加强气道廓清、吞咽评估和早期活动。",
+              "new_status": "降阶梯并评估疗程",
+              "new_summary": "早期活动与吞咽康复"
+            },
+            {
+              "text": "痰培养转阴前持续广谱抗菌4周，并长期卧床不评估吞咽与活动",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "HAP疗程通常约7天，无需用药至痰培养转阴；长期广谱抗菌增加耐药和艰难梭菌感染风险。长期卧床也不利于肺复张和功能恢复，应评估吞咽并尽早康复。",
+              "new_status": "疗程与活动不当",
+              "new_summary": "耐药与误吸风险"
+            },
+            {
+              "text": "体温正常即停用抗菌药并办理出院，不复查氧合、胸片与吞咽功能",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "体温正常不等于肺炎完全控制，仍需评估氧合、痰量、炎症指标和胸片，并完成适当疗程。患者脑梗死后吞咽障碍，出院前需评估误吸风险和喂养方式。",
+              "new_status": "过早停药出院",
+              "new_summary": "肺炎复发与误吸风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "医院获得性肺炎（HAP，肺炎克雷伯菌，非机械通气）",
+        "tagline": "住院几天后新发发热黄痰，HAP要静脉覆盖革兰阴性菌",
+        "myth_buster": "住院超过48小时后新发发热、脓性痰、低氧和肺部浸润要考虑医院获得性肺炎，不能按普通感冒或社区肺炎处理。HAP常见革兰阴性杆菌，应留取培养后尽早经验性静脉抗菌，并结合近期抗菌药暴露和耐药风险评估升级，随后降阶梯、评估疗程和误吸风险。",
+        "call_120_script": "72岁男性，急性脑梗死卧床住院第7天，发热38.3℃、黄痰、SpO2 92%，胸片右下肺新发实变，请按医院获得性肺炎处理。",
+        "guideline_ref": "IDSA/ATS Clinical Practice Guidelines for the Management of Hospital-Acquired Pneumonia and Ventilator-Associated Pneumonia（Clin Infect Dis. 2016;63:e61–e111）"
+      }
+    },
+    {
+      "id": "gen_internal_ogilvie",
+      "slot_label": "S05",
+      "zone": "ward_internal",
+      "scene_key": "inpatient",
+      "zone_key": "ward_internal",
+      "difficulty": "medium",
+      "time_str": "16:20",
+      "scene": "消化内科病房 · 明显腹胀住院第1天",
+      "person": "61岁 · 男性 · 肥胖、2型糖尿病，近期使用司美格鲁肽",
+      "opening_quote": "“这几天肚子胀得越来越厉害，恶心、吃不下，大便也停了，昨天还吐了一次。”",
+      "soup_surface": "患者因腹胀、恶心住院，近2周开始每周一次司美格鲁肽，既往有2型糖尿病、肥胖。腹部明显膨隆，肠鸣音减弱，无排便排气，无明显腹膜刺激征；腹部CT示结肠显著扩张。",
+      "background_story": "**既往**：2型糖尿病10年，体重指数38 kg/m²，近期因减重开始司美格鲁肽；无腹部手术史。**用药**：二甲双胍、司美格鲁肽、氨氯地平。**查体**：T 37.2℃，HR 96次/分，BP 138/84 mmHg；腹部膨隆，全腹轻压痛，无反跳痛，肠鸣音减弱；直肠指检无血。",
+      "initial_vitals": "T 37.2℃ | HR 96次/分 | BP 138/84 mmHg | RR 20次/分 | SpO2 97% | WBC 11.2×10⁹/L（参考3.5–9.5）| CRP 28 mg/L（参考<10）| 血钾 3.4 mmol/L（参考3.5–5.3）| 腹部CT：升结肠至乙状结肠扩张，最大横径11 cm，未见机械性梗阻移行点",
+      "initial_severity_key": "very_high",
+      "initial_title": "腹胀便秘伴结肠扩张",
+      "initial_summary": "腹胀明显 · 结肠横径11 cm",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对用药、腹部CT与直肠指检",
+              "detail": "腹部CT：全结肠扩张，最大横径12 cm，无机械性梗阻移行点，未见穿孔；直肠指检无肿块；血钾3.3 mmol/L，血镁0.72 mmol/L；乳酸1.2 mmol/L；未用阿片类、抗胆碱能药；司美格鲁肽已使用2周。",
+              "score_delta": -24
+            }
+          ],
+          "prompt": "全结肠扩张、无机械性梗阻，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "停用司美格鲁肽，禁食、补液并纠正电解质，评估新斯的明或结肠镜减压",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "急性结肠假性梗阻（Ogilvie综合征）常发生在住院、术后或严重疾病患者，GLP-1受体激动剂等胃肠动力抑制因素也可诱发。应停用相关药物、禁食、补液、纠正低钾低镁，并评估新斯的明或结肠镜减压；药物治疗无效或盲肠显著扩张时需外科评估。",
+              "new_status": "停诱因并评估减压",
+              "new_summary": "补液纠正电解质"
+            },
+            {
+              "text": "继续司美格鲁肽并口服泻药通便，待腹胀自行缓解后再复查CT",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "feedback": "继续使用司美格鲁肽和单纯泻药不能解除急性结肠假性梗阻，结肠可进展至显著扩张、缺血、穿孔。若延误减压，显著增加缺血穿孔和需次全结肠切除的风险。",
+              "new_status": "结肠扩张进展",
+              "new_summary": "穿孔与手术风险"
+            },
+            {
+              "text": "给予大剂量吗啡镇痛并限制活动，待肠鸣音恢复后再复查腹部CT",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "阿片类药物会进一步抑制胃肠动力，加重结肠扩张；应停用诱因、补液和纠正电解质，并评估减压。",
+              "new_status": "动力抑制加重",
+              "new_summary": "结肠扩张与穿孔风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用司美格鲁肽，禁食、静脉补液、纠正低钾低镁；予新斯的明2 mg缓慢静注后结肠扩张部分缓解，但24小时后腹胀再次加重，CT示盲肠横径13 cm；结肠镜减压后仍反复扩张。外科行次全结肠切除并回肠造口，术后恢复。",
+          "vitals": "T 37.3℃ | BP 128/78 mmHg | HR 88次/分 | SpO2 97% | WBC 9.8×10⁹/L（参考3.5–9.5）| 血钾 3.8 mmol/L（参考3.5–5.3）| 回肠造口血运良好，引流量约600 mL/d | 白蛋白 30 g/L（参考35–50）",
+          "clues": [
+            {
+              "label": "与外科核对造口、营养与电解质",
+              "detail": "术后第2天生命体征平稳；T 37.3℃，BP 128/78 mmHg；回肠造口血运良好，引流量约600 mL/d；血钾3.8 mmol/L，血镁0.80 mmol/L；WBC 9.8×10⁹/L；无发热；白蛋白30 g/L。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "术后稳定，下一步最合理的是？",
+          "choices": [
+            {
+              "text": "继续监测造口血运、出入量与电解质，逐步恢复肠内营养并处理诱因",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "次全结肠切除和回肠造口术后需监测造口血运、排量、出入量和电解质，逐步恢复肠内营养并防治脱水、低钠低钾。应处理减重药物、便秘、电解质紊乱等诱因，并做好造口护理与随访。",
+              "new_status": "造口护理与营养支持",
+              "new_summary": "处理便秘与药物诱因"
+            },
+            {
+              "text": "造口一有排便就停用所有补液与电解质监测，恢复正常饮食与活动",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "回肠造口排量较大，容易脱水和电解质紊乱，不能一有排便就停监测；应逐步恢复饮食并监测出入量、电解质和肾功能。",
+              "new_status": "监测中断",
+              "new_summary": "脱水与电解质紊乱风险"
+            },
+            {
+              "text": "长期完全禁食并每日灌肠，避免造口排便，也不复查电解质与营养",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "回肠造口不能通过灌肠避免排便，长期禁食会导致营养不良；应恢复肠内营养、护理造口并监测电解质。",
+              "new_status": "营养与造口管理不当",
+              "new_summary": "营养不良与脱水风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性结肠假性梗阻（Ogilvie综合征，GLP-1受体激动剂相关，次全结肠切除术后）",
+        "tagline": "腹胀便秘伴结肠明显扩张，先停诱因再减压，别只给泻药",
+        "myth_buster": "急性结肠假性梗阻没有机械性梗阻，但结肠可显著扩张、缺血甚至穿孔。常见于住院、术后或重症患者，GLP-1受体激动剂等药物也可诱发。应停用诱因、禁食补液、纠正电解质，并评估新斯的明或结肠镜减压；延误可导致次全结肠切除和永久造口。",
+        "call_120_script": "61岁男性，肥胖、2型糖尿病，使用司美格鲁肽后腹胀、便秘，CT示全结肠扩张最大横径12 cm、无机械性梗阻，请按急性结肠假性梗阻紧急处理。",
+        "guideline_ref": "ASGE guideline on the role of endoscopy in the management of acute colonic pseudo-obstruction and colonic volvulus（Gastrointest Endosc. 2020;91:228–235. PMID: 31791596）；病例参照：Loh H, et al. ACG Case Rep J. 2026;13:e02393. PMID: 43066155"
+      }
+    },
+    {
+      "id": "gen_internal_renal_biopsy_bleed",
+      "slot_label": "S06",
+      "zone": "ward_internal",
+      "scene_key": "inpatient",
+      "zone_key": "ward_internal",
+      "difficulty": "medium",
+      "time_str": "11:10",
+      "scene": "肾内科病房 · 肾穿刺活检术后4小时",
+      "person": "52岁 · 女性 · 慢性肾小球肾炎行肾穿刺活检",
+      "opening_quote": "“肾穿刺后回病房躺了4个小时，刚才起来上厕所，右边腰这里疼得厉害，头晕、出冷汗。”",
+      "soup_surface": "患者因蛋白尿、血肌酐升高行超声引导下经皮肾穿刺活检，术后卧床4小时。起身后出现右侧腰痛、头晕、出汗，血压较术前下降，穿刺点敷料干燥。",
+      "background_story": "**既往**：高血压；无出血性疾病，血小板和凝血功能正常。**本次**：右肾下极穿刺，组织条2条；术后医嘱卧床6小时。**用药**：氨氯地平；未用抗凝药。**查体**：T 36.6℃，HR 108次/分，BP 92/58 mmHg；右肾区叩痛，右腰部压痛；腹软，无肌紧张；穿刺点敷料干燥。",
+      "initial_vitals": "T 36.6℃ | HR 108次/分 | BP 92/58 mmHg | RR 22次/分 | SpO2 96% | 血红蛋白 118 g/L（参考115–150，术前136）| 血小板 186×10⁹/L（参考125–350）| 穿刺点敷料干燥",
+      "initial_severity_key": "critical",
+      "initial_title": "肾穿刺后起身腰痛头晕",
+      "initial_summary": "血压92/58 · 右肾区叩痛",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对穿刺点、床旁超声与血红蛋白",
+              "detail": "床旁超声：右肾周见7×5 cm混合回声区，右肾受压；复查血红蛋白 92 g/L（参考115–150）；BP 88/54 mmHg，HR 116次/分；尿色淡红，无肉眼血尿；心电图窦性心动过速。",
+              "score_delta": -24,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "肾穿刺后低血压伴腰痛，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "补液备血并持续监护，请介入评估肾动脉栓塞，暂避免抗凝与剧烈活动",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "经皮肾穿刺后腰痛、血红蛋白下降和血压降低需考虑肾周血肿或腹膜后出血。应立即建立静脉通路、补液备血并持续监护；床旁超声或CT评估血肿，必要时请介入科行肾动脉栓塞或外科止血；暂避免抗凝、抗血小板和剧烈活动。",
+              "new_status": "复苏并评估栓塞",
+              "new_summary": "卧床监护、备血"
+            },
+            {
+              "text": "口服止痛药并继续卧床6小时，待明晨复查血红蛋白后再评估",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "患者已低血压、血红蛋白下降，不能仅口服止痛药等待明晨复查；应尽快补液、备血并评估出血和是否需要介入。",
+              "new_status": "出血处理延迟",
+              "new_summary": "低血容量加重风险"
+            },
+            {
+              "text": "口服氨甲环酸并限制饮水，等血肿自行吸收后再下床活动",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "口服氨甲环酸和限水不能纠正血容量丢失，也不能替代血肿评估和血压管理；应静脉补液、备血并监测血红蛋白。",
+              "new_status": "复苏不足",
+              "new_summary": "低血容量与肾灌注不足"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予晶体液1000 mL、红细胞2 U，血压回升至108/68 mmHg，HR 96次/分；复查CTA示右肾周血肿约8×6 cm，未见活动性造影剂外溢；介入科与肾内科讨论后行保守观察，继续卧床，监测血红蛋白、尿量与肾功。",
+          "vitals": "BP 108/68 mmHg | HR 90次/分 | SpO2 97% | 血红蛋白 100 g/L（参考115–150）| 尿量 80 mL/h | 血肌酐 96 μmol/L（参考44–97）| 血钾 4.2 mmol/L（参考3.5–5.3）",
+          "clues": [
+            {
+              "label": "与肾内科/介入核对血肿、尿量与血压",
+              "detail": "BP 108/68 mmHg，HR 90次/分；血红蛋白100 g/L；尿量80 mL/h，尿色淡红；右肾区叩痛减轻；无发热；血肌酐96 μmol/L，血钾4.2 mmol/L。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "血肿稳定后，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续卧床并监测血压、血红蛋白、尿量与肾功，逐步恢复活动并复查超声",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "肾周血肿保守治疗期间应继续卧床、监测血压、血红蛋白、尿量和肾功能，避免抗凝和剧烈活动；24–48小时后根据血肿稳定情况逐步恢复活动，复查超声并评估肾动脉栓塞或外科止血指征。",
+              "new_status": "继续卧床监测",
+              "new_summary": "逐步恢复活动并复查超声"
+            },
+            {
+              "text": "腰痛缓解即下床剧烈活动并办理出院，1周后复查血红蛋白",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "血肿尚未稳定时剧烈活动和过早出院可能导致再出血和低血容量；应在监护下逐步恢复活动，复查血红蛋白和超声。",
+              "new_status": "过早活动出院",
+              "new_summary": "再出血风险"
+            },
+            {
+              "text": "长期绝对卧床并限制所有液体，直至复查超声血肿完全吸收",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期绝对卧床会增加血栓和功能退化风险，限制所有液体可能造成肾灌注不足；应在血肿稳定后逐步活动，适度补液并监测肾功能。",
+              "new_status": "过度卧床与限液",
+              "new_summary": "血栓与肾灌注不足风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "经皮肾穿刺活检后肾周血肿（低血容量，保守治疗）",
+        "tagline": "肾穿刺后腰痛加低血压，先补液备血查超声",
+        "myth_buster": "肾穿刺后腰痛、头晕和血压下降不能只当卧床后低血压或止痛。应警惕肾周血肿和腹膜后出血，立即建立静脉通路、补液备血、复查血红蛋白和床旁超声，必要时介入栓塞或外科止血；暂避免抗凝和剧烈活动。",
+        "call_120_script": "52岁女性，肾穿刺活检术后4小时起身后右侧腰痛、头晕，血压88/54 mmHg，血红蛋白从136降至92 g/L，床旁超声示右肾周血肿，请按肾周出血处理。",
+        "guideline_ref": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases（Kidney Int. 2021;100:S1–S276）"
+      }
+    },
+    {
+      "id": "gen_heme_itp_ich_risk",
+      "slot_label": "S07",
+      "zone": "ward_oncology_heme",
+      "scene_key": "inpatient",
+      "zone_key": "ward_oncology_heme",
+      "difficulty": "medium",
+      "time_str": "18:20",
+      "scene": "血液科病房 · 慢性ITP伴舌部出血",
+      "person": "28岁 · 男性 · 慢性免疫性血小板减少症",
+      "opening_quote": "“这两天舌头肿得厉害，嘴里一直有血，今天早上刷牙又出血不止。”",
+      "soup_surface": "患者慢性免疫性血小板减少症6个月，近期自行减停糖皮质激素。近2天舌部肿胀、黏膜出血，晨起牙龈出血不止；全身可见散在瘀点，生命体征尚平稳。",
+      "background_story": "**既往**：ITP 6个月，曾用泼尼松；未规律复查；无肝病、无抗凝药。**用药**：泼尼松自行减停；无其他。**查体**：神志清，舌体肿胀、右侧舌缘血肿约2×1.5 cm，口腔黏膜多处出血点；四肢散在瘀点，无淋巴结肿大，神经系统查体阴性；腹部软。",
+      "initial_vitals": "T 36.7℃ | HR 92次/分 | BP 126/78 mmHg | RR 18次/分 | SpO2 98% | 血小板 8×10⁹/L（参考125–350）| 血红蛋白 112 g/L（参考130–175）| WBC 6.2×10⁹/L（参考3.5–9.5）| PT/APTT 正常 | 头颅CT未见出血",
+      "initial_severity_key": "critical",
+      "initial_title": "牙龈出血不止伴舌肿胀",
+      "initial_summary": "血小板8 · 舌缘血肿",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复查血常规、凝血并评估气道",
+              "detail": "血小板 7×10⁹/L；血红蛋白104 g/L；凝血功能正常；外周血涂片未见裂片红细胞；头颅CT未见颅内出血；舌体肿胀较前加重，但无吸气性喉鸣，SpO2 97%；血压 124/76 mmHg。",
+              "score_delta": -22,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "血小板7×10⁹/L伴舌血肿，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "收住监护并紧急升血小板，输注血小板并予甲泼尼龙/IVIG，压迫止血并备气道",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "ITP患者血小板<10×10⁹/L伴舌血肿属于危及生命的出血，需收住监护、紧急提升血小板：静脉糖皮质激素和IVIG；血小板<10×10⁹/L伴舌血肿时尽早输注血小板，局部压迫止血，并准备气道支持。舌血肿可迅速增大并导致上气道梗阻，应密切观察呼吸和舌体肿胀。",
+              "new_status": "监护并紧急升血小板",
+              "new_summary": "激素/IVIG、气道与出血监测"
+            },
+            {
+              "text": "仅局部压迫舌部并口服止血药，待出血减少后再复查血常规与血小板",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "feedback": "血小板仅7×10⁹/L伴舌血肿，仅局部压迫和口服止血药不能提升血小板，也不能阻止颅内出血等致命并发症。延误治疗显著增加颅内出血风险，并可导致气道梗阻。",
+              "new_status": "提升血小板延迟",
+              "new_summary": "颅内出血与气道风险"
+            },
+            {
+              "text": "仅输注血小板1个治疗量后转普通病房，不启动免疫治疗与气道评估",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "ITP的出血不能仅靠输注血小板，血小板在体内会被迅速破坏；需糖皮质激素/IVIG等免疫治疗，并评估舌血肿的气道风险。转普通病房缺乏监护条件。",
+              "new_status": "免疫治疗延迟",
+              "new_summary": "出血与气道风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予甲泼尼龙1 g/d×3天、IVIG 1 g/kg×2天，口腔压迫止血，舌部血肿未再扩大；第3天血小板升至52×10⁹/L，舌肿胀减轻，无呼吸困难；复查头颅CT未出血。",
+          "vitals": "BP 122/76 mmHg | HR 84次/分 | SpO2 99% | 血小板 52×10⁹/L（参考125–350）| 血红蛋白 108 g/L（参考130–175）| 舌体肿胀缩小，无活动性出血",
+          "clues": [
+            {
+              "label": "与血液科核对血小板、气道与后续治疗",
+              "detail": "血小板52×10⁹/L；血红蛋白108 g/L；舌体肿胀缩小，无活动性出血；SpO2 99%；无头痛、呕吐；计划序贯泼尼松与TPO受体激动剂。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "出血控制后，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续泼尼松并序贯TPO受体激动剂，监测血小板与出血，避免自行停药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "ITP在急性出血控制后应继续糖皮质激素并序贯TPO受体激动剂等二线治疗，根据血小板和出血情况调整；需监测出血、感染和药物副作用，强调规律随访、避免自行停药。",
+              "new_status": "序贯二线治疗",
+              "new_summary": "监测血小板与出血"
+            },
+            {
+              "text": "血小板一升到正常就停用所有药物，不再复查血常规与出血表现",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "ITP易复发，血小板正常后仍需缓慢减量并随访；突然停药可能导致血小板再次下降和出血。",
+              "new_status": "治疗中断",
+              "new_summary": "出血复发风险"
+            },
+            {
+              "text": "长期服用阿司匹林预防血栓，并停止所有免疫治疗与门诊随访",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "阿司匹林会抑制血小板功能，增加ITP出血风险；停用免疫治疗和随访也会导致复发。应避免抗血小板药，继续规范ITP治疗。",
+              "new_status": "抗血小板药误用",
+              "new_summary": "出血风险升高"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "免疫性血小板减少症（ITP）伴重度血小板减少及舌血肿",
+        "tagline": "血小板个位数加舌血肿，先升血小板和保气道，别只局部止血",
+        "myth_buster": "ITP患者血小板极低时，舌血肿、口腔出血和头痛都可能是颅内出血的前兆。仅局部压迫或口服止血药不能提升血小板；应紧急使用糖皮质激素/IVIG、必要时输注血小板，监护气道和神经体征，并序贯二线治疗。",
+        "call_120_script": "28岁男性，慢性ITP自行停药，血小板7×10⁹/L，舌体血肿、牙龈出血不止，请紧急提升血小板并评估气道和颅内出血风险。",
+        "guideline_ref": "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults with primary ITP（Blood Adv. 2026;10:7076–7097. PMID: 42617047）；病例参照：Singh J, et al. Cardiovasc Hematol Disord Drug Targets. 2026;26:78–82. PMID: 40798975"
+      }
+    },
+    {
+      "id": "gen_heme_aiha",
+      "slot_label": "S08",
+      "zone": "ward_oncology_heme",
+      "scene_key": "inpatient",
+      "zone_key": "ward_oncology_heme",
+      "difficulty": "medium",
+      "time_str": "09:40",
+      "scene": "血液科病房 · 乏力黄疸伴浓茶色尿",
+      "person": "64岁 · 女性 · 近期出现溶血表现",
+      "opening_quote": "“这几天越来越没劲，眼白和皮肤发黄，小便像浓茶一样，走两步就心慌。”",
+      "soup_surface": "患者近1周乏力、活动后气短，皮肤巩膜黄染，尿色深如浓茶。无发热、无腹痛，无黑便。查体贫血貌，脾肋下可及。",
+      "background_story": "**既往**：无血液病、无输血史；近期无特殊用药。**用药**：氨氯地平。**查体**：T 36.8℃，HR 108次/分，BP 118/70 mmHg；皮肤巩膜黄染，睑结膜苍白，脾肋下1 cm；尿色深。",
+      "initial_vitals": "T 36.8℃ | HR 108次/分 | BP 118/70 mmHg | RR 22次/分 | SpO2 96% | 血红蛋白 62 g/L（参考115–150）| 网织红细胞 8.6%（参考0.5–1.5）| 总胆红素 68 μmol/L（参考3.4–20.5）| 间接胆红素 54 μmol/L | LDH 680 U/L（参考120–250）| 触珠蛋白 <0.1 g/L（参考0.3–2.0）",
+      "initial_severity_key": "very_high",
+      "initial_title": "乏力黄疸伴浓茶色尿",
+      "initial_summary": "血红蛋白62 · 间接胆红素升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "直接抗人球蛋白试验与外周血涂片",
+              "detail": "直接抗人球蛋白试验（Coombs）阳性，IgG 3+；外周血涂片见球形红细胞及多染性红细胞，未见裂片红细胞；血小板186×10⁹/L；INR 1.0；尿胆原阳性，尿潜血阴性；网织红8.8%；乳酸1.2 mmol/L。",
+              "score_delta": -22
+            }
+          ],
+          "prompt": "Coombs阳性伴溶血，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "糖皮质激素治疗并监测血红蛋白、网织红与溶血指标，补充叶酸与基础病",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "温抗体型自身免疫性溶血性贫血的一线治疗是糖皮质激素，同时补充叶酸、监测血红蛋白、网织红、胆红素、LDH和触珠蛋白。严重贫血时按需输血，并排查淋巴增殖性疾病、感染和药物等继发原因。",
+              "new_status": "激素治疗并监测溶血",
+              "new_summary": "补充叶酸、排查继发原因"
+            },
+            {
+              "text": "输血后立即办理出院，不查溶血原因，也不使用糖皮质激素治疗",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "输血只能暂时纠正贫血，不能控制溶血；不查病因和不用糖皮质激素会导致溶血持续、贫血加重。应评估病因并开始免疫抑制治疗。",
+              "new_status": "溶血原因未查",
+              "new_summary": "贫血与溶血进展"
+            },
+            {
+              "text": "长期大剂量激素后突然停药，不复查血常规、网织红与胆红素",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "糖皮质激素需缓慢减量，突然停药可致溶血复发和肾上腺功能不全；应定期复查溶血指标和血常规。",
+              "new_status": "激素骤停",
+              "new_summary": "溶血复发风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予泼尼松1 mg/kg/d、叶酸5 mg qd，监测血红蛋白；3天后Hb 74 g/L，网织红6%，总胆红素46 μmol/L；乏力改善，尿色变浅；未输血；评估无淋巴增殖病及药物诱发因素。",
+          "vitals": "BP 122/74 mmHg | HR 92次/分 | SpO2 97% | 血红蛋白 74 g/L（参考115–150）| 网织红细胞 6.0%（参考0.5–1.5）| 总胆红素 46 μmol/L（参考3.4–20.5）| 血小板 168×10⁹/L（参考125–350）",
+          "clues": [
+            {
+              "label": "与血液科核对抗体类型、感染与治疗反应",
+              "detail": "Coombs IgG 3+，C3d 1+；甲状腺功能正常；胸腹CT未见淋巴瘤；血培养阴性；血红蛋白76 g/L，网织红5.8%，总胆红素42 μmol/L；无血栓。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "激素治疗后溶血改善，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "按温抗体型方案缓慢减量激素，监测复发，评估二线治疗与血栓感染风险",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "温抗体型AIHA在激素治疗有效后应缓慢减量，维持数月，监测血红蛋白、网织红、胆红素和LDH；若复发或依赖激素，评估利妥昔单抗、脾切除等二线治疗，并注意感染和血栓风险。",
+              "new_status": "激素缓慢减量",
+              "new_summary": "监测复发与二线治疗"
+            },
+            {
+              "text": "血红蛋白一稳定就突然停用泼尼松，不复查溶血指标与血常规",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "突然停用泼尼松可导致溶血复发和肾上腺功能不全；应在血液科指导下缓慢减量并复查溶血指标。",
+              "new_status": "激素骤停",
+              "new_summary": "溶血复发风险"
+            },
+            {
+              "text": "长期输血而不使用免疫抑制治疗，也不评估铁过载与输血反应",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期输血不能控制自身免疫性溶血，且可导致铁过载和输血反应；应使用糖皮质激素等免疫抑制治疗，必要时二线治疗。",
+              "new_status": "长期输血替代治疗",
+              "new_summary": "铁过载与溶血持续"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "温抗体型自身免疫性溶血性贫血（AIHA）",
+        "tagline": "黄疸加浓茶色尿、Coombs阳性，先上糖皮质激素",
+        "myth_buster": "贫血伴黄疸、深色尿和网织红升高提示溶血，Coombs阳性和球形红细胞支持温抗体型自身免疫性溶血性贫血。治疗以糖皮质激素为主，不能只输血或长期等待；需监测溶血指标、排查淋巴瘤和感染等继发原因，并缓慢减量激素。",
+        "call_120_script": "64岁女性，乏力、黄疸、浓茶色尿，血红蛋白62 g/L，间接胆红素54 μmol/L，LDH 680 U/L，Coombs阳性，请按自身免疫性溶血性贫血处理。",
+        "guideline_ref": "Diagnosis and treatment of autoimmune hemolytic anemia in adults: Recommendations from the First International Consensus Meeting（Blood Rev. 2020;41:100648. PMID: 31839434）"
+      }
+    },
+    {
+      "id": "gen_heme_ici_pneumonitis",
+      "slot_label": "S09",
+      "zone": "ward_oncology_heme",
+      "scene_key": "inpatient",
+      "zone_key": "ward_oncology_heme",
+      "difficulty": "medium",
+      "time_str": "15:30",
+      "scene": "肿瘤内科病房 · 免疫治疗后呼吸困难",
+      "person": "72岁 · 男性 · 肺腺癌接受PD-1抑制剂",
+      "opening_quote": "“打完免疫针后这几天越来越干咳、气短，爬一层楼就喘，今天血氧只有九十出头。”",
+      "soup_surface": "患者肺腺癌接受PD-1抑制剂第4周期后3周，出现进行性干咳、活动后气短，SpO2 91%，双肺底可闻及细湿啰音。",
+      "background_story": "**既往**：肺腺癌IV期，无间质性肺病史。**用药**：帕博利珠单抗200 mg q3w，最近一次3周前；无其他肺毒性药物。**查体**：T 36.9℃，HR 102次/分，BP 132/78 mmHg，RR 26次/分，SpO2 91%（未吸氧）；双肺底细湿啰音；无胸痛、无咯血。",
+      "initial_vitals": "T 36.9℃ | HR 102次/分 | BP 132/78 mmHg | RR 26次/分 | SpO2 91%（未吸氧）| 胸片：双肺下野新发网状及磨玻璃影 | CRP 48 mg/L（参考<10）| PCT 0.2 ng/mL（参考<0.5）| WBC 6.8×10⁹/L（参考3.5–9.5）",
+      "initial_severity_key": "critical",
+      "initial_title": "免疫治疗后干咳气短",
+      "initial_summary": "SpO2 91% · 双下肺磨玻璃影",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善胸部CT、氧合与感染评估",
+              "detail": "胸部CT：双肺弥漫磨玻璃影及网格影，以双下肺为著，无胸腔积液及肺栓塞征象；血气pH 7.44、PaO2 58 mmHg、PaCO2 34 mmHg；支原体、流感及新冠核酸阴性；血培养阴性；痰涂片未见抗酸杆菌；BNP 180 pg/mL。",
+              "score_delta": -24
+            }
+          ],
+          "prompt": "免疫治疗后新发肺浸润伴低氧，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "停用PD-1抑制剂，按免疫相关肺炎启动激素，评估氧疗与感染鉴别",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "免疫检查点抑制剂相关肺炎可表现为干咳、活动后气短、低氧和双肺磨玻璃影。应立即停用免疫治疗，按严重度启动糖皮质激素（通常1–2 mg/kg/d泼尼松当量，重症可静脉冲击），并排除感染、肺栓塞和心源性肺水肿；低氧者住院氧疗或机械通气。",
+              "new_status": "停免疫并激素治疗",
+              "new_summary": "氧疗并排除感染"
+            },
+            {
+              "text": "继续原免疫治疗并口服止咳药，待下一次周期前再复查胸部CT",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "feedback": "继续免疫治疗会加重免疫介导的肺损伤，患者已有低氧和双肺磨玻璃影，延误激素治疗可进展为重症肺炎和呼吸衰竭，需尽早启动激素并评估二线免疫调节。",
+              "new_status": "肺损伤进展",
+              "new_summary": "重症肺炎与呼吸衰竭风险"
+            },
+            {
+              "text": "仅口服阿莫西林并继续观察，不评估氧合状态与激素治疗",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "患者已低氧，不能仅口服阿莫西林观察；免疫相关肺炎需停用免疫治疗并启动激素，同时排除感染。拖延可导致呼吸衰竭。",
+              "new_status": "氧合与激素治疗延迟",
+              "new_summary": "呼吸衰竭风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用帕博利珠单抗，予甲泼尼龙1 mg/kg/d静脉治疗并氧疗；48小时后SpO2 94%，RR 22次/分，呼吸困难减轻；复查CT磨玻璃影部分吸收；痰、血培养阴性，未升级至机械通气。",
+          "vitals": "BP 128/74 mmHg | HR 90次/分 | SpO2 94%（鼻导管2 L/min）| RR 22次/分 | CRP 28 mg/L（参考<10）| 无发热 | 肌钙蛋白正常",
+          "clues": [
+            {
+              "label": "与呼吸科/肿瘤科核对氧合、激素与感染",
+              "detail": "SpO2 94%（鼻导管2 L/min）；RR 22次/分；PaO2 70 mmHg；CRP 28 mg/L；无发热；肌钙蛋白正常；计划激素缓慢减量；无肌痛、无皮疹。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "肺炎改善后，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "激素缓慢减量并监测氧合与影像，MDT评估免疫治疗是否及何时重启",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "免疫相关肺炎在激素治疗后需缓慢减量（通常6–8周或更长），监测氧合、症状和胸部影像。是否重启免疫治疗应由肿瘤科、呼吸科和重症科共同评估，通常在肺炎完全或近完全恢复后谨慎讨论，避免过早重启。",
+              "new_status": "激素减量并随访",
+              "new_summary": "MDT评估免疫治疗重启"
+            },
+            {
+              "text": "症状一缓解就突然停激素并立即恢复原免疫治疗，不与MDT沟通",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "激素骤停可致肺炎复发；在肺损伤尚未完全恢复时立即恢复免疫治疗也有复发风险。应在MDT评估后缓慢减量并决定重启时机。",
+              "new_status": "激素骤停",
+              "new_summary": "肺炎复发风险"
+            },
+            {
+              "text": "长期大剂量激素不设减量计划，也不复查胸部CT与氧合",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期大剂量激素增加感染、骨质疏松、高血糖等风险，且需缓慢减量；应监测氧合、影像和感染，制定减量计划。",
+              "new_status": "激素长期无减量",
+              "new_summary": "感染与激素副作用"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "免疫检查点抑制剂相关肺炎（PD-1抑制剂，重度）",
+        "tagline": "免疫治疗后干咳低氧加双肺磨玻璃影，先停免疫上激素",
+        "myth_buster": "免疫治疗后的干咳、气短和低氧不一定是感染或肿瘤进展。免疫检查点抑制剂相关肺炎可进展为呼吸衰竭，应停用免疫治疗、启动糖皮质激素并排除感染、肺栓塞和心衰；延误可致不可逆肺纤维化。",
+        "call_120_script": "72岁男性，肺腺癌PD-1抑制剂治疗后3周，进行性干咳、气短，SpO2 91%，CT双肺磨玻璃影，请按免疫检查点抑制剂相关肺炎处理。",
+        "guideline_ref": "Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update（J Clin Oncol. 2021;39:4073–4126. PMID: 34724392）；病例参照：Cureus. 2026;18:e107642. PMID: 42186646"
+      }
+    },
+    {
+      "id": "gen_neuro_vp_shunt_obstruction",
+      "slot_label": "S10",
+      "zone": "ward_neuro_surgery",
+      "scene_key": "inpatient",
+      "zone_key": "ward_neuro_surgery",
+      "difficulty": "medium",
+      "time_str": "07:50",
+      "scene": "神经外科病房 · 脑室腹腔分流术后第8天",
+      "person": "56岁 · 男性 · 交通性脑积水VP分流术后",
+      "opening_quote": "“这两天头痛得厉害，早上吐了两次，眼睛看东西有点模糊，人也有点犯困。”",
+      "soup_surface": "患者8天前行脑室腹腔分流术，今晨出现剧烈头痛、喷射性呕吐、视物模糊，随后嗜睡。查体血压升高、心率减慢，双侧瞳孔等大但光反射迟钝。",
+      "background_story": "**既往**：交通性脑积水，8天前行右侧脑室-腹腔分流术，术后恢复尚可；无发热、无外伤。**用药**：无抗凝药；对乙酰氨基酚。**查体**：T 36.6℃，BP 176/94 mmHg，HR 52次/分，RR 16次/分，SpO2 96%；GCS 12分；双侧瞳孔3.5 mm、光反射迟钝；颈软；分流管走行无压痛。",
+      "initial_vitals": "T 36.6℃ | HR 52次/分 | BP 176/94 mmHg | RR 16次/分 | SpO2 96% | GCS 12分 | 双侧瞳孔3.5 mm、对光反射迟钝 | 分流管储液囊按压后回弹缓慢 | 头颅CT：脑室较术后CT轻度扩大，中线居中",
+      "initial_severity_key": "critical",
+      "initial_title": "分流术后头痛呕吐嗜睡",
+      "initial_summary": "血压176/94 · 心率52",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对分流管、眼底与头颅CT",
+              "detail": "分流管耳后阀按压回弹缓慢；眼底检查见视盘水肿；头颅CT脑室较术后轻度扩大，未见出血及明显脑水肿；血钠136 mmol/L；血糖6.4 mmol/L；无发热；颈软。",
+              "score_delta": -24,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "分流管储液囊回弹缓慢、视盘水肿，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "按分流管梗阻处理，抬高床头并请神经外科急诊评估分流阀与脑室引流",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "VP分流术后出现头痛、呕吐、嗜睡、视盘水肿和分流阀回弹缓慢，需考虑分流管梗阻和急性颅内压增高。应立即请神经外科急诊评估，抬高床头、监测意识和瞳孔，必要时行脑室穿刺外引流或分流管探查；CT脑室不大不能排除分流管功能不良。",
+              "new_status": "神经外科急诊评估",
+              "new_summary": "评估分流阀与脑室引流"
+            },
+            {
+              "text": "行腰椎穿刺释放脑脊液以快速降低颅内压，再等待神经外科会诊",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在分流管梗阻、颅内压增高的情况下行腰椎穿刺可造成颅内压梯度，诱发脑疝和呼吸心跳骤停。应尽快由神经外科处理分流管，而不是腰穿放液。",
+              "new_status": "脑疝风险",
+              "new_summary": "高颅压时腰椎穿刺"
+            },
+            {
+              "text": "口服乙酰唑胺并卧床休息，等3天后门诊复查分流管与头颅CT",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续颅内压增高可致枕叶梗死、永久视力丧失或认知障碍。",
+              "feedback": "口服乙酰唑胺不能解除分流管机械性梗阻，等待3天可导致持续颅内压增高、视神经损害和枕叶梗死。应尽快神经外科评估并解除梗阻，否则可遗留永久视力丧失或认知障碍。",
+              "new_status": "分流梗阻延误",
+              "new_summary": "永久视力丧失与认知障碍风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "神经外科急诊行分流阀探查，术中见脑室端导管被脉络丛包裹，行脑室端导管调整并外引流；术后颅内压下降，GCS 14分，头痛缓解，视物模糊改善；眼底视盘水肿仍存在；次日复查CT脑室缩小。",
+          "vitals": "GCS 14分 | BP 142/82 mmHg | HR 72次/分 | 瞳孔等大、光反射灵敏 | 视力模糊较前减轻 | 引流管引流量约150 mL/d，清亮 | 头颅CT脑室缩小",
+          "clues": [
+            {
+              "label": "与神经外科核对引流、视力与颅内压",
+              "detail": "GCS 14分；BP 142/82 mmHg，HR 72次/分；瞳孔等大、光反射灵敏；视力模糊较前减轻；引流管引流量约150 mL/d，清亮；头颅CT脑室缩小；无发热。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "分流管调整后病情稳定，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续监测意识、瞳孔、视力与引流，评估分流管功能并制定康复随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "分流管调整后需继续监测意识、瞳孔、视力和引流量，复查CT评估脑室大小，并由神经外科评估分流管位置与功能。视盘水肿和视力损害可能恢复缓慢，应进行眼科随访和康复。",
+              "new_status": "继续神经外科监护",
+              "new_summary": "监测视力与分流功能"
+            },
+            {
+              "text": "头痛一缓解就夹闭引流管并办理出院，不复查视力与头颅CT",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "头痛缓解不代表颅内压和分流功能已稳定，过早夹闭引流或出院可导致梗阻复发和视力进一步损害；应复查CT和视力，评估分流管功能。",
+              "new_status": "过早夹闭引流",
+              "new_summary": "梗阻复发与视力损害"
+            },
+            {
+              "text": "长期抬高床头并严格限制饮水，不评估分流管功能与视力",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期限水可导致脱水和肾功能损害，也不能替代分流管功能评估；应正常补液并监测颅内压、视力和分流管。",
+              "new_status": "限水替代评估",
+              "new_summary": "脱水与分流功能未评估"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "脑室腹腔分流术后分流管梗阻伴急性颅内压增高",
+        "tagline": "分流术后头痛呕吐嗜睡，先找神经外科别做腰穿",
+        "myth_buster": "VP分流术后出现头痛、呕吐、嗜睡和视盘水肿要警惕分流管梗阻；CT脑室不大不能排除功能不良。应立即神经外科评估，必要时外引流或探查。腰穿放液可诱发脑疝，是致命错误；拖延可致永久视力丧失或认知障碍。",
+        "call_120_script": "56岁男性，VP分流术后8天，剧烈头痛、喷射性呕吐、嗜睡，血压176/94 mmHg、心率52次/分，分流阀回弹缓慢，视盘水肿，请按分流管梗阻紧急处理。",
+        "guideline_ref": "病例参照：Gimeno-Pita P, et al. Rev Neurol. 2001;32:835–837. PMID: 11424035（分流管梗阻后双侧枕叶梗死致永久视力丧失）；分流管梗阻诊断：Am J Emerg Med. 2021;39:180–189. PMID: 33067062"
+      }
+    },
+    {
+      "id": "gen_neuro_postop_csf_leak",
+      "slot_label": "S11",
+      "zone": "ward_neuro_surgery",
+      "scene_key": "inpatient",
+      "zone_key": "ward_neuro_surgery",
+      "difficulty": "medium",
+      "time_str": "16:10",
+      "scene": "脊柱外科病房 · 颈椎后路减压术后第3天",
+      "person": "58岁 · 女性 · 颈椎后路减压术后",
+      "opening_quote": "“脖子后面伤口一直有清亮的液体渗出来，今天开始头痛得厉害，坐起来更明显，还有点发烧。”",
+      "soup_surface": "患者颈椎后路减压术后第3天，切口敷料持续被清亮液体浸湿，今晨出现头痛、低热，坐位时加重，平卧减轻；颈部轻度僵硬。",
+      "background_story": "**既往**：脊髓型颈椎病行后路减压，2型糖尿病。**用药**：头孢唑林预防24小时已停；对乙酰氨基酚；胰岛素。**查体**：T 37.8℃，HR 92次/分，BP 138/80 mmHg，RR 18次/分，SpO2 97%；颈部切口渗清亮液体，颈部轻抵抗；四肢肌力4+级，无新发麻木。",
+      "initial_vitals": "T 37.8℃ | HR 92次/分 | BP 138/80 mmHg | RR 18次/分 | SpO2 97% | WBC 9.8×10⁹/L（参考3.5–9.5）| CRP 42 mg/L（参考<10）| 血糖 9.6 mmol/L（参考3.9–6.1）| 切口敷料持续清亮渗液 | 颈部轻度抵抗",
+      "initial_severity_key": "very_high",
+      "initial_title": "颈椎术后头痛伴切口渗液",
+      "initial_summary": "低热 · 清亮渗液",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "留取切口渗液与脑脊液检查并评估神经体征",
+              "detail": "切口渗液生化：葡萄糖3.8 mmol/L（同步血糖9.0 mmol/L），蛋白0.6 g/L；渗液β2-转铁蛋白阳性；颈椎MRI：术区硬膜外少量积液，无脓肿；血培养已送；WBC 10.2×10⁹/L，CRP 56 mg/L；四肢肌力4+级，感觉正常。",
+              "score_delta": -22
+            }
+          ],
+          "prompt": "术后清亮渗液伴头痛发热，下一步最合理的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "平卧、无菌敷料覆盖切口，留取渗液培养后静脉抗菌，请神经外科评估",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "术后切口清亮渗液、β2-转铁蛋白阳性提示脑脊液漏。应平卧休息、无菌敷料覆盖、避免增加腹压和过早活动；留取渗液/血培养及脑脊液检查，经验性静脉万古霉素联合抗假单胞菌β-内酰胺（头孢吡肟/美罗培南/头孢他啶，按当地耐药），并请神经外科评估是否需要修补或引流。",
+              "new_status": "平卧并抗感染",
+              "new_summary": "神经外科评估硬脊膜修补"
+            },
+            {
+              "text": "仅换药并口服止痛药，等渗液自行停止，不复查感染与神经体征",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "已发生的细菌性脑膜炎未治疗可致脑积水与永久神经功能缺损。",
+              "feedback": "脑脊液漏是颅内感染的通道，已出现低热、颈部抵抗和头痛；仅换药观察会延误抗感染治疗，感染可进展为脑积水并遗留永久神经功能缺损。需要规范抗感染、脑脊液检查和神经外科评估。",
+              "new_status": "颅内感染进展",
+              "new_summary": "脑膜炎与永久神经损害风险"
+            },
+            {
+              "text": "坐起下床活动并加大补液，促进渗液排出，等待伤口自行愈合",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "坐起和增加活动会加重脑脊液漏和低颅压头痛，也增加感染风险；应平卧、减少腹压增高因素，并请神经外科评估。",
+              "new_status": "脑脊液漏加重",
+              "new_summary": "感染与低颅压风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予平卧、无菌敷料、静脉万古霉素+头孢吡肟；脑脊液检查白细胞320×10⁶/L、中性86%、蛋白1.4 g/L、糖2.0 mmol/L；48小时后体温37.4℃，头痛和颈部抵抗减轻；MRI未见脑积水及脓肿；未行手术修补。",
+          "vitals": "T 37.4℃ | BP 132/78 mmHg | HR 84次/分 | SpO2 97% | 脑脊液白细胞 180×10⁶/L（参考<5）| 蛋白 1.0 g/L（参考0.15–0.45）| 糖 2.6 mmol/L（参考2.5–4.4）| 四肢肌力4+级",
+          "clues": [
+            {
+              "label": "与神经外科/感染科核对脑脊液、MRI与神经功能",
+              "detail": "脑脊液白细胞180×10⁶/L、中性78%、蛋白1.0 g/L、糖2.6 mmol/L；MRI术区硬膜外积液减少，无脓肿；四肢肌力4+级；T 37.3℃；CRP 32 mg/L；无发热加重。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "感染初步控制，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续静脉抗菌并监测脑脊液与神经症状，评估硬脊膜修补指征与康复",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "脊柱术后脑脊液漏合并脑膜炎需继续静脉抗菌，根据脑脊液和临床反应调整疗程；监测头痛、发热、意识、肌力和脑脊液指数。若漏口持续、出现脑积水或感染难以控制，应神经外科评估修补或外引流，并逐步康复。",
+              "new_status": "继续抗感染与监测",
+              "new_summary": "评估修补指征与神经康复"
+            },
+            {
+              "text": "头痛缓解即拆线并办理出院，不复查脑脊液、MRI与神经体征",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "头痛缓解不代表脑膜炎和脑脊液漏已痊愈；过早拆线出院可能导致感染复发、脑积水或神经功能恶化。应复查脑脊液和影像，完成抗菌疗程。",
+              "new_status": "过早出院",
+              "new_summary": "感染复发与脑积水风险"
+            },
+            {
+              "text": "长期大剂量激素抑制炎症，等待渗液自行停止，不评估硬脊膜修补",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "细菌性脑膜炎需要抗菌治疗，大剂量激素不能替代抗感染，还可能掩盖病情；持续脑脊液漏需神经外科评估修补。",
+              "new_status": "激素替代抗感染",
+              "new_summary": "感染与漏口未处理"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "颈椎术后脑脊液漏并发细菌性脑膜炎（硬脊膜漏）",
+        "tagline": "脊柱术后清亮渗液加发热头痛，别只换药，要查脑脊液和抗感染",
+        "myth_buster": "脊柱术后切口清亮渗液、头痛和低热要警惕脑脊液漏和颅内感染。β2-转铁蛋白阳性支持脑脊液，需平卧、抗感染、脑脊液检查并请神经外科评估修补；只换药观察可发展为脑膜炎、脑积水并遗留永久神经功能缺损。",
+        "call_120_script": "58岁女性，颈椎后路减压术后第3天，切口清亮渗液、头痛低热、颈部抵抗，渗液β2-转铁蛋白阳性，请按脑脊液漏合并颅内感染处理。",
+        "guideline_ref": "病例参照：Gupta A, et al. Severe Form of Bacterial Meningitis After Spine Surgery: A Case Report and Review of the Literature. Cureus. 2021;13:e13877. PMID: 33868841"
+      }
+    },
+    {
+      "id": "gen_obgyn_placenta_previa",
+      "slot_label": "S12",
+      "zone": "ward_obgyn",
+      "scene_key": "inpatient",
+      "zone_key": "ward_obgyn",
+      "difficulty": "medium",
+      "time_str": "04:10",
+      "scene": "产科病房 · 孕33周无痛性阴道流血",
+      "person": "34岁 · 女性 · 孕33周，既往剖宫产",
+      "opening_quote": "“半夜翻身时突然觉得下面一股热流，内裤和床单都被血浸湿了，肚子不疼。”",
+      "soup_surface": "患者孕33周，夜间突发无痛性阴道流血，量约400 mL，色鲜红。子宫软、无压痛，胎心147次/分，血压106/62 mmHg，心率104次/分。",
+      "background_story": "**既往**：孕2产1，既往剖宫产；孕中期超声提示胎盘完全覆盖宫颈内口；无高血压、糖尿病。**用药**：铁剂、钙片。**查体**：子宫软、无压痛，胎心147次/分；阴道流血约400 mL；无宫缩。",
+      "initial_vitals": "T 36.6℃ | HR 104次/分 | BP 106/62 mmHg | RR 20次/分 | SpO2 97% | 血红蛋白 98 g/L（参考115–150）| 胎心率 147次/分（参考110–160）| 阴道流血约400 mL | 子宫软、无压痛",
+      "initial_severity_key": "high_risk",
+      "initial_title": "孕33周无痛性阴道流血",
+      "initial_summary": "出血约400mL · 胎心147",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对出血量、胎心与胎盘位置",
+              "detail": "床旁超声：胎盘完全覆盖宫颈内口，胎盘后未见血肿，胎心145次/分；血红蛋白94 g/L；血液交叉配血已备；BP 102/60 mmHg，HR 108次/分；无宫缩；胎儿估重约2,200 g。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "孕33周无痛性阴道流血，下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "建立静脉通路、备血并胎心监护，避免阴道检查，请产科评估分娩时机",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "孕中晚期无痛性阴道流血伴胎盘覆盖宫颈内口需考虑前置胎盘。应建立静脉通路、备血、持续胎心监护并产科评估；阴道流血期间避免阴道指检和窥器检查，以免诱发大出血。孕33周、母胎稳定时可考虑期待治疗、促胎肺成熟并计划剖宫产。",
+              "new_status": "备血并胎心监护",
+              "new_summary": "避免阴道检查、评估分娩时机"
+            },
+            {
+              "text": "行阴道指检和窥器检查明确出血来源，再决定是否剖宫产",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "胎盘覆盖宫颈内口时行阴道指检或窥器检查可诱发致命性大出血，导致母体失血性休克和胎儿窘迫死亡。前置胎盘出血时应避免阴道检查，改为超声评估并紧急备血、准备剖宫产。",
+              "new_status": "大出血",
+              "new_summary": "前置胎盘误行阴道检查"
+            },
+            {
+              "text": "口服止血药并卧床休息，出血减少后再复查超声与血红蛋白",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "口服止血药不能控制前置胎盘出血，单纯卧床会延误静脉通路、备血、胎心监护和分娩时机评估。应尽快产科处理。",
+              "new_status": "出血处理不足",
+              "new_summary": "大出血与胎儿窘迫风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予静脉通路、备血、胎心监护，未行阴道检查；阴道出血约300 mL后减少，胎心稳定。产科评估孕33周、反复出血，予倍他米松促胎肺成熟并计划48小时后剖宫产；患者BP 112/70 mmHg，HR 96次/分。",
+          "vitals": "BP 112/70 mmHg | HR 96次/分 | SpO2 97% | 胎心率 145次/分 | 血红蛋白 92 g/L（参考115–150）| 阴道出血减少 | 无宫缩 | 已用倍他米松2剂",
+          "clues": [
+            {
+              "label": "与产科核对胎心、出血与剖宫产时机",
+              "detail": "胎心145次/分，基线变异正常，无减速；阴道出血明显减少；血红蛋白92 g/L；BP 114/72 mmHg，HR 92次/分；无宫缩；已用倍他米松2剂；计划48小时后剖宫产。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "出血暂稳定，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续卧床、备血与胎心监护，完成促胎肺成熟后按计划剖宫产",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "期待治疗期间需继续卧床或减少活动、备血、胎心监护，完成糖皮质激素促胎肺成熟；避免阴道检查和腹压增加。若再次大出血或胎儿窘迫，需急诊剖宫产；稳定者按计划剖宫产。",
+              "new_status": "期待治疗至剖宫产",
+              "new_summary": "完成促胎肺成熟"
+            },
+            {
+              "text": "出血停止即办理出院休养，等再次出血时再返院复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "前置胎盘可在院外突发大出血，出血停止后仍需住院观察和备血；出院会延误抢救。应在有输血和急诊剖宫产条件的医院继续治疗。",
+              "new_status": "过早出院",
+              "new_summary": "院外大出血风险"
+            },
+            {
+              "text": "尝试阴道分娩并静滴缩宫素加强宫缩，观察出血量与胎心变化",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "胎盘完全覆盖宫颈内口时阴道分娩会导致严重出血，缩宫素加强宫缩可能加重出血和胎儿窘迫；应按前置胎盘计划剖宫产。",
+              "new_status": "阴道分娩风险",
+              "new_summary": "大出血与胎儿窘迫"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "前置胎盘伴产前出血（完全性前置胎盘，孕33周）",
+        "tagline": "孕晚期无痛性出血先备血，阴道检查是雷区",
+        "myth_buster": "孕中晚期无痛性阴道流血伴胎盘覆盖宫颈内口提示前置胎盘。出血期间要避免阴道指检和窥器检查，以免诱发大出血；应建立静脉通路、备血、胎心监护，由产科评估期待治疗或剖宫产时机。",
+        "call_120_script": "34岁女性，孕33周，突发无痛性阴道流血约400 mL，超声示胎盘完全覆盖宫颈内口，胎心147次/分，血压106/62 mmHg，请按前置胎盘伴出血紧急处理并备血。",
+        "guideline_ref": "RCOG Green-top Guideline No. 63: Antepartum Haemorrhage（RCOG, 2011）"
+      }
+    },
+    {
+      "id": "gen_obgyn_cord_prolapse",
+      "slot_label": "S13",
+      "zone": "ward_obgyn",
+      "scene_key": "inpatient",
+      "zone_key": "ward_obgyn",
+      "difficulty": "medium",
+      "time_str": "02:50",
+      "scene": "产房 · 胎膜自破后胎心骤降",
+      "person": "29岁 · 女性 · 孕39周，胎膜早破",
+      "opening_quote": "“刚才破水后突然觉得下面有东西掉出来，护士说胎心掉到八十多。”",
+      "soup_surface": "患者孕39周，夜间自然破膜后突然出现阴道内条索状组织脱出，胎心监护示胎心率80次/分，持续下降；宫口未开全。",
+      "background_story": "**既往**：孕1产0，产检规律；无妊娠合并症。**本次**：胎膜自破，破膜后出现阴道内条索状物。**查体**：T 36.7℃，HR 100次/分，BP 118/72 mmHg；阴道内可见条索状组织脱出，胎心80次/分；宫口开3 cm，先露部高。",
+      "initial_vitals": "T 36.7℃ | HR 100次/分 | BP 118/72 mmHg | RR 20次/分 | SpO2 98% | 胎心率 80次/分（参考110–160）| 阴道内条索状组织脱出 | 宫口开3 cm",
+      "initial_severity_key": "critical",
+      "initial_title": "破水后胎心骤降",
+      "initial_summary": "胎心80 · 阴道条索状物",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对胎心、宫口与脱出物",
+              "detail": "阴道内可见脐带样条索状组织，触之有搏动；胎心78次/分，持续减速；宫口开3 cm；先露部位于坐骨棘上2 cm；胎心监护示变异消失；母体BP 116/70 mmHg，HR 102次/分。",
+              "score_delta": -26
+            }
+          ],
+          "prompt": "破膜后胎心80次/分、阴道内条索状物，下一步最合理的处理是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "呼叫产科急救、抬高臀部并手托胎先露，尽快紧急剖宫产",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "脐带脱垂是产科急症，脐带受压可迅速导致胎儿缺氧。应立即呼叫产科急救、抬高臀部或膝胸卧位、手托先露减轻脐带受压，并尽快紧急剖宫产；若宫口已开全且条件允许，可考虑阴道助产。延迟分娩可致新生儿重度缺氧缺血性脑病或死亡。",
+              "new_status": "紧急剖宫产",
+              "new_summary": "抬高臀部并托先露"
+            },
+            {
+              "text": "尝试将脐带还纳后在产房等待宫口开全，持续胎心监护",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "脐带还纳常失败，且等待宫口开全会持续压迫脐带、加重胎儿缺氧。应尽快终止妊娠，通常紧急剖宫产。",
+              "new_status": "胎儿缺氧进展",
+              "new_summary": "延误终止妊娠风险"
+            },
+            {
+              "text": "给予宫缩抑制剂并卧床观察，待胎心恢复后再决定分娩方式",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "宫缩抑制剂不能解除脐带受压，等待胎心恢复会延误分娩，胎儿可发生重度缺氧和酸中毒。应立即解除压迫并紧急分娩。",
+              "new_status": "分娩延迟",
+              "new_summary": "新生儿缺氧风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "启动紧急剖宫产，产妇取头低臀高位、术者手托胎先露，13分钟内娩出男婴，Apgar 1分钟5分、5分钟8分，转新生儿科观察；产妇术后生命体征稳定。",
+          "vitals": "BP 118/72 mmHg | HR 88次/分 | SpO2 98% | 阴道出血约200 mL | 子宫收缩好 | 新生儿Apgar 5分钟8分，转NICU观察",
+          "clues": [
+            {
+              "label": "与产科/新生儿科核对术后母体与新生儿",
+              "detail": "产妇BP 118/72 mmHg，HR 88次/分；阴道出血约200 mL；子宫收缩好；新生儿Apgar 5分钟8分，血气pH 7.25、乳酸3.2 mmol/L，转NICU观察；无发热。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "新生儿已娩出，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "产妇继续监测出血与感染，新生儿按复苏后监护，记录事件并复盘",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "产后需监测产妇出血、子宫收缩和感染；新生儿按窒息复苏后转NICU监护，评估脑病和缺氧并发症。应记录脐带脱垂事件、时间线和处理，进行产科与新生儿科联合复盘。",
+              "new_status": "母儿监护与复盘",
+              "new_summary": "产妇出血监测、新生儿NICU观察"
+            },
+            {
+              "text": "产妇出血少即办理出院，新生儿不需要任何评估与随访",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "新生儿有缺氧风险，需要NICU观察和神经发育随访；产妇也需监测产后出血和感染，不能因出血少就出院。",
+              "new_status": "新生儿随访缺失",
+              "new_summary": "缺氧后遗风险"
+            },
+            {
+              "text": "产妇长期卧床并预防性使用大剂量激素，新生儿留院观察1个月",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "产妇无使用大剂量激素的指征，长期卧床增加血栓风险；新生儿观察时间应依据临床和脑功能评估决定，而不是固定1个月。",
+              "new_status": "处理过度",
+              "new_summary": "血栓与激素副作用"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "脐带脱垂（胎膜早破后，急诊剖宫产）",
+        "tagline": "破水后胎心骤降、阴道条索状物，立刻抬高臀部并紧急分娩",
+        "myth_buster": "胎膜破后出现阴道条索状组织伴胎心骤降是脐带脱垂，属产科急症。不要尝试还纳后等待，也不要只给宫缩抑制剂；应呼叫急救、抬高臀部、手托先露减轻压迫，并尽快紧急剖宫产，延误可致新生儿重度缺氧缺血性脑病或死亡。",
+        "call_120_script": "29岁女性，孕39周，胎膜自破后阴道内条索状组织脱出，胎心78次/分、变异消失，宫口开3 cm，请按脐带脱垂立即启动产科急救。",
+        "guideline_ref": "RCOG Green-top Guideline No. 50: Umbilical Cord Prolapse（RCOG, 2014）"
+      }
+    },
+    {
+      "id": "gen_icu_septic_shock_cellulitis",
+      "slot_label": "S14",
+      "zone": "ward_icu",
+      "scene_key": "inpatient",
+      "zone_key": "ward_icu",
+      "difficulty": "medium",
+      "time_str": "20:15",
+      "scene": "重症监护室 · 右下肢红肿伴意识模糊",
+      "person": "66岁 · 男性 · 右小腿红肿5天、2型糖尿病",
+      "opening_quote": "“右小腿红肿几天了，今天开始发高烧、说胡话，尿也少了。”",
+      "soup_surface": "患者右下肢红肿热痛5天，近1天高热、寒战、意识模糊，尿量减少。查体右小腿弥漫红肿、皮温高、压痛，边界不清，无捻发音；血压低，心率快，呼吸急促。",
+      "background_story": "**既往**：2型糖尿病10年，血糖控制不佳；无免疫抑制治疗。**用药**：二甲双胍、氨氯地平。**查体**：T 39.2℃，HR 128次/分，BP 84/50 mmHg，RR 26次/分，SpO2 92%；右小腿弥漫红肿至膝下，皮温高，无捻发音，足背动脉可及；嗜睡，回答不切题；尿量20 mL/h。",
+      "initial_vitals": "T 39.2℃ | HR 128次/分 | BP 84/50 mmHg | RR 26次/分 | SpO2 92%（鼻导管3 L/min）| 血乳酸 3.6 mmol/L（参考0.5–2.2）| WBC 18.2×10⁹/L（参考3.5–9.5）| 血肌酐 168 μmol/L（参考57–111）| 降钙素原 4.8 ng/mL（参考<0.5）",
+      "initial_severity_key": "critical",
+      "initial_title": "右小腿红肿伴高热意识模糊",
+      "initial_summary": "血压84/50 · 乳酸3.6",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "留取血培养、评估感染灶与器官灌注",
+              "detail": "血培养及右小腿肿胀处抽吸液培养已送；右小腿红肿边界不清，无捻发音，疼痛明显，无脓腔；床旁超声未见皮下积气及深部脓肿；尿量20 mL/h；乳酸3.6 mmol/L；肌酐168 μmol/L；血小板186×10⁹/L；INR 1.2。",
+              "score_delta": -26,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "右小腿红肿合并低血压，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "留取血培养后1小时内静脉广谱抗菌，快速补液并启动去甲肾上腺素",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "患者为皮肤软组织感染合并脓毒性休克。应在留取血培养后1小时内静脉使用广谱抗菌药（覆盖革兰阳性菌和革兰阴性菌，视耐药风险调整），快速晶体液复苏，必要时去甲肾上腺素维持平均动脉压；同时评估感染源和是否需要外科清创引流。",
+              "new_status": "早期抗菌与液体复苏",
+              "new_summary": "去甲肾上腺素维持灌注"
+            },
+            {
+              "text": "先等血培养和药敏结果，口服头孢氨苄并抬高患肢，血压稳定后再补液",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "脓毒性休克需在留取血培养后1小时内经验性静脉抗菌，等待培养会显著增加死亡风险；口服头孢氨苄不能覆盖可能的耐药菌，也达不到有效血药浓度。",
+              "new_status": "抗感染与复苏延迟",
+              "new_summary": "脓毒性休克进展"
+            },
+            {
+              "text": "口服左氧氟沙星并抬高患肢，待血培养结果回报后再决定是否住院抗感染",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "患者已低血压、乳酸升高和意识改变，属于脓毒性休克，不能在门诊等待培养。应立即住院静脉抗菌、液体复苏和升压支持。",
+              "new_status": "住院治疗延误",
+              "new_summary": "多器官衰竭风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予哌拉西林-他唑巴坦+万古霉素，快速补液30 mL/kg，去甲肾上腺素维持MAP≥65 mmHg；血培养回报甲氧西林敏感金黄色葡萄球菌；48小时后体温37.8℃，乳酸1.4 mmol/L，肌酐112 μmol/L，尿量增加，去甲肾上腺素减量。",
+          "vitals": "BP 108/64 mmHg（去甲肾上腺素0.05 μg/kg/min）| HR 100次/分 | SpO2 96% | 乳酸 1.4 mmol/L（参考0.5–2.2）| 血肌酐 112 μmol/L（参考57–111）| 尿量 60 mL/h | 血培养：MSSA",
+          "clues": [
+            {
+              "label": "与感染科/药剂科核对培养、降阶梯与器官功能",
+              "detail": "血培养甲氧西林敏感金黄色葡萄球菌；血乳酸1.4 mmol/L；肌酐112 μmol/L；尿量60 mL/h；去甲肾上腺素0.05 μg/kg/min；右小腿红肿较前减轻；无皮下积气；WBC 12.6×10⁹/L。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "感染控制、循环改善，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "按药敏降阶梯抗菌，逐步撤去升压药，监测肾功能与右下肢红肿，排查诱因",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "血培养为MSSA，应根据药敏降阶梯至抗葡萄球菌β-内酰胺类，评估感染源和是否需清创；逐步撤去升压药，监测尿量、肌酐、乳酸和右下肢红肿，处理糖尿病、皮肤屏障和静脉通路等诱因。",
+              "new_status": "降阶梯并撤升压药",
+              "new_summary": "监测器官功能与皮肤感染"
+            },
+            {
+              "text": "血培养转阴前长期使用广谱抗菌8周，并长期卧床不评估活动",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "MSSA菌血症的抗菌疗程通常为2–6周，取决于感染源和并发症，不应一律8周；长期广谱会增加耐药。应尽早活动与康复，监测感染源。",
+              "new_status": "疗程与活动不当",
+              "new_summary": "耐药与功能退化"
+            },
+            {
+              "text": "血压一稳定即停用抗菌药并办理出院，不复查血培养与肾功能",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "血压稳定不代表菌血症已清除，需完成适当抗菌疗程并复查血培养、肾功能和局部感染；过早停药可导致复发和脓毒症。",
+              "new_status": "过早停药出院",
+              "new_summary": "感染复发风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右下肢蜂窝织炎并发脓毒性休克（甲氧西林敏感金黄色葡萄球菌菌血症）",
+        "tagline": "红肿加低血压乳酸高，脓毒性休克别等培养",
+        "myth_buster": "皮肤红肿、发热、低血压和乳酸升高提示脓毒性休克，需在留取血培养后1小时内经验性静脉抗菌和液体复苏，必要时去甲肾上腺素，并处理感染源。等待培养、口服抗菌药或按普通门诊处理会延误抢救。",
+        "call_120_script": "66岁男性，糖尿病，右小腿红肿5天，高热39.2℃、意识模糊，血压84/50 mmHg，乳酸3.6 mmol/L，请按脓毒性休克紧急处理。",
+        "guideline_ref": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021（Crit Care Med. 2021;49:e1063–e1143）"
+      }
+    },
+    {
+      "id": "gen_icu_abdominal_compartment",
+      "slot_label": "S15",
+      "zone": "ward_icu",
+      "scene_key": "inpatient",
+      "zone_key": "ward_icu",
+      "difficulty": "medium",
+      "time_str": "01:50",
+      "scene": "重症监护室 · 右半肝切除术后第1天",
+      "person": "64岁 · 男性 · 肝细胞癌行右半肝切除术后",
+      "opening_quote": "“术后肚子越来越胀，呼吸机压得越来越高，尿也少了，刚才血压往下掉。”",
+      "soup_surface": "患者右半肝切除术后第1天，术中大量输液，腹壁关闭张力高。夜间出现腹胀、少尿、气道压升高，血压下降；腹部膨隆，腹壁紧张。",
+      "background_story": "**既往**：肝细胞癌，右半肝切除；**本次**：术中出血约1,200 mL，输液6,000 mL。**用药**：去甲肾上腺素0.1 μg/kg/min，机械通气，白蛋白。**查体**：腹部膨隆，腹壁紧张，叩诊鼓音，腹围较术前增加8 cm；双肺底呼吸音低；四肢轻度水肿。",
+      "initial_vitals": "T 36.9℃ | HR 122次/分 | BP 92/58 mmHg（去甲肾上腺素0.1 μg/kg/min）| RR 28次/分（机控）| SpO2 91%（FiO2 60%，PEEP 12 cmH2O）| 气道峰压 38 cmH2O（参考<30）| 尿量 15 mL/h | 乳酸 3.2 mmol/L（参考0.5–2.2）",
+      "initial_severity_key": "critical",
+      "initial_title": "肝切除术后腹胀少尿气促",
+      "initial_summary": "腹围增加 · 气道压升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "测膀胱压、核对液体平衡与气胸",
+              "detail": "膀胱压26 mmHg（参考<12）；腹围较术前增加8 cm；床旁超声：腹腔少量积液，无气胸；CVP 16 mmHg；乳酸3.2 mmol/L；尿量15 mL/h；气道峰压38 cmH2O。",
+              "score_delta": -26,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "术后腹胀、气道压升高伴少尿，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "开放腹腔减压评估，限制液体、引流腹腔并降低气道压，请外科急诊处理",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "腹内压持续升高伴新发器官功能障碍（少尿、气道压升高、低血压）符合腹腔间隔室综合征。应测量膀胱压、限制液体、胃肠减压和腹腔引流，并请外科急诊评估开腹减压；开放腹腔可改善静脉回流、肾灌注和呼吸力学。",
+              "new_status": "开放腹腔减压",
+              "new_summary": "限制液体、引流并急诊手术"
+            },
+            {
+              "text": "继续大量补液并使用利尿剂，待尿量恢复后再评估腹压与手术",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续腹内高压可致肠缺血坏死、短肠综合征及不可逆肾衰竭。",
+              "feedback": "腹腔间隔室综合征时继续大量补液和利尿会加重组织水肿和腹腔高压，减少肾脏和肠道灌注，可导致肠缺血坏死、短肠综合征和不可逆肾衰竭。应尽快开放腹腔减压，而不是等待尿量恢复。",
+              "new_status": "腹腔高压进展",
+              "new_summary": "肠坏死与永久肾衰竭风险"
+            },
+            {
+              "text": "仅抬高床头并增加PEEP，等待腹胀自行缓解，暂不测腹压与尿量",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "单纯抬高床头和增加PEEP不能解除腹腔高压，过高PEEP还可能减少静脉回流；应测膀胱压、限制液体、腹腔引流并请外科评估减压。",
+              "new_status": "减压延迟",
+              "new_summary": "器官灌注不足风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即限制液体、胃肠减压、腹腔引流，并急诊行剖腹减压/开放腹腔；膀胱压降至14 mmHg，尿量增加至60 mL/h，气道峰压降至28 cmH2O；去甲肾上腺素减至0.04 μg/kg/min；腹部切口敞开。",
+          "vitals": "BP 112/68 mmHg（去甲肾上腺素0.04 μg/kg/min）| HR 100次/分 | SpO2 95% | 膀胱压 14 mmHg（参考<12）| 尿量 60 mL/h | 乳酸 1.8 mmol/L（参考0.5–2.2）| 气道峰压 28 cmH2O（参考<30）",
+          "clues": [
+            {
+              "label": "与外科/ICU核对开放腹腔、尿量与感染",
+              "detail": "膀胱压14 mmHg；尿量60 mL/h；BP 112/68 mmHg（去甲肾上腺素0.04 μg/kg/min）；乳酸1.8 mmol/L；气道峰压28 cmH2O；腹部开放，敷料干燥，引流量200 mL/d；无发热；肠鸣音弱。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "腹腔减压后病情改善，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续开放腹腔与负压引流，监测腹压、尿量与肠灌注，待水肿消退后评估关腹",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "开放腹腔后需继续负压引流、监测膀胱压、尿量、乳酸、气道压和液体平衡；待肠管水肿消退、腹压稳定后，由外科评估确定性关腹时机。期间注意感染、电解质紊乱和营养支持。",
+              "new_status": "开放腹腔管理",
+              "new_summary": "监测腹压并评估关腹时机"
+            },
+            {
+              "text": "腹压一降就仓促关腹并停用所有监测，不评估肠管水肿、血运与感染",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "腹压刚下降时肠管水肿可能仍明显，强行关腹会导致腹腔高压复发和器官功能障碍；应继续监测并待水肿消退后择期关腹。",
+              "new_status": "过早关腹",
+              "new_summary": "腹腔高压复发风险"
+            },
+            {
+              "text": "长期完全开放腹腔不评估关腹时机，也不处理液体、感染与营养",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期开放腹腔会增加感染、肠瘘、营养丢失和液体管理难度；应制定关腹计划并处理感染、营养和液体平衡。",
+              "new_status": "延期关腹无计划",
+              "new_summary": "感染与营养风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "腹腔间隔室综合征（肝切除术后，开放腹腔减压）",
+        "tagline": "术后腹胀加气道压高、少尿低血压，先测膀胱压再减压",
+        "myth_buster": "腹腔间隔室综合征表现为腹内压持续升高伴新发器官功能障碍，如少尿、气道压升高和低血压。应测膀胱压、限制液体、胃肠减压和腹腔引流，必要时开腹减压；继续大量补液和利尿会加重肠缺血和肾损伤。",
+        "call_120_script": "64岁男性，肝切除术后第1天腹胀、少尿、气道压升高、血压92/58 mmHg，膀胱压26 mmHg，请按腹腔间隔室综合征紧急减压。",
+        "guideline_ref": "Intra-abdominal hypertension and the abdominal compartment syndrome: updated consensus definitions and clinical practice guidelines from the World Society of the Abdominal Compartment Syndrome（Intensive Care Med. 2013;39:1190–1206. PMID: 23673399）；病例参照（不同术式同机制）：Jinno H, et al. Surg Case Rep. 2026;12:26-0743. PMID: 43200980"
+      }
+    },
+    {
+      "id": "gen_icu_trali",
+      "slot_label": "S16",
+      "zone": "ward_icu",
+      "scene_key": "inpatient",
+      "zone_key": "ward_icu",
+      "difficulty": "medium",
+      "time_str": "22:40",
+      "scene": "重症监护室 · 胃癌术后输血后呼吸困难",
+      "person": "72岁 · 男性 · 胃癌术后第2天",
+      "opening_quote": "“刚输完两袋血浆不久，患者突然喘不上气，氧饱和度掉到八十多，监护上血压也低了。”",
+      "soup_surface": "患者胃癌术后第2天，因术后渗血、凝血异常输注新鲜冰冻血浆2袋及红细胞。输血结束约1小时后突发呼吸困难、低氧，双肺可闻及湿啰音；血压轻度下降，无发热、无皮疹。",
+      "background_story": "**既往**：胃癌根治术后，无心脏病史。**本次**：术后腹腔引流持续血性渗液，血红蛋白78 g/L，INR 1.6；输注新鲜冰冻血浆2袋及红细胞1 U；输血前SpO2 98%，输血后1小时降至84%。**用药**：头孢唑林预防感染、泮托拉唑、胰岛素。",
+      "initial_vitals": "T 37.2℃ | HR 120次/分 | BP 104/62 mmHg | RR 32次/分 | SpO2 84%（鼻导管6 L/min，FiO2 44%）| NT-proBNP 180 pg/mL（参考<125）| CVP 8 mmHg | 胸片：双肺弥漫性斑片影，心影不大 | 血乳酸 2.8 mmol/L（参考0.5–2.2）",
+      "initial_severity_key": "critical",
+      "initial_title": "输血后突发呼吸困难",
+      "initial_summary": "SpO2 84% · 双肺弥漫渗出",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对输血时间、容量与心超",
+              "detail": "输血结束1小时内出现症状；胸片双肺弥漫渗出，心影不大；床旁超声左室EF 58%，下腔静脉不宽，无大量胸腔积液；CVP 8 mmHg；体温37.2℃；无皮疹；输血前血红蛋白78 g/L，当前86 g/L；无寒战、无血红蛋白尿。",
+              "score_delta": -24,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "输血后1小时突发低氧伴双肺渗出，下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "停止输血并给氧、呼吸支持，按TRALI处理，排查TACO、过敏与溶血",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "输血后6小时内突发低氧和双肺渗出，需考虑TRALI，同时排除TACO、过敏和溶血。应立即停止输血、给氧并必要时机械通气，维持血流动力学，避免不必要的利尿和继续输血；上报输血反应并调查供者抗体。",
+              "new_status": "停止输血并支持",
+              "new_summary": "呼吸支持、排查其他反应"
+            },
+            {
+              "text": "继续快速输血以纠正贫血，并大量利尿减轻肺部渗出，等待症状缓解",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "TRALI是非心源性肺水肿，继续输血可加重肺损伤；大量利尿可能加重低血压和低灌注。应停止输血、给氧和支持，必要时使用血管活性药。",
+              "new_status": "肺损伤加重",
+              "new_summary": "低氧与低灌注风险"
+            },
+            {
+              "text": "仅给予抗菌药并等待输血科会诊，暂不处理低氧状态与呼吸支持",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "患者SpO2 84%，需要立即氧疗或呼吸支持；等待输血科会诊不应延误低氧处理。TRALI需支持治疗并排查其他输血反应。",
+              "new_status": "低氧处理延迟",
+              "new_summary": "呼吸衰竭风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停止输血，予高流量氧疗/无创通气，限制液体，小剂量去甲肾上腺素；6小时后SpO2 93%（FiO2 40%），RR 24次/分，BP 112/70 mmHg；复查胸片渗出部分吸收；NT-proBNP 160 pg/mL；已上报输血反应。",
+          "vitals": "BP 112/70 mmHg | HR 96次/分 | SpO2 93%（FiO2 40%）| RR 24次/分 | NT-proBNP 160 pg/mL（参考<125）| CVP 7 mmHg | 胸片浸润部分吸收",
+          "clues": [
+            {
+              "label": "与输血科/ICU核对氧合、容量与输血反应",
+              "detail": "SpO2 93%（FiO2 40%），RR 24次/分；BP 112/70 mmHg；胸片浸润部分吸收；NT-proBNP 160 pg/mL；血培养阴性；无明显发热；无皮疹；已报输血反应。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "呼吸与氧合改善，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续支持治疗、限制不必要输血并复查胸片，上报输血反应并评估后续输血策略",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "TRALI以支持治疗为主，通常72小时内改善。应继续氧疗/通气支持、限制不必要输血和过度补液，复查胸片和氧合；上报输血反应，后续输血由输血科评估指征、成分和供者策略。",
+              "new_status": "继续支持并复查",
+              "new_summary": "上报反应、评估后续输血"
+            },
+            {
+              "text": "症状一缓解就恢复原速度输注同批血浆，不评估供者与反应类型",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "TRALI可能再次发生，继续输注同批血浆风险高；应停止该批血液并上报输血科调查供者抗体，后续输血需评估指征和替代方案。",
+              "new_status": "再次输血风险",
+              "new_summary": "TRALI复发风险"
+            },
+            {
+              "text": "长期使用大剂量利尿剂并禁止一切输血，即使出现危及生命的贫血",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "TRALI不是容量超负荷，大剂量利尿可导致低血容量；完全禁止输血也不合理，危及生命的贫血仍需在严密监护下输血。",
+              "new_status": "利尿过度与输血禁忌化",
+              "new_summary": "低灌注与贫血风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "输血相关急性肺损伤（TRALI，非心源性肺水肿）",
+        "tagline": "输血后一小时内低氧双肺渗出，先停输血，别当TACO猛利尿",
+        "myth_buster": "输血后数小时内突发低氧和双肺渗出要考虑TRALI，与TACO不同，TRALI通常心功能正常、无容量超负荷。应停止输血、给氧和呼吸支持，维持循环，排查TACO、过敏和溶血；继续输血或大量利尿会加重病情。",
+        "call_120_script": "72岁男性，胃癌术后输血后1小时突发呼吸困难，SpO2 84%，双肺弥漫渗出，心超EF 58%、BNP 180 pg/mL，请按TRALI紧急处理并上报输血反应。",
+        "guideline_ref": "Transfusion-related acute lung injury: a clinical review（Lancet. 2013;382:984–994. PMID: 23642914）"
+      }
+    },
+    {
+      "id": "gen_or_wound_evisceration",
+      "slot_label": "S17",
+      "zone": "ward_neuro_surgery",
+      "scene_key": "inpatient",
+      "zone_key": "ward_neuro_surgery",
+      "difficulty": "medium",
+      "time_str": "08:05",
+      "scene": "胃肠外科病房 · 开腹胃大部切除术后第6天",
+      "person": "70岁 · 男性 · 开腹胃大部切除术后",
+      "opening_quote": "“昨晚咳嗽得厉害，今早换药时发现纱布全被血水浸透了，肚子这里还突然疼得厉害。”",
+      "soup_surface": "患者开腹胃大部切除术后第6天，近2天咳嗽、腹胀。今晨换药时发现切口敷料被大量淡血性渗液浸透，切口处疼痛明显，咳嗽时加重；护士测体温37.9℃。",
+      "background_story": "**既往**：2型糖尿病、慢性阻塞性肺疾病。**用药**：胰岛素、对乙酰氨基酚；未用激素。**查体**：T 37.9℃，HR 108次/分，BP 112/68 mmHg，RR 24次/分；腹部膨隆，咳嗽时切口疼痛明显；双肺可闻及哮鸣音。",
+      "initial_vitals": "T 37.9℃ | HR 108次/分 | BP 112/68 mmHg | RR 24次/分 | SpO2 94%（鼻导管2 L/min）| WBC 12.8×10⁹/L（参考3.5–9.5）| CRP 86 mg/L（参考<10）| 血糖 10.2 mmol/L（参考3.9–6.1）| 切口敷料大量淡血性渗液",
+      "initial_severity_key": "critical",
+      "initial_title": "术后第6天切口剧痛渗液",
+      "initial_summary": "敷料浸透 · 血糖10.2",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看切口并评估脱出肠管活力",
+              "detail": "切口全层裂开约8 cm，小肠脱出约20 cm，肠管粉红、湿润、蠕动存在，无发黑；腹软，无弥漫性腹膜炎；WBC 12.8×10⁹/L，CRP 86 mg/L，乳酸1.4 mmol/L；血糖10.2 mmol/L。",
+              "score_delta": -26,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "术后切口全层裂开，下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "无菌湿敷料覆盖保护肠管，避免还纳，禁食补液并急诊送手术室",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "术后切口裂开伴肠管脱出是外科急症。应用无菌湿敷料覆盖保护脱出肠管，避免强行还纳和加压包扎，禁食、静脉补液，并急诊送手术室探查。术中评估肠管血运，清创、还纳和减张缝合；同时控制咳嗽、血糖和感染。",
+              "new_status": "湿敷保护并急诊手术",
+              "new_summary": "禁食补液、避免还纳"
+            },
+            {
+              "text": "局部消毒后缝合皮肤，口服抗生素并继续观察体温变化",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "肠管脱出时在床边缝合皮肤会加重肠管嵌顿和缺血，也会增加感染；必须急诊手术探查，不能仅口服抗生素观察。",
+              "new_status": "肠管嵌顿风险",
+              "new_summary": "缺血与感染加重"
+            },
+            {
+              "text": "将脱出肠管还纳腹腔后用腹带加压包扎，等待次日换药时再评估",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误处理可致肠管绞窄坏死，需广泛肠切除并遗留短肠综合征或永久造口。",
+              "feedback": "强行还纳和加压包扎可能造成肠管嵌顿、绞窄和坏死，延误急诊手术可需广泛肠切除并遗留短肠综合征或永久造口，属于不可逆的器官与功能丧失。",
+              "new_status": "肠管绞窄",
+              "new_summary": "短肠综合征与永久造口风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊手术探查，还纳肠管，见肠管血运良好，无坏死；行切口清创、减张缝合，留置腹腔引流；术后ICU监护，T 37.6℃，BP 118/70 mmHg，HR 96次/分，血糖8.8 mmol/L；加强镇痛与咳嗽管理。",
+          "vitals": "BP 118/70 mmHg | HR 96次/分 | SpO2 97% | 血糖 8.8 mmol/L（参考3.9–6.1）| 白蛋白 30 g/L（参考35–50）| 切口减张缝合，引流少量淡血性液体 | 无发热",
+          "clues": [
+            {
+              "label": "与外科核对肠管活力、腹壁与营养",
+              "detail": "肠管血运良好，无切除；切口减张缝合，引流少量淡血性液体；BP 118/70 mmHg；血糖8.8 mmol/L；白蛋白30 g/L；无发热；腹部软；计划逐步恢复肠内营养。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "术后稳定，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续腹带与镇痛、控制咳嗽与血糖，恢复营养，监测切口复发",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "切口裂开修补后需继续腹带支持、镇痛、控制咳嗽和血糖，逐步恢复肠内营养并监测切口感染和再次裂开。应纠正低蛋白血症、贫血等愈合不良因素，避免剧烈咳嗽和腹压增高。",
+              "new_status": "切口支持与营养",
+              "new_summary": "控制咳嗽血糖、监测复发"
+            },
+            {
+              "text": "拆线后立即停用腹带并剧烈咳嗽，尽快办理出院休养",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "过早停用腹带和剧烈咳嗽会增加切口再次裂开风险；应继续腹带支持、镇痛和咳嗽管理，评估愈合后再出院。",
+              "new_status": "切口再次裂开风险",
+              "new_summary": "腹压增高"
+            },
+            {
+              "text": "长期全肠外营养并卧床，不评估切口愈合与活动能力",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期全肠外营养和卧床会增加感染、血栓和肌无力风险；应在肠道功能允许时逐步恢复肠内营养和活动，评估切口愈合。",
+              "new_status": "营养与活动过度限制",
+              "new_summary": "感染与血栓风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "腹部手术后切口裂开伴小肠脱出（切口全层裂开）",
+        "tagline": "术后切口裂开肠管脱出，湿敷保护、别还纳加压、急诊手术",
+        "myth_buster": "腹部术后切口裂开伴肠管脱出是外科急症，不能床边缝合、强行还纳或加压包扎。应用无菌湿敷料保护肠管、禁食补液、急诊手术探查；延误可致肠管绞窄坏死、短肠综合征和永久造口。",
+        "call_120_script": "70岁男性，开腹胃大部切除术后第6天，咳嗽后切口全层裂开约8 cm，小肠脱出约20 cm、粉红湿润，请立即按切口裂开伴肠管脱出急诊手术。",
+        "guideline_ref": "病例参照（不同术式同机制）：Schröder C, et al. Vaginal cuff dehiscence and bowel evisceration as a late-onset complication of vaginal vault prolapse: a case report. J Med Case Rep. 2026;20:327. PMID: 42286745"
+      }
+    },
+    {
+      "id": "gen_or_delayed_emergence",
+      "slot_label": "S18",
+      "zone": "ward_or",
+      "scene_key": "inpatient",
+      "zone_key": "ward_or",
+      "difficulty": "medium",
+      "time_str": "15:20",
+      "scene": "麻醉恢复室 · 全麻术后1小时",
+      "person": "68岁 · 女性 · 腹腔镜子宫切除术后",
+      "opening_quote": "“手术结束一个多小时了，叫她只是睁一下眼，呼吸很浅，血氧往下掉，潮气量也小。”",
+      "soup_surface": "患者全麻腹腔镜术后，拔管后转PACU 1小时仍未完全清醒，呼吸浅慢，SpO2 91%，潮气量偏低；四肢活动差，抬头不能；瞳孔等大，对光反射正常。",
+      "background_story": "**既往**：无神经肌肉疾病。**麻醉**：丙泊酚、瑞芬太尼、罗库溴铵；术中追加罗库溴铵2次；术毕予新斯的明2 mg+阿托品1 mg，未行定量肌松监测。**查体**：T 36.6℃，HR 82次/分，BP 132/80 mmHg；呼吸浅慢，抬头不能；瞳孔等大、对光反射正常。",
+      "initial_vitals": "T 36.6℃ | HR 82次/分 | BP 132/80 mmHg | RR 8次/分 | SpO2 90%（鼻导管3 L/min）| 潮气量 220 mL | 呼气末二氧化碳 52 mmHg（参考35–45）| 四肢肌力弱，抬头不能",
+      "initial_severity_key": "critical",
+      "initial_title": "术后1小时仍未清醒",
+      "initial_summary": "呼吸浅慢 · 抬头不能",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对肌松药、拮抗剂量与TOF",
+              "detail": "四个成串刺激（TOF）比值0.55（参考>0.9）；瞳孔等大、对光反射正常；血糖6.8 mmol/L；无局灶神经体征；术毕新斯的明2 mg、阿托品1 mg，末次罗库溴铵距拮抗约20分钟；体温36.6℃。",
+              "score_delta": -22
+            }
+          ],
+          "prompt": "全麻术后呼吸浅慢、TOF 0.55，下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "保持气道与通气支持，纠正残余肌松并持续TOF监测",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "术后残余神经肌肉阻滞是苏醒延迟和低通气的常见原因。应保持气道通畅、给氧和通气支持，持续定量TOF监测；罗库溴铵残余可予舒更葡糖钠，或根据情况追加新斯的明并监测。同时排查阿片类、镇静药、低体温、电解质和神经事件。",
+              "new_status": "通气支持并逆转肌松",
+              "new_summary": "持续TOF监测"
+            },
+            {
+              "text": "仅静脉推注氟马西尼并送回普通病房，定时叫醒患者",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "氟马西尼仅逆转苯二氮䓬类，不能逆转神经肌肉阻滞；送回普通病房缺乏呼吸监护，可能发生低通气和缺氧。应继续PACU监测并逆转肌松。",
+              "new_status": "逆转药物选择错误",
+              "new_summary": "低通气与缺氧风险"
+            },
+            {
+              "text": "静脉推注大剂量镇静药让患者安静休息，等肌松自然消退",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "大剂量镇静会进一步抑制呼吸、掩盖神经功能，等待肌松自然消退可导致严重低通气和缺氧；应通气支持并主动逆转残余肌松。",
+              "new_status": "呼吸抑制加重",
+              "new_summary": "缺氧性脑损伤风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予面罩正压通气、提高FiO2，静脉予舒更葡糖钠2 mg/kg；TOF升至0.95，RR 14次/分，SpO2 97%；患者可抬头、握力恢复，完全清醒；复查血气pH 7.36、PaCO2 46 mmHg。",
+          "vitals": "BP 128/76 mmHg | HR 80次/分 | SpO2 97%（鼻导管2 L/min）| RR 14次/分 | TOF 0.95 | 患者清醒，可抬头 | 血气pH 7.36、PaCO2 46 mmHg",
+          "clues": [
+            {
+              "label": "与麻醉科核对TOF、呼吸与苏醒",
+              "detail": "TOF 0.95；RR 14次/分；SpO2 97%（鼻导管2 L/min）；患者可抬头、握力恢复；血气pH 7.36、PaCO2 46 mmHg；体温36.8℃；无新发神经体征。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "肌松恢复、患者清醒，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "继续PACU监测呼吸与氧合，纠正低体温与电解质，达标后转普通病房",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "肌松恢复后仍需在PACU观察呼吸、氧合、意识和肌力，纠正低体温和电解质。达到出室标准后转普通病房，并记录肌松监测和拮抗过程；高危患者术后注意呼吸抑制和误吸风险。",
+              "new_status": "PACU继续观察",
+              "new_summary": "达标后转出并记录肌松"
+            },
+            {
+              "text": "TOF一恢复即拔管并转出PACU，不需继续观察呼吸、血氧与肌力",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "TOF恢复不等于呼吸和气道反射完全恢复，仍需观察呼吸、氧合和意识；过早转出PACU可能漏掉残余镇静、阿片类或气道问题。",
+              "new_status": "出室评估不足",
+              "new_summary": "呼吸抑制风险"
+            },
+            {
+              "text": "长期残留镇静并禁食，等第二天再评估拔管、肌力与活动能力",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期残留镇静会延长机械通气、增加谵妄和误吸风险；应在呼吸和肌力达标后尽早拔管和活动。",
+              "new_status": "镇静与禁食延长",
+              "new_summary": "谵妄与误吸风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "术后残余神经肌肉阻滞（罗库溴铵，TOF 0.55）致低通气",
+        "tagline": "术后呼困抬头不能，查TOF别只送病房",
+        "myth_buster": "全麻术后苏醒延迟、呼吸浅慢和抬头不能要想到残余神经肌肉阻滞。应保持气道和通气、定量TOF监测，并逆转肌松（罗库溴铵可用舒更葡糖钠）；不能用氟马西尼或镇静药替代，也不能过早转出PACU。",
+        "call_120_script": "68岁女性，全麻术后1小时仍未完全清醒，呼吸浅慢、SpO2 90%、潮气量220 mL、抬头不能，TOF 0.55，请按残余肌松致低通气处理。",
+        "guideline_ref": "Peri-operative management of neuromuscular blockade: A guideline from the European Society of Anaesthesiology and Intensive Care（Eur J Anaesthesiol. 2023;40:82–94. PMID: 36377554）"
+      }
+    },
+    {
+      "id": "gen_dialysis_pd_exit_infection",
+      "slot_label": "S19",
+      "zone": "ward_dialysis",
+      "scene_key": "inpatient",
+      "zone_key": "ward_dialysis",
+      "difficulty": "medium",
+      "time_str": "09:15",
+      "scene": "腹膜透析病房 · 腹膜透析2年",
+      "person": "64岁 · 女性 · 慢性肾衰竭腹膜透析",
+      "opening_quote": "“肚子上导管出口那里红肿、流脓，碰一下就疼，这两天还有点低烧。”",
+      "soup_surface": "患者腹膜透析2年，腹透管出口处红肿、压痛，有黄白色脓性分泌物；隧道走行区轻压痛；腹透液清亮，无腹痛，体温37.6℃。",
+      "background_story": "**既往**：慢性肾衰竭腹膜透析2年；2年前曾有一次出口感染。**用药**：氨氯地平、碳酸钙、促红素；家中操作。**查体**：T 37.6℃，BP 146/86 mmHg；出口处红肿、脓性分泌物；隧道走行轻压痛；腹透液清亮；腹部软。",
+      "initial_vitals": "T 37.6℃ | HR 92次/分 | BP 146/86 mmHg | RR 18次/分 | SpO2 97% | 出口处红肿、脓性分泌物 | 腹透液白细胞 20×10⁶/L（参考<100）| 血WBC 9.6×10⁹/L（参考3.5–9.5）| CRP 38 mg/L（参考<10）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "腹透导管口红肿渗液",
+      "initial_summary": "出口红肿流脓 · 低热",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "留取出口分泌物培养并评估隧道与腹膜腔",
+              "detail": "出口分泌物革兰染色见革兰阳性球菌；隧道超声示隧道周围低回声增厚，范围约2 cm；腹透液白细胞20×10⁶/L、中性10%；血培养阴性；无腹痛；超滤量正常。",
+              "score_delta": -18
+            }
+          ],
+          "prompt": "腹透导管出口红肿流脓，下一步最合理的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "留取分泌物培养，经验性抗金黄色葡萄球菌并评估隧道感染与导管去留",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "腹透导管出口感染需留取分泌物培养，存在隧道受累时需静脉覆盖金黄色葡萄球菌，加强出口护理；同时评估隧道感染、腹膜炎和导管去留。若隧道感染、难治性腹膜炎或脓毒症，需评估拔管。",
+              "new_status": "抗感染并评估隧道",
+              "new_summary": "留取培养、出口护理"
+            },
+            {
+              "text": "仅用生理盐水冲洗出口并更换敷料，不全身抗菌也不评估隧道",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "单纯冲洗不能清除感染，出口感染可沿隧道扩散为隧道感染和腹膜炎；应留取培养并给予抗菌治疗，评估隧道和导管。",
+              "new_status": "感染未控制",
+              "new_summary": "隧道感染与腹膜炎风险"
+            },
+            {
+              "text": "继续原透析方案并口服左氧氟沙星，待培养结果再决定是否处理导管",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "左氧氟沙星对葡萄球菌覆盖有限，出口感染需针对金黄色葡萄球菌并评估隧道感染；等待培养可能延误治疗。应尽快经验性抗菌并评估导管去留。",
+              "new_status": "抗菌选择不足",
+              "new_summary": "感染扩散风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予静脉头孢唑林2 g q8h、局部莫匹罗星并加强出口护理；培养回报甲氧西林敏感金黄色葡萄球菌；2天后红肿减轻，分泌物减少；隧道超声厚度缩小、无脓肿；未拔管。",
+          "vitals": "T 36.9℃ | BP 140/82 mmHg | HR 84次/分 | SpO2 97% | 出口红肿减轻，分泌物减少 | 腹透液白细胞 15×10⁶/L（参考<100）| 无腹痛",
+          "clues": [
+            {
+              "label": "与腹透团队核对培养、隧道与腹膜腔",
+              "detail": "培养甲氧西林敏感金黄色葡萄球菌；出口红肿减轻，分泌物减少；隧道超声无脓肿；腹透液白细胞15×10⁶/L；T 36.9℃；BP 140/82 mmHg；无腹痛；超滤量正常。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "出口感染好转，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "完成抗菌疗程并加强出口护理，复查隧道与腹透液，评估导管保留",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "出口合并隧道感染通常需静脉抗菌2–3周，并加强出口清洁、固定导管、避免牵拉和潮湿。应复查隧道超声和腹透液，若感染复发、隧道受累或腹膜炎，需评估拔管和临时/永久转血液透析。",
+              "new_status": "完成疗程与出口护理",
+              "new_summary": "复查隧道和腹透液"
+            },
+            {
+              "text": "红肿一消退即停抗菌药并让患者自行清洁出口，不复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "high_risk",
+              "feedback": "症状好转后仍需完成抗菌疗程并规范出口护理，过早停药和停止随访可导致感染复发、隧道感染和导管丧失。",
+              "new_status": "疗程不足",
+              "new_summary": "感染复发风险"
+            },
+            {
+              "text": "长期每日口服广谱抗菌药预防感染，不评估导管与出口护理",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "high_risk",
+              "feedback": "长期广谱抗菌预防会增加耐药和艰难梭菌感染，不能替代出口护理和隧道评估；应完成针对性的疗程并处理诱因。",
+              "new_status": "长期抗菌预防",
+              "new_summary": "耐药与护理不当风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "腹膜透析导管出口合并隧道感染（金黄色葡萄球菌）",
+        "tagline": "腹透出口红肿流脓，先培养再抗葡萄球菌，别只冲洗",
+        "myth_buster": "腹膜透析导管出口红肿、流脓和隧道压痛提示出口合并隧道感染，不是单纯卫生问题；隧道受累需静脉抗菌。应留取分泌物培养、经验性抗金黄色葡萄球菌、加强出口护理，并评估隧道和腹透液；延误可导致隧道感染、腹膜炎和导管丧失。",
+        "call_120_script": "64岁女性，腹膜透析2年，导管出口红肿、脓性分泌物、低热37.6℃，隧道轻压痛，腹透液清亮，请按腹透导管出口合并隧道感染处理。",
+        "guideline_ref": "ISPD Catheter-related Infection Recommendations: 2023 Update（Perit Dial Int. 2023;43:201–219. PMID: 37232412）"
+      }
+    },
+    {
+      "id": "gen_dialysis_avf_pseudoaneurysm",
+      "slot_label": "S20",
+      "zone": "ward_dialysis",
+      "scene_key": "inpatient",
+      "zone_key": "ward_dialysis",
+      "difficulty": "medium",
+      "time_str": "07:45",
+      "scene": "血液透析病房 · 透析后内瘘穿刺处出血",
+      "person": "58岁 · 男性 · 维持性血透，左前臂动静脉内瘘",
+      "opening_quote": "“今天早上透析后拔针，内瘘那里鼓了一个包，后来突然喷出血来，纱布一下就被浸透了。”",
+      "soup_surface": "患者维持性血透，左前臂动静脉内瘘；今晨透析后拔针，穿刺点局部隆起、有搏动感，随后出血量大，血压下降、头晕。",
+      "background_story": "**既往**：慢性肾衰竭血透5年，左前臂动静脉内瘘；近1个月在同一区域反复穿刺，局部逐渐膨隆。**用药**：氨氯地平、促红素；透析中肝素已代谢。**查体**：T 36.5℃，HR 112次/分，BP 94/58 mmHg；左前臂内瘘处见5 cm搏动性包块，穿刺点活动性涌血；手部温暖，毛细血管充盈2秒；无发热。",
+      "initial_vitals": "T 36.5℃ | HR 112次/分 | BP 94/58 mmHg | RR 22次/分 | SpO2 96% | 血红蛋白 86 g/L（参考130–175）| 左前臂内瘘处5 cm搏动性包块，穿刺点活动性出血 | 手部温暖",
+      "initial_severity_key": "critical",
+      "initial_title": "透析拔针处大量出血",
+      "initial_summary": "搏动性包块 · 血压94/58",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估出血、远端灌注与血管通路",
+              "detail": "左前臂内瘘处5×4 cm搏动性包块，穿刺点活动性涌血，压迫后出血减少；手部温暖，桡动脉搏动可及，毛细血管充盈2秒；BP 92/56 mmHg，HR 116次/分；血红蛋白84 g/L；超声：假性动脉瘤腔约4 cm，瘤壁菲薄，未见明显血栓；无发热。",
+              "score_delta": -24,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "内瘘穿刺后大量出血伴血压下降，下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "手法压迫止血并建立静脉通路、备血，急诊请血管外科评估修复与止血",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "内瘘假性动脉瘤破裂可迅速导致失血性休克。应立即手法压迫止血、建立静脉通路、补液备血并监测生命体征；急诊请血管外科评估手术修复、结扎或覆膜支架，同时保护内瘘和远端肢体灌注。",
+              "new_status": "压迫止血并备血",
+              "new_summary": "血管外科急诊修复"
+            },
+            {
+              "text": "局部热敷并抬高患肢，等出血自行停止后再评估血压与血红蛋白",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "活动性出血时热敷会扩张血管、加重出血；等待自行停止可导致失血性休克。应立即压迫止血、补液备血并请血管外科。",
+              "new_status": "出血持续",
+              "new_summary": "失血性休克风险"
+            },
+            {
+              "text": "静脉输注止血药并继续口服抗凝药，等待次日超声复查内瘘",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "止血药和抗凝药不能替代局部压迫和外科修复；继续抗凝会增加出血。应立即压迫、复苏并急诊血管外科评估。",
+              "new_status": "止血延迟",
+              "new_summary": "出血与休克风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "手法压迫止血，快速补液并输红细胞2 U；血管外科急诊行假性动脉瘤切除+内瘘修补/重建，术后震颤恢复，出血停止；BP 112/68 mmHg，HR 96次/分。",
+          "vitals": "BP 112/68 mmHg | HR 96次/分 | SpO2 97% | 血红蛋白 90 g/L（参考130–175）| 内瘘震颤恢复 | 手部温暖，毛细血管充盈2秒 | 无活动性出血",
+          "clues": [
+            {
+              "label": "与血管通路团队核对术后灌注与透析计划",
+              "detail": "术后内瘘震颤恢复，手部温暖，毛细血管充盈2秒；BP 112/68 mmHg；血红蛋白90 g/L；无活动性出血；超声：流出道通畅，无残余假性动脉瘤；血钾4.8 mmol/L；计划48小时后评估穿刺。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "内瘘修复后稳定，下一步最合理的处理是？",
+          "choices": [
+            {
+              "text": "监测内瘘震颤、手部灌注与出血，避免同一区域穿刺，评估临时透析通路",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "术后需监测内瘘震颤、杂音、手部温度和灌注，观察出血和感染；避免同一区域反复穿刺，采用绳梯或扣眼穿刺策略（按团队规范）。必要时建立临时透析通路，评估透析时机和通路随访。",
+              "new_status": "通路监测与穿刺规划",
+              "new_summary": "避免同区域穿刺、评估临时通路"
+            },
+            {
+              "text": "当天立即在修复血管上反复穿刺并高负压吸引，尽快完成透析",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "修复后的血管壁脆弱，当天反复穿刺和高负压吸引会增加血肿、再出血和假性动脉瘤复发风险；应等待血管通路团队评估穿刺时机。",
+              "new_status": "修复血管过早穿刺",
+              "new_summary": "再出血与假性动脉瘤复发"
+            },
+            {
+              "text": "术后长期加压包扎整个前臂，不评估内瘘血流与手部缺血情况",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "长期加压包扎会压迫内瘘、导致血栓和手部缺血；应避免内瘘侧肢体受压，监测震颤和远端灌注。",
+              "new_status": "内瘘受压",
+              "new_summary": "血栓与手部缺血风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "动静脉内瘘假性动脉瘤破裂出血（左前臂AVF，急诊修复）",
+        "tagline": "透析后内瘘搏动包块喷射出血，先压迫备血再找血管外科",
+        "myth_buster": "内瘘穿刺处出现搏动性包块并大量出血，提示假性动脉瘤破裂，可迅速导致失血性休克。应立即手法压迫止血、建立静脉通路、备血并急诊血管外科修复；热敷、等待或继续抗凝会加重出血。",
+        "call_120_script": "58岁男性，维持性血透，左前臂内瘘拔针后搏动性包块破裂出血，血压92/56 mmHg、血红蛋白84 g/L，请立即压迫止血、备血并请血管外科急诊处理。",
+        "guideline_ref": "KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update（Am J Kidney Dis. 2020;75(4 Suppl 2):S1–S164. PMID: 32778223）；病例参照：Semin Dial. 2022;35:194–197. PMID: 34806219"
+      }
+    }
+  ]
+}

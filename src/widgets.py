@@ -388,9 +388,17 @@ class CaseCardWidget(QFrame):
             badge_text = outcome.badge_text
             badge_bg = outcome.badge_bg
             badge_fg = outcome.badge_fg
-        elif state.completed and state.fatal_mistakes == 0:
+        elif state.completed and state.is_perfect_resolution(len(self.case.stages)):
             badge_text = "✓ 已化解"
             badge_bg = "#10B981"
+            badge_fg = "#FFFFFF"
+        elif state.completed and state.fatal_mistakes > 0:
+            badge_text = "⚠ 带险脱险"
+            badge_bg = "#B91C1C"
+            badge_fg = "#FFFFFF"
+        elif state.completed:
+            badge_text = "⚠ 次优脱险"
+            badge_bg = "#D97706"
             badge_fg = "#FFFFFF"
         else:
             badge_text = state.status_badge

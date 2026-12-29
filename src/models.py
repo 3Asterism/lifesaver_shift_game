@@ -141,7 +141,19 @@ class CaseRuntimeState:
     stage_index: int = 0
     stage_history: List[dict] = field(default_factory=list)
     fatal_mistakes: int = 0
+    suboptimal_mistakes: int = 0
     perfect_choices: int = 0
+
+    def is_perfect_resolution(self, stage_count: int) -> bool:
+        """是否属于“完美化解”：存活、未预后不良，且所有阶段都选了 best。"""
+        return (
+            self.completed
+            and not self.deceased
+            and not self.poor_prognosis
+            and self.fatal_mistakes == 0
+            and self.suboptimal_mistakes == 0
+            and self.perfect_choices == stage_count
+        )
 
 
 def load_pack(path: Path) -> PackData:

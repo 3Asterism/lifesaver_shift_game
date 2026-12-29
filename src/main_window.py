@@ -391,7 +391,7 @@ class MainWindow(QMainWindow):
         self.lbl_tier_banner.setFont(QFont("Microsoft YaHei UI", 13, QFont.Weight.Black))
         self.lbl_tier_banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        self.lbl_score_summary = QLabel("完美处置：0  |  致命踩坑：0")
+        self.lbl_score_summary = QLabel("安全化解：0  |  次优脱险：0  |  致命踩坑：0")
         self.lbl_score_summary.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
         self.lbl_score_summary.setStyleSheet("color: #334155;")
 
@@ -744,20 +744,46 @@ class MainWindow(QMainWindow):
         else:
             self.audio.play_bgm(snap.bgm_rel_path)
 
+    @staticmethod
+    def _completed_outcome_kind(case: CaseData, st: CaseRuntimeState) -> str:
+        """终局归类：pending / deceased / poor_prognosis / perfect / suboptimal / fatal_mistake。
+
+        只有所有阶段都选 best 的存活病例才算 perfect；次优选择与“未触发死亡/预后不良的
+        致命误区”都必须单独归为带风险脱险，不能计入完美或安全化解。
+        """
+        if not st.completed:
+            return "pending"
+        if st.deceased:
+            return "deceased"
+        if st.poor_prognosis:
+            return "poor_prognosis"
+        if st.is_perfect_resolution(len(case.stages)):
+            return "perfect"
+        if st.fatal_mistakes > 0:
+            return "fatal_mistake"
+        return "suboptimal"
+
     def _refresh_board(self):
         done = len(self.completed_cases)
         perfect = 0
+        subopt = 0
+        risky = 0
         poor_prog = 0
         fatals = 0
         deaths = 0
         in_hospital = 0
         for c in self.completed_cases:
             st = self.case_states[c.id]
-            if st.fatal_mistakes == 0 and not st.deceased and not st.poor_prognosis:
+            kind = self._completed_outcome_kind(c, st)
+            if kind == "perfect":
                 perfect += 1
-            if st.poor_prognosis:
+            elif kind == "suboptimal":
+                subopt += 1
+            elif kind == "fatal_mistake":
+                risky += 1
+            elif kind == "poor_prognosis":
                 poor_prog += 1
-            if st.deceased:
+            elif kind == "deceased":
                 deaths += 1
             fatals += st.fatal_mistakes
         for c in self.active_cases:
@@ -772,9 +798,11 @@ class MainWindow(QMainWindow):
         self.lbl_progress.setText(
             f"本班进度：已处理 {done} / {total}（在院 {in_hospital} · 候诊 {len(self.pending_pool)}）"
         )
-        self.lbl_score_summary.setText(
-            f"安全化解：{perfect}  |  预后不良：{poor_prog}  |  抢救无效：{deaths} / {self.death_limit}  |  致命踩坑：{fatals}"
-        )
+        summary = f"安全化解：{perfect}  |  次优脱险：{subopt}  |  "
+        if risky:
+            summary += f"带险脱险：{risky}  |  "
+        summary += f"预后不良：{poor_prog}  |  抢救无效：{deaths} / {self.death_limit}  |  致命踩坑：{fatals}"
+        self.lbl_score_summary.setText(summary)
 
     # ------------------------------------------------------------------ 左侧叙事与交互渲染
     def _render_left_panel(self):
@@ -1069,6 +1097,7 @@ class MainWindow(QMainWindow):
             deb = case.debrief
             deb_box = QFrame()
             deb_box.setObjectName("DebriefBox")
+            outcome_kind = self._completed_outcome_kind(case, st)
             if st.deceased:
                 deb_box.setStyleSheet(
                     "QFrame#DebriefBox { background: #181014; border: 2.5px solid #EF4444; border-radius: 8px; }"
@@ -1076,6 +1105,14 @@ class MainWindow(QMainWindow):
             elif st.poor_prognosis:
                 deb_box.setStyleSheet(
                     "QFrame#DebriefBox { background: #1A1625; border: 2.5px solid #8B5CF6; border-radius: 8px; }"
+                )
+            elif outcome_kind == "fatal_mistake":
+                deb_box.setStyleSheet(
+                    "QFrame#DebriefBox { background: #1C1112; border: 2.5px solid #EF4444; border-radius: 8px; }"
+                )
+            elif outcome_kind == "suboptimal":
+                deb_box.setStyleSheet(
+                    "QFrame#DebriefBox { background: #1C1917; border: 2.5px solid #F59E0B; border-radius: 8px; }"
                 )
             else:
                 deb_box.setStyleSheet(
@@ -1156,25 +1193,37 @@ class MainWindow(QMainWindow):
             dl.addWidget(d_120)
             self.left_layout.addWidget(deb_box)
 
-            if st.completed and not st.deceased and not st.poor_prognosis:
-                perfect_discharge = st.perfect_choices == len(case.stages)
-                out_text = (
-                    "🎉 完美医疗 · 患者已顺利出院；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
-                    if perfect_discharge
-                    else "✅ 救治成功 · 患者已平稳脱险；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
-                )
+            if outcome_kind == "perfect":
+                out_text = "🎉 完美医疗 · 患者已顺利出院；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
+                out_color = "#047857"
                 d_out = QLabel(out_text)
                 d_out.setWordWrap(True)
                 d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
-                d_out.setStyleSheet("color: #047857; background: transparent;")
+                d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
                 self.left_layout.addWidget(d_out)
-            elif st.completed and st.poor_prognosis:
+            elif outcome_kind == "suboptimal":
+                out_text = "⚠ 次优脱险 · 存在延误/并发症风险，需随访；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
+                out_color = "#B45309"
+                d_out = QLabel(out_text)
+                d_out.setWordWrap(True)
+                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
+                self.left_layout.addWidget(d_out)
+            elif outcome_kind == "fatal_mistake":
+                out_text = "⚠ 带险脱险 · 曾出现致命性误区，虽未触发死亡或预后不良，仍需密切随访并复盘；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
+                out_color = "#B91C1C"
+                d_out = QLabel(out_text)
+                d_out.setWordWrap(True)
+                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
+                self.left_layout.addWidget(d_out)
+            elif outcome_kind == "poor_prognosis":
                 d_out = QLabel("🟣 预后不良 · 患者已遗留不可逆损害；卡片保留在看板警示，点击下方按钮接听下一床后清走并补位")
                 d_out.setWordWrap(True)
                 d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 d_out.setStyleSheet("color: #6D28D9; background: transparent;")
                 self.left_layout.addWidget(d_out)
-            elif st.completed and st.deceased:
+            elif outcome_kind == "deceased":
                 d_out = QLabel("☠ 抢救无效 · 死亡卡片保留在看板以示警示，点击下方按钮接听下一床后清走并补位")
                 d_out.setWordWrap(True)
                 d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
@@ -1321,6 +1370,7 @@ class MainWindow(QMainWindow):
             st.perfect_choices += 1
             self.audio.play_sfx("choice_good")
         elif choice.grade == "suboptimal":
+            st.suboptimal_mistakes += 1
             self.audio.play_sfx("choice_warn")
         else:
             st.fatal_mistakes += 1
@@ -1379,8 +1429,6 @@ class MainWindow(QMainWindow):
             if st.stage_index >= len(case.stages):
                 st.completed = True
                 st.title = case.debrief.diagnosis
-                if st.fatal_mistakes == 0 and st.score < -15:
-                    st.score = max(st.score, -12)
 
         # 完成结算：立即记入战报与死亡名额，但保留当前患者最终卡片与表情；
         # 待玩家点击“接听下一床来电”时再由 _on_next_case_clicked() 清走卡片并补位，
@@ -1497,19 +1545,35 @@ class MainWindow(QMainWindow):
     def _build_report_markdown(self) -> str:
         report_cases = self.completed_cases if self.completed_cases else self.active_cases
         total = len(report_cases)
-        zero_fatal = sum(
-            1
-            for c in report_cases
-            if self.case_states[c.id].fatal_mistakes == 0
-            and not self.case_states[c.id].deceased
-            and not self.case_states[c.id].poor_prognosis
-        )
-        poor_prog = sum(1 for c in report_cases if self.case_states[c.id].poor_prognosis)
-        deaths = sum(1 for c in report_cases if self.case_states[c.id].deceased)
+        perfect = 0
+        subopt = 0
+        risky = 0
+        poor_prog = 0
+        deaths = 0
+        for c in report_cases:
+            st = self.case_states[c.id]
+            kind = self._completed_outcome_kind(c, st)
+            if kind == "perfect":
+                perfect += 1
+            elif kind == "suboptimal":
+                subopt += 1
+            elif kind == "fatal_mistake":
+                risky += 1
+            elif kind == "poor_prognosis":
+                poor_prog += 1
+            elif kind == "deceased":
+                deaths += 1
         total_fatals = sum(self.case_states[c.id].fatal_mistakes for c in report_cases)
-        ratio = zero_fatal / max(1, total)
+        ratio = perfect / max(1, total)
 
-        if ratio >= 0.92 and total_fatals == 0 and deaths == 0 and poor_prog == 0:
+        if (
+            ratio >= 0.92
+            and total_fatals == 0
+            and deaths == 0
+            and poor_prog == 0
+            and subopt == 0
+            and risky == 0
+        ):
             rank = "S 级 · 黄金四分钟守护神"
         elif ratio >= 0.75 and deaths == 0:
             rank = "A 级 · 冷静救命官"
@@ -1522,7 +1586,9 @@ class MainWindow(QMainWindow):
             f"# {self.current_pack.title} · 值班交班复盘笔记",
             f"- 交班时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
             f"- 综合评级：**{rank}**",
-            f"- 零致命失误化解：**{zero_fatal} / {total}**  |  预后不良：**{poor_prog} 例**  |  抢救无效死亡：**{deaths} 例**  |  致命踩坑：**{total_fatals} 次**",
+            f"- 完美化解：**{perfect} / {total}**  |  次优脱险：**{subopt} 例**"
+            + (f"  |  带险脱险：**{risky} 例**" if risky else "")
+            + f"  |  预后不良：**{poor_prog} 例**  |  抢救无效死亡：**{deaths} 例**  |  致命踩坑：**{total_fatals} 次**",
             "",
             "---",
             "",
@@ -1533,10 +1599,14 @@ class MainWindow(QMainWindow):
                 mark = f"☠ 抢救无效（{st.death_time}）"
             elif st.poor_prognosis:
                 mark = f"🟣 预后不良（{st.prognosis_summary or st.prognosis_time}）"
-            elif st.fatal_mistakes == 0:
+            elif self._completed_outcome_kind(c, st) == "perfect":
                 mark = "✅ 安全化解"
+            elif st.fatal_mistakes > 0:
+                mark = f"⚠ 带险脱险（致命踩坑 {st.fatal_mistakes} 次）"
+            elif st.completed:
+                mark = f"⚠ 次优脱险（次优选择 {st.suboptimal_mistakes} 次）"
             else:
-                mark = f"⚠ 踩坑 {st.fatal_mistakes} 次"
+                mark = "⏳ 待处理"
             lines.append(f"## {c.slot_label} · {c.debrief.diagnosis}（{mark}）")
             lines.append(f"- **保命口诀**：{c.debrief.tagline}")
             lines.append(f"- **避坑红线**：{c.debrief.myth_buster}")
