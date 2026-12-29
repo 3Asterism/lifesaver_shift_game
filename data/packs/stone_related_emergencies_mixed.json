@@ -1,0 +1,1537 @@
+{
+  "pack_id": "stone_related_emergencies_mixed",
+  "title": "结石病危重症 · 胆石症与泌尿结石成人三场景篇",
+  "subtitle": "胆结石 · 胆管结石 · 肾结石 · 输尿管结石的严重后果与急诊处置，14 例成人临床推理",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "er_surgery",
+      "name": "急诊外科 / 创伤诊室"
+    },
+    {
+      "id": "er_internal",
+      "name": "急诊内科诊室"
+    },
+    {
+      "id": "ward_internal",
+      "name": "内科综合病房"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stone_gangrenous_cholecystitis_perforation",
+      "slot_label": "ST01",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "08:15",
+      "scene": "急诊外科 · 右上腹痛三天后满腹压痛",
+      "person": "72岁 · 女性 · 胆囊结石5年 · 2型糖尿病10年",
+      "opening_quote": "“医生，我右上腹疼了三天，越来越厉害，今天发烧打寒战，肚子按都不能按。”",
+      "soup_surface": "72 岁女性右上腹持续剧痛 3 天，今日高热寒战、腹痛蔓延全腹；既往胆囊结石 5 年、2 型糖尿病 10 年。",
+      "background_story": "**现病史**：3 天前阵发右上腹痛，逐渐加重并向右肩背放射，今日高热寒战、全腹疼痛。**既往史**：胆囊结石 5 年，2 型糖尿病 10 年。**查体**：T 39.2℃，全腹压痛、反跳痛及肌紧张，右上腹最著。",
+      "initial_vitals": "T 39.2℃（参考 36.0–37.2） | BP 96/60 mmHg（参考 90–139/60–89） | HR 118次/分（参考 60–100） | RR 22次/分（参考 12–20） | SpO2 95%（参考 95%–100%） | WBC 19.8×10⁹/L（参考 3.5–9.5） | CRP 186 mg/L（参考 <10） | 血糖 18.0 mmol/L（参考 3.9–7.8）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "右上腹痛三天后满腹压痛伴寒战",
+      "initial_summary": "胆囊结石史 · 血压 96/60",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "腹部 CT 与肝胆超声",
+              "detail": "胆囊 11×6 cm 明显增大，壁厚 6 mm，颈部见 8 mm 结石；胆囊壁局部连续性中断，周围见积液及少量游离气体。",
+              "score_delta": -18
+            },
+            {
+              "label": "感染与脏器功能评估",
+              "detail": "WBC 19.8×10⁹/L，CRP 186 mg/L，降钙素原 5.2 ng/mL（参考 <0.05）；总胆红素 42 μmol/L（参考 <21），血肌酐 138 μmol/L（参考 61–104），乳酸 4.1 mmol/L（参考 0.5–2.2）。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合影像与全身感染表现，下一步最稳妥的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食补液并广谱抗感染，紧急请肝胆外科手术探查行胆囊切除或引流",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "胆囊显著增大、壁厚、局部连续性中断伴周围积液和游离气体，考虑急性坏疽性胆囊炎伴胆囊穿孔，患者已有脓毒症表现。应立即禁食补液、广谱抗感染，并紧急请肝胆外科手术探查（胆囊切除或引流）。",
+              "new_status": "急诊手术",
+              "new_summary": "抗感染并急诊手术探查"
+            },
+            {
+              "text": "静脉抗生素保守治疗三天，症状不缓解再请肝胆外科会诊手术",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "患者已出现胆囊穿孔、游离气体及脓毒症，单纯保守会迅速进展为感染性休克，须紧急外科处理。",
+              "new_status": "延误手术",
+              "new_summary": "保守治疗致脓毒症加重"
+            },
+            {
+              "text": "急诊 ERCP 取石，术后回家口服抗生素观察，不必住院手术",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "胆囊穿孔应急诊外科评估手术；ERCP 主要针对胆管梗阻，且患者脓毒症不能回家。",
+              "new_status": "选择错误",
+              "new_summary": "ERCP 不能处理胆囊穿孔"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊行腹腔镜探查转为开腹胆囊切除、腹腔冲洗引流，术见胆囊壁坏疽并底部穿孔；术后转 ICU 抗感染、控糖，3 天后体温下降。",
+          "vitals": "T 37.6℃（参考 36.0–37.2） | BP 118/70 mmHg（参考 90–139/60–89） | HR 96次/分（参考 60–100） | WBC 12.6×10⁹/L（参考 3.5–9.5） | CRP 82 mg/L（参考 <10）",
+          "clues": [
+            {
+              "label": "术后询问胆囊结石的长期管理",
+              "detail": "患者问以后还会不会再犯。医生记录：有症状的胆囊结石应评估手术，糖尿病和老年人感染时更易发生坏疽穿孔。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "该患者胆囊已切除，关于术后随访与对胆囊结石的长期认识，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "有症状胆囊结石应尽早手术，术后需警惕胆漏、残石与腹胀感染",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "有症状的胆囊结石应推荐腹腔镜胆囊切除；糖尿病及高龄患者发生急性胆囊炎时更易发展为坏疽、穿孔，应尽早评估。",
+              "new_status": "择期胆囊切除",
+              "new_summary": "有症状结石尽早手术评估"
+            },
+            {
+              "text": "胆囊结石无症状和有症状都一样，可以终身不处理也不必复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "有症状胆囊结石有手术指征，糖尿病患者并发症风险高，不能简单按无症状处理。",
+              "new_status": "忽视手术指征",
+              "new_summary": "胆绞痛与坏疽穿孔风险"
+            },
+            {
+              "text": "只长期口服抗生素预防发作，胆囊结石永远不会有大问题",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "长期抗生素不能消除结石，反而导致耐药；有症状者应评估手术，发生剧烈腹痛发热应立即就医。",
+              "new_status": "错误长期用药",
+              "new_summary": "延误规范手术评估"
+            }
+          ],
+          "illustration": "illustrations/us_acute_cholecystitis_gallstones.jpg"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性坏疽性胆囊炎伴胆囊穿孔（胆囊颈部结石嵌顿，脓毒症）",
+        "tagline": "胆囊结石疼三天，全腹坚硬伴寒战，穿孔要去手术室",
+        "myth_buster": "胆囊结石患者高热寒战、腹痛从右上腹蔓延全腹，CT 见胆囊壁中断和游离气体，提示坏疽性胆囊炎伴穿孔；必须禁食抗感染并急诊外科手术，不能只输液消炎观察。",
+        "call_120_script": "72 岁女性胆囊结石 5 年、糖尿病 10 年，右上腹痛 3 天后高热寒战、全腹压痛反跳痛，血压 96/60 mmHg，请急诊外科会诊。",
+        "guideline_ref": "Tokyo Guidelines 2018: management bundles for acute cholangitis and cholecystitis. J Hepatobiliary Pancreat Sci. 2018;25(1):96-100. PMID: 29090868"
+      }
+    },
+    {
+      "id": "stone_mirizzi_syndrome",
+      "slot_label": "ST02",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "09:00",
+      "scene": "急诊外科 · 黄疸伴尿色加深的胆囊结石老人",
+      "person": "58岁 · 男性 · 胆囊结石史8年",
+      "opening_quote": "“医生，我这两周右边肚子隐隐作痛，尿越来越黄，眼睛也黄了，是不是把胆管堵了？”",
+      "soup_surface": "58 岁男性近 2 周右上腹隐痛，皮肤巩膜黄疸、尿色深黄；既往胆囊结石 8 年，无发热寒战。",
+      "background_story": "**现病史**：2 周前右上腹隐痛，日益加重；近 3 天尿色深黄、巩膜黄染，无高热寒战，大便颜色变浅。**既往史**：胆囊结石 8 年。**查体**：T 37.6℃，巩膜黄染，右上腹可及压痛的胆囊区。",
+      "initial_vitals": "T 37.6℃（参考 36.0–37.2） | BP 132/82 mmHg（参考 90–139/60–89） | HR 86次/分（参考 60–100） | 总胆红素 92 μmol/L（参考 <21） | 直接胆红素 70 μmol/L（参考 <8） | ALT 96 U/L（参考 <40）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "胆囊结石老人近两周黄疸尿色深",
+      "initial_summary": "右上腹隐痛 · 直接胆红素 70",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "肝胆超声与 MRCP",
+              "detail": "超声：胆囊颈部一 2.5 cm 强回声结石；肝内胆管扩张，肝总管受压，胆总管直径正常。MRCP 示胆囊颈部结石嵌顿并压迫肝总管，肝内胆管扩张。",
+              "score_delta": -18
+            },
+            {
+              "label": "感染与胰腺指标",
+              "detail": "WBC 8.6×10⁹/L（参考 3.5–9.5），CRP 18 mg/L（参考 <10），淀粉酶 45 U/L（参考 30–110）；无发热寒战，血培养送检。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合 MRCP 所见与黄疸，下一步最稳妥的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食补液并静脉抗生素，请肝胆外科或内镜行胆道减压与胆囊切除",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "胆囊颈部结石嵌顿压迫肝总管致梗阻性黄疸，总胆红素升高伴 CRP 轻度升高已符合急性胆管炎表现，应禁食补液、静脉广谱抗生素，并由肝胆外科或内镜行胆道减压（ERCP 支架）及胆囊切除；单用保肝药或溶石药无法解除机械性梗阻。",
+              "new_status": "肝胆外科评估",
+              "new_summary": "胆囊切除胆道探查引流"
+            },
+            {
+              "text": "按急性病毒性肝炎保肝退黄，等肝功能好转后再转上级医院",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "超声和 MRCP 已见胆囊颈结石压迫肝总管，属机械性梗阻，保肝药不能解除梗阻，延误会致胆管炎和肝损伤。",
+              "new_status": "误诊肝炎",
+              "new_summary": "延误机械性胆道梗阻"
+            },
+            {
+              "text": "口服熊去氧胆酸溶石并等待结石自行排出，无需外科评估",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "巨大结石嵌顿并压迫肝总管，药物无法短时间解除梗阻，应肝胆外科评估手术或内镜引流。",
+              "new_status": "溶石无效",
+              "new_summary": "梗阻持续加重胆管炎风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "肝胆外科行胆囊切除并解除结石对肝总管的压迫，术中未见胆管损伤与胆管结石，未行 T 管引流；术后黄疸逐渐消退，2 周后复查胆红素正常。",
+          "vitals": "T 36.8℃（参考 36.0–37.2） | BP 128/78 mmHg（参考 90–139/60–89） | HR 78次/分（参考 60–100） | 总胆红素 26 μmol/L（参考 <21） | ALT 32 U/L（参考 <40）",
+          "clues": [
+            {
+              "label": "复诊时询问术后注意事项",
+              "detail": "患者问以后如何保护胆道。记录：胆囊结石若不处理可反复引起梗阻、胆管炎及胰腺炎，应规律复诊。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于胆囊结石相关的长期建议，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "有症状或并发症的胆囊结石应外科评估切除，出现腹痛黄疸发热及时就诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "有症状或合并梗阻、胰腺炎的胆囊结石应行胆囊切除；出现右上腹痛、黄疸、发热寒战要立即就医，警惕胆管炎。",
+              "new_status": "规范随访",
+              "new_summary": "有症状结石外科评估切除"
+            },
+            {
+              "text": "结石已经取出，以后可以高脂饮食并无需任何随访，也不用复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "术后仍需低脂饮食、规律复查并评估胆管情况；高脂饮食可诱发症状及结石复发。",
+              "new_status": "饮食不节",
+              "new_summary": "复发与胆管炎风险"
+            },
+            {
+              "text": "胆囊结石只是小毛病，哪怕腹痛黄疸也不必就医，吃点消炎药就好",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "胆囊结石可引起梗阻性黄疸、胆管炎和胰腺炎，出现典型症状需立即就医。",
+              "new_status": "忽视症状",
+              "new_summary": "延误胆管梗阻并发症"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Mirizzi 综合征（胆囊颈部结石嵌顿压迫肝总管）",
+        "tagline": "胆囊结石加黄疸，别当肝炎，MRCP 看结石卡肝总管",
+        "myth_buster": "胆囊结石老人出现无痛或隐痛黄疸，不是普通肝炎；超声和 MRCP 见胆囊颈结石嵌顿压迫肝总管即 Mirizzi 综合征，须肝胆外科评估切除和引流。",
+        "call_120_script": "58 岁男性胆囊结石 8 年，近 2 周右上腹隐痛伴巩膜黄染、尿色深黄，总胆红素 92 μmol/L，请急诊外科评估。",
+        "guideline_ref": "Mirizzi Syndrome-The Past, Present, and Future. Medicina (Kaunas). 2023;60(1). PMID: 38276046"
+      }
+    },
+    {
+      "id": "stone_emphysematous_cholecystitis",
+      "slot_label": "ST03",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "09:45",
+      "scene": "急诊外科 · 糖尿病患者右上腹痛伴胆囊壁积气",
+      "person": "76岁 · 男性 · 2型糖尿病15年 · 胆囊结石",
+      "opening_quote": "“医生，我右上腹疼了两天，发烧，家里人说我的眼睛有点黄，肚子也胀。”",
+      "soup_surface": "76 岁男性 2 型糖尿病 15 年，右上腹痛 2 天伴发热 39℃；超声见胆囊壁内强回声及声影，CT 见胆囊壁内气体影。",
+      "background_story": "**现病史**：2 天前右上腹阵痛转为持续痛，发热 39℃，恶心呕吐一次。**既往史**：胆囊结石 10 年，2 型糖尿病 15 年，血糖控制不佳。**查体**：T 39.0℃，右上腹压痛、肌紧张。",
+      "initial_vitals": "T 39.0℃（参考 36.0–37.2） | BP 118/76 mmHg（参考 90–139/60–89） | HR 112次/分（参考 60–100） | SpO2 95%（参考 95%–100%） | WBC 16.8×10⁹/L（参考 3.5–9.5） | 血糖 19.2 mmol/L（参考 3.9–7.8） | HbA1c 9.8%（参考 <6.5%） | 总胆红素 34 μmol/L（参考 <21）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "糖尿病老人右上腹痛伴发热寒战",
+      "initial_summary": "发热 39℃ · 血糖 19.2",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "腹部超声与 CT",
+              "detail": "超声：胆囊壁内强回声伴声影，胆囊壁增厚；腹部 CT：胆囊壁内及腔内气体影，胆囊颈部 6 mm 结石，周围脂肪间隙模糊，未见游离气体。",
+              "score_delta": -18
+            },
+            {
+              "label": "感染指标与血糖",
+              "detail": "WBC 16.8×10⁹/L，CRP 142 mg/L（参考 <10），降钙素原 1.8 ng/mL（参考 <0.05）；血糖 19.2 mmol/L，HbA1c 9.8%；乳酸 2.1 mmol/L（参考 0.5–2.2）。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合胆囊壁积气影像与血糖，下一步最稳妥的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食补液广谱抗感染并强化控糖，尽快请肝胆外科手术切除胆囊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "糖尿病患者胆囊壁内出现气体提示气肿性胆囊炎，为急性坏疽性感染的危重类型。应禁食、补液、广谱抗感染并强化胰岛素控糖，尽快行胆囊切除（早期手术）；必要时引流。",
+              "new_status": "急诊手术评估",
+              "new_summary": "抗感染控糖并尽早切胆囊"
+            },
+            {
+              "text": "按普通消化不良口服胃药，观察两天后再复查超声，必要时再手术",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "影像已见胆囊壁积气和严重感染指标，属外科急症，观察可致穿孔及脓毒症。",
+              "new_status": "延误手术",
+              "new_summary": "气肿性胆囊炎穿孔风险"
+            },
+            {
+              "text": "长期口服熊去氧胆酸溶石，不做手术也无需抗生素，门诊开药即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "气肿性胆囊炎是急性感染危象，须急诊抗感染和手术，溶石药完全无效。",
+              "new_status": "治疗无效",
+              "new_summary": "延误危重胆道感染"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊腹腔镜胆囊切除，术见胆囊壁坏死伴积气；术后静脉抗生素及胰岛素治疗 5 天，体温正常，切口愈合。",
+          "vitals": "T 37.0℃（参考 36.0–37.2） | BP 124/78 mmHg（参考 90–139/60–89） | HR 82次/分（参考 60–100） | WBC 8.8×10⁹/L（参考 3.5–9.5） | 血糖 8.4 mmol/L（参考 3.9–7.8）",
+          "clues": [
+            {
+              "label": "术后询问糖尿病与胆囊疾病",
+              "detail": "患者问为何血糖高会得这个病。医生记录：糖尿病是气肿性胆囊炎重要危险因素，控制血糖可降低严重感染风险。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者的出院指导，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "继续糖尿病综合管理并监测血糖，低脂饮食，胆道症状复发及时就医",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "糖尿病是气肿性胆囊炎的重要危险因素；出院后应继续控糖、监测血糖、低脂饮食，出现右上腹痛发热及时就医。",
+              "new_status": "控糖低脂饮食",
+              "new_summary": "糖尿病管理并防复发"
+            },
+            {
+              "text": "胆囊已经切除，以后可以随意高糖高脂饮食，也不用测血糖",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "胆道术后仍需低脂饮食及规范糖尿病管理，血糖失控还会增加胆道及全身感染风险。",
+              "new_status": "饮食血糖失控",
+              "new_summary": "代谢危险因素未管理"
+            },
+            {
+              "text": "抗生素用够三天即可自行停药，血糖也不需复查，切口也不必换药",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "术后抗感染疗程和血糖随访需按医嘱，擅自停药可能复发或致血糖失控。",
+              "new_status": "自行停药",
+              "new_summary": "感染复发血糖波动"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "气肿性胆囊炎（Emphysematous cholecystitis，胆囊结石，2型糖尿病）",
+        "tagline": "糖友胆囊壁里冒气泡，气肿性胆囊炎要快手术",
+        "myth_buster": "糖尿病患者右上腹痛发热，CT 见胆囊壁内积气，是气肿性胆囊炎的危重信号，不是普通胆囊炎；应禁食抗感染、控糖并尽快手术，拖延可致穿孔和脓毒症。",
+        "call_120_script": "76 岁男性 2 型糖尿病 15 年，右上腹痛伴发热 39℃，血糖 19.2 mmol/L，CT 见胆囊壁内气体影，请急诊外科会诊。",
+        "guideline_ref": "Emphysematous Cholecystitis. J Gen Intern Med. 2025;40(6):1448-1449. PMID: 39910003"
+      }
+    },
+    {
+      "id": "stone_emphysematous_pyelonephritis",
+      "slot_label": "ST04",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "10:30",
+      "scene": "急诊内科诊室 · 糖尿病女性腰痛发热伴肾区积气",
+      "person": "62岁 · 女性 · 2型糖尿病12年 · 输尿管结石",
+      "opening_quote": "“医生，我左边腰疼得厉害，发高烧打寒战，尿也越来越少，是不是肾结石发炎了？”",
+      "soup_surface": "62 岁女性左腰剧痛 2 天，高热寒战、恶心，尿量减少；2 型糖尿病 12 年，3 年前曾发现左输尿管结石。",
+      "background_story": "**现病史**：左腰部持续绞痛 2 天，高热寒战，恶心呕吐，尿量明显减少。**既往史**：2 型糖尿病 12 年，血糖控制差；3 年前左输尿管结石未治。**查体**：T 39.5℃，BP 102/64 mmHg，左肾区叩击痛。",
+      "initial_vitals": "T 39.5℃（参考 36.0–37.2） | BP 102/64 mmHg（参考 90–139/60–89） | HR 124次/分（参考 60–100） | SpO2 94%（参考 95%–100%） | WBC 20.1×10⁹/L（参考 3.5–9.5） | 血肌酐 188 μmol/L（参考 61–104） | 血糖 21.0 mmol/L（参考 3.9–7.8） | 乳酸 3.8 mmol/L（参考 0.5–2.2）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "糖尿病女性左腰痛高热伴尿量减少",
+      "initial_summary": "肾区叩痛 · 血糖 21 乳酸 3.8",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "泌尿系 CT 与超声",
+              "detail": "左肾增大，肾实质内及肾周见多发气体影；左侧输尿管上段 1.4 cm 结石伴左肾盂积水。",
+              "score_delta": -18
+            },
+            {
+              "label": "感染、尿检与肾功能",
+              "detail": "尿常规白细胞满视野、亚硝酸盐阳性；WBC 20.1×10⁹/L，CRP 168 mg/L（参考 <10），降钙素原 4.6 ng/mL（参考 <0.05），血肌酐 188 μmol/L，乳酸 3.8 mmol/L；HbA1c 10.1%（参考 <6.5%）。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合肾区积气影像与脓毒症表现，下一步最稳妥的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即液体复苏并广谱抗感染，急请泌尿外科行输尿管支架或经皮肾造瘘引流",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "糖尿病、输尿管结石梗阻合并肾实质积气是气肿性肾盂肾炎。应立即液体复苏、广谱抗感染、强化控糖，并紧急解除梗阻（输尿管支架或经皮肾穿刺引流）；病情严重者需评估肾切除。",
+              "new_status": "复苏引流",
+              "new_summary": "抗感染并急诊解除梗阻"
+            },
+            {
+              "text": "口服左氧氟沙星后回家多饮水，一周后复查尿常规即可，不必住院",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "患者已有脓毒症、急性肾损伤及肾实质积气，必须住院紧急引流和静脉抗感染，口服门诊治疗可致死。",
+              "new_status": "重症离院",
+              "new_summary": "脓毒性休克死亡风险"
+            },
+            {
+              "text": "仅用胰岛素控糖观察，不必抗感染也不必解除结石梗阻，先观察两天",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "感染和梗阻是主因，单纯控糖不能控制脓毒症，须抗感染并急诊泌尿外科引流。",
+              "new_status": "延误引流",
+              "new_summary": "脓毒症与肾损伤加重"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊予美罗培南抗感染、液体复苏，泌尿外科行左侧输尿管支架置入，尿培养大肠埃希菌；3 天后体温下降，血肌酐降至 132 μmol/L。",
+          "vitals": "T 37.4℃（参考 36.0–37.2） | BP 118/70 mmHg（参考 90–139/60–89） | HR 92次/分（参考 60–100） | WBC 12.0×10⁹/L（参考 3.5–9.5） | 血肌酐 132 μmol/L（参考 61–104）",
+          "clues": [
+            {
+              "label": "出院前询问结石处理",
+              "detail": "患者问左输尿管结石怎么办。医生记录：感染控制后需泌尿外科评估碎石取石，并长期控糖防复发。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者后续处理，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "感染控制后请泌尿外科评估碎石取石，长期控糖并充足饮水防结石复发",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "感染控制后应处理梗阻性输尿管结石（输尿管镜碎石等）；长期应控制血糖、增加饮水并结合结石成分分析预防复发。",
+              "new_status": "碎石取石",
+              "new_summary": "感染控制后处理结石并控糖"
+            },
+            {
+              "text": "感染好后结石无需处理，以后也不会再引起肾积水，复查超声也多余",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "结石梗阻未解除会反复感染、肾积水及肾功能恶化，需泌尿外科处理。",
+              "new_status": "忽视结石",
+              "new_summary": "反复梗阻感染风险"
+            },
+            {
+              "text": "出院后每日大量服用排石中草药即可，不用复查肾功能，也不用控糖",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "排石药无充分证据且可能肾毒性；应泌尿外科评估并按期复查肾功能。",
+              "new_status": "排石药代",
+              "new_summary": "延误结石与肾功随访"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "左肾气肿性肾盂肾炎（输尿管结石梗阻，2型糖尿病，大肠埃希菌）",
+        "tagline": "糖友腰痛高热尿减少，肾里积气是气肿性肾盂肾炎",
+        "myth_buster": "糖尿病患者输尿管结石梗阻合并发热腰痛，CT 见肾实质积气，是气肿性肾盂肾炎，属泌尿外科急症；必须复苏、广谱抗生素并紧急引流解梗阻，不能口服抗生素回家。",
+        "call_120_script": "62 岁女性 2 型糖尿病 12 年，左腰痛高热 39.5℃，血压 102/64 mmHg，血糖 21 mmol/L，CT 见肾内积气及输尿管结石，请急诊抢救。",
+        "guideline_ref": "Emphysematous pyelonephritis: classification, management, and prognosis. Tzu Chi Med J. 2022;34(3):297-302. PMID: 35912050"
+      }
+    },
+    {
+      "id": "stone_pyonephrosis",
+      "slot_label": "ST05",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "11:15",
+      "scene": "急诊内科诊室 · 输尿管结石梗阻后高热寒战",
+      "person": "56岁 · 女性 · 右输尿管结石",
+      "opening_quote": "“医生，我右边腰疼老毛病又犯了，这次还发高烧，小便混浊，打了三天消炎药也没好。”",
+      "soup_surface": "56 岁女性右腰绞痛反复 1 周，近 2 天高热寒战、尿混浊；右肾区叩痛，超声见右肾积水及输尿管上段结石。",
+      "background_story": "**现病史**：右腰绞痛 1 周，近 2 天高热寒战，伴恶心、尿混浊；院外口服左氧氟沙星 3 天无好转。**既往史**：右输尿管结石 1 年。**查体**：T 39.1℃，右肾区叩击痛，右下腹轻压痛。",
+      "initial_vitals": "T 39.1℃（参考 36.0–37.2） | BP 108/68 mmHg（参考 90–139/60–89） | HR 116次/分（参考 60–100） | SpO2 96%（参考 95%–100%） | WBC 17.4×10⁹/L（参考 3.5–9.5） | CRP 128 mg/L（参考 <10） | 血肌酐 142 μmol/L（参考 61–104）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "右腰痛一周后高热寒战尿混浊",
+      "initial_summary": "右肾区叩痛 · 输尿管结石史",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "泌尿系超声与 CT",
+              "detail": "右肾盂积水、肾盂壁增厚，右输尿管上段见 1.2 cm 结石；肾周脂肪间隙模糊，肾盂内见混浊液性回声。",
+              "score_delta": -18
+            },
+            {
+              "label": "尿液与感染指标",
+              "detail": "尿常规：白细胞满视野、脓细胞成堆、亚硝酸盐阳性；WBC 17.4×10⁹/L，CRP 128 mg/L，降钙素原 2.4 ng/mL（参考 <0.05），血肌酐 142 μmol/L。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合梗阻影像与感染表现，下一步最稳妥的处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "留取血尿培养并静脉广谱抗感染，急请泌尿外科行引流",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "输尿管结石梗阻合并肾盂积脓（pyonephrosis）属泌尿外科急症。应留取血尿培养、静脉广谱抗感染，并紧急引流解除梗阻（经皮肾造瘘或输尿管支架）。",
+              "new_status": "急诊引流",
+              "new_summary": "抗感染并急诊解除梗阻"
+            },
+            {
+              "text": "继续口服抗生素一周，结石等疼了再去泌尿外科，先在家观察",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "肾积脓不及时引流会迅速进展为脓毒症及肾衰竭，口服抗生素无法解决梗阻。",
+              "new_status": "延误引流",
+              "new_summary": "脓毒症与肾毁损风险"
+            },
+            {
+              "text": "立即体外冲击波碎石排石，不必抗感染和引流，排完即可回家",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "感染性梗阻期间碎石禁忌，可致细菌入血和脓毒性休克；应先引流和抗感染，稳定后再处理结石。",
+              "new_status": "感染期碎石",
+              "new_summary": "碎石诱发脓毒性休克"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊尿培养大肠埃希菌，予头孢哌酮舒巴坦并右经皮肾穿刺造瘘，引流出脓性尿液 150 mL；2 天后体温正常，1 周后肾功能恢复。",
+          "vitals": "T 37.2℃（参考 36.0–37.2） | BP 120/76 mmHg（参考 90–139/60–89） | HR 88次/分（参考 60–100） | WBC 10.2×10⁹/L（参考 3.5–9.5） | 血肌酐 98 μmol/L（参考 61–104）",
+          "clues": [
+            {
+              "label": "病情稳定后询问结石处理",
+              "detail": "患者问输尿管结石何时处理。医生记录：肾积脓引流稳定后应复查，再择期泌尿外科结石处理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者后续结石处理，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "感染控制、引流稳定后择期处理输尿管结石并长期随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "肾积脓需先引流抗感染，稳定后应择期处理输尿管结石，防止梗阻反复、肾功能损害。",
+              "new_status": "择期碎石",
+              "new_summary": "稳定后泌尿外科处理结石"
+            },
+            {
+              "text": "肾积脓已经引流，结石可以永远不处理，以后也不必复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "残留结石会反复梗阻感染并损害肾功能，感染控制后需泌尿外科处理。",
+              "new_status": "遗留结石",
+              "new_summary": "反复感染与肾损伤"
+            },
+            {
+              "text": "出院后多喝水并吃止痛药即可，无需复查肾功能和结石，等疼了再说",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "应复查超声与肾功能并评估结石，单纯饮水止痛不能避免复发。",
+              "new_status": "随访缺失",
+              "new_summary": "结石复发梗阻风险"
+            }
+          ],
+          "illustration": "illustrations/us_hydronephrosis_kidney.jpg"
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右肾积脓（Pyonephrosis，右输尿管上段结石梗阻）",
+        "tagline": "结石梗阻加高热，肾盂积脓要急引流",
+        "myth_buster": "输尿管结石患者高热寒战、肾区叩痛、尿混浊，超声见肾盂积水和脓性回声，是肾积脓；必须先急引流解除梗阻并静脉抗感染，不能继续口服抗生素观望。",
+        "call_120_script": "56 岁女性右输尿管结石 1 年，右腰绞痛 1 周后高热 39.1℃、尿混浊，WBC 17.4×10⁹/L，请急诊泌尿外科评估肾积脓。",
+        "guideline_ref": "Pyonephrosis Ultrasound and Computed Tomography Features: A Pictorial Review. Diagnostics (Basel). 2021;11(2). PMID: 33671431"
+      }
+    },
+    {
+      "id": "stone_bilateral_ureteral_obstructive_aki",
+      "slot_label": "ST06",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "12:00",
+      "scene": "急诊内科诊室 · 两天无尿伴意识模糊的结石患者",
+      "person": "68岁 · 男性 · 双侧输尿管结石 · 2天无尿",
+      "opening_quote": "“医生，我这两天一点尿都没有，浑身没劲，心里发慌，之前查出过两边输尿管结石。”",
+      "soup_surface": "68 岁男性 2 天无尿，乏力、心慌，双下肢轻度水肿；既往双侧输尿管结石，查血肌酐 486 μmol/L、血钾 6.4 mmol/L。",
+      "background_story": "**现病史**：2 天前起无尿，伴乏力、恶心、心悸；近 1 周双侧腰部胀痛。**既往史**：双侧输尿管结石 2 年；高血压 10 年。**查体**：神志淡漠，双肾区叩痛，双下肢轻度凹陷性水肿。",
+      "initial_vitals": "BP 152/88 mmHg（参考 90–139/60–89） | HR 58次/分（参考 60–100） | RR 20次/分（参考 12–20） | SpO2 96%（参考 95%–100%） | 血肌酐 486 μmol/L（参考 61–104） | 血钾 6.4 mmol/L（参考 3.5–5.5） | 动脉血 pH 7.24（参考 7.35–7.45）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "两天无尿伴乏力心慌的结石患者",
+      "initial_summary": "血肌酐 486 · 血钾 6.4",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "泌尿系 CT 与肾功能、心电图",
+              "detail": "CT：双侧输尿管上段各见 1.0 cm 结石，双肾盂轻中度积水；血肌酐 486 μmol/L，血钾 6.4 mmol/L，pH 7.24，HCO3- 12 mmol/L；心电图 T 波高尖、QRS 增宽。",
+              "score_delta": -18
+            },
+            {
+              "label": "尿量与容量状态",
+              "detail": "过去 24 小时尿量 0 mL；膀胱区无充盈，双下肢轻度水肿；无腹泻、失血及肾毒药物史。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合无尿、结石影像与高钾心电图，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即静脉钙剂稳定心肌并处理高钾，急请泌尿外科解除双侧梗阻并评估透析",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "双侧输尿管结石导致梗阻性急性肾损伤和严重高钾血症（T 波高尖、QRS 增宽）。应立即静脉钙剂稳定心肌、降钾治疗，急请泌尿外科解除双侧梗阻（双 J 管或经皮肾造瘘），必要时急诊透析。",
+              "new_status": "降钾并解梗阻",
+              "new_summary": "护心肌急诊引流透析评估"
+            },
+            {
+              "text": "先口服排石颗粒并多喝水观察，明天再查肾功能，不必急着处理",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "患者 2 天无尿、血钾 6.4 并有高钾心电图改变，属危及生命的急症，延误处理可致恶性心律失常和心脏骤停。",
+              "new_status": "延误高钾救治",
+              "new_summary": "室颤与心脏骤停风险"
+            },
+            {
+              "text": "仅静脉补液利尿并继续等待尿量恢复，无需泌尿外科干预，观察三天再说",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "梗阻未解除时利尿无效，且高钾未处理会致命；应紧急解除双侧梗阻并处理高钾。",
+              "new_status": "未解除梗阻",
+              "new_summary": "梗阻性肾衰竭进展"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予葡萄糖酸钙、胰岛素加葡萄糖降钾并急诊双侧输尿管支架置入，术后尿量恢复，复查血钾 4.3 mmol/L、血肌酐 268 μmol/L，转入肾内科随访。",
+          "vitals": "BP 132/82 mmHg（参考 90–139/60–89） | HR 76次/分（参考 60–100） | 尿量 800 mL/24h（参考 800–2000） | 血钾 4.3 mmol/L（参考 3.5–5.5） | 血肌酐 268 μmol/L（参考 61–104）",
+          "clues": [
+            {
+              "label": "出院前询问肾功能恢复",
+              "detail": "患者问肾功能还能不能恢复。医生记录：梗阻解除后仍需复查肾功能、电解质与结石处理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于梗阻性急性肾损伤后的随访，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "定期复查血肌酐、电解质与影像，泌尿外科处理残余结石",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "梗阻解除后应定期复查肾功能、电解质和影像，防止残余结石再梗阻，并避免非甾体抗炎药等肾毒药物。",
+              "new_status": "长期肾功随访",
+              "new_summary": "复查肾功电解质并处理结石"
+            },
+            {
+              "text": "尿量恢复就说明肾功能完全正常，以后无需复查血肌酐和结石",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "梗阻后肾小管损伤可遗留慢性肾病，需复查肾功能和影像并处理残余结石，不能因尿量恢复忽略随访。",
+              "new_status": "随访不足",
+              "new_summary": "慢性肾病进展风险"
+            },
+            {
+              "text": "长期每日服用止痛药和大量浓汤补身体，不需要处理结石",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "NSAIDs 会加重肾损伤，残余结石需泌尿外科处理，偏方浓汤无助于恢复。",
+              "new_status": "伤肾用药",
+              "new_summary": "止痛药加重肾损伤"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "双侧输尿管结石相关梗阻性急性肾损伤（高钾血症）",
+        "tagline": "两天无尿伴高钾，双侧结石要急引流",
+        "myth_buster": "双侧输尿管结石可导致无尿、梗阻性急性肾损伤和致命高钾血症；血钾 6.4 伴 T 波高尖、QRS 增宽时先静脉钙剂护心肌并紧急解除梗阻，不能先排石观察。",
+        "call_120_script": "68 岁男性双侧输尿管结石，2 天无尿，血肌酐 486 μmol/L、血钾 6.4 mmol/L，心电图 T 波高尖，请急诊内科与泌尿外科会诊。",
+        "guideline_ref": "Obstructive uropathy: Overview of the pathogenesis, etiology and management of a prevalent cause of acute kidney injury. World J Nephrol. 2024;13(2):93322. PMID: 38983763"
+      }
+    },
+    {
+      "id": "stone_solitary_kidney_anuria",
+      "slot_label": "ST07",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "12:45",
+      "scene": "急诊内科诊室 · 孤立肾患者突发无尿",
+      "person": "45岁 · 男性 · 右肾切除术后 · 左输尿管结石",
+      "opening_quote": "“医生，我只有左边一个肾了，今天从早上开始一滴尿都没有，左腰还胀痛，怎么办？”",
+      "soup_surface": "45 岁男性年轻时右肾切除，今晨起无尿 12 小时伴左侧腰部胀痛；超声见左肾盂积水、左输尿管上段结石。",
+      "background_story": "**现病史**：今晨起 12 小时无尿，伴左侧腰部胀痛、恶心。**既往史**：20 岁因外伤行右肾切除，仅存左肾；左输尿管结石 1 年。**查体**：左肾区叩痛，膀胱区空虚。",
+      "initial_vitals": "BP 146/88 mmHg（参考 90–139/60–89） | HR 92次/分（参考 60–100） | SpO2 97%（参考 95%–100%） | 血肌酐 268 μmol/L（参考 61–104） | 血钾 5.3 mmol/L（参考 3.5–5.5） | 尿量 12 小时 0 mL",
+      "initial_severity_key": "high_risk",
+      "initial_title": "孤立肾患者今晨突发无尿伴腰痛",
+      "initial_summary": "右肾已切除 · 左输尿管结石",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "泌尿系超声与 CT",
+              "detail": "左肾盂轻中度积水，左输尿管上段见 1.1 cm 结石；右肾缺如；膀胱空虚。超声未见肾周积液。",
+              "score_delta": -18
+            },
+            {
+              "label": "肾功能与电解质",
+              "detail": "血肌酐 268 μmol/L（参考 61–104，既往 82），血钾 5.3 mmol/L，血钠 136 mmol/L；血气 pH 7.36；无发热。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合孤立肾与急性无尿，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即请泌尿外科行输尿管支架置入或经皮肾造瘘，紧急解除孤立肾梗阻",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "孤立肾患者输尿管结石梗阻引起急性无尿，属泌尿外科急症。应立即请泌尿外科行输尿管支架置入或经皮肾造瘘解除梗阻，保护仅存的肾功能。",
+              "new_status": "急诊解梗阻",
+              "new_summary": "支架或肾造瘘抢救孤立肾"
+            },
+            {
+              "text": "先口服排石药并大量喝水观察 24 小时，等结石自行排出",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "孤立肾急性梗阻性无尿会迅速致急性肾衰竭，不能等自行排石，需紧急引流。",
+              "new_status": "等待排石",
+              "new_summary": "孤立肾急性肾衰风险"
+            },
+            {
+              "text": "只需静脉补液利尿并复查肌酐，不必泌尿外科干预，先观察一天",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "梗阻未解除时利尿无效且加重肾损伤；应紧急泌尿外科引流。",
+              "new_status": "延误解除梗阻",
+              "new_summary": "仅剩肾功能丧失风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "泌尿外科急诊行左输尿管镜支架置入，术后 3 小时尿量 300 mL；次日复查血肌酐 156 μmol/L，继续观察肾功能恢复。",
+          "vitals": "BP 136/82 mmHg（参考 90–139/60–89） | HR 80次/分（参考 60–100） | 尿量 300 mL/3h | 血肌酐 156 μmol/L（参考 61–104） | 血钾 4.4 mmol/L（参考 3.5–5.5）",
+          "clues": [
+            {
+              "label": "询问孤立肾结石的后续处理",
+              "detail": "患者问以后如何保护剩下的肾。记录：孤立肾结石应积极处理，定期复查肾功能，避免脱水及肾毒药物。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于孤立肾患者的长期管理，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "积极处理结石并定期复查肾功能，避免脱水与肾毒药物",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "孤立肾患者肾功能储备低，应积极处理结石、定期复查肾功能与泌尿系影像，避免脱水及 NSAIDs 等肾毒药物。",
+              "new_status": "孤立肾保护",
+              "new_summary": "积极处理结石并定期查肾功"
+            },
+            {
+              "text": "孤立肾结石排出后终身无需复查，肾功能不会受影响",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "孤立肾患者肾功能储备有限，结石复发或梗阻可迅速致尿毒症，需长期随访。",
+              "new_status": "随访缺失",
+              "new_summary": "孤立肾失功风险高"
+            },
+            {
+              "text": "平时尽量少喝水防结石长大，可长期口服止痛药防腰痛",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "少饮水会增加结石形成和梗阻风险，止痛药可致肾损伤，均应避免。",
+              "new_status": "错误建议",
+              "new_summary": "少水与止痛药伤孤立肾"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "孤立肾左输尿管结石梗阻致急性无尿（梗阻性急性肾损伤）",
+        "tagline": "只有一个肾，突发无尿是泌尿外科急症",
+        "myth_buster": "孤立肾患者输尿管结石可引起突然无尿和急性肾衰竭；必须先紧急解除梗阻（支架或经皮肾造瘘），绝不能等结石自行排出。",
+        "call_120_script": "45 岁男性右肾切除术后，左输尿管结石，今晨 12 小时无尿伴左腰痛，血肌酐 268 μmol/L，请泌尿外科急诊。",
+        "guideline_ref": "Obstructive uropathy: Overview of the pathogenesis, etiology and management of a prevalent cause of acute kidney injury. World J Nephrol. 2024;13(2):93322. PMID: 38983763"
+      }
+    },
+    {
+      "id": "stone_steinstrasse",
+      "slot_label": "ST08",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "13:30",
+      "scene": "急诊内科诊室 · 体外碎石三天后腰绞痛伴发热",
+      "person": "50岁 · 男性 · 左肾结石体外冲击波碎石术后3天",
+      "opening_quote": "“医生，我三天前做了体外碎石，回来后左边腰一直绞痛，今天还发起了低烧，尿也少了。”",
+      "soup_surface": "50 岁男性左肾结石体外冲击波碎石术后 3 天，左腰绞痛反复、低热 37.8℃，尿量减少。",
+      "background_story": "**现病史**：3 天前因左肾 1.5 cm 结石行体外冲击波碎石，术后左腰绞痛，尿量减少，今日低热。**既往史**：左肾结石 1 年。**查体**：T 37.8℃，左肾区叩痛。",
+      "initial_vitals": "T 37.8℃（参考 36.0–37.2） | BP 134/84 mmHg（参考 90–139/60–89） | HR 96次/分（参考 60–100） | SpO2 97%（参考 95%–100%） | WBC 11.2×10⁹/L（参考 3.5–9.5） | 血肌酐 132 μmol/L（参考 61–104） | 尿量 500 mL/24h（参考 800–2000）",
+      "initial_severity_key": "moderate",
+      "initial_title": "体外碎石三天后左腰绞痛伴低热",
+      "initial_summary": "腰绞痛伴低热 · 尿量减少",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "腹部平片与泌尿系 CT",
+              "detail": "腹部平片：左输尿管走行区见约 7 枚小结石影呈串珠状排列；CT：左输尿管上段石街形成，其上方输尿管及左肾盂扩张积水。",
+              "score_delta": -18
+            },
+            {
+              "label": "感染与肾功能评估",
+              "detail": "WBC 11.2×10⁹/L，CRP 22 mg/L（参考 <10），降钙素原 0.12 ng/mL（参考 <0.05）；血肌酐 132 μmol/L，尿常规白细胞 15–20/HP（参考 0–5）。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合碎石史与串珠状结石影，下一步最稳妥的处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "留院取尿培养并抗感染，急请泌尿外科行经皮肾造瘿或支架引流",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "体外冲击波碎石后排成串的小结石堵塞输尿管，称石街，可致梗阻、感染及肾功能受损。应先留取尿培养并抗感染，紧急引流解除梗阻（经皮肾造瘿优先或输尿管支架），感染控制后再二期输尿管镜碎石，感染期直接碎石可致菌血症和脓毒性休克。",
+              "new_status": "泌尿外科处理",
+              "new_summary": "抗感染并输尿管镜取石引流"
+            },
+            {
+              "text": "继续大量饮水并蹦跳排石，腰痛难忍再吃止痛药观察",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "石街已造成梗阻积水并疑似感染，蹦跳排石可致结石移动损伤输尿管并加重感染，应泌尿外科评估。",
+              "new_status": "盲目排石",
+              "new_summary": "梗阻感染加重风险"
+            },
+            {
+              "text": "按普通腰肌劳损贴膏药热敷，次日门诊复查即可，先观察几天",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "影像已明确石街和肾积水，需专科处理，按劳损处理延误会致脓毒症和肾功能损害。",
+              "new_status": "误诊劳损",
+              "new_summary": "延误石街梗阻处理"
+            }
+          ]
+        },
+        {
+          "evolution_text": "泌尿外科急诊行输尿管支架引流，感染控制后二期输尿管镜碎石，术后抗感染，2 天后腰痛缓解，1 周后复查结石清除、左肾积水消退。",
+          "vitals": "T 36.8℃（参考 36.0–37.2） | BP 128/80 mmHg（参考 90–139/60–89） | HR 80次/分（参考 60–100） | 血肌酐 102 μmol/L（参考 61–104） | 尿量 1400 mL/24h（参考 800–2000）",
+          "clues": [
+            {
+              "label": "出院前询问碎石术后注意事项",
+              "detail": "患者问以后碎石后要注意什么。医生记录：术后应按期复查影像确认残石排出，出现发热腰痛尿少及时就诊。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于体外碎石术后的随访，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "按医嘱复查影像确认残石排出，出现发热、腰痛或尿量减少及时就医",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "碎石术后应定期复查影像判断残石和积水情况；若出现发热、剧烈腰痛、尿量减少，要警惕石街、梗阻感染并及时就医。",
+              "new_status": "规范随访",
+              "new_summary": "复查残石并警惕梗阻感染"
+            },
+            {
+              "text": "碎石完成当天就等于结石全部排清，无需复查和随访，多喝水即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "碎石后残石可形成石街和梗阻，必须影像复查确认排净。",
+              "new_status": "误认排清",
+              "new_summary": "残石与石街风险"
+            },
+            {
+              "text": "术后无需多饮水，多坐少动即可防止结石复发，也无需复查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "应适当增加饮水、适度活动并按结石成分调整饮食，久坐少饮会增加复发。",
+              "new_status": "指导错误",
+              "new_summary": "结石复发风险高"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "输尿管石街形成（Steinstrasse，体外冲击波碎石术后）",
+        "tagline": "碎石后成串小石头排不下，腰痛发热要泌尿外科",
+        "myth_buster": "体外冲击波碎石后腹痛不减、发热尿少，X 线见输尿管走行串珠状影，是石街造成梗阻；需马上泌尿外科处理并抗感染，不能继续蹦跳排石。",
+        "call_120_script": "50 岁男性左肾结石体外碎石术后 3 天，左腰绞痛伴低热 37.8℃、尿量减少，平片见输尿管串珠状结石影，请泌尿外科评估。",
+        "guideline_ref": "Using vacuum-assisted ureteral access sheath in the treatment of complex steinstrasse. Urolithiasis. 2023;51(1):89. PMID: 37347309"
+      }
+    },
+    {
+      "id": "stone_bladder_calculus_retention",
+      "slot_label": "ST09",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "easy",
+      "time_str": "14:15",
+      "scene": "急诊内科诊室 · 老年前列腺增生突发排尿不出",
+      "person": "72岁 · 男性 · 前列腺增生 · 膀胱结石",
+      "opening_quote": "“医生，我昨晚开始尿不出来，下腹胀得像要炸，平时就有尿频尿线细，是不是前列腺又大了？”",
+      "soup_surface": "72 岁男性突发排尿不能 12 小时，下腹膨隆、耻骨上叩痛；既往前列腺增生，平素尿频尿线细。",
+      "background_story": "**现病史**：昨夜起不能排尿，下腹胀痛逐渐加重，12 小时未解尿。**既往史**：前列腺增生 10 年，排尿费力、尿线细多年。**查体**： T 36.8℃，下腹膨隆、耻骨上叩浊，压痛明显。",
+      "initial_vitals": "BP 142/84 mmHg（参考 90–139/60–89） | HR 88次/分（参考 60–100） | SpO2 97%（参考 95%–100%） | T 36.8℃（参考 36.0–37.2） | 膀胱充盈，导尿引出 780 mL | 血肌酐 118 μmol/L（参考 61–104）",
+      "initial_severity_key": "moderate",
+      "initial_title": "老年前列腺增生突发排尿不出",
+      "initial_summary": "下腹膨隆 · 导尿引出 780 mL",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "导尿与泌尿系超声",
+              "detail": "导尿一次引流出清亮尿液 780 mL，下腹胀痛缓解；超声：膀胱内 3.2 cm 强回声伴声影、随体位移动，双侧肾无积水；前列腺 I–II 度增大。",
+              "score_delta": -12
+            },
+            {
+              "label": "尿常规与肾功能",
+              "detail": "尿常规白细胞 3–5/HP（参考 0–5），亚硝酸盐阴性；血肌酐 118 μmol/L，血钾 4.1 mmol/L（参考 3.5–5.5）。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合导尿与超声所见，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "留置导尿充分引流并查肾功能，请泌尿外科评估结石与增生",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "膀胱结石伴前列腺增生可引起膀胱出口梗阻和急性尿潴留。先留置导尿充分引流、查尿常规和肾功能，再请泌尿外科评估经尿道膀胱结石碎石取石及前列腺增生治疗。",
+              "new_status": "导尿引流",
+              "new_summary": "留置导尿并评估膀胱结石"
+            },
+            {
+              "text": "口服利尿剂促进排尿，不必导尿和超声检查，在家观察即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "膀胱出口梗阻时利尿剂无效且可加重肾损伤，应导尿减压并查明结石和前列腺原因。",
+              "new_status": "利尿无效",
+              "new_summary": "膀胱过度膨胀肾损伤风险"
+            },
+            {
+              "text": "膀胱结石是老年常见现象无需处理，症状缓解后直接回家",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "3.2 cm 膀胱结石合并急性尿潴留需泌尿外科处理，否则反复感染、结石增大和肾积水。",
+              "new_status": "未处理结石",
+              "new_summary": "复发性尿潴留和感染"
+            }
+          ]
+        },
+        {
+          "evolution_text": "泌尿外科行经尿道膀胱结石碎石取石术并同期经尿道前列腺电切，术后排尿通畅；随访 3 个月无尿潴留复发。",
+          "vitals": "BP 132/80 mmHg（参考 90–139/60–89） | HR 78次/分（参考 60–100） | SpO2 98%（参考 95%–100%） | T 36.6℃（参考 36.0–37.2） | 膀胱残余尿 30 mL（参考 <50）",
+          "clues": [
+            {
+              "label": "复诊时询问预防复发",
+              "detail": "患者问如何防膀胱结石再生。医生记录：多饮水，处理前列腺增生引起的尿路梗阻，定期复查超声。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于膀胱结石的预防，哪项最符合临床常识？",
+          "choices": [
+            {
+              "text": "适量多饮水并解除尿路梗阻，定期复查超声防结石复发",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "膀胱结石多继发于下尿路梗阻、感染和淤滞；应多饮水、处理前列腺增生等梗阻病因并定期复查超声。",
+              "new_status": "防复发",
+              "new_summary": "饮水并解除尿路梗阻"
+            },
+            {
+              "text": "每日憋尿可以锻炼膀胱，不用处理前列腺增生，这样排石更快",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "憋尿加重尿潴留和感染，前列腺增生需评估治疗。",
+              "new_status": "错误排尿习惯",
+              "new_summary": "尿潴留与结石复发"
+            },
+            {
+              "text": "膀胱结石只会发生在年轻人，老年人排尿困难都是肾虚",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "老年人前列腺增生和膀胱结石常见，不能以“肾虚”延误专科评估。",
+              "new_status": "认知错误",
+              "new_summary": "延误膀胱结石和梗阻"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "膀胱结石（3.2 cm）合并急性尿潴留、良性前列腺增生",
+        "tagline": "老人突然尿不出，导尿后别忘膀胱里的大石头",
+        "myth_buster": "老年男性急性尿潴留常被归咎于前列腺增生，但超声可能发现大膀胱结石；先导尿引流、查肾功能，再由泌尿外科处理结石和前列腺。",
+        "call_120_script": "72 岁男性前列腺增生，突发 12 小时不能排尿，下腹膨隆，导尿引出 780 mL，超声见 3.2 cm 膀胱结石，请泌尿外科急诊评估。",
+        "guideline_ref": "Surgical management of bladder stones: literature review. Rev Col Bras Cir. 2013;40(3):227-33. PMID: 23912371"
+      }
+    },
+    {
+      "id": "stone_urethral_calculus",
+      "slot_label": "ST10",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "easy",
+      "time_str": "15:00",
+      "scene": "急诊内科诊室 · 男性前尿道结石嵌顿",
+      "person": "38岁 · 男性 · 既往肾结石史",
+      "opening_quote": "“医生，我刚才小便一半突然堵住了，尿不出来，下面这根尿道摸着有个硬疙瘩，疼得厉害。”",
+      "soup_surface": "38 岁男性排尿时突然中断，尿道内触及硬结、会阴部疼痛，随后不能排尿；既往肾结石史。",
+      "background_story": "**现病史**：排尿时尿流突然中断并伴尿道剧痛，随后 6 小时不能排尿，阴茎腹侧触及硬结。**既往史**：肾结石 2 年，曾有排石史。**查体**：阴茎腹侧（尿道走行区）可触及约 0.8 cm 硬结，压痛明显。",
+      "initial_vitals": "BP 138/82 mmHg（参考 90–139/60–89） | HR 84次/分（参考 60–100） | SpO2 98%（参考 95%–100%） | T 36.8℃（参考 36.0–37.2） | 超声估测膀胱尿量 220 mL | 血肌酐 92 μmol/L（参考 61–104）",
+      "initial_severity_key": "moderate",
+      "initial_title": "排尿突然中断伴尿道硬结疼痛",
+      "initial_summary": "阴茎腹侧硬结 · 6 小时未尿",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "尿道触诊与影像",
+              "detail": "阴茎腹侧尿道走行区触及约 0.8 cm 硬结，质硬伴压痛；尿道超声及 X 线见前尿道结石一枚，近端尿道扩张。",
+              "score_delta": -12
+            },
+            {
+              "label": "尿检与肾功能",
+              "detail": "梗阻前尿样：红细胞 20–30/HP（参考 0–5），无脓尿；血肌酐 92 μmol/L，血钾 4.0 mmol/L（参考 3.5–5.5）。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合尿道硬结与影像，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "请泌尿外科经尿道镜取石，必要时推回膀胱后碎石",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "前尿道结石嵌顿可致急性尿潴留、尿道损伤和感染。应由泌尿外科在充分润滑、麻醉下经尿道镜直视取石，必要时推回膀胱再碎石，避免暴力挤压造成尿道狭窄。",
+              "new_status": "泌尿外科取石",
+              "new_summary": "经尿道镜直视取石不暴力"
+            },
+            {
+              "text": "用力挤压尿道把结石挤出来，再口服止痛药观察",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "外力挤压会损伤尿道黏膜、致狭窄和出血，应泌尿外科器械取石。",
+              "new_status": "暴力挤压",
+              "new_summary": "尿道损伤狭窄风险"
+            },
+            {
+              "text": "大量喝水等结石自己尿出来，不需要就医处理",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "结石已嵌顿阻塞并 6 小时不能排尿，需泌尿外科处理并解除尿潴留，等自行排出会加重损伤。",
+              "new_status": "等待自行排出",
+              "new_summary": "急性尿潴留与感染风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "泌尿外科在尿道镜直视下取出 0.8 cm 结石，术后排尿通畅，无尿道狭窄；嘱增加饮水并查结石成分防复发。",
+          "vitals": "BP 130/80 mmHg（参考 90–139/60–89） | HR 76次/分（参考 60–100） | SpO2 98%（参考 95%–100%） | T 36.7℃（参考 36.0–37.2） | 膀胱残余尿 20 mL（参考 <50）",
+          "clues": [
+            {
+              "label": "出院前询问结石预防",
+              "detail": "患者问如何防再次结石。医生记录：增加饮水、按结石成分调整饮食并定期复查泌尿系超声。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于尿路结石的二级预防，哪项最符合临床常识？",
+          "choices": [
+            {
+              "text": "增加饮水量并按结石成分调整饮食，定期复查超声",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "尿路结石二级预防包括增加饮水、根据结石成分调整饮食（如钙结石避免高草酸高盐）、定期复查超声。",
+              "new_status": "防结石复发",
+              "new_summary": "多饮水按成分调饮食"
+            },
+            {
+              "text": "少喝水减少尿量，结石就不会被尿液冲刷下来",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "少饮水使尿液浓缩，反而增加结石形成；应适量多饮水。",
+              "new_status": "错误建议",
+              "new_summary": "浓缩尿促进结石形成"
+            },
+            {
+              "text": "吃大量高盐高蛋白食物帮助排石，无需复查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "高盐高蛋白饮食增加尿钙、尿酸结石风险，应按结石成分个体化饮食。",
+              "new_status": "饮食误区",
+              "new_summary": "高盐高蛋白加重结石"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "前尿道结石嵌顿（0.8 cm）伴急性尿潴留",
+        "tagline": "尿到一半突然堵，尿道硬结别用力挤",
+        "myth_buster": "男性排尿突然中断、尿道可及硬结，是前尿道结石嵌顿；不要用力挤压或等自行排出，应泌尿外科经尿道镜直视取石，避免尿道狭窄。",
+        "call_120_script": "38 岁男性肾结石史，排尿突然中断伴尿道硬结疼痛 6 小时不能排尿，超声见前尿道结石 0.8 cm，请泌尿外科急诊。",
+        "guideline_ref": "Urethral calculi: presentation and management. BJU Int. 2004;93(4):549-52. PMID: 15008727"
+      }
+    },
+    {
+      "id": "stone_pcnl_hemorrhage",
+      "slot_label": "ST11",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "15:45",
+      "scene": "泌尿外科病房 · 经皮肾镜取石术后突发血尿低血压",
+      "person": "48岁 · 男性 · 左鹿角形肾结石 · PCNL术后2小时",
+      "opening_quote": "“护士，我做完肾镜出来后尿袋全是鲜红的血，现在头晕心慌，血压怎么才八十多？”",
+      "soup_surface": "48 岁男性左鹿角形肾结石经皮肾镜取石术后 2 小时，尿管持续鲜红血尿，头晕心慌，血压 82/50 mmHg，血红蛋白 125→72 g/L。",
+      "background_story": "**现病史**：左肾鹿角形结石行经皮肾镜取石术，术后 2 小时尿管持续血性引流，伴头晕、心慌、冷汗。**既往史**：左肾结石 5 年；高血压 8 年。**查体**：BP 82/50 mmHg，HR 128 次/分，面色苍白，左腰部压痛。",
+      "initial_vitals": "BP 82/50 mmHg（参考 90–139/60–89） | HR 128次/分（参考 60–100） | SpO2 95%（参考 95%–100%） | 血红蛋白 72 g/L（参考 130–175，术前 125） | 尿量 30 mL/h（参考 >30） | 血肌酐 98 μmol/L（参考 61–104）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "经皮肾镜取石术后两小时血尿伴低血压",
+      "initial_summary": "血压 82/50 · 血红蛋白 72",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "出血量与生命体征评估",
+              "detail": "尿管引流持续鲜红，2 小时约 500 mL；BP 82/50 mmHg，HR 128 次/分；血红蛋白 72 g/L（术前 125）；左肾区超声见肾周血肿约 8×5 cm。",
+              "score_delta": -18
+            },
+            {
+              "label": "凝血与影像",
+              "detail": "PT、aPTT 正常，PLT 168×10⁹/L（参考 125–350）；腹部 CT 血管成像示左肾段动脉分支损伤并对比剂外溢，未见集合系统破损。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合术后大出血与影像，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即复苏输血，紧急行肾动脉造影及选择性栓塞止血",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "经皮肾镜取石术后大量血尿伴低血压、血红蛋白骤降，提示肾段动脉等血管损伤出血。应立即液体复苏、输血，并紧急行肾动脉造影及选择性栓塞止血；血流动力学不稳或栓塞失败时手术探查。",
+              "new_status": "输血并栓塞",
+              "new_summary": "复苏输血介入栓塞止血"
+            },
+            {
+              "text": "继续观察并大量饮水冲洗尿管，等血尿自行变清",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "已出现失血性休克和肾周血肿，延误止血可致死；须立即复苏输血并介入或手术止血。",
+              "new_status": "延误止血",
+              "new_summary": "失血性休克加重"
+            },
+            {
+              "text": "立即静脉溶栓并口服抗凝药，防止肾血管内血栓形成",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "患者正在大出血，溶栓和抗凝绝对禁忌，会加重致命出血。",
+              "new_status": "反向抗凝",
+              "new_summary": "溶栓加重出血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "介入科行左肾动脉造影见左肾段动脉分支活动性外溢，予弹簧圈栓塞成功；输血 2 单位并补液后血压回升 118/72 mmHg，复查血红蛋白 94 g/L。",
+          "vitals": "BP 118/72 mmHg（参考 90–139/60–89） | HR 92次/分（参考 60–100） | SpO2 97%（参考 95%–100%） | 血红蛋白 94 g/L（参考 130–175） | 尿色淡红",
+          "clues": [
+            {
+              "label": "询问预防再次出血",
+              "detail": "患者问后续怎么办。医生记录：PCNL 术后需观察尿色、血压和血红蛋白，残余结石二期处理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者后续处理，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "监测生命体征和血红蛋白，稳定后再评估残余结石",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "PCNL 术后出血需严密监测生命体征、尿色及血红蛋白；病情稳定后再评估残余结石处理，避免过早再次手术。",
+              "new_status": "稳定后再评估",
+              "new_summary": "监护血红蛋白并缓期处理残石"
+            },
+            {
+              "text": "出血已止即可大量活动并尽快再次经皮肾镜取残余结石",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "术后近期再次手术出血风险高，应稳定后评估。",
+              "new_status": "过早再手术",
+              "new_summary": "再次出血风险"
+            },
+            {
+              "text": "出院后长期口服阿司匹林抗血小板，无需复查血红蛋白",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "无指征抗凝可增加出血风险，应按医嘱随访并复查血红蛋白。",
+              "new_status": "不合理抗凝",
+              "new_summary": "出血复发风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "经皮肾镜取石术后出血（左肾段动脉分支损伤，失血性休克）",
+        "tagline": "肾镜术后袋里鲜红，血压掉到八十要急诊栓塞",
+        "myth_buster": "经皮肾镜取石术后大量鲜红血尿伴低血压、血红蛋白骤降是血管损伤大出血，属急症；应立即复苏输血并紧急肾动脉造影栓塞，不是继续观察冲洗。",
+        "call_120_script": "48 岁男性左鹿角形肾结石行经皮肾镜取石术后 2 小时，持续鲜红血尿伴头晕心慌，血压 82/50 mmHg，血红蛋白 72 g/L，请急诊介入与泌尿外科抢救。",
+        "guideline_ref": "Vascular complications after percutaneous nephrolithotomy: 10 years of experience. Urology. 2015;85(4):777-81. PMID: 25704996"
+      }
+    },
+    {
+      "id": "stone_bouveret_syndrome",
+      "slot_label": "ST12",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "16:30",
+      "scene": "急诊外科 · 老年女性呕吐两天伴胃出口梗阻",
+      "person": "82岁 · 女性 · 胆囊结石20年",
+      "opening_quote": "“医生，我这两天一直恶心，吃什么吐什么，连水都喝不下去，肚子胀得难受。”",
+      "soup_surface": "82 岁女性恶心呕吐 2 天，进食即吐，上腹胀满；既往胆囊结石 20 年，腹部 CT 见胆囊十二指肠瘘和十二指肠球部巨大结石。",
+      "background_story": "**现病史**：2 天前起恶心、餐后呕吐，逐渐不能进水，上腹饱胀。**既往史**：胆囊结石 20 年，反复右上腹不适。**查体**：T 37.2℃，上腹膨隆、轻压痛，振水音阳性。",
+      "initial_vitals": "T 37.2℃（参考 36.0–37.2） | BP 116/70 mmHg（参考 90–139/60–89） | HR 96次/分（参考 60–100） | SpO2 96%（参考 95%–100%） | 血钾 3.0 mmol/L（参考 3.5–5.5） | 血肌酐 132 μmol/L（参考 61–104）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "老年女性呕吐两天不能进水伴上腹胀",
+      "initial_summary": "胆囊结石20年 · 振水音阳性",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "腹部 CT 与胃管引流",
+              "detail": "腹部 CT：胆囊—十二指肠球部瘘，十二指肠球部一 4 cm 结石嵌顿，近端胃扩张积液；胃管引流 1200 mL 胃液。",
+              "score_delta": -18
+            },
+            {
+              "label": "电解质与感染评估",
+              "detail": "血钾 3.0 mmol/L，血钠 131 mmol/L，血肌酐 132 μmol/L；WBC 9.2×10⁹/L（参考 3.5–9.5），CRP 20 mg/L（参考 <10），无发热。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合胃管引流与 CT 所见，下一步最稳妥的处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "禁食胃肠减压并补液纠正电解质，请外科与内镜评估取石",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "胆囊十二指肠瘘伴大结石嵌顿于十二指肠球部导致胃出口梗阻，称 Bouveret 综合征。应先禁食、胃肠减压、补液纠正低钾低钠，请肝胆外科和内镜团队评估内镜碎石或外科手术。",
+              "new_status": "减压补液评估",
+              "new_summary": "胃肠减压补液并外科内镜"
+            },
+            {
+              "text": "口服泻药通便，当作便秘观察即可，多喝水软化大便",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "患者为胃出口机械性梗阻，口服泻药可致呕吐误吸；应胃肠减压和专科处理。",
+              "new_status": "误当便秘",
+              "new_summary": "呕吐误吸风险"
+            },
+            {
+              "text": "大量进食流质刺激肠蠕动，等结石自行排入结肠",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "4 cm 结石无法通过肠道，进食加重梗阻呕吐；应禁食减压并专科处理。",
+              "new_status": "进食加重梗阻",
+              "new_summary": "胃出口梗阻恶化"
+            }
+          ]
+        },
+        {
+          "evolution_text": "胃肠减压、补钾补液后，内镜尝试碎石未成功转肝胆外科行十二指肠切开取石及胆囊切除、瘘口修补，术后恢复顺利。",
+          "vitals": "T 36.8℃（参考 36.0–37.2） | BP 122/76 mmHg（参考 90–139/60–89） | HR 84次/分（参考 60–100） | 血钾 4.1 mmol/L（参考 3.5–5.5） | 血肌酐 96 μmol/L（参考 61–104）",
+          "clues": [
+            {
+              "label": "术后询问胆囊结石的长期处理",
+              "detail": "患者问胆囊结石为何会有这种后果。医生记录：胆囊结石长期可形成胆囊肠道瘘和胃出口梗阻，应及早外科评估。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于胆囊结石的长期风险，哪项最符合临床常识？",
+          "choices": [
+            {
+              "text": "长期胆囊结石可致胆囊肠道瘿与胆石性肠梗阻，应及早手术",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "长期胆囊结石可形成胆囊肠道瘘并引起胆石性肠梗阻或 Bouveret 综合征，有症状或结石较大应及早请肝胆外科评估。",
+              "new_status": "重视胆囊结石",
+              "new_summary": "尽早外科评估防胆石肠梗阻"
+            },
+            {
+              "text": "胆囊结石只要不疼就可以永远不管，不会引起其他病",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "长期结石可导致胆囊炎、胆管炎、胰腺炎及胆囊肠道瘘，不能因不疼不处理。",
+              "new_status": "忽视结石",
+              "new_summary": "远期瘘与梗阻风险"
+            },
+            {
+              "text": "胆囊结石是良性疾病，绝不可能导致呕吐或肠梗阻",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "胆囊结石可经胆囊十二指肠瘘进入肠道导致胆石性肠梗阻和 Bouveret 综合征。",
+              "new_status": "认知错误",
+              "new_summary": "忽略胆石性肠梗阻"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Bouveret 综合征（胆囊十二指肠瘘并十二指肠球部胆石嵌顿，胃出口梗阻）",
+        "tagline": "老人呕吐不进食，胆囊结石穿进十二指肠堵住胃门",
+        "myth_buster": "老年胆囊结石患者出现持续呕吐不能进食，CT 见胆囊十二指肠瘘和十二指肠球部大结石，是 Bouveret 综合征；应胃肠减压补液并请外科、内镜团队取石，不能当便秘。",
+        "call_120_script": "82 岁女性胆囊结石 20 年，恶心呕吐 2 天不能进水，上腹膨隆有振水音，CT 见胆囊十二指肠瘘及十二指肠结石，请急诊外科会诊。",
+        "guideline_ref": "Bouveret syndrome: current management strategies. Clin Exp Gastroenterol. 2018;11:69-75. PMID: 29497323"
+      }
+    },
+    {
+      "id": "stone_post_ercp_bleeding",
+      "slot_label": "ST13",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "17:30",
+      "scene": "消化内科病房 · 胆总管结石ERCP术后12小时黑便",
+      "person": "66岁 · 女性 · 胆总管结石ERCP取石术后",
+      "opening_quote": "“护士，我昨天做完取石手术回来好好的，今天早上解了两次黑便，现在有点心慌头晕。”",
+      "soup_surface": "66 岁女性胆总管结石行 ERCP 括约肌切开取石术后 12 小时，出现黑便 2 次伴头晕心慌，血压 92/56 mmHg，血红蛋白 112→76 g/L。",
+      "background_story": "**现病史**：胆总管结石行 ERCP 内镜括约肌切开取石术，术后 12 小时排黑便 2 次，伴头晕、心慌。**既往史**：胆总管结石；高血压 8 年，服氨氯地平。**查体**：面色苍白，BP 92/56 mmHg，HR 112 次/分，上腹轻压痛。",
+      "initial_vitals": "BP 92/56 mmHg（参考 90–139/60–89） | HR 112次/分（参考 60–100） | SpO2 97%（参考 95%–100%） | 血红蛋白 76 g/L（参考 115–150，术前 112） | 血肌酐 88 μmol/L（参考 61–104）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "胆总管取石术后 12 小时黑便两次",
+      "initial_summary": "血压 92/56 · 血红蛋白 76",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "出血量、凝血与内镜评估",
+              "detail": "黑便 2 次共约 400 mL；血红蛋白 76 g/L（术前 112），BP 92/56 mmHg，HR 112 次/分；PT、aPTT 正常，PLT 168×10⁹/L；昨日行内镜括约肌切开取石，术中切口少量渗血已予止血。",
+              "score_delta": -18
+            },
+            {
+              "label": "容量与再出血风险评估",
+              "detail": "患者服氨氯地平，未用抗凝药；血尿素氮 12.6 mmol/L（参考 2.9–8.2），血肌酐 88 μmol/L；腹软，无腹膜刺激征。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合 ERCP 术史与黑便、血红蛋白下降，下一步最稳妥的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "禁食补液并止血及输血支持，急诊内镜寻找出血点并行止血夹或注射止血",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "ERCP 括约肌切开术后迟发出血多来自括约肌切口，表现为黑便和血红蛋白下降。应禁食、补液、止血及输血支持，并急诊内镜止血（止血夹、注射或热凝），必要时血管介入栓塞。",
+              "new_status": "急诊内镜止血",
+              "new_summary": "补液输血并内镜下止血"
+            },
+            {
+              "text": "口服止血药后继续普通饮食，复查血红蛋白明日再说，不必禁食",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "患者已血流动力学不稳和明显贫血，需禁食、输血并急诊内镜，不可继续饮食观察。",
+              "new_status": "延误内镜",
+              "new_summary": "失血性休克恶化"
+            },
+            {
+              "text": "立即口服华法林抗凝，防止胆管内血栓形成，也无需内镜止血",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "正在活动性出血，抗凝会加重出血，属禁忌。",
+              "new_status": "反向抗凝",
+              "new_summary": "活动性出血恶化"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊内镜见十二指肠乳头括约肌切口渗血，予止血夹夹闭并输红细胞 2 单位，生命体征平稳，复查血红蛋白 88 g/L；2 天后改流质饮食。",
+          "vitals": "BP 116/72 mmHg（参考 90–139/60–89） | HR 88次/分（参考 60–100） | SpO2 98%（参考 95%–100%） | 血红蛋白 88 g/L（参考 115–150）",
+          "clues": [
+            {
+              "label": "出院前询问抗凝与复查",
+              "detail": "患者问能否停降压药。医生记录：继续降压治疗，按期复查血常规和肝功能，避免抗凝药。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者出院后的注意事项，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "按医嘱复查血常规和肝功能，避免抗凝及 NSAIDs",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "ERCP 术后出血恢复期应复查血常规、观察黑便，避免抗凝药及 NSAIDs 等增加出血风险药物，出现黑便或呕血及时就医。",
+              "new_status": "出血随访",
+              "new_summary": "复查血常规并避免抗凝药"
+            },
+            {
+              "text": "出院后自行口服阿司匹林与布洛芬，帮助止痛防血栓",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "抗血小板及 NSAIDs 会增加再出血风险，应避免。",
+              "new_status": "再次出血风险",
+              "new_summary": "滥用抗凝止痛药"
+            },
+            {
+              "text": "黑便说明体内陈旧血在排出，出了更多也无需就医",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "黑便伴心悸头晕是活动性出血表现，需及时就医复查。",
+              "new_status": "忽视出血",
+              "new_summary": "延误再出血救治"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "ERCP 括约肌切开术后迟发性出血（胆总管结石取石术后）",
+        "tagline": "取石术后黑便心慌，括约肌切口出血要急诊内镜",
+        "myth_buster": "胆总管结石 ERCP 括约肌切开取石术后出现黑便、血红蛋白下降，是括约肌切口迟发出血；应禁食补液输血并急诊内镜止血，不能普通饮食观察。",
+        "call_120_script": "66 岁女性胆总管结石 ERCP 取石术后 12 小时黑便 2 次，血压 92/56 mmHg，血红蛋白 76 g/L，请急诊内镜止血。",
+        "guideline_ref": "Post-sphincterotomy bleeding: who, what, when, and how. Am J Gastroenterol. 2007;102(12):2850-8. PMID: 18042116"
+      }
+    },
+    {
+      "id": "stone_acute_cholangitis_choledocholithiasis",
+      "slot_label": "ST14",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "18:30",
+      "scene": "急诊内科诊室 · 腹痛黄疸发热的胆总管结石患者",
+      "person": "58岁 · 女性 · 胆总管结石8mm",
+      "opening_quote": "“医生，我昨晚开始右上腹疼，发冷发烧，眼睛也黄了，尿像浓茶一样。”",
+      "soup_surface": "58 岁女性右上腹痛 1 天伴寒战发热 38.9℃、巩膜黄染、尿色深黄；既往胆总管结石 8 mm，未处理。",
+      "background_story": "**现病史**：昨晚起右上腹持续痛，寒战发热，皮肤巩膜黄染，尿色深黄、大便色浅。**既往史**：胆总管结石 8 mm，1 年前发现未处理。**查体**：T 38.9℃，BP 112/70 mmHg，HR 108 次/分，巩膜黄染，右上腹压痛。",
+      "initial_vitals": "T 38.9℃（参考 36.0–37.2） | BP 112/70 mmHg（参考 90–139/60–89） | HR 108次/分（参考 60–100） | SpO2 96%（参考 95%–100%） | WBC 15.2×10⁹/L（参考 3.5–9.5） | 总胆红素 86 μmol/L（参考 <21） | ALP 280 U/L（参考 40–150）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "右上腹痛伴寒战发热黄疸的胆总管结石",
+      "initial_summary": "腹痛寒战发热伴黄疸 · 血压 112/70",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "肝胆影像与感染指标",
+              "detail": "腹部超声：胆总管直径 12 mm，其内见 8 mm 结石影，肝内胆管扩张；WBC 15.2×10⁹/L，CRP 96 mg/L（参考 <10），降钙素原 1.2 ng/mL（参考 <0.05）；总胆红素 86 μmol/L，ALP 280 U/L。",
+              "score_delta": -18
+            },
+            {
+              "label": "器官功能与严重度评估",
+              "detail": "血压 112/70 mmHg，神志清，无休克；血肌酐 92 μmol/L（参考 61–104），乳酸 1.8 mmol/L（参考 0.5–2.2）；无意识障碍。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合 Charcot 三联征与胆总管结石影像，下一步最稳妥的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "禁食补液并静脉抗生素，急请消化科或外科行 ERCP 引流",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "腹痛、寒战发热、黄疸构成 Charcot 三联征，影像见胆总管结石和胆管扩张，为急性结石性胆管炎。应禁食补液、静脉抗生素，并急诊 ERCP 胆道引流及取石（或外科）。",
+              "new_status": "抗感染引流",
+              "new_summary": "急诊 ERCP 胆道引流取石"
+            },
+            {
+              "text": "口服抗生素回家，三天后门诊复查胆红素即可，不必住院",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "急性胆管炎可进展为脓毒性休克，需静脉抗生素并急诊胆道引流，不能口服回家。",
+              "new_status": "重症离院",
+              "new_summary": "脓毒性休克风险"
+            },
+            {
+              "text": "单纯静脉抗生素观察 72 小时，不做任何胆道引流",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "胆道梗阻不解除，抗生素难以控制感染，应在抗感染同时尽快 ERCP 引流。",
+              "new_status": "引流延误",
+              "new_summary": "梗阻性胆管炎脓毒症"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊 ERCP 见胆总管下段结石，行括约肌切开取石并留置鼻胆管引流，术后体温 37.2℃，黄疸逐渐消退，1 周后复查胆总管正常。",
+          "vitals": "T 37.2℃（参考 36.0–37.2） | BP 122/76 mmHg（参考 90–139/60–89） | HR 88次/分（参考 60–100） | WBC 8.4×10⁹/L（参考 3.5–9.5） | 总胆红素 32 μmol/L（参考 <21）",
+          "clues": [
+            {
+              "label": "出院前询问胆总管结石复发",
+              "detail": "患者问胆总管结石取干净没有。医生记录：定期复查肝胆超声和肝功能，出现腹痛黄疸发热及时就诊。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该患者的后续复查，哪项最符合临床规范？",
+          "choices": [
+            {
+              "text": "定期复查肝胆超声和肝功能，腹痛黄疸发热及时就医",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "胆总管结石取石后需复查肝胆超声及肝功能，若再次出现腹痛、黄疸、发热要警惕胆管炎复发并及时就医。",
+              "new_status": "规范复查",
+              "new_summary": "复查超声肝功并警惕复发"
+            },
+            {
+              "text": "取石成功后就终身不需复查，也不会再得胆管炎",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "胆总管结石有复发和结石残留可能，需定期复查随访。",
+              "new_status": "随访缺失",
+              "new_summary": "复发胆管炎风险"
+            },
+            {
+              "text": "出院后可长期高脂饮食，并自行口服抗生素预防",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "应清淡饮食，避免长期无指征抗生素；规律复查。",
+              "new_status": "饮食用药错误",
+              "new_summary": "复发风险与菌群失调"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性胆管炎（胆总管结石，Charcot 三联征，中度）",
+        "tagline": "腹痛寒战又黄疸，胆总管结石堵了要急诊引流",
+        "myth_buster": "腹痛、寒战发热、黄疸是 Charcot 三联征，胆总管结石梗阻继发急性胆管炎的典型表现；必须禁食补液、静脉抗生素并急诊 ERCP 引流，不能口服抗生素回家。",
+        "call_120_script": "58 岁女性胆总管结石 8 mm，右上腹痛伴寒战发热 38.9℃、黄疸，WBC 15.2×10⁹/L，总胆红素 86 μmol/L，请急诊内科评估胆管炎。",
+        "guideline_ref": "Management of Acute Cholangitis and Choledocholithiasis. Surg Clin North Am. 2024;104(6):1175-1189. PMID: 39448120"
+      }
+    }
+  ]
+}
