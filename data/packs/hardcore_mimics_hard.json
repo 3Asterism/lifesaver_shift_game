@@ -93,11 +93,12 @@
             },
             {
               "text": "不管是心梗还是夹层，家里先嚼服 300mg 阿司匹林肯定百利无一害",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "大错！未排除主动脉夹层和消化道大出血前，院外自行乱吃大剂量阿司匹林可能造成致命出血！",
               "new_status": "术中难以止血",
-              "new_summary": "院外盲服双抗埋下大雷"
+              "new_summary": "院外盲服双抗埋下大雷",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -290,11 +291,12 @@
             },
             {
               "text": "只要近两周有过阴道流血即可排除宫外孕，查 hCG 仅用于排查早孕先兆流产",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "致命误区！宫外孕极常表现为少量不规则阴道流血（假月经），绝不能因此排除！",
               "new_status": "轻信假月经漏诊",
-              "new_summary": "忽视宫外孕假月经伪装"
+              "new_summary": "忽视宫外孕假月经伪装",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -574,11 +576,12 @@
             },
             {
               "text": "不吃饭血糖肯定不会高，所以生病没胃口时先将所有胰岛素全停最安全",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "彻底反了！哪怕一口饭不吃，缺乏基础胰岛素时肝脏仍会疯狂产糖、脂肪疯狂产酮，直接诱发 DKA！",
               "new_status": "复发 DKA 高危",
-              "new_summary": "错误停针埋下复发雷区"
+              "new_summary": "错误停针埋下复发雷区",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -668,11 +671,12 @@
             },
             {
               "text": "让她多下床走动透透气，用力深呼吸排解头痛",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "活动和血压波动极易诱发脆弱的动脉瘤破口再次喷血！",
               "new_status": "血压波动诱发再出血",
-              "new_summary": "未绝对卧床酿成危象"
+              "new_summary": "未绝对卧床酿成危象",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。",
@@ -764,11 +768,12 @@
             },
             {
               "text": "缓慢深吸气后屏气 5 秒再用力吐气，借肺复张训练把胸腔积气压回肺内",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "越用力深吸气和屏气，漏进胸膜腔的空气越多，直接把普通气胸变成致命张力性气胸！",
               "new_status": "加重漏气风险",
-              "new_summary": "深吸气屏气加速肺压缩"
+              "new_summary": "深吸气屏气加速肺压缩",
+              "target_severity_key": "critical"
             },
             {
               "text": "先口服非甾体止痛药平卧休息半小时，若胸痛缓解即可次日预约胸外科",
@@ -868,11 +873,12 @@
             },
             {
               "text": "只要吃止痛药肚子不那么疼了，眼睛发黄发高烧可以等周末再去医院",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "止痛药掩盖病情，黄疸+高热寒战是胆道化脓感染的铁证，拖延必致休克！",
               "new_status": "延误胆道感染",
-              "new_summary": "错失急诊引流时机"
+              "new_summary": "错失急诊引流时机",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1058,11 +1064,12 @@
             },
             {
               "text": "只要按时吃感冒退烧药，调药期间发高烧僵硬在家观察几天就能耐受过去",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "NMS 死亡率高达 10%–20%，绝不是能靠忍耐“耐受过去”的普通副作用！",
               "new_status": "延误危象救治",
-              "new_summary": "错失早期停药降温窗"
+              "new_summary": "错失早期停药降温窗",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1325,13 +1332,14 @@
             },
             {
               "text": "立刻推完高糖唤醒后，既然血糖恢复正常且意识好转，先让患者回家口服普通复合维生素片即可，无需静脉大剂量硫胺素",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -10,
               "feedback": "严重漏治！酗酒者肠道根本吸收不了口服维生素 B1，持续输糖不给静脉大剂量硫胺素会在 24–48 小时内彻底引爆韦尼克-科萨科夫脑病，导致终身丧失近事记忆！",
               "new_status": "爆发韦尼克-科萨科夫脑病",
               "new_summary": "漏给静脉B1致永久痴呆",
               "outcome": "poor_prognosis",
-              "prognosis_summary": "输糖未补静脉大剂量硫胺素，诱发韦尼克-柯萨科夫脑病致永久记忆丧失"
+              "prognosis_summary": "输糖未补静脉大剂量硫胺素，诱发韦尼克-柯萨科夫脑病致永久记忆丧失",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -1455,11 +1463,12 @@
             },
             {
               "text": "立刻让老人完全平躺并把双腿垫高 30 度，增加回心血量防止休克",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "彻底反了！平躺抬腿会把下肢血液全灌回本就淹水的左心和肺里，老人几分钟内就会彻底窒息！",
               "new_status": "回心血量激增窒息",
-              "new_summary": "错误体位加重急性肺水肿"
+              "new_summary": "错误体位加重急性肺水肿",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1552,11 +1561,12 @@
             },
             {
               "text": "立刻让患者平躺仰卧并赶紧喝几大口温白开水把喉咙里的血冲进胃里",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "极其致命！仰卧+喝水会瞬间诱发剧烈呕吐与大块血凝块误吸窒息！",
               "new_status": "呕血误吸窒息",
-              "new_summary": "错误体位与饮水酿惨剧"
+              "new_summary": "错误体位与饮水酿惨剧",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1876,7 +1886,8 @@
               "new_status": "陷入典型胸痛盲区",
               "new_summary": "延误急救呼救时机"
             }
-          ]
+          ],
+          "illustration": "illustrations/ecg_inferior_stemi.jpg"
         }
       ],
       "debrief": {
@@ -1928,7 +1939,7 @@
             },
             {
               "text": "先按腰椎间盘突出急性期予非甾体止痛药及口服肌松剂，预约一周后普通门诊复查腰片",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "普通腰突绝不会伴随发热 38.4℃ 与 CRP 142/ESR 88，更经不起整整一周拖延！等一周后脓肿压死脊髓并波及全身菌血症，往往留下终身瘫痪与多器官感染重症风险。",
@@ -1939,7 +1950,7 @@
             },
             {
               "text": "安排再次腰背推拿正骨理疗松解筋膜并热敷观察，待体温自然退后再考虑完善神经检查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "盲目按压推拿正中脊柱不仅会加剧化脓性脓肿对脆弱脊髓的挤压致当场瘫痪，还会把细菌猛烈挤入血流引爆重度脓毒症！",
@@ -1986,7 +1997,8 @@
               "new_status": "检查盲信普通平片",
               "new_summary": "低估增强 MRI 价值"
             }
-          ]
+          ],
+          "illustration": "illustrations/mri_lumbar_epidural_abscess.jpg"
         }
       ],
       "debrief": {

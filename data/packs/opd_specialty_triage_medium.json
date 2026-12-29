@@ -381,7 +381,9 @@
               "label": "查看红细胞沉降率与外周血涂片细节",
               "detail": "血沉（ESR）104 mm/h（参考 0–15）；外周血涂片可见红细胞呈明显缗钱状排列，白细胞与血小板形态大致正常；乙肝、丙肝及自身免疫抗体初步筛查均为阴性。",
               "score_delta": -14,
-              "red_flags": ["toxic_organ_failure"]
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
             }
           ],
           "prompt": "面对正细胞贫血、肾功受损、高球蛋白、轻度高钙及尿试纸与定量分离，门诊下一步最关键的安排是？",
@@ -397,7 +399,7 @@
             },
             {
               "text": "继续口服足量布洛芬止痛并安排胸腰椎静脉碘造影剂增强 CT，两周后再复查肾功能",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "target_severity_key": "critical",
               "outcome": "poor_prognosis",
@@ -455,7 +457,8 @@
               "new_status": "控制不全",
               "new_summary": "治标不治本难控全身病变"
             }
-          ]
+          ],
+          "illustration": "illustrations/xray_myeloma_skull_lytic_lesions.png"
         }
       ],
       "debrief": {
@@ -663,7 +666,7 @@
             },
             {
               "text": "既然目前视力表还能看到 1.0 且不痛不痒，尊重意愿暂不点药，待视力下降再启动",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "target_severity_key": "critical",
               "outcome": "poor_prognosis",
@@ -681,7 +684,8 @@
               "new_status": "眼压反弹风险",
               "new_summary": "误把短期降压当彻底治愈"
             }
-          ]
+          ],
+          "illustration": "illustrations/fundus_glaucomatous_optic_disc.jpg"
         }
       ],
       "debrief": {
@@ -793,7 +797,8 @@
               "new_status": "错失延缓窗口",
               "new_summary": "忽视进行性肺功能丧失"
             }
-          ]
+          ],
+          "illustration": "illustrations/hrct_ipf_uip_pattern.png"
         }
       ],
       "debrief": {
@@ -941,7 +946,9 @@
               "label": "行上下肢神经系统反射与病理征查体",
               "detail": "双手握力 4+ 级，10 秒握拳松开试验仅完成 12 次（参考 ≥20 次）；双侧 Hoffmann 征阳性；双下肢肌张力明显增高，双侧膝腱反射及跟腱反射亢进（+++），可见双侧踝阵挛阳性，Tinel 征腕部阴性。",
               "score_delta": -18,
-              "red_flags": ["altered_consciousness"]
+              "red_flags": [
+                "altered_consciousness"
+              ]
             },
             {
               "label": "追问二便控制与推拿后症状演变",
@@ -962,7 +969,7 @@
             },
             {
               "text": "安排正规康复理疗科行重锤颈椎牵引联合手法旋转复位十次，缓解后再拍颈椎 X 线",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "target_severity_key": "critical",
               "outcome": "poor_prognosis",
@@ -1004,7 +1011,7 @@
             },
             {
               "text": "同意先口服止痛与活血中成药保守观察一年，待完全无法独立行走时再择期安排手术",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "target_severity_key": "critical",
               "outcome": "poor_prognosis",
@@ -1118,7 +1125,7 @@
             },
             {
               "text": "既然尚未突破基底膜且目前毫无疼痛，先不手术仅靠漱口水与减量吸烟观察一年复查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "target_severity_key": "critical",
               "outcome": "poor_prognosis",
@@ -1136,7 +1143,8 @@
               "new_status": "切缘无法评估",
               "new_summary": "盲目烧灼遗漏深层病灶"
             }
-          ]
+          ],
+          "illustration": "illustrations/oral_leukoplakia_lateral_tongue.jpg"
         }
       ],
       "debrief": {

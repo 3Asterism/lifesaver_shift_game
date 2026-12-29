@@ -96,19 +96,21 @@
             },
             {
               "text": "立即用软毛牙刷反复刷牙清理牙龈血块，并大力按摩小腿瘀青处促进皮下淤血快速吸收",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "按摩瘀青和摩擦牙龈只会造成更多毛细血管破裂导致出血面积成倍扩大！",
               "new_status": "出血面积扩大",
-              "new_summary": "机械摩擦加重出血"
+              "new_summary": "机械摩擦加重出血",
+              "target_severity_key": "critical"
             },
             {
               "text": "只要血红蛋白高于 60、人还能自己走路，血小板 22 可以先回家吃三天花生衣再复查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "血小板 22 属于临床危急值边缘，随时可能无征兆自发性脑出血，绝不可靠食疗居家拖延！",
               "new_status": "颅内出血高危",
-              "new_summary": "低估血小板危急值风险"
+              "new_summary": "低估血小板危急值风险",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -203,11 +205,12 @@
             },
             {
               "text": "只要谷丙转氨酶（ALT）较上周下降超过一半，就说明肝细胞正在快速再生，胆红素升高只是滞后现象",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "在凝血 INR 恶化（2.1）合并嗜睡的前提下，这正是致命的“胆酶分离”而非滞后好转！",
               "new_status": "误读危象指标",
-              "new_summary": "忽视凝血与意识恶化信号"
+              "new_summary": "忽视凝血与意识恶化信号",
+              "target_severity_key": "critical"
             },
             {
               "text": "评估肝脏有没有衰竭只需查血常规和转氨酶，凝血功能 INR 只与心脏支架和出血病有关",
@@ -419,11 +422,12 @@
             },
             {
               "text": "只有血钾高于 4.0 才怕输得太快，只要化验单显示血钾低于 3.0 就可以放心开大滴速快速补足",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "致命误区！无论原本多缺钾，静脉补钾都严禁直接静推和过快滴注，速度永远有绝对上限！",
               "new_status": "忽视静脉补钾速度红线",
-              "new_summary": "误以为缺钾就能快速补"
+              "new_summary": "误以为缺钾就能快速补",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -483,11 +487,12 @@
             },
             {
               "text": "术后 10 天 D-二聚体升高全都是伤口愈合的正常现象，无需任何超声或 CT 排查可直接回家",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "大意失荆州！虽然术后本身可轻度升高 D-二聚体，但她同时合并“右小腿增粗 2.5cm + 新发气短”，必须靠影像排查 DVT/PE！",
               "new_status": "漏诊术后深静脉血栓",
-              "new_summary": "忽视单侧腿肿与气短红旗"
+              "new_summary": "忽视单侧腿肿与气短红旗",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -589,7 +594,7 @@
             },
             {
               "text": "立刻把甲巯咪唑换成另一种口服抗甲状腺药丙硫氧嘧啶（PTU）继续控制甲亢，同时多喝水物理降温",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "经典药理大坑！甲巯咪唑与丙硫氧嘧啶存在高度交叉粒缺过敏风险，一旦发生粒细胞缺乏，两者均属禁用，后续需改选碘-131 或手术！",
               "new_status": "交叉毒性加重粒细胞缺乏",
@@ -619,19 +624,21 @@
             },
             {
               "text": "只要之前体检白细胞正常，吃甲亢药期间发烧咽痛只需在家吃三天感冒灵观察即可",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "药物性粒缺常呈突发骤降，上周血常规正常不代表今天没掉到 0.2，发烧咽痛必须当天复查！",
               "new_status": "漏查粒缺致败血症风险",
-              "new_summary": "低估突发骨髓抑制速度"
+              "new_summary": "低估突发骨髓抑制速度",
+              "target_severity_key": "critical"
             },
             {
               "text": "发烧咽痛说明甲亢加重了，应立刻把甲巯咪唑剂量翻倍服用来压制高代谢发热",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "万一发烧源自药物性粒缺，加倍吃药等于亲手加速骨髓毁灭！",
               "new_status": "盲目加量雪上加霜",
-              "new_summary": "混淆感染发热与甲亢危象"
+              "new_summary": "混淆感染发热与甲亢危象",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -682,7 +689,7 @@
             },
             {
               "text": "鉴于患者无任何腹痛且大便肉眼颜色正常，先口服补铁剂配维生素 C 治疗 3 个月，贫血纠正即可",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "临床最令人痛心的漏诊陷阱！吃补铁药确实能让血红蛋白暂时涨上来，却把正在悄悄生长的右半结肠肿瘤掩盖了半年到一年，等肚子疼或肠梗阻时已是晚期！",
               "new_status": "补铁掩盖隐匿消化道肿瘤",
@@ -692,7 +699,7 @@
             },
             {
               "text": "先复查一次肿瘤标志物（CEA/CA19-9），只要抽血肿瘤标志物正常即可完全排除消化道肿瘤",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "常见体检误区！早期胃癌和结肠癌的抽血肿瘤标志物超过一半完全正常，绝不能用抽血替代胃肠镜金标准！",
               "new_status": "迷信肿瘤标志物漏诊早癌",
@@ -732,11 +739,12 @@
             },
             {
               "text": "只有肉眼看到柏油样黑便或鲜红血便才需要做胃肠镜，单纯便潜血阳性都是吃鸭血猪肝导致的假阳性",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "现代免疫法便潜血已几乎不受动物血干扰，且连续两次阳性叠加缺铁贫血绝不可当饮食干扰忽视！",
               "new_status": "轻视便潜血阳性预警",
-              "new_summary": "错失早期胃肠镜筛查"
+              "new_summary": "错失早期胃肠镜筛查",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -787,7 +795,7 @@
             },
             {
               "text": "既然已经空腹 14 小时，继续严格滴水不进直接完成增强 CT，检查完立刻正常吃二甲双胍以免血糖波动",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "双重风险叠加！脱水状态下打碘造影剂极易诱发造影剂相关急性肾损伤，紧接着继续吃二甲双胍排不出去就可能冲进致命乳酸酸中毒！",
               "new_status": "造影剂肾病+蓄积风险",
@@ -835,11 +843,12 @@
             },
             {
               "text": "做完增强 CT 后应立即大幅限制饮水并少排尿，让造影剂在血管里多停留几小时以防二次补拍",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "彻底反了！限水只会让高渗造影剂长时间滞留浓缩在肾小管里疯狂伤肾！",
               "new_status": "加重造影剂肾小管损伤",
-              "new_summary": "错误限水增加伤肾风险"
+              "new_summary": "错误限水增加伤肾风险",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -934,11 +943,12 @@
             },
             {
               "text": "只要体温不超过 39.5℃、老人自己说没觉得冷，就绝对不可能发生败血症或脓毒症",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "老年脓毒症甚至可以表现为“低体温（<36℃）”而不发高烧，绝不能只看体温计度数判断轻重！",
               "new_status": "忽视老年不典型脓毒症",
-              "new_summary": "唯体温论易漏诊重症"
+              "new_summary": "唯体温论易漏诊重症",
+              "target_severity_key": "critical"
             },
             {
               "text": "只要白细胞升高就必须立刻吃头孢，若降钙素原（PCT）偏高说明是病毒感冒只需吃抗病毒药",
@@ -997,15 +1007,16 @@
             },
             {
               "text": "既然尿里漏掉了大量蛋白质，每天猛吃十个鸡蛋清配两斤牛排高蛋白饮食，把血白蛋白快速吃回 40",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "经典饮食误区！高蛋白饮食会大幅推高肾小球内高压与高滤过，不仅补不回白蛋白，反而让尿蛋白漏得更凶、加速肾小球硬化衰竭！",
               "new_status": "高蛋白饮食加重肾小球硬化",
-              "new_summary": "尿蛋白漏出激增伤肾"
+              "new_summary": "尿蛋白漏出激增伤肾",
+              "target_severity_key": "critical"
             },
             {
               "text": "既然血肌酐完全正常说明肾功能没受损，无需住院肾穿刺，先喝两个月利水消肿偏方草药观察泡沫变化",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "双重陷阱！①肌酐正常不代表肾脏没大病（等肌酐高了肾单位已坏掉一半以上）；②许多利水偏方含马兜铃酸等剧毒肾毒物，极易直接喝成尿毒症！",
               "new_status": "偏方伤肾+血栓高危",
@@ -1045,11 +1056,12 @@
             },
             {
               "text": "只有血肌酐超过 300 以后肾病才会出现并发症，血肌酐正常时大量蛋白尿绝对不会引发血栓",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "血栓恰恰高发于血肌酐尚正常、但血白蛋白跌破 20–25 g/L 的大量蛋白尿活跃期！",
               "new_status": "低估高凝血栓风险",
-              "new_summary": "误以血肌酐作为唯一红线"
+              "new_summary": "误以血肌酐作为唯一红线",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -2051,7 +2063,7 @@
             },
             {
               "text": "仅予洛哌丁胺与蒙脱石散对症止泻，暂不加用肠道抗菌药，症状缓解后再复查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "洛哌丁胺抑制肠蠕动，会把毒素和炎性内容物滞留在肠道内，增加中毒性巨结肠和肠穿孔风险；蒙脱石散可吸附毒素但不能替代针对艰难梭菌的抗菌治疗，仅对症止泻会延误病因治疗。",
@@ -2532,7 +2544,8 @@
               "new_status": "过度检查与用药",
               "new_summary": "以CT和抑制治疗替代超声"
             }
-          ]
+          ],
+          "illustration": "illustrations/us_thyroid_nodule.jpg"
         }
       ],
       "debrief": {

@@ -91,11 +91,12 @@
             },
             {
               "text": "先拿普通抗病毒药回宿舍静养一周，等心肌自己慢慢长好",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -25,
               "feedback": "LVEF 25% 随时心源性猝死，绝不可能在院外自行硬扛！",
               "new_status": "心源性猝死高危",
-              "new_summary": "脱离监护极度致命"
+              "new_summary": "脱离监护极度致命",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -387,11 +388,12 @@
             },
             {
               "text": "中成药感冒灵和西药泰诺林分属中西药，成分不冲突可以放心一起吃",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "feedback": "超级大坑！大量常见“中成药”感冒冲剂（如999感冒灵、维C银翘片等）都复配了西药对乙酰氨基酚，混吃极易爆表！",
               "new_status": "复方叠加中毒",
-              "new_summary": "误解中西药成分导致过量"
+              "new_summary": "误解中西药成分导致过量",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -856,11 +858,12 @@
             },
             {
               "text": "用点燃的烟头局部温热刺激蜱虫屁股，或者厚涂凡士林闷死它再用指甲捏爆",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "大忌！火烫或窒息刺激会让蜱虫瞬间呕吐大量含病毒唾液进伤口，感染率直线飙升！",
               "new_status": "毒液反流风险",
-              "new_summary": "错误拔虫方式危害极大"
+              "new_summary": "错误拔虫方式危害极大",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -949,11 +952,12 @@
             },
             {
               "text": "84 和洁厕灵不能同时倒，但倒完 84 隔 1 分钟不冲水先倒洁厕灵就没问题",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "马桶里残留的 84 遇到洁厕灵照样瞬间剧烈反应放出剧毒氯气！",
               "new_status": "再次产毒风险",
-              "new_summary": "残留液体混合照样产氯气"
+              "new_summary": "残留液体混合照样产氯气",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1006,7 +1010,7 @@
             },
             {
               "text": "先给予口服非甾体止痛药缓解痉挛，配合局部温热敷改善微循环，待次日门诊开放后行超声排查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -25,
               "feedback": "毁灭性延误！止痛药和热敷只会麻痹警报、加速缺血组织耗氧坏死；明天下午再去时睾丸早已发黑坏死，只能手术切除！",
               "new_status": "缺血坏死被迫切除",
@@ -1016,7 +1020,7 @@
             },
             {
               "text": "在网上搜“急性附睾炎”，买盒消炎药吃三天看看消不消肿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "泌尿外科头号误诊坑！青少年突发无发热的剧烈阴囊痛，在急诊彩超排除扭转之前，绝不能按普通发炎吃消炎药硬拖！",
               "new_status": "误当发炎致坏死",
@@ -1231,11 +1235,12 @@
             },
             {
               "text": "血氧仪只要低于 98% 就说明缺氧严重，陪护应随时把流量调到最大保证 100% 满格",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "大错！对重度慢阻肺患者而言，强求 99%–100% 血氧反而会诱发致命二氧化碳潴留昏迷！",
               "new_status": "再次诱发肺性脑病",
-              "new_summary": "误追100%血氧酿大祸"
+              "new_summary": "误追100%血氧酿大祸",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1297,13 +1302,14 @@
             },
             {
               "text": "立即静脉推注大剂量呋塞米利尿把多余的钠和水分一起排出去",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -10,
               "feedback": "相反！大量排稀释尿会让血钠像坐火箭一样继续暴涨，直接加速脑桥脱水毁灭！",
               "new_status": "血钠失控飙升",
               "new_summary": "利尿排自由水雪上加霜",
               "outcome": "poor_prognosis",
-              "prognosis_summary": "血钠急剧飙升诱发渗透性脱髓鞘综合征，遗留终身四肢瘫痪与吞咽障碍"
+              "prognosis_summary": "血钠急剧飙升诱发渗透性脱髓鞘综合征，遗留终身四肢瘫痪与吞咽障碍",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -1329,11 +1335,14 @@
             },
             {
               "text": "只要患者没有抽搐，24 小时内一次性把血钠从 112 补到 135 就能早点出院",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "ODS 往往在补钠过快后延迟 2–6 天才爆发，出院回家才突然瘫痪失语，悔之晚矣！",
               "new_status": "延迟性脱髓鞘高危",
-              "new_summary": "忽视延迟爆发脑损伤"
+              "new_summary": "忽视延迟爆发脑损伤",
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "24 小时内将慢性低钠从 112 快速纠正至 135 mmol/L，超出安全升幅，可致渗透性脱髓鞘综合征，遗留终身瘫痪、构音及吞咽障碍。"
             }
           ]
         }
@@ -1426,11 +1435,12 @@
             },
             {
               "text": "滴眼液只是滴在眼睛局部的，哮喘患者可以放心使用任意降眼压眼药水",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "错！噻吗洛尔滴眼液经鼻泪管黏膜直接吸收入血不经肝脏首过代谢，全身 β2 阻滞极强，是哮喘患者经典隐形杀手！",
               "new_status": "隐形眼药水诱发风险",
-              "new_summary": "低估局部滴眼液全身吸收"
+              "new_summary": "低估局部滴眼液全身吸收",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1522,11 +1532,12 @@
             },
             {
               "text": "只要刷牙或大便见了一点血，就必须自己先把心脏抗栓药全停满两周再说",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "绝对禁忌！支架早期全停双抗的急性心梗致死率远高于轻度黏膜出血！",
               "new_status": "急性支架血栓高危",
-              "new_summary": "擅停抗栓药埋下猝死雷"
+              "new_summary": "擅停抗栓药埋下猝死雷",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1620,11 +1631,12 @@
             },
             {
               "text": "穿孔后腹腔内大量渗出液稀释了炎性介质，因此疼痛彻底消失后只需口服消炎药即可自愈",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "脓液和粪便细菌流进无菌腹腔只会迅速引爆弥漫性化脓性腹膜炎，绝不可能自愈！",
               "new_status": "感染性休克高危",
-              "new_summary": "误以为穿孔可自愈"
+              "new_summary": "误以为穿孔可自愈",
+              "target_severity_key": "critical"
             },
             {
               "text": "穿孔直接切断了支配右下腹的感觉神经末梢，因此后续即便发生腹膜炎也不会再有任何压痛",
@@ -1691,11 +1703,12 @@
             },
             {
               "text": "采用民间“用针挑破水疱外敷草药泥”疗法防止水疱绕腰一圈，暂不使用口服抗病毒西药",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "不仅毫无科学依据（神经节单侧分布本来就极少绕成一圈），挑破敷草药极易引发严重细菌继发感染与败血症，更彻底错失抗病毒保神经窗口！",
               "new_status": "创面重度感染+后遗神经痛",
-              "new_summary": "偏方敷泥致继发化脓感染"
+              "new_summary": "偏方敷泥致继发化脓感染",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -1793,7 +1806,7 @@
             },
             {
               "text": "用压舌板压住舌头查看咽部是否化脓，再喝止咳糖浆并平躺休息，观察喉鸣是否减轻",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "target_severity_key": "critical",
               "feedback": "用压舌板刺激咽部可诱发哭闹、呕吐或喉痉挛，并加重已经水肿的声门下气道梗阻；平卧和止咳糖浆不能解除梗阻，严重时可迅速出现缺氧、呼吸衰竭甚至心跳呼吸停止。",
@@ -1833,7 +1846,7 @@
             {
               "text": "症状已经明显缓解，可以带尚未用完的雾化药回家按需使用，明天再到普通门诊复查",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -10,
               "feedback": "症状短暂缓解不代表气道水肿完全消退。家中雾化设备、药物剂量和急救条件有限，夜间加重时可能来不及处理；应先完成留观评估再决定是否离院。",
               "new_status": "过早离院",
               "new_summary": "忽略夜间反跳"
@@ -1841,7 +1854,7 @@
             {
               "text": "再给孩子盖上厚被子保暖发汗，并把成人止咳糖浆减半服用，帮助孩子尽快安静入睡",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -12,
               "feedback": "成人止咳糖浆成分和剂量不适合幼儿，部分成分可能抑制呼吸或镇静；捂热出汗也无助于气道水肿，反而可能加重不适。应遵医嘱用药并观察呼吸。",
               "new_status": "用药不当",
               "new_summary": "成人止咳糖浆风险"
@@ -1911,7 +1924,7 @@
             },
             {
               "text": "腹部热敷并按摩促进排气，喂少量温奶缓解哭闹，等排便后观察症状是否自行消失",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "肠套叠自行复位的机会很小，拖延可导致肠壁缺血、坏死和穿孔，进而出现腹膜炎和感染性休克。热敷、按摩和喂奶都不能解除套叠，还会增加误吸风险并掩盖病情。",
@@ -1945,7 +1958,7 @@
             {
               "text": "复位成功后尽快喂奶补充体力，只要孩子不再哭闹、大便正常，当天即可办理离院回家",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -10,
               "feedback": "复位后立即大量喂奶可能加重肠道负担，且症状暂时缓解不能排除复发。需要按医嘱从少量开始逐步恢复喂养，并完成留观评估后再离院。",
               "new_status": "喂养过早",
               "new_summary": "忽略复发观察"
@@ -1953,7 +1966,7 @@
             {
               "text": "常规给予止泻药和开塞露，并要求孩子每天排便多次，以预防类似的症状再次出现",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -10,
               "feedback": "止泻药和开塞露不能预防肠套叠复发，反而可能掩盖或加重肠道症状。复位后应观察自然排便情况，出现异常及时告知医生。",
               "new_status": "不当用药",
               "new_summary": "止泻药掩盖病情"
@@ -2053,7 +2066,7 @@
             {
               "text": "缓解药沙丁胺醇只在喘得厉害时使用，平时不用任何含激素的吸入药，以免产生依赖",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -10,
               "feedback": "单纯依赖缓解药会增加急性发作和死亡风险；吸入糖皮质激素是长期控制的基础治疗，规范剂量下全身副作用很少，不会产生所谓“依赖”。",
               "new_status": "控制治疗不足",
               "new_summary": "仅用缓解药"
@@ -2061,7 +2074,7 @@
             {
               "text": "症状消失后可以自行停用所有吸入药物，并长期申请免修体育课，以避免再次发作",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -12,
               "feedback": "症状消失不等于气道炎症消失，自行停药容易导致反复急性发作。控制良好时应在医生指导下逐步调整用药，并鼓励适当运动；长期免修体育课不是治疗目标。",
               "new_status": "擅自停药",
               "new_summary": "过度限制活动"
@@ -2123,7 +2136,7 @@
             },
             {
               "text": "按普通皮疹在家隔离，口服退烧药并多喝粥休息，等皮疹结痂后再到门诊复诊",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "target_severity_key": "critical",
               "feedback": "频繁惊跳、呕吐、肢体抖动和站立不稳是手足口病重症的警示表现，可在数小时内进展为脑干脑炎、肺水肿和循环衰竭。居家等待会延误重症监护、气道保护和循环支持，可导致死亡或严重神经损伤。",
@@ -2134,7 +2147,7 @@
             },
             {
               "text": "口服镇静止惊药并盖上厚被子发汗，观察体温下降后精神和站立情况是否好转",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "镇静止惊药可能掩盖神经系统症状并抑制呼吸，捂汗会加重高热和脱水；这些做法都不能阻断重症进展。应尽快就医并持续监测意识、呼吸、心率和循环。",
@@ -2166,7 +2179,7 @@
             {
               "text": "皮疹开始结痂、体温低于 39℃ 就不会出现重症，可以继续在家隔离并观察病情",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -10,
               "feedback": "皮疹形态和体温高低不能可靠预测重症，部分患儿在皮疹不典型时即可出现神经系统受累。精神差、惊跳、呕吐、肢体抖动和站立不稳比皮疹数量更重要。",
               "new_status": "预警信号误判",
               "new_summary": "以皮疹判断轻重"
@@ -2174,7 +2187,7 @@
             {
               "text": "只要按时口服退烧药和抗病毒药，惊跳和呕吐都属于常见现象，不需要再到医院复诊",
               "grade": "suboptimal",
-              "score_delta": 0,
+              "score_delta": -12,
               "feedback": "普通退烧药和抗病毒药不能阻止重症进展，频繁呕吐、精神差、易惊、肢体抖动和站立不稳不是普通轻症表现。出现这些神经系统症状应及时就医，而不是在家继续观察。",
               "new_status": "忽视神经系统警示",
               "new_summary": "延误复诊"
@@ -2818,7 +2831,8 @@
               "new_status": "抗栓选择与风险评估偏差",
               "new_summary": "用阿司匹林代替规范抗凝"
             }
-          ]
+          ],
+          "illustration": "illustrations/ecg_atrial_fibrillation_rvr.png"
         }
       ],
       "debrief": {
@@ -3173,9 +3187,9 @@
             },
             {
               "text": "参考单纯性膀胱炎方案开具单剂量口服磷霉素散，同时嘱咐多饮水后返回宿舍休息三天复诊",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
-              "target_severity_key": "very_high",
+              "target_severity_key": "critical",
               "feedback": "磷霉素单剂量口服与呋喃妥因仅适用于无发热的下尿路单纯性膀胱炎，在肾实质组织和血液中浓度不足，无法治疗急性肾盂肾炎，延误有效抗感染可迅速进展为肾周脓肿或尿源性脓毒症。",
               "new_status": "治疗严重不足",
               "new_summary": "误按膀胱炎用药易致脓毒症"

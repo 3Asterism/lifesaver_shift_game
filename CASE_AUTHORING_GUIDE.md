@@ -2,6 +2,8 @@
 
 > **致协作者与其他 AI Agent**：
 > 本游戏采用**完全解耦的配置驱动架构**。扩充新题目、新专题包（如“野外求生篇”“儿科急症篇”“毒理学迷雾篇”）**不需要修改任何 Python 代码**，只需在 `data/packs/` 目录下新增符合本文档协议的 `.json` 文件，并通过校验脚本验证即可热插拔接入游戏！
+>
+> **2026-12 结局口径**：全部阶段都选 `best` 才是“完美医疗/已化解”。任一阶段 `suboptimal` 存活会保留真实累计危险度并显示“次优脱险”；`grade="fatal"` 必须真正触发死亡（`target_severity_key="fatal"` 或选择后分数 ≤ -100）；第 2 阶段康复后宣教题不要用 `fatal`，普通错误用 `suboptimal` + `target_severity_key="critical"`。不可逆损害才用 `outcome="poor_prognosis"`，并必须配 `prognosis_summary`。新题请运行 `tools/audit_outcome_logic.py` 复核。
 
 ---
 
@@ -121,6 +123,8 @@
       "opening_quote": "“患者原话”",       // 必填，汤面第一句
       "soup_surface": "现场表象描写",      // 必填，不含剧透病名
       "initial_severity_key": "moderate",// initial_severity_key 或 initial_score 二选一
+      "initial_score": -25,              // 可选：与 initial_severity_key 二选一
+      "illustration": "illustrations/xxx.jpg", // 可选：仅开局题面展示；图片需来源/许可见 docs/CLINICAL_ILLUSTRATIONS.md
       "initial_title": "表面症状标题",     // 必填，初始看板标题（勿剧透）
       "initial_summary": "简短副标",       // 必填，初始看板副标（8-12字）
       "clues": [                         // 必填，至少 2 条
@@ -133,6 +137,7 @@
       ],
       "stages": [                        // 必填，建议 2 个递进决策阶段
         {
+          "illustration": "illustrations/xxx_stage2.jpg", // 可选：第 2 阶段病情演进卡展示（仅在 stages[1]）
           "prompt": "本阶段生死抉择问题",
           "choices": [
             {
@@ -160,6 +165,8 @@
   ]
 }
 ```
+
+> **配图渲染位**：界面只读取 `case["illustration"]` 与 `case["stages"][1]["illustration"]`，并按宽 480px 等比缩放；`clue.illustration` 不会渲染。带诊断文字、箭头或圈注的图，或只在追问/第 2 阶段才出现的影像或体征，必须放在 `stages[1]`，以免开局泄题。详见 `docs/CLINICAL_ILLUSTRATIONS.md`。
 
 ---
 

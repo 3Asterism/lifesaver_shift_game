@@ -1125,7 +1125,8 @@
               "new_status": "不规范替代治疗",
               "new_summary": "视网膜病变进展"
             }
-          ]
+          ],
+          "illustration": "illustrations/fundus_diabetic_retinopathy.jpg"
         }
       ],
       "debrief": {

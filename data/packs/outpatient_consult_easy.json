@@ -154,9 +154,9 @@
             },
             {
               "text": "在门诊嘱患者回家用打火机烧过的缝衣针挑破白点挤出脓液，再连续三天外敷牙膏帮助消肿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
-              "target_severity_key": "high_risk",
+              "target_severity_key": "critical",
               "feedback": "眼睑及鼻周静脉缺乏静脉瓣且与眼眶静脉、颅内海绵窦相通。非无菌针挑和挤压不仅易导致二次重度细菌感染和睑缘瘢痕，还可能把细菌压入眼眶及颅内静脉窦，引起眶蜂窝织炎或致命的海绵窦血栓性静脉炎。牙膏更是刺激结膜角膜。",
               "new_status": "挤压致感染扩散高危",
               "new_summary": "面临眶周及海绵窦风险"
@@ -512,7 +512,8 @@
               "new_status": "错误护肠方式",
               "new_summary": "滥用泻药且误断膳食纤维"
             }
-          ]
+          ],
+          "illustration": "illustrations/colonoscopy_pedunculated_polyp_resection.jpg"
         }
       ],
       "debrief": {
@@ -561,7 +562,7 @@
             },
             {
               "text": "顺应婚前急需快速清痘的需求，先短期服用低剂量异维 A 酸两周并在婚礼当周直接停药即可备孕",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "high_risk",
               "feedback": "哪怕是低剂量、短期口服异维 A 酸也足以引发极严重的胎儿出生缺陷！药物在体内清除需要时间，刚停药就备孕同样属于高危致畸暴露，临床绝对不允许。",
@@ -867,7 +868,7 @@
             },
             {
               "text": "既无心脏起搏器且检查部位是腰椎而非眼部，摘掉钥匙皮带即可带药贴直接推入磁体间完成扫描",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "very_high",
               "feedback": "高场强磁体间的强磁场覆盖整个扫描室且没有“只吸腰部不吸眼睛”的边界！带含金属背衬的发热药贴进入易造成严重热灼伤，未排查眼眶内可能残留的铁屑更有导致碎屑剧烈移位划伤眼球甚至失明的重大危险。",

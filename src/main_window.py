@@ -510,6 +510,10 @@ class MainWindow(QMainWindow):
             severity_key=case.initial_severity_key,
             red_flags=case.initial_red_flags,
         )
+        # “-100”是死亡终局专用档位；只要病例尚未完成，就不能一开局就落在
+        # 致命表情/#32 死亡 BGM 上。真正的死亡只由选项的 fatal 触发或后续
+        # 选择把分数压到 -100 时产生。
+        init_score = max(init_score, -99)
         choice_orders = []
         for st_obj in case.stages:
             order = list(range(len(st_obj.choices)))
@@ -718,20 +722,35 @@ class MainWindow(QMainWindow):
     def _sync_audio_and_spectrum(self):
         if not self.current_case_id:
             return
+        case = self._get_case(self.current_case_id)
         st = self.case_states[self.current_case_id]
+        display_score = st.display_score(len(case.stages))
         snap = self.severity.evaluate(
-            score=st.score,
+            score=display_score,
             active_red_flags=st.active_red_flags,
             expression_override=st.expression_override,
             bgm_override=st.bgm_override,
             outcome_key=st.outcome_key,
         )
         tier = snap.tier
+        outcome_kind = self._completed_outcome_kind(case, st)
 
         if snap.outcome is not None:
             self.spectrum_bar.set_active_expression(None)
             self.lbl_tier_banner.setText(f"{snap.outcome.name}（危险度 {snap.score_display}）")
             self.lbl_tier_banner.setStyleSheet("color: #6D28D9; font-weight: 900;")
+        elif outcome_kind == "suboptimal":
+            self.spectrum_bar.set_active_expression(snap.expression_index)
+            self.lbl_tier_banner.setText(
+                f"⚠ 次优脱险 · 存在延误/并发症风险（危险度 {st.score}）"
+            )
+            self.lbl_tier_banner.setStyleSheet("color: #B45309; font-weight: 900;")
+        elif outcome_kind == "fatal_mistake":
+            self.spectrum_bar.set_active_expression(snap.expression_index)
+            self.lbl_tier_banner.setText(
+                f"⚠ 带险脱险 · 曾出现致命性误区（危险度 {st.score}）"
+            )
+            self.lbl_tier_banner.setStyleSheet("color: #B91C1C; font-weight: 900;")
         else:
             self.spectrum_bar.set_active_expression(snap.expression_index)
             self.lbl_tier_banner.setText(f"{tier.name}（危险度 {snap.score} · 表情 #{snap.expression_index:02d}）")
@@ -739,10 +758,9 @@ class MainWindow(QMainWindow):
                 f"color: {tier.badge_bg if tier.tier < 7 else '#DC2626'}; font-weight: 900;"
             )
 
-        if self._shift_finished:
-            self.audio.play_bgm(self.severity.debrief_bgm)
-        else:
-            self.audio.play_bgm(snap.bgm_rel_path)
+        # 不再因为 _shift_finished 把最后一个死亡/预后不良病例的终局音乐
+        # 覆盖成普通交班音乐；交班总结窗口打开时会自行播放 debrief BGM。
+        self.audio.play_bgm(snap.bgm_rel_path)
 
     @staticmethod
     def _completed_outcome_kind(case: CaseData, st: CaseRuntimeState) -> str:
@@ -812,8 +830,9 @@ class MainWindow(QMainWindow):
 
         case = self._get_case(self.current_case_id)
         st = self.case_states[self.current_case_id]
+        display_score = st.display_score(len(case.stages))
         snap = self.severity.evaluate(
-            score=st.score,
+            score=display_score,
             active_red_flags=st.active_red_flags,
             expression_override=st.expression_override,
             bgm_override=st.bgm_override,
@@ -836,7 +855,7 @@ class MainWindow(QMainWindow):
         lbl_loc.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
         lbl_loc.setStyleSheet("color: #334155;")
 
-        score_disp = snap.score_display or str(st.score)
+        score_disp = snap.score_display if snap.outcome is not None else str(st.score)
         pill_bg = snap.outcome.badge_bg if snap.outcome else tier.badge_bg
         pill_fg = snap.outcome.badge_fg if snap.outcome else tier.badge_fg
         lbl_score = QLabel(f"{st.title}：{score_disp}")
@@ -939,12 +958,27 @@ class MainWindow(QMainWindow):
                 eh.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Black))
                 eh.setStyleSheet("color: #0369A1; background: transparent;")
                 el.addWidget(eh)
-                evo_note = QLabel(
-                    "说明：以下病程按规范处置后的标准路径展示；若上一阶段选择不同，实际病情可能更重或出现其他转归。"
+                previous_nonbest = (
+                    s_idx > 0
+                    and s_idx - 1 < len(st.stage_history)
+                    and st.stage_history[s_idx - 1].get("grade") != "best"
                 )
+                if previous_nonbest:
+                    evo_note_text = (
+                        "⚠ 上一阶段选择了非最佳处置：以下为标准路径对照，不代表当前真实病情；"
+                        "实际转归可能更差，请结合后续线索与最终结局判断。"
+                    )
+                    evo_note_color = "#B45309"
+                else:
+                    evo_note_text = (
+                        "说明：以下病程按规范处置后的标准路径展示；若上一阶段选择不同，"
+                        "实际病情可能更重或出现其他转归。"
+                    )
+                    evo_note_color = "#64748B"
+                evo_note = QLabel(evo_note_text)
                 evo_note.setWordWrap(True)
                 evo_note.setFont(QFont("Microsoft YaHei UI", 8))
-                evo_note.setStyleSheet("color: #64748B; background: transparent;")
+                evo_note.setStyleSheet(f"color: {evo_note_color}; background: transparent;")
                 el.addWidget(evo_note)
                 if stage_obj.evolution_text:
                     et = QLabel(stage_obj.evolution_text)
@@ -1307,6 +1341,8 @@ class MainWindow(QMainWindow):
             return
         case = self._get_case(self.current_case_id)
         st = self.case_states[self.current_case_id]
+        if st.completed:
+            return
         # 兼容旧整数索引调用（如 smoke test）
         if isinstance(clue_key, int):
             stage_clues = self._get_stage_clues(case, st.stage_index)
@@ -1329,6 +1365,9 @@ class MainWindow(QMainWindow):
             new_red_flags=clue.red_flags,
             allow_recovery=False,
         )
+        # 线索只负责揭示风险，不单独判死；-100 必须留给玩家选项造成的死亡终局。
+        # 否则会出现“看线索掉到致命档 → 下一步 best 回血 → 仍显示完美医疗”的复活 bug。
+        st.score = max(st.score, -99)
         if clue.expression_override is not None:
             st.expression_override = clue.expression_override
         if clue.bgm_override is not None:
@@ -1575,9 +1614,22 @@ class MainWindow(QMainWindow):
             and risky == 0
         ):
             rank = "S 级 · 黄金四分钟守护神"
-        elif ratio >= 0.75 and deaths == 0:
+        elif (
+            ratio >= 0.75
+            and total_fatals == 0
+            and deaths == 0
+            and poor_prog == 0
+            and subopt == 0
+            and risky == 0
+        ):
             rank = "A 级 · 冷静救命官"
-        elif ratio >= 0.50:
+        elif (
+            ratio >= 0.50
+            and total_fatals == 0
+            and deaths == 0
+            and poor_prog == 0
+            and risky == 0
+        ):
             rank = "B 级 · 合格急救员"
         else:
             rank = "C 级 · 急需复习避坑清单"

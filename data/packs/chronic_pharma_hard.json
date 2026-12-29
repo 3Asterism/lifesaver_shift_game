@@ -97,11 +97,12 @@
             },
             {
               "text": "只要把布洛芬换成塞来昔布或双氯芬酸钠等新型止痛药，即可与原降压方案安心联用",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "它们全部属于 NSAIDs 家族（含 COX-2 抑制剂），同样收缩入球小动脉触发三重打击！",
               "new_status": "同类药再次踩雷",
-              "new_summary": "未识别NSAIDs家族"
+              "new_summary": "未识别NSAIDs家族",
+              "target_severity_key": "critical"
             },
             {
               "text": "只要每天额外多喝 2000mL 白开水冲刷肾脏，就可以继续常规联用这三种药物",
@@ -203,11 +204,12 @@
             },
             {
               "text": "低钠盐是国家推荐的健康盐，肾病老人更应该多吃低钠盐降血压",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "绝对错误！肾病叠加保钾药吃低钠高钾盐是急诊高钾猝死的经典诱因！",
               "new_status": "再发高钾猝死风险",
-              "new_summary": "误用高钾替代盐"
+              "new_summary": "误用高钾替代盐",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -270,7 +272,7 @@
             },
             {
               "text": "暂留辛伐他汀改半量，优先静推去甲肾上腺素升压并限制静脉补液防肺水肿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -14,
               "feedback": "横纹肌溶解肌酸激酶高达 34,200 时限液会瞬间把肾小管堵死致急性肾衰，且必须彻底停用他汀！",
               "new_status": "肌红蛋白堵死肾小管",
@@ -302,19 +304,21 @@
             },
             {
               "text": "吃药与喝西柚汁只要错开 4 小时以上，避开胃内先混合即可消除相互作用",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "大错！不是在胃里打架，而是小肠代谢酶被不可逆摧毁 1–3 天，错开几小时照样暴涨血药浓度！",
               "new_status": "再次中毒高危",
-              "new_summary": "误解药代动力学机制"
+              "new_summary": "误解药代动力学机制",
+              "target_severity_key": "critical"
             },
             {
               "text": "仅清晨空腹喝西柚汁影响大，改为晚餐后半小时随餐饮用即可大幅降低血药波动",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "无论空腹还是随餐，呋喃香豆素都会不可逆锁死小肠 CYP3A4 酶长达数天！",
               "new_status": "持续CYP3A4抑制风险",
-              "new_summary": "随餐并不能消除酶抑制"
+              "new_summary": "随餐并不能消除酶抑制",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -409,11 +413,12 @@
             },
             {
               "text": "中药保健品都是纯天然的，和华法林一起吃只会更通血管不会出血",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "大错！丹参、三七、红花、当归、银杏叶等活血中药叠加华法林极易引发致命大出血！",
               "new_status": "再次出血高危",
-              "new_summary": "轻信纯天然忽视抗凝叠加"
+              "new_summary": "轻信纯天然忽视抗凝叠加",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -508,11 +513,12 @@
             },
             {
               "text": "反正医院能洗血浆置换，出院后偶尔继续大吃火锅喝冰啤酒没关系",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "反复重症胰腺炎极易导致胰腺坏死感染、糖尿病甚至夺命，绝不可心存侥幸！",
               "new_status": "高复发致命隐患",
-              "new_summary": "忽视长期降脂戒酒"
+              "new_summary": "忽视长期降脂戒酒",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -575,7 +581,7 @@
             },
             {
               "text": "立即大剂量静脉推注 5% 碳酸氢钠将血 pH 快速拉回 7.35 以上，暂缓血液透析观察",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -12,
               "feedback": "单靠大量推碳酸氢钠无法清除体内蓄积的二甲双胍，还会引发高钠负荷过重，pH 6.96+乳酸 16.4 必须紧急血透！",
               "new_status": "毒物未清酸中毒反跳",
@@ -703,11 +709,12 @@
             },
             {
               "text": "只要没有烂苹果味也不喘粗气，就不可能是糖尿病引起的昏迷",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "这正是 HHS 死亡率高达 10%–20% 的最毒伪装——它没有 DKA 的烂苹果味和深大呼吸！",
               "new_status": "高渗昏迷认知盲区",
-              "new_summary": "误以酮味作为唯一标准"
+              "new_summary": "误以酮味作为唯一标准",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -799,11 +806,12 @@
             },
             {
               "text": "连续一周血压正常可先停药观察，若反弹超 180 立即舌下含服硝苯地平应急",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "现实中无数老人踩的大坑！骤停药引发反跳，舌下含短效硝苯地平更会猛砸血压诱发脑梗！",
               "new_status": "反跳危象+脑梗高危",
-              "new_summary": "停药反弹叠加猛降压"
+              "new_summary": "停药反弹叠加猛降压",
+              "target_severity_key": "critical"
             },
             {
               "text": "高压骤升伴剧烈头痛时先加倍补服当日长效降压药，平卧静待 2 小时后再决定",
@@ -873,7 +881,7 @@
             },
             {
               "text": "继续口服格列本脲减半量并换用莫西沙星抗尿路感染，静推一次高糖后留观 2 小时离院",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "莫西沙星与左氧氟沙星同属氟喹诺酮类（甚至低血糖风险更高），且留观 2 小时远不够覆盖 24–72 小时反跳窗！",
               "new_status": "同类沙星再次引爆低糖",
@@ -903,19 +911,21 @@
             },
             {
               "text": "只要静推高糖后神志清晰且吃了一碗主食，次日停用一次降糖药即可安全居家观察",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "长效磺脲类药物代谢产物活性可持续 48–72 小时，半夜睡梦中极易再次无声昏迷！",
               "new_status": "忽视反跳致命风险",
-              "new_summary": "低估长效磺脲半衰期"
+              "new_summary": "低估长效磺脲半衰期",
+              "target_severity_key": "critical"
             },
             {
               "text": "仅左氧氟沙星会引起低血糖，换用莫西沙星或复方磺胺甲噁唑即可彻底避免交互作用",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "莫西沙星和复方磺胺正是与磺脲类叠加诱发致命低血糖的另外两大元凶！",
               "new_status": "误换高危抗菌药",
-              "new_summary": "复方磺胺/莫西沙星同样高危"
+              "new_summary": "复方磺胺/莫西沙星同样高危",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -969,7 +979,7 @@
             },
             {
               "text": "立即启动紧急血液透析与血液灌流，争取 4 小时内把体内秋水仙碱彻底滤出体外",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -12,
               "feedback": "经典毒理误区！秋水仙碱表观分布容积极大、迅速与全身组织微管蛋白结合，血液透析几乎洗不出来！",
               "new_status": "血透清除无效延误支持",
@@ -1008,7 +1018,7 @@
             },
             {
               "text": "痛风越疼说明药量不够，必须每小时吃两片直到不疼或者拉肚子为止",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "这是害死无数痛风患者的过时老黄历，极易直接吃进 ICU 甚至丧命！",
               "new_status": "致死性过量隐患",
@@ -1075,13 +1085,14 @@
             },
             {
               "text": "在停药同时立即预防性联合静滴广谱 β-内酰胺类与复方磺胺抗生素，防止剥脱创面感染",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -10,
               "feedback": "严重踩雷！磺胺类和部分β-内酰胺本身就是 SJS/TEN 的头号高危诱因，且指南反对无感染证据盲目预防性广谱抗生素！",
               "new_status": "叠加新致敏药雪上加霜",
               "new_summary": "误用磺胺加剧免疫风暴",
               "outcome": "poor_prognosis",
-              "prognosis_summary": "叠加磺胺类致敏药加剧表皮黏膜坏死，遗留严重眼表角膜瘢痕失明"
+              "prognosis_summary": "叠加磺胺类致敏药加剧表皮黏膜坏死，遗留严重眼表角膜瘢痕失明",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -1107,11 +1118,12 @@
             },
             {
               "text": "只要第一周吃别嘌醇没起疹子，说明绝对不会过敏，后面发烧起泡肯定只是水痘",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "大错！SJS/TEN 典型潜伏期恰恰在服药后 **1–4 周（甚至 8 周）**，绝不是第一天吃没过敏就安全！",
               "new_status": "潜伏期漏诊高危",
-              "new_summary": "误把重症药疹当水痘"
+              "new_summary": "误把重症药疹当水痘",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1204,11 +1216,12 @@
             },
             {
               "text": "只要把溴吡斯的明加倍吃，就可以放心使用左氧氟沙星等任意强效消炎药",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "绝对不能靠加倍吃溴吡斯的明来抵消禁忌抗菌药，反而会叠加胆碱能危象！",
               "new_status": "再次危象高危",
-              "new_summary": "忽视FDA黑框禁忌警示"
+              "new_summary": "忽视FDA黑框禁忌警示",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1271,7 +1284,7 @@
             },
             {
               "text": "按术后急性谵妄静脉推注氟哌啶醇控制躁动，同时继续完成利奈唑胺抗感染疗程",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -14,
               "feedback": "火上浇油！不停利奈唑胺持续推高 5-羟色胺，而氟哌啶醇的抗胆碱能作用还会抑制出汗散热并降低抽搐阈值！",
               "new_status": "神经毒理风暴失控",
@@ -1301,11 +1314,12 @@
             },
             {
               "text": "抗菌药和止咳糖浆与精神科抗抑郁药分属不同系统，完全可以随意叠加使用",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "利奈唑胺和右美沙芬正是临床最常与抗抑郁药撞出致命 5-羟色胺风暴的隐形搭档！",
               "new_status": "跨科混药高危",
-              "new_summary": "忽视隐藏5-HT能药物"
+              "new_summary": "忽视隐藏5-HT能药物",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1368,7 +1382,7 @@
             },
             {
               "text": "立即给予口服大剂量维生素 D 与钙拮抗剂对抗血钙毒性，同时限制饮水防止脑水肿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -14,
               "feedback": "大错！维生素 D 会进一步促进肠道吸钙把高钙危象推向深渊，限水更直接加重脱水肾衰！",
               "new_status": "高钙危象急剧恶化",
@@ -1398,11 +1412,12 @@
             },
             {
               "text": "肿瘤晚期犯困恶心都是正常现象，只要多喝点骨头汤补钙增加营养就能好转",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "血钙都已经危象爆表了还喝高钙补品，只会加速陷入高钙昏迷与心脏骤停！",
               "new_status": "高钙危象漏诊风险",
-              "new_summary": "误将代谢急症当普通虚弱"
+              "new_summary": "误将代谢急症当普通虚弱",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1504,11 +1519,12 @@
             },
             {
               "text": "只要每天按说明书固定剂量服用地高辛不加量，无论腹泻还是血钾偏低都不会发生中毒",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "临床上绝大多数地高辛中毒恰恰发生在“剂量没变，但肾功下降或血钾偏低”的老人身上！",
               "new_status": "再发中毒高危",
-              "new_summary": "忽视血钾与肾功波动影响"
+              "new_summary": "忽视血钾与肾功波动影响",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1572,7 +1588,7 @@
             },
             {
               "text": "鉴于患者出现剧烈手抖与含糊不清，先按急性小脑梗死启动阿司匹林抗栓并维持碳酸锂原量防躁狂复发",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "不停碳酸锂会持续摧毁小脑浦肯野细胞，造成终身步态不稳和口齿不清的不可逆神经后遗症！",
               "new_status": "永久性小脑神经损伤",
@@ -1604,11 +1620,12 @@
             },
             {
               "text": "长期服碳酸锂期间应当严格实行极低盐无盐饮食，并多喝浓咖啡利尿防止锂离子蓄积",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "彻底反了！极低盐饮食缺钠会逼着肾小管把锂当成钠拼命回收进血，直接诱发急性锂中毒！",
               "new_status": "低钠诱发锂蓄积高危",
-              "new_summary": "误用低盐饮食反致中毒"
+              "new_summary": "误用低盐饮食反致中毒",
+              "target_severity_key": "critical"
             },
             {
               "text": "只要血锂浓度稳定过一次，以后无论发烧腹泻或吃其他科止痛药都无需再复查血锂",
@@ -1721,7 +1738,8 @@
               "new_status": "低估药物拮抗威力",
               "new_summary": "忽视三重伤肾及潴钠"
             }
-          ]
+          ],
+          "illustration": "illustrations/cxr_congestive_heart_failure.jpg"
         }
       ],
       "debrief": {
@@ -2089,9 +2107,9 @@
             },
             {
               "text": "血糖未超过 13.9，按胃肠炎补液观察，继续服恩格列净并复查尿酮",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
-              "target_severity_key": "near_death",
+              "target_severity_key": "critical",
               "feedback": "正常血糖性酮症酸中毒最危险的误区就是被“血糖不高”麻痹。继续服用恩格列净会加重肾性酮体丢失和容量不足，单纯补液不能替代胰岛素抑制酮体生成；酸中毒可迅速进展为低血压、低钾性心律失常、脑水肿或心跳骤停。",
               "new_status": "按胃肠炎处理并继续 SGLT2i",
               "new_summary": "延误酮症酸中毒抢救"
@@ -2207,7 +2225,7 @@
             },
             {
               "text": "手术日晨照常服阿哌沙班，术后确认止血后按原剂量恢复，不追加负荷",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "在高出血风险内镜操作当天仍服足量阿哌沙班，术中难以迅速止血；即使术后不加负荷，围术期出血风险仍明显升高。抗凝不能按“漏服就补双倍”处理，也不应在术日继续足量服药，停药和恢复时间应由医生与药师按操作出血风险和肾功能共同制定。",
@@ -2519,7 +2537,7 @@
             },
             {
               "text": "暂不立即静脉推注葡萄糖，先按脑卒中流程完善头颅影像评估后再复测并处理血糖",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "critical",
               "feedback": "重度低血糖是急诊最经典的“伪卒中”之一，国际卒中指南明确要求溶栓评估前必测并先纠正低血糖（本例已明确 2.1 mmol/L）。延迟静脉推注葡萄糖去等待影像会让严重神经低血糖持续加重，极易诱发惊厥、不可逆脑损伤甚至危及生命。",

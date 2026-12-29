@@ -70,7 +70,7 @@
             },
             {
               "text": "按痛风给予秋水仙碱和止痛药，留观关节疼痛变化，暂不评估下肢血管",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "痛风多有红肿热痛和关节受累，而本例苍白、发凉、无脉提示动脉闭塞；按痛风处理会延误取栓和抗凝。",
               "new_status": "误当痛风",
@@ -215,7 +215,8 @@
               "new_status": "过度禁食",
               "new_summary": "营养不良与恢复延迟"
             }
-          ]
+          ],
+          "illustration": "illustrations/us_acute_cholecystitis_gallstones.jpg"
         }
       ],
       "debrief": {
@@ -473,7 +474,7 @@
             },
             {
               "text": "先禁食卧床观察，等血压稳定后再做增强CT，暂不补液也不通知外科会诊",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "失血性休克患者等待CT和观察会延误止血，需同步复苏并通知外科。",
               "new_status": "延误止血",
@@ -579,7 +580,7 @@
             },
             {
               "text": "反复搬动骨盆做检查并大量补晶体液，等血压升至100再固定和联系外科",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "反复搬动骨盆会加重骨折移位和出血；大量晶体液可导致稀释性凝血病和低体温，应尽早固定、血制品复苏和联系外科/介入。",
               "new_status": "加重出血",
@@ -736,7 +737,8 @@
               "new_status": "护理不足",
               "new_summary": "感染与血栓风险"
             }
-          ]
+          ],
+          "illustration": "illustrations/xray_tibial_shaft_fracture.jpg"
         }
       ],
       "debrief": {
@@ -790,7 +792,7 @@
             },
             {
               "text": "先做颈椎牵引和局部按摩复位，口服升压药，等四肢有力后再去拍片检查",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "未明确骨折脱位前牵引、按摩和搬动可加重脊髓损伤；应制动并急诊影像和外科评估。",
               "new_status": "不当复位",
@@ -898,7 +900,7 @@
             },
             {
               "text": "用不透气敷料四边严密封闭伤口，暂不放置胸腔引流管，观察血氧变化",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "四边严密封闭会把开放性气胸变成张力性气胸，必须采用三边固定或瓣膜敷料，并尽早胸腔引流。",
               "new_status": "张力性气胸风险",
@@ -1004,7 +1006,7 @@
             },
             {
               "text": "口服阿莫西林并局部热敷观察，等牙龈消肿后到口腔门诊拔牙，暂不评估气道",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "口底脓肿可迅速造成气道梗阻，口服抗生素吸收慢且不能引流，不能等待门诊。",
               "new_status": "延误引流",
@@ -1215,7 +1217,7 @@
             },
             {
               "text": "口服止痛药后回家热敷观察，明日妇科门诊复查超声，暂不补液也不监测血压",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "患者已低血压和腹腔内游离液体，离院可能因继续出血发展为失血性休克。",
               "new_status": "离院延误",
@@ -1423,7 +1425,7 @@
             },
             {
               "text": "口头安慰并让产妇喝红糖水，口服止血药观察，暂不建立静脉通路输血和叫产科抢救",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "产后出血可迅速进展为失血性休克和DIC，口服止血药无效，需静脉复苏和宫缩治疗。",
               "new_status": "延误复苏",
@@ -1529,7 +1531,7 @@
             },
             {
               "text": "口服降压药后观察，抽搐停止即可回家卧床休息，等足月再考虑分娩和复查尿蛋白",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "子痫抽搐后仍有再发作、脑出血和胎盘早剥风险，必须住院硫酸镁治疗和尽快终止妊娠。",
               "new_status": "离院延误",

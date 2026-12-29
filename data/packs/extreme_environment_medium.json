@@ -103,12 +103,12 @@
             },
             {
               "text": "静脉推注呋塞米 60mg 利尿冲刷浓茶色尿，再口服布洛芬退热后转普通病房观察",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "少尿和浓茶色尿提示肌红蛋白堵塞肾小管并伴血容量不足；再用呋塞米会加重肾前性低灌注，布洛芬又抑制前列腺素收缩入球小动脉并增加肝损伤。持续高钾可致室颤、心跳骤停。应积极补液、监测并处理高钾，而不是强行利尿。",
               "new_status": "肾损伤恶化 · 高钾风险",
               "new_summary": "利尿加重 AKI",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -207,12 +207,12 @@
             },
             {
               "text": "立即把 3% 高渗盐水 500 mL 快速滴完，把血钠升到 135 mmol/L 以上后继续比赛",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "EAH 是急性低钠；3% 盐水 100 mL 小弹丸式推注是为了缓解脑水肿，治疗终点是症状消退、血钠约回到 130 mmol/L，而不是升到 135 以上。一次性 500 mL 快速静滴还继续比赛，可造成血钠过度波动或高钠，也可让饮水和失盐紊乱继续，再次诱发脑水肿、抽搐甚至死亡。",
               "new_status": "纠正过快 · 神经损伤",
               "new_summary": "血钠过冲风险",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -269,7 +269,7 @@
             },
             {
               "text": "先检查有无肋骨骨折和脊柱损伤，将其轻轻翻成侧卧位，等校医到场并完成评估后再决定是否按压",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -14,
               "feedback": "先查肋骨、摆体位会耽误按压和除颤；无反应、无正常呼吸的突然倒地者应按心脏骤停立即处理，颈椎保护可在按压时兼顾。",
               "new_status": "流程拖延 · 按压延迟",
@@ -418,12 +418,12 @@
             },
             {
               "text": "回家后口服氯雷他定一周作为预防，下次跑步前再吃一次虾仁包子，确认是否真的对虾过敏并记录",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "氯雷他定不能预防过敏性休克；在明确有致敏可能后主动复吃是危险的激发试验，下一次可能直接喉头水肿、过敏性休克，甚至窒息死亡。",
               "new_status": "再次激发 · 过敏复发",
               "new_summary": "自行试验致敏食物",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -569,7 +569,7 @@
             },
             {
               "text": "先口服布洛芬 5mg/kg 退热，再盖薄被等待体温降到 38.5℃ 以下后再送医院",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -14,
               "feedback": "布洛芬和对乙酰氨基酚不能降低环境性高热，还可能增加肝损伤；盖被继续蓄热。意识模糊的患儿更不应口服喂药，防误吸。",
               "new_status": "退热药无效 · 降温延迟",
@@ -619,12 +619,12 @@
             },
             {
               "text": "仅按 1 mg/kg 静脉推注呋塞米利尿把血钾排出，口服对乙酰氨基酚退热后转普通病房继续观察",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "浓茶色尿、少尿提示肌红蛋白堵塞肾小管并伴血容量不足；再用呋塞米会加重肾前性低灌注，延误高钾和急性肾损伤处理。血钾继续升高可致室颤或心脏骤停。应 ICU 监护、纠正低血糖和电解质，不是单靠利尿。",
               "new_status": "肾损伤恶化 · 高钾风险",
               "new_summary": "利尿加重肾损伤",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -723,12 +723,12 @@
             },
             {
               "text": "立即快速静脉输注 45℃ 生理盐水 2L 并用热水袋敷贴四肢，同时口服硝苯地平把血压降到 120/80",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "快速大剂量输注和局部高温加热会加重血流动力学波动，硝苯地平又会加重低血压；可致肺水肿、恶性心律失常和心脏骤停。应缓慢、受控地核心复温。",
               "new_status": "血流动力学波动",
               "new_summary": "不当快速复温",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ],
           "illustration": "illustrations/hypothermia_osborn_wave_ecg.jpg"
@@ -1046,12 +1046,12 @@
             },
             {
               "text": "立即带他乘普通民航客机直飞回家，落地后再到当地医院检查，机上不需继续吸氧",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "普通民航客机的低舱压会增大气泡体积、加重神经系统损伤，可致截瘫或死亡；还应避免在再加压治疗前飞行。",
               "new_status": "低舱压 · 气泡增大",
               "new_summary": "高空飞行加重减压病",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1108,7 +1108,7 @@
             },
             {
               "text": "先给还能喊叫的两名同学分别检查外耳道和鼓膜，确认没有出血后再处理无呼吸的同学",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -14,
               "feedback": "先处理还能喊叫的轻伤员会错过心脏骤停者的黄金时间；反向检伤原则是先救没有呼吸心跳的。",
               "new_status": "检伤顺序颠倒",
@@ -1156,12 +1156,12 @@
             },
             {
               "text": "给两人口服止痛药后送回宿舍，告诉他们雷击不会留后遗症，明天各自照常去上课和考试",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "雷击可导致延迟性心律失常、心肌损伤和神经听力损伤；把有神经症状的伤员直接送回会漏诊，严重心律失常可猝死。",
               "new_status": "延迟性损伤被漏掉",
               "new_summary": "潜在心律失常风险",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1264,12 +1264,12 @@
             },
             {
               "text": "再把手指放进冰水冷敷止痛，并用雪水擦洗水疱，等疼痛消退后再自行慢慢下山找医院就医",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "再次冷却会造成二次冻伤；雪水不无菌，可能导致感染扩散、脓毒症甚至死亡；水疱应保留完整。",
               "new_status": "二次冻伤 · 感染风险",
               "new_summary": "错误冷敷加重坏死",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1454,12 +1454,12 @@
             },
             {
               "text": "把吸氧流量调低后让她返回赛场，再下水游完剩余赛程，以验证刚才的不适是否只是一时紧张",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "症状未完全缓解时再次下水可让肺水肿复发或加重，导致严重低氧、意识丧失甚至溺水死亡。",
               "new_status": "再次下水 · 肺水肿复发",
               "new_summary": "严重低氧与溺水风险",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ]
         }

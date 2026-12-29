@@ -610,7 +610,8 @@
               "new_status": "漏诊眼科急症",
               "new_summary": "忽视外伤及视力骤降红旗"
             }
-          ]
+          ],
+          "illustration": "illustrations/eye_subconjunctival_hemorrhage.jpg"
         }
       ],
       "debrief": {
@@ -1164,7 +1165,7 @@
             },
             {
               "text": "继续戴着隐形眼镜并滴入家中剩余的妥布霉素地塞米松眼药水，既止痛退红又能保护角膜",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "target_severity_key": "very_high",
               "feedback": "在感染性角膜浸润尚未控制时自行滴用含糖皮质激素的眼药水，会强烈抑制角膜局部免疫修复，极易诱发细菌、真菌甚至棘阿米巴迅速向深层侵蚀，短期内发展成角膜溃疡穿孔乃至永久失明。",

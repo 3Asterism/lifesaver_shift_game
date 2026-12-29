@@ -155,6 +155,20 @@ class CaseRuntimeState:
             and self.perfect_choices == stage_count
         )
 
+    def display_score(self, stage_count: int) -> int:
+        """终局展示用危险度：非完美存活至少落入高难度警示档。
+
+        这里只影响卡片底色、表情、横幅和 BGM，不改真实 ``score`` 与战报数字。
+        这样即使末阶段只扣了少量分数，也不会在“次优脱险”或“带险脱险”
+        的同时继续显示绿色“平稳可控”与平静 BGM。
+        """
+        if self.completed and not self.deceased and not self.poor_prognosis:
+            if self.fatal_mistakes > 0:
+                return min(self.score, -80)
+            if not self.is_perfect_resolution(stage_count):
+                return min(self.score, -46)
+        return self.score
+
 
 def load_pack(path: Path) -> PackData:
     raw = json.loads(path.read_text(encoding="utf-8"))

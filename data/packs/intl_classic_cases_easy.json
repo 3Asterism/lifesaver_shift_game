@@ -215,7 +215,8 @@
         "myth_buster": "疥疮不是不干净或过敏，普通止痒药膏/激素不能根治；外用药要覆盖颈以下全身并保留足够时间，衣物床品和密切接触者都要同步处理。",
         "call_120_script": "皮肤科门诊处理；若出现大面积脓痂、发热、皮肤红肿热痛或免疫低下者广泛受累，尽快就医。",
         "guideline_ref": "Engelman D, et al. The 2020 International Alliance for the Control of Scabies Consensus Criteria for the Diagnosis of Scabies. Br J Dermatol. 2020;183(5):808-820；Currie BJ, McCarthy JS. Permethrin and ivermectin for scabies. N Engl J Med. 2010;362(8):717-725"
-      }
+      },
+      "illustration": "illustrations/skin_scabies_hand_papules.jpg"
     },
     {
       "id": "intl_easy_lyme_erythema_migrans",
@@ -519,7 +520,8 @@
         "myth_buster": "梅毒疹不一定会痒，也不一定长在生殖器；用激素或抗生素软膏可能暂时掩盖皮疹，延误抽血和规范治疗。",
         "call_120_script": "皮肤性病科门诊尽快就诊；若出现发热伴剧烈头痛、视物模糊、听力下降、肢体无力或惊厥，尽快急诊。",
         "guideline_ref": "2021 CDC Sexually Transmitted Infections Treatment Guidelines（MMWR Recomm Rep 2021;70(4):1-187）；《梅毒、淋病和生殖道沙眼衣原体感染诊疗指南（2020年）》"
-      }
+      },
+      "illustration": "illustrations/skin_secondary_syphilis_palms.jpg"
     },
     {
       "id": "intl_easy_adult_varicella",
@@ -712,7 +714,8 @@
               "new_status": "抗疟减量",
               "new_summary": "延误重症治疗"
             }
-          ]
+          ],
+          "illustration": "illustrations/blood_smear_plasmodium_falciparum.jpg"
         }
       ],
       "debrief": {

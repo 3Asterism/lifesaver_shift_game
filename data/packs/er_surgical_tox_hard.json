@@ -203,19 +203,21 @@
             },
             {
               "text": "术前术后一律停用全部帕金森药物 3–5 天，等完全恢复正常经口进食后再重新小剂量吃起",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "突然断药 3–5 天极易直接诱发死亡率极高的帕金森高热综合征！",
               "new_status": "诱发高热强直危象",
-              "new_summary": "围术期突然断药风险极高"
+              "new_summary": "围术期突然断药风险极高",
+              "target_severity_key": "critical"
             },
             {
               "text": "禁食期间每日静脉滴注氯丙嗪替代口服抗帕金森药，以维持锥体外系肌张力平衡",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "氯丙嗪同样是多巴胺阻滞剂，严禁用于帕金森病患者！",
               "new_status": "药物加重锥体外系风暴",
-              "new_summary": "混淆多巴胺激动与阻滞药"
+              "new_summary": "混淆多巴胺激动与阻滞药",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -318,11 +320,12 @@
             },
             {
               "text": "只要产后 D-二聚体升高，无论头颅影像是否发现出血，均应直接给予大剂量尿激酶静脉溶栓",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "产后早期属全身静脉溶栓高危禁忌，CVST 一线首选的是抗凝（低分子肝素）而非盲目全身溶栓。",
               "new_status": "盲目溶栓大出血风险",
-              "new_summary": "混淆抗凝与全身溶栓指征"
+              "new_summary": "混淆抗凝与全身溶栓指征",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -736,11 +739,12 @@
             },
             {
               "text": "只需紧盯指夹血氧仪，只要指氧饱和度仍大于 95% 就说明呼吸肌功能完全安全",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "神经肌肉性呼吸衰竭的经典陷阱！指氧饱和度下降是极晚期表现，往往在血氧刚掉的几分钟内患者就直接呼吸停止！",
               "new_status": "迷信血氧仪延误插管",
-              "new_summary": "忽视肺活量早期滑落"
+              "new_summary": "忽视肺活量早期滑落",
+              "target_severity_key": "critical"
             },
             {
               "text": "只要双上肢还能举起拿水杯，就说明瘫痪还没蔓延到胸廓，呼吸肌绝对不会受累",
@@ -850,11 +854,12 @@
             },
             {
               "text": "因为克林霉素能直接溶解皮下产气杆菌产生的气泡，从而避免外科切开引流手术",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "任何抗生素都无法替代坏死性筋膜炎的急诊外科手术彻底清创！",
               "new_status": "忽视外科清创底线",
-              "new_summary": "误以为药物可替代手术"
+              "new_summary": "误以为药物可替代手术",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1012,7 +1017,7 @@
             },
             {
               "text": "为避免激素掩盖病理结果导致无法确诊，先停用一切激素等待 4 天后完成颞动脉活检再开始用药",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "灾难性失明悲剧！在等待活检的 4 天内，眼动脉被血管炎彻底堵死，患者右眼甚至双眼发生不可逆前部缺血性视神经病变永久失明！",
               "new_status": "眼动脉闭塞永久失明",
@@ -1022,7 +1027,7 @@
             },
             {
               "text": "按老年常见三叉神经痛给予口服卡马西平止痛，同时配常规活血滴眼液预约一周后眼科复查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "三叉神经痛不会引起血沉 96、低热、咀嚼下颌酸痛和突发黑朦，延误激素同样导致永久失明！",
               "new_status": "误当神经痛致失明",
@@ -1122,7 +1127,7 @@
             },
             {
               "text": "予静脉 PPI 和镇痛药留观，暂不请外科，六小时后复查立位腹平片",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "在已出现板状腹和膈下游离气体时，单纯抑酸和镇痛不能关闭穿孔，消化液和细菌会持续进入腹腔，导致脓毒症、感染性休克和多器官衰竭。延误手术会显著增加死亡风险；应同时启动复苏、抗菌治疗和外科会诊。",
               "new_status": "仅抑酸镇痛而延误手术",
@@ -1130,7 +1135,7 @@
             },
             {
               "text": "先禁食补液并安排急诊胃镜，待看到病变部位后再决定是否请外科会诊",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "在弥漫性腹膜炎和膈下游离气体面前，急诊胃镜不是首选处置，检查和注气可能加重腹腔污染并进一步影响通气；内镜操作还会推迟外科修补。即使看到病变，也不应等待内镜结果再决定是否请外科，应以复苏、抗菌和外科评估为主线。",
               "new_status": "以胃镜替代外科评估",

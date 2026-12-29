@@ -144,7 +144,9 @@
               "label": "复核尿液与心电监护指标",
               "detail": "导尿后 4 小时仅引流出深褐色浓缩尿 45 mL，尿常规见颗粒管型及蛋白 ++；床旁心电图示胸前导联 T 波高尖倾向（高血钾预警）。",
               "score_delta": -16,
-              "red_flags": ["toxic_organ_failure"]
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
             },
             {
               "label": "明确鱼胆毒素特性",
@@ -165,7 +167,7 @@
             },
             {
               "text": "继续在门诊按急性胃肠炎输注左氧氟沙星与生理盐水 2000 mL 冲尿，观察明日再查血",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "患者已进入少尿型急性肾小管坏死期，盲目大量补液不仅不能“冲出尿”，反而会迅速诱发急性肺水肿与严重高钾血症，且无依据使用喹诺酮类也增加了肾脏与肝脏负荷。",
               "new_status": "容量负荷骤增危象",
@@ -257,7 +259,9 @@
               "label": "复测静推葡萄糖前后的神志变化",
               "detail": "急诊刚予口服甜水后血糖短暂升至 4.9 mmol/L，但 20 分钟后再次感到心慌出汗，复测指尖血糖又跌回 3.1 mmol/L，患者仍反应迟钝。",
               "score_delta": -12,
-              "red_flags": ["altered_consciousness"]
+              "red_flags": [
+                "altered_consciousness"
+              ]
             }
           ],
           "prompt": "结合老人服药后出现严重冷汗低血糖、饮甜水后短暂转醒及合并轻度肾功能减退，当前最安全的急诊方案是？",

@@ -299,7 +299,7 @@
             },
             {
               "text": "按偏头痛给予止痛镇静，卧床观察，等肢体无力加重或意识不清再复查CT",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "CT已见脑实质血肿，按偏头痛处理会延误血压控制、神经外科评估和颅内压监测，血肿扩大或脑疝风险高。",
               "new_status": "延误再出血",
@@ -864,7 +864,8 @@
               "new_status": "过度用抗菌药",
               "new_summary": "延误梗阻评估"
             }
-          ]
+          ],
+          "illustration": "illustrations/us_hydronephrosis_kidney.jpg"
         }
       ],
       "debrief": {
@@ -1023,7 +1024,7 @@
             },
             {
               "text": "按胃食管反流口服抑酸药和促动力药，留观一晚，明早症状不缓解再复查胸片",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "食管破裂可迅速进展为纵隔炎、脓毒症和休克，口服抑酸药和留观会延误引流和手术。",
               "new_status": "延误手术",
@@ -1338,7 +1339,7 @@
             },
             {
               "text": "按过敏给予抗组胺药和激素口服，留观2小时后若口唇麻木缓解即可回家",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "河豚毒素中毒不是IgE介导过敏，抗组胺药和激素无效；症状可在数小时内进展为呼吸肌麻痹，不能留观2小时就回家。",
               "new_status": "误按过敏",

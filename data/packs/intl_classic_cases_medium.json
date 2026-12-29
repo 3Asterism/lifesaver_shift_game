@@ -255,7 +255,7 @@
             },
             {
               "text": "鉴于坐骨神经痛已明显减轻，先予牵引理疗、甘露醇脱水消肿并预约下周门诊腰椎 MRI 复查",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "毁灭性延误！疼痛减轻是因为神经已被彻底压死，拖到下周做 MRI 时马尾神经早已不可逆坏死，患者将终身挂尿袋并截瘫。",
               "new_status": "马尾神经不可逆坏死",
@@ -265,7 +265,7 @@
             },
             {
               "text": "先请专业推拿师行手法腰椎斜扳复位尝试把突出椎间盘按回原位，随后再行热敷观察排尿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "绝对禁忌！在巨大中央型椎间盘脱出压迫马尾神经时做暴力推拿斜扳，会瞬间把神经彻底剪断碾碎。",
               "new_status": "推拿碾碎马尾神经",
@@ -297,11 +297,12 @@
             },
             {
               "text": "说明急性期神经水肿已经开始消退，麻木和尿潴留只是局部肌肉保护性痉挛的暂时现象",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "错把神经彻底受压麻痹当成水肿消退，是导致终身残废的经典悲剧。",
               "new_status": "神经坏死高危",
-              "new_summary": "误判神经传导中断信号"
+              "new_summary": "误判神经传导中断信号",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -396,11 +397,12 @@
             },
             {
               "text": "只要把阿司匹林掰成四分之一小剂量服用，就能安全用于青少年水痘或流感退烧",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "feedback": "瑞氏综合征与水杨酸存在非剂量线性关联，病毒感染期青少年任何退烧剂量阿司匹林均属禁忌。",
               "new_status": "线粒体毒理再发风险",
-              "new_summary": "误以为小剂量可规避风险"
+              "new_summary": "误以为小剂量可规避风险",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -747,7 +749,7 @@
             },
             {
               "text": "鉴于患者剧烈呕吐腹痛不适，先肌注山莨菪碱（654-2）解痉止吐并静滴止痛药缓解头痛后再查眼科",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "急诊经典致盲医疗悲剧！654-2 和阿托品是强效抗胆碱散瞳药，打下去把本就堵塞的房角彻底锁死，眼压直冲 80 mmHg，右眼永久不可逆失明！",
               "new_status": "误用散瞳药致永久失明",
@@ -757,7 +759,7 @@
             },
             {
               "text": "先滴用复方托吡卡胺快速散瞳以便医生彻底检查眼底排除视网膜出血，同时口服止吐药观察",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "急性闭角型青光眼绝对禁止散瞳查眼底！托吡卡胺散瞳同样会瞬间引爆眼压炸裂失明。",
               "new_status": "散瞳引爆眼压失明",
@@ -804,7 +806,8 @@
         "myth_buster": "千万别只顾着止吐打 654-2；中老年人尽量避免关灯摸黑刷手机。",
         "call_120_script": "急诊眼科报告：“58岁女性暗室后突发右侧头痛呕吐、看灯有彩虹晕、右眼球硬如石，高度疑似急性闭角型青光眼，请急查眼压！”",
         "guideline_ref": "依据 AAO (American Academy of Ophthalmology) Primary Angle-Closure Disease Preferred Practice Pattern"
-      }
+      },
+      "illustration": "illustrations/eye_acute_angle_closure_glaucoma.jpg"
     },
     {
       "id": "intl_adrenal_crisis_herbal",
@@ -887,11 +890,12 @@
             },
             {
               "text": "立刻把所有可疑偏方全部没收扔掉彻底断药，让身体依靠自身免疫力排毒恢复",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "直接一刀切没收停药恰恰就是引发本例致命肾上腺危象的罪魁祸首！",
               "new_status": "再次诱发肾上腺危象",
-              "new_summary": "一刀切停药酿成大祸"
+              "new_summary": "一刀切停药酿成大祸",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1178,11 +1182,12 @@
             },
             {
               "text": "随晚饭用温热牛奶和钙片一同送服以增强骨质吸收，饭后立即平躺休息半小时防头晕",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "双重错误！牛奶和钙片中的钙离子会与阿仑膦酸钠彻底螯合让药效归零，饭后立刻平躺更会再次烧穿食管！",
               "new_status": "药效归零+再发食管溃疡",
-              "new_summary": "钙螯合失效且平躺烧食管"
+              "new_summary": "钙螯合失效且平躺烧食管",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1248,7 +1253,7 @@
             },
             {
               "text": "按普通病毒疹处理，局部涂抹炉甘石洗剂并多喝水休息，一周后仍发热再到门诊复诊",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "川崎病的冠状动脉损害与发热持续时间相关，延迟诊断和治疗会显著增加冠状动脉瘤、血栓甚至猝死风险。把多系统表现当作普通病毒疹居家观察一周，可能错过最佳治疗窗口。",
@@ -1349,7 +1354,7 @@
             },
             {
               "text": "继续口服阿莫西林并加用抗病毒药，皮疹消退后即可回校参加体育锻炼和对抗性训练",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -16,
               "target_severity_key": "critical",
               "feedback": "继续使用阿莫西林没有帮助，阿莫西林后皮疹并非继续加药的理由；EBV 感染后脾脏增大时参加体育训练有脾破裂风险，不能因皮疹消退就恢复对抗性运动。",
@@ -1657,9 +1662,9 @@
             },
             {
               "text": "先按急性尿路感染及激惹性膀胱给予托特罗定解痉并静脉输注大量生理盐水促进排尿",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
-              "target_severity_key": "very_high",
+              "target_severity_key": "critical",
               "feedback": "托特罗定属于强效 M 受体拮抗剂（抗胆碱能药），会进一步麻痹膀胱逼尿肌加重排尿梗阻；在膀胱已充盈至 820 mL 时继续大量输液更会加剧膀胱过度扩张与上尿路积水损伤。",
               "new_status": "雪上加霜风险",
               "new_summary": "误用抗胆碱药与补液加重梗阻"
@@ -1760,9 +1765,9 @@
             },
             {
               "text": "改到健康腹部皮肤注射的同时保持五十八单位原剂量不变，甚至先加量压住餐后高血糖",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
-              "target_severity_key": "very_high",
+              "target_severity_key": "critical",
               "feedback": "原 58 单位剂量是在吸收严重受阻的硬结区被迫堆高的数值。一旦直接转入血运正常、吸收良好的健康皮下组织而不减量监测，胰岛素生物利用度会骤升，极易引发严重甚至昏迷型低血糖。",
               "new_status": "重度低血糖隐患",
               "new_summary": "换健康部位却未调整剂量"

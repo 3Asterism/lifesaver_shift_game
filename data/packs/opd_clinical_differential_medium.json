@@ -462,7 +462,8 @@
               "new_status": "违规长期用激素",
               "new_summary": "激素维持且忽视戒烟关键"
             }
-          ]
+          ],
+          "illustration": "illustrations/colonoscopy_ileocecal_crohn.jpg"
         }
       ],
       "debrief": {
@@ -690,7 +691,8 @@
               "new_status": "过度激进治疗",
               "new_summary": "一线盲目移植徒增致命风险"
             }
-          ]
+          ],
+          "illustration": "illustrations/blood_smear_cml.jpg"
         }
       ],
       "debrief": {
@@ -1152,7 +1154,8 @@
               "new_status": "过度毁损手术",
               "new_summary": "违背保肢与前哨分期规范"
             }
-          ]
+          ],
+          "illustration": "illustrations/skin_acral_melanoma_sole.jpg"
         }
       ],
       "debrief": {

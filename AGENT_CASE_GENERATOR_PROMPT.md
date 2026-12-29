@@ -10,6 +10,8 @@
 > ```
 > **目标质量标准**：`0 报错` 且尽量做到 **`0 质量提示（style warnings）`**。
 >
+> **当前结局判定口径（2026-12 更新）**：只有所有阶段都选 `best` 才可能获得“完美医疗/已化解”；任一阶段 `suboptimal` 存活会保留真实危险度并显示“次优脱险”。`grade="fatal"` 必须真正触发死亡（`target_severity_key="fatal"` 或选择后分数 ≤ -100）；第 2 阶段康复后的宣教题一律不要用 `fatal`，普通错误用 `suboptimal` + `target_severity_key="critical"`。只有不可逆损害才用 `outcome="poor_prognosis"` + `prognosis_summary`。写题后请同时运行 `tools/audit_outcome_logic.py`。
+>
 > **项目绝对路径速查**：
 > - 项目根目录：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game`
 > - 题库目录：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\data\packs\`

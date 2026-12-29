@@ -1,7 +1,7 @@
 # 补题 Agent 标准提示词
 
 > 用法：把下面代码块中的 `<题数>`、`<专题方向>`、`<难度>` 替换成本次任务后，整段发给新的补题 agent。  
-> 当前基线（2026-12-29）：`data/packs/` 共 28 个题库包、453 道病例；默认难度为「🎲 混合难度」。每次补题前必须重新扫描当前题库，不要只相信本文档的数字。
+> 当前基线（2026-12-29）：`data/packs/` 共 35 个题库包、573 道病例；默认难度为「🎲 混合难度」。每次补题前必须重新扫描当前题库，不要只相信本文档的数字。
 
 ## 可直接复制的提示词
 
@@ -83,3 +83,10 @@ python "C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\main.
 
 - 如果当前任务是要清理历史题库中“标了 fatal 但未触发终局”的旧题，请使用 `tools/audit_outcome_logic.py` 先生成清单，**逐题由医学审稿确认后再改**，不要无脑批量补 `target_severity_key="fatal"`：其中有些实际应降级为 `suboptimal`，有些才应改为 `poor_prognosis`。
 - 既有题库中的历史问题不代表新题可以沿用；新题必须满足上面的结局标记铁律。
+
+## 关于临床配图
+
+- 配图是独立的图片任务，不属于普通补题；不要因为补题顺手引入来源不明的图片。
+- 若后续为病例补图，只能写 `case["illustration"]` 或 `case["stages"][1]["illustration"]`，**不要写 `clue.illustration`**（界面不渲染）。
+- 图片带诊断文字、箭头、圈注，或该检查/体征只在 `stages[0].clues` 或第 2 阶段才出现时，必须放 `stages[1]["illustration"]`，避免开局泄题。
+- 只使用 Wikimedia Commons、CDC PHIL、Open-i/PMC Open Access 等开放授权来源，许可限 Public domain / CC0 / CC BY / CC BY-SA；逐图记录来源、作者与许可。详细规则见 `docs/CLINICAL_ILLUSTRATIONS.md`。

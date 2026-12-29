@@ -2,7 +2,7 @@
 
 > 生成日期：2026-12-29  
 > 适用范围：`lifesaver_shift_game` 项目当前工作区  
-> 说明：截至本文档生成时，`data/packs/` 共有 15 个源题库包、279 道病例（含其他 agent 新增/合并的题目）。源题库仍会继续增加，以下机制对新增题库自动生效。
+> 说明：截至本文档生成时，`data/packs/` 共有 35 个源题库包、573 道病例（含其他 agent 新增/合并的题目）。源题库仍会继续增加，以下机制对新增题库自动生效。
 
 ---
 
@@ -97,11 +97,11 @@ python tools/scene_report.py --cases
 - 场景下拉框只显示 4 个合并场景；旁边新增 `cmb_difficulty` 难度下拉框（简单 / 中等 / 困难 / 混合难度），并显示当前场景各难度题数。
 - 「🎲 混合难度」（data 值 `all`）取当前场景 `easy + medium + hard` 全量病例混抽，题数等于该场景病例总数；原有三档仍按 `case.difficulty` 单档过滤，互不影响。
 - `_difficulty_counts()`、`_sync_difficulty_combo()`、`_filtered_scene_pack()`、`_load_filtered_scene()`、`_on_difficulty_changed()`：按病例自身 `difficulty` 过滤出当前难度池，再送入动态队列。
-- 默认难度为 `easy`（若场景无简单题才回退到 medium/hard）；切换场景时保留当前难度，若该场景没有这一难度则自动选择可用难度。
+- 默认难度为 `all`（🎲 混合难度）；切换场景时保留当前难度，若该场景没有这一难度则自动选择可用难度。
 - 难度回退顺序为 `easy → medium → hard → all`；`DIFFICULTY_META` 同时新增 `"all": ("🎲 混合难度", ...)` 供班次栏与下拉框展示。
 - 右上角班次栏显示：`难度 · 班次时间 · 当前难度共 N 道题 · 抢救无效上限 3 例`。
 - 右侧看板容器改为 `QScrollArea`，可容纳动态变化的多区域卡片，不会因区域数增加而撑出窗口。
-- 看板每次最多随机展示 `max_active_zones = 4` 个区域（`_sample_shift_cases` 先随机选区域，再在这些区域内均衡抽满初始 8 张卡），避免 129 道病例全部平铺。
+- 看板每次最多随机展示 `max_active_zones = 4` 个区域（`_sample_shift_cases` 先随机选区域，再在这些区域内均衡抽满初始 8 张卡），避免本场景全部病例一次全部平铺。
 - `_rebuild_board()` 现在维护 `zone_frames` 映射；`_activate_case()` 在渲染后通过 `QTimer.singleShot` 调用 `_scroll_board_to_case()`，使用 `QScrollArea.ensureWidgetVisible()` 自动滚到当前病例的区域和卡片。
 
 #### 2.2 动态值班队列（核心机制）
@@ -158,6 +158,18 @@ self.zone_frames = {}        # 区域 id -> 看板区域框，用于自动滚动
 - 完成但含次优选择：`⚠ 次优脱险 · 存在延误/并发症风险，需随访……`
 - 说明：当前实现中，**终局卡片一律保留到玩家点击“接听下一床来电”再清走并补位**；“完美医疗/已化解/安全化解”只属于全阶段 best 的病例，次优存活病例不会计入完美或安全化解。
 
+##### 2.3.1 终局分类、展示与防止“假康复”
+
+- `CaseRuntimeState` 新增 `suboptimal_mistakes`、`is_perfect_resolution(stage_count)` 与 `display_score(stage_count)`。
+- 终局统一由 `_completed_outcome_kind()` 划分为：`pending`、`deceased`、`poor_prognosis`、`perfect`、`suboptimal`、`fatal_mistake`。
+- **完美（perfect）**：病例已完成、存活、未预后不良、`fatal_mistakes == 0`、`suboptimal_mistakes == 0`，且 `perfect_choices == 阶段数`。即所有阶段都选 `best`。
+- **次优脱险（suboptimal）**：至少一阶段选 `suboptimal`，但未死亡/预后不良。保留真实累计危险度，不再把分数强行抬到 -12；卡片显示“⚠ 次优脱险”，左侧显示“存在延误/并发症风险，需随访”，不计入完美或安全化解。
+- **带险脱险（fatal_mistake）**：出现 `fatal` 选择但未触发死亡/预后不良的兜底分类。显示“⚠ 带险脱险”，同样不计成功。
+- **死亡**：由 `choice.target_severity_key == "fatal"` 或选择后 `score <= -100` 触发；`poor_prognosis` 通过独立 `outcome` 字段触发，必须配置 `prognosis_summary`。
+- 展示危险度 `display_score()`：次优存活终局至少按 -46（高难度档）展示，带险脱险至少按 -80（极高难度档）展示，只影响卡面底色、表情、横幅与 BGM；副标题、左侧分值和战报仍显示真实 `score`。这样不会出现“徽章写次优、卡面却绿色平稳、BGM 仍平静”的矛盾。
+- 线索揭示不再把未完成病例压到 -100：`_on_reveal_clue()` 会把线索后的分数上限钳制在 -99；-100 只留给选项造成的死亡终局，避免“线索到致命档 → 下一步 best 回血 → 仍在游戏中”的假死亡/复活。`_make_case_state()` 同样保证初始存活病例不落在 -100。
+- 若上一阶段选了非最佳处置，第 2 阶段的标准演进卡会改为醒目警示“以下为标准路径对照，不代表当前真实病情”；不再让标准康复叙事被误读为玩家当前实际转归。
+
 #### 2.4 失败与重新开始
 
 - `_trigger_shift_failure()`：设置 `_shift_failed = True`，用 `QTimer.singleShot(0, ...)` 调度失败处理。
@@ -171,8 +183,9 @@ self.zone_frames = {}        # 区域 id -> 看板区域框，用于自动滚动
 
 - `_refresh_board()` 改为基于 `completed_cases` 统计：
   - 进度：`本班进度：已处理 X / 本场景共 Y（在院 A · 候诊 B）`
-  - 汇总：`安全化解：P | 次优脱险：S | 预后不良：R | 抢救无效：D / 3 | 致命踩坑：F`
+  - 汇总：`安全化解：P | 次优脱险：S | 带险脱险：K | 预后不良：R | 抢救无效：D / 3 | 致命踩坑：F`
 - `_build_report_markdown()` 改为遍历 `completed_cases`（无完成病例时回退 `active_cases`），因此战报包含本轮已出院和已死亡的所有病例，而不是只看当前 8 张卡。
+- 战报评级收紧：S 级要求全部完美；A 级要求完美比例 ≥ 0.75 且致命踩坑、带险脱险、次优脱险、预后不良、死亡均为 0；B 级要求完美比例 ≥ 0.50 且致命踩坑、带险脱险、预后不良、死亡均为 0（允许少量次优）；其余为 C。这样 7 个完美 + 1 个带险/死亡不会被误评成 A/B“合格”。
 - 交班总结按钮在 `_find_next_uncompleted_case()` 为空且 `pending_pool` 为空时出现（即本轮所有病例处理完）。
 
 ### 3. `src/widgets.py`
@@ -260,7 +273,7 @@ python -m py_compile src/models.py src/scene_taxonomy.py src/main_window.py src/
 python tools/validate_pack.py --all
 ```
 
-本文档生成时结果：15 个源题库包、279 道题，全部 `[OK]`（各包原有 style warnings 保持原样；本次新增的 `adult_consultation_medium.json` 与 `intl_classic_cases_easy.json` 经医学复核修订后均为 0 报错、0 质量提示）。新增的两包共 26 道题均经过专业医学复核子代理逐题审阅，并完成了必须修正项、内容准确性和选项长度/防透题修订。
+当前结果：35 个源题库包、573 道题，全部 `[OK]`。新增包为 0 报错、0 质量提示；全套保留 71 条历史旧包的 style warnings，不阻断运行。新增题均按流程经过独立医学审稿并落实必须修改项。
 
 ### 3. 场景归并报告
 
@@ -268,26 +281,37 @@ python tools/validate_pack.py --all
 python tools/scene_report.py
 ```
 
-本文档生成时结果：`场景数：4   病例总数：279`，分别分布为门诊 129 题 / 24 区域、急诊 75 题 / 10 区域、住院 19 题 / 5 区域、院外 56 题 / 5 区域；难度分布：门诊（简单 63 / 中等 60 / 困难 6）。所有病例均落在合法区域，场景内 id/slot_label 无重复。
-
-另外复核确认：15 个源题库包中包含 12 道《中药与偏方安全 · 成人门诊问诊篇 · 中等》病例，归并后 9 道进入门诊与社区医疗场景（按消化/肝病、肾内、全科/社区、风湿免疫、皮肤性病、内分泌/糖尿病等真实区域），3 道进入急诊与抢救场景（乌头药酒与马钱子中毒进入中毒抢救室；针灸相关气胸进入急诊胸痛诊室对应区域）。注意：该 12 题中有 2 题病例自身 `difficulty` 为 `easy`，因此在难度下拉框中会出现在简单池而非中等池；如需要 12 题全部在中等池，需由原作者把这两题的 `case.difficulty` 改为 `medium`。
+当前结果：`场景数：4   病例总数：573`，分别分布为门诊 247 题 / 24 区域、急诊 142 题 / 11 区域、住院 102 题 / 8 区域、院外 82 题 / 5 区域；共 48 个真实区域。所有病例均落在合法区域，场景内 id/slot_label 无重复。
 
 ### 4. 无界面队列模拟
 
-`_scene_queue_sim.py` 验证通过：
+`_scene_queue_sim.py` 与下列回归验证通过：
 
 - 场景数 = 4；
-- 初始在院 8 例、候诊 121 例；
+- 初始在院 8 例，其余进入候诊池；
 - 完成 1 例全 best → 终局卡片保留；点击“接听下一床来电”后清走并候诊补入 1 例；
 - 致命选项 → 死亡卡保留在看板占位；
 - 死亡数达到 `death_limit` → 触发失败标记/处理函数。
 
 `_difficulty_ui_test.py` 验证通过：
 
-- 默认进入“门诊与社区医疗 · 简单”（63 题）；
-- 切换中等（60 题）/困难（6 题）后，`current_pack.cases` 全部为对应难度；
-- 切换急诊场景时，当前难度在无对应题目时会自动回退到可用难度（本次急诊场景选中困难池 45 题）；
+- 默认进入“门诊与社区医疗 · 混合难度”；
+- 切换简单/中等/困难后，`current_pack.cases` 全部为对应难度；
+- 切换场景时，当前难度在无对应题目时会自动回退到可用难度；
 - 激活不同区域病例后，`zone_frames` 与 `case_cards` 映射存在，`ensureWidgetVisible` 可自动滚动（可见窗口下滚动条由 0 到 200）。
+
+结局与展示专项回归：
+
+- `tools/audit_outcome_logic.py`：结构性问题 0；fatal 选项未触发终局 0；次优选项误判死亡 0；全 best 路径 573/573 存活完成。
+- `_suboptimal_outcome_ui_test.py`：第 1 步 best、第 2 步 suboptimal(-18) 保留真实 -43；徽章“次优脱险”；左侧不出现完美/已化解；全 best 仍为完美医疗；fatal 未触发终局兜底为“带险脱险”。
+- `_outcome_visual_consistency_ui_test.py`：次优终局卡面使用高难度警示档，横幅显示真实分与“次优脱险”；上一阶段非 best 时第 2 阶段标准演进明确标为对照；线索不会把存活病例压到 -100；7 个完美 + 1 个带险评为 C 级。
+
+### 6. 临床配图机制
+
+- 仅有两个渲染位：`case["illustration"]`（开局题面下方）与 `case["stages"][1]["illustration"]`（第 2 阶段病情演进卡）。
+- 统一按宽 480px 等比缩放；`clue.illustration` 不渲染，不应使用。
+- 带诊断文字/箭头/圈注的图，或只有在 `stages[0].clues` 或第 2 阶段才出现的检查/皮损，必须放在 `stages[1]`。
+- 图源、许可、第二批逐图署名与命名规则见 `docs/CLINICAL_ILLUSTRATIONS.md`。
 
 ### 5. GUI 冒烟测试
 
@@ -302,9 +326,9 @@ python main.py --smoke-test
 ## 七、当前已知设计取舍 / 后续可调项
 
 1. `death_limit = 3`、`board_capacity = 8`、`max_active_zones = 4` 是当前常量，位于 `MainWindow.__init__`，可按需要调整。
-2. 当前“完美医疗/已化解/安全化解”均要求该病例所有阶段都选到 `best`；含次优但存活的病例显示为“次优脱险 · 存在延误/并发症风险，需随访”，并保留真实危险度，不再被抬分到 -12。终局卡片在点击“接听下一床来电”后才清走并补位。
+2. 当前“完美医疗/已化解/安全化解”均要求该病例所有阶段都选到 `best`；含次优但存活的病例显示为“次优脱险 · 存在延误/并发症风险，需随访”，并保留真实危险度，不再被抬分到 -12。终局卡片在点击“接听下一床来电”后才清走并补位。展示层对次优/带险终局有最低警示分档（-46/-80），只改卡面、表情、横幅和 BGM，不改真实分数与战报数字。
 3. 自动分类基于 `case.scene` 的地点词和科室词；对联合门诊、留观区、特殊检查窗口等歧义地点，建议用可选 `scene_key` + `zone_key` 精确覆盖。
-4. 场景所有病例都会进入候诊池；若玩家一路无死亡处理完全部 129 道题，本轮会持续较长时间。若需要单轮固定题数上限（例如最多处理 20 例），可在 `_on_choose` 结束条件里增加计数上限。
+4. 场景所有病例都会进入候诊池；若玩家一路无死亡处理完当前场景全部病例，本轮会持续较长时间。若需要单轮固定题数上限（例如最多处理 20 例），可在 `_on_choose` 结束条件里增加计数上限。
 5. 源题库中的 `zone` 仍用于源文件自身组织，但不再直接展示；展示区域的唯一权威是 `assets/scene_taxonomy.json`。
 6. 归并是只读/内存操作；如需让外部工具读取 4 个场景的结构，可调用 `src.models.discover_packs(Path('data/packs'))` 或 `tools/scene_report.py`。
 7. 难度分离已落实：场景只合并展示位置，不合并难度；默认「混合难度」。困难病例初始数据较多是难度设计的一部分，玩家也可以手动筛选简单/中等/困难。
@@ -329,6 +353,10 @@ python main.py --smoke-test
 | 死亡名额/失败重开 | `src/main_window.py`：`_on_choose()`、`_trigger_shift_failure()`、`_show_failure_and_restart()`、`_restart_shift()` |
 | 看板统计 | `src/main_window.py`：`_refresh_board()` |
 | 交班战报 | `src/main_window.py`：`_build_report_markdown()` |
+| 终局分类 | `src/main_window.py`：`_completed_outcome_kind()`；`src/models.py`：`CaseRuntimeState.is_perfect_resolution()`、`display_score()` |
+| 线索不判死/不压到 -100 | `src/main_window.py`：`_on_reveal_clue()`、`_make_case_state()` |
+| 配图渲染位 | `src/main_window.py`：`_append_illustration()`；JSON 字段 `case.illustration`、`stages[1].illustration` |
+| 临床配图来源与许可 | `docs/CLINICAL_ILLUSTRATIONS.md`、`assets/illustrations/` |
 | 冒烟测试 | `main.py` |
 | 源题库校验 | `tools/validate_pack.py` |
 | 场景归并报告 | `tools/scene_report.py` |

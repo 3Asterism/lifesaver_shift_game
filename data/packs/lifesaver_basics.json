@@ -70,7 +70,8 @@
               "score_delta": -18,
               "feedback": "危险！盲目伸手抠喉极易把原本卡在咽喉口的汤圆直接捅进气管深处，反而彻底堵死救命通道！",
               "new_status": "异物下移",
-              "new_summary": "盲掏致气道彻底堵死"
+              "new_summary": "盲掏致气道彻底堵死",
+              "target_severity_key": "fatal"
             }
           ]
         },
@@ -175,12 +176,12 @@
           "choices": [
             {
               "text": "赶紧找家里降压药喂他吃两片，把血压降下来再说",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "危险！如果是脑梗死，急性期骤降血压会导致缺血脑组织彻底断血坏死；且此时喂水喂药会呛咳窒息！血压必须由医生评估处理。",
               "new_status": "脑灌注骤降",
               "new_summary": "私自降压加重脑缺血",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             },
             {
               "text": "保持侧卧或头偏向一侧，及时清理口中呕吐物，解开衣领保持呼吸通畅，不喂降压药",
@@ -271,12 +272,12 @@
             },
             {
               "text": "鉴于胸痛未缓解，每隔 5 分钟连续再含服 3 片硝酸甘油直至疼痛消失",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -28,
               "feedback": "危险！硝酸甘油盲目过量含服会导致严重低血压休克，反倒让原本缺血的心脏供血更差！",
               "new_status": "低血压休克",
               "new_summary": "过量含药致血压骤降",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -328,7 +329,7 @@
             },
             {
               "text": "先用干毛巾蘸干表面汤汁，取冰块包裹薄布紧敷红肿处并薄涂含薄荷成分清凉膏止痛",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -32,
               "feedback": "典型误区！冰块紧敷会造成冻伤叠加烫伤，清凉膏/牙膏类油膏会把余热封在真皮层继续烤伤，并大幅增加清创痛苦与感染风险！",
               "new_status": "创面加深感染",
@@ -542,12 +543,12 @@
             },
             {
               "text": "保持仰卧位垫高枕头利大脑回血，喂少量温糖水补充发作期消耗的能量",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "feedback": "危险！发作后意识尚未完全清醒，仰卧易舌后坠且喂水极易呛入肺部窒息！",
               "new_status": "呛水窒息风险",
               "new_summary": "意识模糊期喂水误吸",
-              "target_severity_key": "fatal"
+              "target_severity_key": "critical"
             },
             {
               "text": "趁其瘫软迅速扶起靠墙坐直并轻拍背部顺气，待完全能对话后再行决定",
@@ -620,7 +621,8 @@
               "score_delta": -8,
               "feedback": "严禁随意搬动浪费时间！胸外按压必须在坚硬平面（地面）上分秒必争立即开始！",
               "new_status": "延误胸外按压",
-              "new_summary": "搬动浪费黄金抢救时间"
+              "new_summary": "搬动浪费黄金抢救时间",
+              "target_severity_key": "fatal"
             }
           ]
         },
@@ -1074,11 +1076,12 @@
             },
             {
               "text": "撬开嘴用勺子逐步将浓糖水一点点灌进去",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -28,
               "feedback": "致命危险！昏迷者丧失吞咽反射，灌糖水只会直接流进气管把人活活呛死！",
               "new_status": "误吸窒息危象",
-              "new_summary": "昏迷灌水导致气道梗阻"
+              "new_summary": "昏迷灌水导致气道梗阻",
+              "target_severity_key": "critical"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1131,7 +1134,7 @@
             },
             {
               "text": "利用酸碱中和原理，立刻用稀释白醋轻轻冲洗右眼，中和掉强碱后再用清水冲",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "绝对禁忌！酸碱中和会瞬间释放大量反应热，直接把角膜烫熟加重双重化学与热力灼伤！",
               "new_status": "中和产热角膜穿孔",
@@ -1141,7 +1144,7 @@
             },
             {
               "text": "用干净纱布蒙住右眼防止进灰，立刻打车狂奔去医院眼科急诊让医生用生理盐水专业冲洗",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "致命延误！强碱在打车去医院的 20 分钟里早已穿透角膜进入前房，就地用自来水立刻冲比任何延迟的生理盐水都重要一百倍！",
               "new_status": "延误冲洗角膜混浊",
@@ -1311,7 +1314,7 @@
             },
             {
               "text": "将断指浸入无菌生理盐水或医用酒精密封瓶中浸泡保鲜，减少转运途中细菌污染风险",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "feedback": "毁灭性好心办坏事！酒精会直接凝固蛋白杀死全部断指细胞；清水/盐水长时间浸泡会让血管内皮严重水肿胀破，显微镜下根本无法吻合，断指彻底报废！",
               "new_status": "断指细胞死亡报废",
@@ -1321,7 +1324,7 @@
             },
             {
               "text": "用干净塑料袋封装断指后，置于装满纯冰块的保温盒内低温冷冻保存以降低组织代谢",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "直接接触纯冰块或干冰会导致断指零下冻伤，细胞内冰晶瞬间刺破全部细胞膜，同样彻底丧失再植条件！",
               "new_status": "断指冻伤无法接活",
@@ -1431,7 +1434,7 @@
             },
             {
               "text": "立刻让老人舌下咬碎含服两粒短效硝苯地平快速降低血压，在家继续捏鼻观察 1 小时",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -20,
               "feedback": "危险！舌下含服短效硝苯地平会引发断崖式低血压脑梗，且鼻后部动脉大出血拖延 1 小时极易失血性休克！",
               "new_status": "低血压脑缺血+失血",
@@ -1489,19 +1492,21 @@
             },
             {
               "text": "先用干纱布紧压止血，到医院后仅接种第一针狂犬疫苗并让外科医生立刻严密缝合闭合伤口以防感染",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -24,
               "feedback": "双重致命大坑！①III 级暴露只打疫苗不打免疫球蛋白会留下 1–2 周致命抗体空白期；②深咬伤严密缝合会把厌氧菌和狂犬病毒死死封在组织深处疯狂繁殖！",
               "new_status": "漏打蛋白+封死病毒风险",
-              "new_summary": "严密缝合加重病毒扩散"
+              "new_summary": "严密缝合加重病毒扩散",
+              "target_severity_key": "critical"
             },
             {
               "text": "用 75% 医用酒精倒入伤口浸泡 2 分钟消毒后包扎，预约 3 天内有空再去社区补种狂犬疫苗",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -22,
               "feedback": "简单酒精浸泡完全替代不了 15 分钟肥皂水流动冲洗，且狂犬病一旦发病病死率近乎 100%，暴露后必须越快处置越好！",
               "new_status": "冲洗不足且延误免疫",
-              "new_summary": "高危暴露未及时干预"
+              "new_summary": "高危暴露未及时干预",
+              "target_severity_key": "critical"
             }
           ]
         },
@@ -1527,19 +1532,21 @@
             },
             {
               "text": "为了减少患者疼痛，将免疫球蛋白与狂犬疫苗抽在同一支注射器内混合后一次性注射在左臀部肌肉",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "绝对禁忌！混合注射会直接中和疫苗使其失效，且狂犬疫苗严禁打在臀部（脂肪厚吸收极差）！",
               "new_status": "疫苗中和失效风险",
-              "new_summary": "错误混合与臀部注射"
+              "new_summary": "错误混合与臀部注射",
+              "target_severity_key": "critical"
             },
             {
               "text": "首诊先只打免疫球蛋白压制病毒，等 14 天后再去补打第一针狂犬疫苗避免相互干扰",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "免疫球蛋白保护期短暂，必须首诊当天异位同步启动狂犬疫苗诱导自身持久抗体！",
               "new_status": "延误主动免疫窗口",
-              "new_summary": "空白期暴露风险剧增"
+              "new_summary": "空白期暴露风险剧增",
+              "target_severity_key": "critical"
             }
           ]
         }
@@ -1641,7 +1648,7 @@
             },
             {
               "text": "只要喝下不超过 50 毫升强酸，口服活性炭就能在 10 分钟内完全中和酸性无需胃镜",
-              "grade": "fatal",
+              "grade": "suboptimal",
               "score_delta": -18,
               "feedback": "错！活性炭既不能中和酸性，也不能替代急诊胃镜对食管胃灼伤深度的关键分级。",
               "new_status": "低估食管狭窄穿孔风险",

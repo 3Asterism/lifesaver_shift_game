@@ -355,7 +355,7 @@ class CaseCardWidget(QFrame):
             return
 
         snap = self.engine.evaluate(
-            score=state.score,
+            score=state.display_score(len(self.case.stages)),
             active_red_flags=state.active_red_flags,
             expression_override=state.expression_override,
             bgm_override=state.bgm_override,
@@ -367,7 +367,8 @@ class CaseCardWidget(QFrame):
 
         card_bg = outcome.card_bg if outcome else tier.card_bg
         card_fg = outcome.card_fg if outcome else tier.card_fg
-        score_text = snap.score_display or str(state.score)
+        # 展示层可以为了警示而抬高“显示危险度”，但副标题始终显示真实累计分。
+        score_text = snap.score_display if outcome is not None else str(state.score)
 
         self.setStyleSheet(
             f"QFrame#CaseCard {{ background: {card_bg}; border: {border_width} solid {border_color}; border-radius: 6px; }}"

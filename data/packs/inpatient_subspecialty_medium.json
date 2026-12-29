@@ -1666,7 +1666,7 @@
             },
             {
               "text": "卧床并给予宫缩抑制剂，期待出血和腹痛自行缓解后再评估",
-              "grade": "suboptimal",
+              "grade": "fatal",
               "score_delta": -20,
               "feedback": "已出现胎心心动过缓和母体失血表现，期待治疗会延误终止妊娠；宫缩抑制剂可能掩盖病情、增加母体出血风险。应紧急剖宫产。",
               "new_status": "期待治疗延误",
@@ -2032,7 +2032,8 @@
               "new_status": "镇静过深",
               "new_summary": "延长机械通气与肌无力"
             }
-          ]
+          ],
+          "illustration": "illustrations/cxr_ards_bilateral_opacities.jpg"
         }
       ],
       "debrief": {
