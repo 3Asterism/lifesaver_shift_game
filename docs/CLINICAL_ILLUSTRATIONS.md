@@ -150,3 +150,15 @@ git diff --stat
 ## 六、其他批次图片
 
 本页登记的是 2026-12-29 第二批新增的 23 张真实图。目前 `assets/illustrations/` 共 **57 张**图片、**57 道病例**已配图；仓库内还保留了更早批次与远端合并的临床配图（含 `tools/build_illustrations.py` 生成的机制示意图）；它们继续沿用各自文件页的开放许可，当前批次未覆盖或修改这些旧图。新增或整理旧图时，可按第五节流程补充登记，勿删除原有署名信息。
+
+## 七、急诊分诊与留观安全篇新增配图（4 张）
+
+| 文件名 | 来源文件 | 许可 | 作者 | 目标病例 | 放位 |
+|---|---|---|---|---|---|
+| `mastoiditis_subperiosteal_abscess.jpg` | [File:Mastoiditis1.jpg](https://commons.wikimedia.org/wiki/File:Mastoiditis1.jpg) | CC BY-SA 3.0 | B. Welleschik | `triage_observation_safety_mixed.json` / `tri_acute_mastoiditis_postauricular` | `stage_1` |
+| `anterior_uveitis_slitlamp.jpg` | [File:Anterior-uveitis2.jpg](https://commons.wikimedia.org/wiki/File:Anterior-uveitis2.jpg) | CC BY 4.0 | Pratik Y. Gogri, Somen L. Misra, Raghunandan N. Kothari, Akshay J. Bhandari, Hitesh V. Gidwani | `triage_observation_safety_mixed.json` / `tri_acute_anterior_uveitis_red_eye` | `stage_1` |
+| `erysipelas_leg_wundrose.jpg` | [File:Wundrose am Unterschenkel.jpg](https://commons.wikimedia.org/wiki/File:Wundrose_am_Unterschenkel.jpg) | CC BY-SA 4.0 | Failing79 | `triage_observation_safety_mixed.json` / `tri_erysipelas_lower_leg` | `stage_1` |
+| `hemopneumothorax_cxr.jpg` | [File:Hemopneumothorax.jpg](https://commons.wikimedia.org/wiki/File:Hemopneumothorax.jpg) | Public domain | Eduardo Leyva-Moraga, Jesús Martín Ibarra-Celaya, Graciano Castillo-Ortega, Primo Armando de la Rosa-Aguirre | `triage_observation_safety_mixed.json` / `tri_spontaneous_hemopneumothorax_young_man` | `stage_1` |
+
+另：`tri_dressler_post_mi_fever` 的 `stages[1].illustration` 复用既有 `acute_pericarditis_ecg.jpg`（已在前文登记，未新增文件）。
+4 张新图均逐张目视核验：无出血、开放伤口或坏死组织画面；血气胸片带 A/B 图注、丹毒图带体表标记线，均按放位规则放 `stage_1`，不提前暴露。`anterior_uveitis_slitlamp.jpg` 为 600×478 裂隙灯照，宽度略低于推荐下限但无标字、无箭头。
