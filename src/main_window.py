@@ -56,7 +56,7 @@ class MainWindow(QMainWindow):
 
         self.current_pack: PackData = self.packs[0]
         self.current_scene_pack: PackData = self.packs[0]
-        self.current_difficulty: str = "easy"
+        self.current_difficulty: str = "all"
         self.active_cases: List[CaseData] = []
         self.case_states: Dict[str, CaseRuntimeState] = {}
         self.case_cards: Dict[str, CaseCardWidget] = {}
@@ -76,11 +76,6 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1160, 760)
 
         self._build_ui()
-        counts = self._difficulty_counts(self.current_scene_pack)
-        for d in ("easy", "medium", "hard"):
-            if counts.get(d, 0) > 0:
-                self.current_difficulty = d
-                break
         self._sync_difficulty_combo()
         self._load_filtered_scene(auto_start=True)
 
@@ -624,7 +619,7 @@ class MainWindow(QMainWindow):
             if item is not None:
                 item.setEnabled(counts.get(key, 0) > 0)
         if self.current_difficulty not in order:
-            self.current_difficulty = "easy"
+            self.current_difficulty = "all"
         self.cmb_difficulty.setCurrentIndex(order.index(self.current_difficulty))
         self.cmb_difficulty.blockSignals(False)
 
@@ -1036,6 +1031,18 @@ class MainWindow(QMainWindow):
 
                 fl.addWidget(hl)
                 fl.addWidget(bl)
+                if grade != "best":
+                    best_texts = [
+                        ch.text
+                        for ch in case.stages[s_idx].choices
+                        if ch.grade == "best"
+                    ]
+                    if best_texts:
+                        best_lbl = QLabel("✅ 本步正确选项：" + "；".join(best_texts))
+                        best_lbl.setWordWrap(True)
+                        best_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        best_lbl.setStyleSheet("color: #047857; background: transparent;")
+                        fl.addWidget(best_lbl)
                 self.left_layout.addWidget(f_box)
 
         # 当前待决策阶段 OR 终极复盘卡
@@ -1152,9 +1159,9 @@ class MainWindow(QMainWindow):
             if st.completed and not st.deceased and not st.poor_prognosis:
                 perfect_discharge = st.perfect_choices == len(case.stages)
                 out_text = (
-                    "🎉 完美医疗 · 患者已出院，床位已空出，下一位患者已补位"
+                    "🎉 完美医疗 · 患者已顺利出院；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
                     if perfect_discharge
-                    else "✅ 救治成功 · 患者已出院，床位已空出，下一位患者已补位"
+                    else "✅ 救治成功 · 患者已平稳脱险；最终状态保留在看板，点击下方按钮接听下一床后清走床位"
                 )
                 d_out = QLabel(out_text)
                 d_out.setWordWrap(True)
@@ -1162,17 +1169,27 @@ class MainWindow(QMainWindow):
                 d_out.setStyleSheet("color: #047857; background: transparent;")
                 self.left_layout.addWidget(d_out)
             elif st.completed and st.poor_prognosis:
-                d_out = QLabel("🟣 预后不良 · 患者虽未当场死亡，但已遗留不可逆损害；卡片保留在看板警示，候诊患者已补位")
+                d_out = QLabel("🟣 预后不良 · 患者已遗留不可逆损害；卡片保留在看板警示，点击下方按钮接听下一床后清走并补位")
                 d_out.setWordWrap(True)
                 d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 d_out.setStyleSheet("color: #6D28D9; background: transparent;")
                 self.left_layout.addWidget(d_out)
+            elif st.completed and st.deceased:
+                d_out = QLabel("☠ 抢救无效 · 死亡卡片保留在看板以示警示，点击下方按钮接听下一床后清走并补位")
+                d_out.setWordWrap(True)
+                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setStyleSheet("color: #B91C1C; background: transparent;")
+                self.left_layout.addWidget(d_out)
 
             # 下一床来电 / 交班总结按钮
             next_id = self._find_next_uncompleted_case()
-            if next_id is not None:
-                next_case = self._get_case(next_id)
-                btn_next = QPushButton(f"☎ 接听下一床来电：{next_case.slot_label}（{next_case.scene}） →")
+            if next_id is not None or self.pending_pool:
+                if next_id is not None:
+                    next_case = self._get_case(next_id)
+                    next_label = f"☎ 接听下一床来电：{next_case.slot_label}（{next_case.scene}） →"
+                else:
+                    next_label = "☎ 接听下一床来电：候诊患者 →"
+                btn_next = QPushButton(next_label)
                 btn_next.setCursor(Qt.CursorShape.PointingHandCursor)
                 btn_next.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
                 btn_next.setStyleSheet(
@@ -1188,7 +1205,7 @@ class MainWindow(QMainWindow):
                     QPushButton:pressed { background: #075985; }
                     """
                 )
-                btn_next.clicked.connect(lambda: self._activate_case(next_id, play_ring=True))
+                btn_next.clicked.connect(self._on_next_case_clicked)
                 self.left_layout.addWidget(btn_next)
             else:
                 btn_summary = QPushButton("🏆 08:00 交班完成 · 查看本班救命战报与复盘笔记")
@@ -1365,9 +1382,9 @@ class MainWindow(QMainWindow):
                 if st.fatal_mistakes == 0 and st.score < -15:
                     st.score = max(st.score, -12)
 
-        # 完成结算：活着脱险 → 出院腾位并从候诊池补入下一位；
-        # 预后不良 → 保留深灰紫卡片在看板警示，不计入死亡名额，同时若有候诊患者则补位；
-        # 抢救无效 → 死亡卡保留在 board 占位，累计到 death_limit 即本轮失败。
+        # 完成结算：立即记入战报与死亡名额，但保留当前患者最终卡片与表情；
+        # 待玩家点击“接听下一床来电”时再由 _on_next_case_clicked() 清走卡片并补位，
+        # 这样玩家能先直观看到患者最终状态（脱险 / 预后不良 / 抢救无效）。
         if st.completed and case.id not in self._completed_ids:
             self._completed_ids.add(case.id)
             self.completed_cases.append(case)
@@ -1377,15 +1394,6 @@ class MainWindow(QMainWindow):
                 )
                 if deaths >= self.death_limit:
                     self._trigger_shift_failure()
-            elif st.poor_prognosis:
-                if self.pending_pool:
-                    self._admit_next_case(preferred_zone=case.zone)
-                    self._rebuild_board()
-            else:
-                self.active_cases = [c for c in self.active_cases if c.id != case.id]
-                if self.pending_pool:
-                    self._admit_next_case(preferred_zone=case.zone)
-                self._rebuild_board()
 
         if self._find_next_uncompleted_case() is None and not self.pending_pool:
             self._shift_finished = True
@@ -1411,6 +1419,42 @@ class MainWindow(QMainWindow):
             "点击“确定”后重新开始本轮值班。",
         )
         self._restart_shift()
+
+    def _on_next_case_clicked(self):
+        """点击“接听下一床来电”后才清走当前已结算患者、补位并接听下一床。"""
+        if not self.current_case_id:
+            return
+        current_id = self.current_case_id
+        current_case = self._get_case(current_id)
+        current_st = self.case_states.get(current_id)
+        if current_st is None:
+            return
+        if not current_st.completed:
+            next_id = self._find_next_uncompleted_case()
+            if next_id is not None:
+                self._activate_case(next_id, play_ring=True)
+            return
+
+        # 1) 当前患者已经在本班结算；现在才清走其在右侧看板的卡片及在院占位
+        self.active_cases = [c for c in self.active_cases if c.id != current_id]
+
+        # 2) 优先补入同一区域候诊患者，保持科室看板布局均衡
+        if self.pending_pool:
+            self._admit_next_case(preferred_zone=current_case.zone)
+
+        # 3) 选择下一床未完成患者；若已无未完成病例则进入交班
+        next_id = self._find_next_uncompleted_case()
+        if next_id is None:
+            self._shift_finished = not self.pending_pool
+            self._rebuild_board()
+            self._sync_audio_and_spectrum()
+            self._refresh_board()
+            self._render_left_panel()
+            return
+
+        self._shift_finished = False
+        self._rebuild_board()
+        self._activate_case(next_id, play_ring=True)
 
     def _find_next_uncompleted_case(self) -> Optional[str]:
         for c in self.active_cases:

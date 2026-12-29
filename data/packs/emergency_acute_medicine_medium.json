@@ -1,0 +1,1614 @@
+{
+  "pack_id": "emergency_acute_medicine_medium",
+  "title": "急救与抢救 · 内科神经中毒五官急症篇 · 中等",
+  "subtitle": "面向大学生与普通上班族 · 15 道成人急救推理，覆盖心律失常、卒中、中毒与五官急症",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "er_cardio",
+      "name": "胸痛中心 / 心内科急诊"
+    },
+    {
+      "id": "er_resus",
+      "name": "急诊抢救室"
+    },
+    {
+      "id": "er_stroke",
+      "name": "卒中中心 / 神经急诊"
+    },
+    {
+      "id": "er_internal",
+      "name": "急诊内科诊室"
+    },
+    {
+      "id": "er_surgery",
+      "name": "急诊外科 / 创伤诊室"
+    },
+    {
+      "id": "er_toxicology",
+      "name": "中毒抢救室"
+    },
+    {
+      "id": "er_ent_eye",
+      "name": "急诊眼科 / 耳鼻喉"
+    }
+  ],
+  "cases": [
+    {
+      "id": "eme_wpw_prexcited_af",
+      "slot_label": "A01",
+      "zone": "er_cardio",
+      "zone_key": "er_cardio",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "08:10",
+      "scene": "急诊内科 · 胸痛中心 · 突发心悸",
+      "person": "32岁 · 男性 · 既往体健",
+      "opening_quote": "“突然心慌得厉害，胸口发闷、头晕，站起来眼前发黑，是不是咖啡喝多了？”",
+      "soup_surface": "患者半小时前突发心悸、胸闷、头晕，伴出汗、乏力，无胸痛放射及晕厥。自测脉搏很快且不规则，家属送来急诊。",
+      "background_story": "**现病史**：突发心悸伴头晕30分钟，活动后加重，无发热、呕吐及胸痛。**既往史**：平时体健，曾被告知“心电图有个小问题”，未系统就诊；无高血压、糖尿病。**用药**：未服抗心律失常药、咖啡因或兴奋剂。**家属补充**：患者近期熬夜，家族中无猝死史。",
+      "initial_vitals": "BP 92/58 mmHg | HR 210次/分、律绝对不齐 | RR 24次/分 | SpO2 94% | 心电图：宽QRS心动过速，RR间期不齐，QRS形态多变",
+      "initial_severity_key": "critical",
+      "initial_title": "突发心悸头晕伴脉率极快",
+      "initial_summary": "血压偏低 · 心律绝对不齐",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对心电图并询问既往心电图异常",
+              "detail": "12导联心电图示不规则宽QRS心动过速，RR间期绝对不齐，QRS波形态多变，部分导联可见预激波；患者血压92/58 mmHg，伴头晕、出汗，既往心电图曾提示短PR间期。",
+              "score_delta": -18,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "患者不规则宽QRS心动过速、血压偏低且头晕出汗，下一步最合理的处理是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "同步电复律，同时准备静脉普鲁卡因胺，避免使用腺苷、维拉帕米等房室结阻滞药",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "预激综合征合并心房颤动可经旁路快速下传，表现为不规则宽QRS心动过速。血流动力学不稳定时应同步电复律；稳定者可选用普鲁卡因胺或伊布利特。腺苷、维拉帕米、地尔硫卓、洋地黄和β阻滞剂可能阻断房室结而促进旁路传导，诱发室颤。",
+              "new_status": "同步电复律",
+              "new_summary": "避免房室结阻滞药"
+            },
+            {
+              "text": "静脉推注维拉帕米控制心室率，随后口服美托洛尔观察心悸是否缓解",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "预激伴房颤时，维拉帕米等房室结阻滞药会抑制正常房室传导，使心房冲动更多经旁路下传，可导致心室率进一步加快、室颤和心脏骤停。",
+              "new_status": "室颤心脏骤停",
+              "new_summary": "房室结阻滞药诱发室颤"
+            },
+            {
+              "text": "让患者平卧休息并吸氧，口服镇静药观察半小时，待心率自行减慢后再复查心电图",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "患者已低血压、头晕出汗，属于血流动力学不稳定的快速心律失常，单纯镇静观察可能延误电复律并进展为休克或室颤。",
+              "new_status": "延误复律",
+              "new_summary": "不稳定心律失常被观察"
+            }
+          ]
+        },
+        {
+          "evolution_text": "同步电复律后患者转为窦性心律，心率78次/分，血压回升至118/72 mmHg；复查心电图为短PR间期伴预激波。患者心悸缓解，询问以后如何避免再次发作。",
+          "vitals": "BP 118/72 mmHg | HR 78次/分、窦性 | SpO2 97% | 心电图：短PR间期、预激波",
+          "clues": [
+            {
+              "label": "询问既往心悸发作与家族史",
+              "detail": "患者既往偶发心慌，未记录心电图；家族中无猝死史，无心肌病或先天性心脏病史。"
+            }
+          ],
+          "prompt": "患者已转复窦性心律，关于预激综合征的后续管理，哪项最恰当？",
+          "choices": [
+            {
+              "text": "请心内科评估射频消融，并告知再次发作心动过速时避免自行使用房室结阻滞药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "房室旁路介导的预激综合征可通过导管射频消融根治，尤其有症状或合并房颤者应评估消融。患者及家属需知道，宽QRS心动过速发作时不能自行服用维拉帕米、地尔硫卓或美托洛尔，应及时就医。",
+              "new_status": "转诊消融评估",
+              "new_summary": "宣教避免房室结阻滞药"
+            },
+            {
+              "text": "心率已正常即可回家，不限制咖啡因和熬夜，再次心慌时口服美托洛尔自行控制",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "预激伴房颤有猝死风险，不能仅凭转复后正常就放松管理；β阻滞剂在预激伴房颤中可能促进旁路传导，自行服用有风险。",
+              "new_status": "未随访",
+              "new_summary": "预激旁路未评估"
+            },
+            {
+              "text": "长期口服地高辛预防复发，避免运动，并每年复查一次心电图即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "地高辛可延长房室结不应期并促进旁路传导，预激伴房颤时禁用；无症状不等于无风险，应评估消融而非用地高辛。",
+              "new_status": "用药不当",
+              "new_summary": "地高辛加重旁路传导"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "预激综合征合并心房颤动（WPW 伴预激性房颤）",
+        "tagline": "不规则宽QRS心动过速别乱用维拉帕米；不稳定就同步电复律，稳定选普鲁卡因胺或伊布利特",
+        "myth_buster": "“宽QRS心动过速一律用胺碘酮/维拉帕米”是危险误区。预激伴房颤时房室结阻滞药可让旁路传导更快，诱发室颤；应识别不规则宽QRS、既往预激史，按不稳定程度选择电复律或普鲁卡因胺/伊布利特。",
+        "call_120_script": "32 岁男性突发心悸、头晕、血压92/58，心电图不规则宽QRS心动过速、心率210次/分，请按血流动力学不稳定的快速心律失常急诊处理并备电复律。",
+        "guideline_ref": "真实病例/综述：Pre-Excited Atrial Fibrillation in Wolff-Parkinson-White Syndrome. Rev Cardiovasc Med 2024（PMID 39076547）；JACC Case Rep 2019（PMID 34316836）；2020 ESC 室上性心动过速管理指南相关推荐"
+      }
+    },
+    {
+      "id": "eme_status_epilepticus",
+      "slot_label": "A02",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "08:50",
+      "scene": "急诊抢救室 · 抽搐持续不止",
+      "person": "28岁 · 男性 · 癫痫病史",
+      "opening_quote": "“他有癫痫，今天忘记吃药了，抽了好几分钟还没停，会不会抽坏了？”",
+      "soup_surface": "患者被家属送来时全身强直-阵挛抽搐持续约8分钟，双眼上翻、口吐白沫、意识丧失，抽搐间断但仍未恢复意识；无外伤及发热。",
+      "background_story": "**现病史**：癫痫病史5年，平时服左乙拉西坦，近2天因出差漏服；今晨突发全身抽搐持续约8分钟，呼叫无反应。**既往史**：否认糖尿病、脑血管病及头部外伤；无酒精戒断。**用药**：左乙拉西坦500 mg bid，近2天未服。**家属补充**：抽搐开始后家属曾按压四肢，未喂药。",
+      "initial_vitals": "BP 148/86 mmHg | HR 132次/分 | RR 26次/分 | SpO2 88% | 牙关紧闭、口吐白沫 | 末梢血糖 5.4 mmol/L | 体温 37.0℃",
+      "initial_severity_key": "critical",
+      "initial_title": "癫痫患者抽搐持续不止",
+      "initial_summary": "意识未恢复 · SpO2 88%",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对抽搐持续时间、意识与气道",
+              "detail": "全身强直-阵挛抽搐已持续8分钟，间断但意识未恢复；口吐白沫、舌咬伤可能，SpO2 88%；末梢血糖5.4 mmol/L；无发热、颈强直及局灶神经体征。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "患者全身抽搐已持续8分钟且意识未恢复，下一步最合理的处理是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "保持气道通畅并吸氧，静脉给予劳拉西泮，抽搐未止时按流程加用左乙拉西坦或磷苯妥英",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "惊厥性癫痫持续状态定义为持续≥5分钟或反复发作未恢复意识，属于神经急症。应同时气道保护、吸氧、监测血糖，一线静脉苯二氮卓（劳拉西泮0.1 mg/kg），若仍发作则在苯二氮卓后5–10分钟内加用左乙拉西坦（60 mg/kg负荷）或磷苯妥英（20 PE/kg）等二线药，必要时气管插管和麻醉药持续输注。",
+              "new_status": "苯二氮卓一线",
+              "new_summary": "按持续状态流程升级用药"
+            },
+            {
+              "text": "按住患者四肢并撬开口腔塞入压舌板，等抽搐自行停止后再口服左乙拉西坦",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "持续抽搐未停止时强行按压和撬口塞物会造成骨折、牙齿损伤和误吸；口服药无法及时吸收，持续状态可导致缺氧性脑损伤、呼吸衰竭和死亡。",
+              "new_status": "误吸与持续状态",
+              "new_summary": "撬口按压延误止痉"
+            },
+            {
+              "text": "让患者在平车上侧卧，给予吸氧并观察10分钟，待抽搐停止后再决定是否用药",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "持续8分钟的发作已符合癫痫持续状态处理指征，等待10分钟会延误止痉；应立即静脉苯二氮卓并准备二线药。",
+              "new_status": "延误止痉",
+              "new_summary": "超时观察错失一线窗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉劳拉西泮4 mg后抽搐停止，抽搐已止，按体重给予左乙拉西坦负荷后转为每日维持，患者意识逐渐恢复，SpO2 96%；复查血糖、电解质基本正常，头颅CT未见出血，患者询问出院后如何避免再次发作。",
+          "vitals": "BP 132/80 mmHg | HR 92次/分 | SpO2 96% | 意识转清 | 无新发抽搐",
+          "clues": [
+            {
+              "label": "询问漏服原因、既往发作控制及用药",
+              "detail": "患者近2天漏服左乙拉西坦，既往每年发作1–2次；无饮酒、睡眠不足或发热；血药浓度尚未回报。"
+            }
+          ],
+          "prompt": "患者抽搐已停止，关于出院后管理和复发预防，哪项最恰当？",
+          "choices": [
+            {
+              "text": "恢复规律服抗癫痫药并设提醒，避免漏服，评估诱因和血药浓度，宣教再次抽搐超过5分钟呼叫急救",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "癫痫患者漏服是常见诱因，应恢复规律用药并设置提醒，必要时监测血药浓度；患者及家属需知道单次发作时保护气道，若抽搐超过5分钟或反复发作应呼叫急救，避免撬口和强行按压。",
+              "new_status": "规律服药",
+              "new_summary": "设提醒并宣教急救"
+            },
+            {
+              "text": "发作已停止即可自行停用抗癫痫药，平时注意休息，下次发作时先按住四肢等它停止",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "擅自停用抗癫痫药会增加复发和持续状态风险；按住四肢不能终止发作，还可能造成损伤。",
+              "new_status": "擅自停药",
+              "new_summary": "漏服诱因未纠正"
+            },
+            {
+              "text": "把左乙拉西坦剂量加倍长期服用，不需要复查肝肾功能和血药浓度，出现抽搐再自行加量",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "自行加倍可能增加嗜睡、头晕等不良反应，不能替代规范调药；应遵医嘱调整并复查血药浓度及肝肾功能。",
+              "new_status": "自行加量",
+              "new_summary": "不规范调药风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "惊厥性癫痫持续状态（漏服左乙拉西坦诱发）",
+        "tagline": "抽搐超过5分钟或反复未醒就是持续状态；先保气道，静脉苯二氮卓，别撬口按压",
+        "myth_buster": "“抽搐会自己停，按住手脚等一等”是危险误区。惊厥性癫痫持续状态是神经急症，每延迟一分钟都可能增加缺氧性脑损伤风险；口服药来不及吸收，必须静脉苯二氮卓并按流程升级。",
+        "call_120_script": "28 岁男性癫痫患者漏药后全身抽搐持续8分钟未醒，SpO2 88%，请按癫痫持续状态急诊处理，准备气道保护和静脉止痉药。",
+        "guideline_ref": "American Epilepsy Society. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults. Epilepsy Curr 2016（PMID 26900382）；Clinical practice guidelines on management of status epilepticus in adults: a systematic review. Epilepsia 2024（PMID 38606469）"
+      }
+    },
+    {
+      "id": "eme_hypertensive_ich",
+      "slot_label": "A03",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "09:30",
+      "scene": "卒中中心 · 突发头痛呕吐",
+      "person": "58岁 · 男性 · 高血压未规律服药",
+      "opening_quote": "“突然头炸裂一样疼，吐了两次，右边手脚越来越没劲，是不是中风了？”",
+      "soup_surface": "患者1小时前突发剧烈头痛、恶心呕吐，随后出现右侧肢体无力、言语含糊，意识逐渐嗜睡；血压很高，家属送来卒中中心。",
+      "background_story": "**现病史**：1小时前突发剧烈头痛、呕吐，右侧肢体无力、言语不清，无抽搐及外伤。**既往史**：高血压10年，未规律服药，就诊前3天自行停降压药；否认糖尿病、房颤及抗凝药使用。**用药**：平日服氨氯地平，近3天未服。**家属补充**：患者平时血压控制不佳，未测。",
+      "initial_vitals": "BP 212/118 mmHg | HR 88次/分 | RR 20次/分 | SpO2 97% | 嗜睡、言语含糊 | 右侧肢体肌力2级 | 头颅CT：左侧基底节区高密度影约30 mL，中线轻度移位",
+      "initial_severity_key": "critical",
+      "initial_title": "突发头痛呕吐后右侧肢体无力",
+      "initial_summary": "血压212/118 · 嗜睡",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估头颅CT、凝血与神经功能",
+              "detail": "CT示左侧基底节区脑实质血肿约30 mL，中线轻度移位；凝血功能正常，血糖8.2 mmol/L；无近期抗凝、抗血小板药及外伤史；按压肢体无抽搐。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "患者突发头痛、右侧偏瘫，CT已确认脑实质出血。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "静脉尼卡地平平稳降压至收缩压140 mmHg，评估凝血并请神经外科会诊",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "自发性脑出血急性期应平稳控制血压，收缩压150–220 mmHg者可降至140 mmHg左右（130–150），避免骤降；同时评估抗凝逆转、血糖、颅内压和外科指征，收入卒中单元或ICU监测。",
+              "new_status": "平稳降压",
+              "new_summary": "神经外科评估与IHF监测"
+            },
+            {
+              "text": "舌下含服硝苯地平把血压快速降到110/70 mmHg，再观察肢体无力是否改善",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "血压骤降会减少脑灌注，可能加重缺血和神经功能恶化；脑出血应使用可控静脉降压药平稳达标，不能舌下含服短效硝苯地平追求快速下降。",
+              "new_status": "血压骤降",
+              "new_summary": "脑灌注不足风险"
+            },
+            {
+              "text": "按偏头痛给予止痛镇静，卧床观察，等肢体无力加重或意识不清再复查CT",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "CT已见脑实质血肿，按偏头痛处理会延误血压控制、神经外科评估和颅内压监测，血肿扩大或脑疝风险高。",
+              "new_status": "延误再出血",
+              "new_summary": "已出血却按头痛处理"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予静脉尼卡地平后血压平稳降至142/84 mmHg，患者意识清楚，右侧肌力仍2级；神经外科会诊建议ICU监测、控制血压和颅内压，暂不需手术。复查CT血肿无明显扩大。",
+          "vitals": "BP 142/84 mmHg | HR 76次/分 | SpO2 97% | 意识清楚 | 右侧肌力2级 | 血糖 7.8 mmol/L",
+          "clues": [
+            {
+              "label": "询问降压药依从性与出血家族史",
+              "detail": "患者近3天停降压药，平时未监测血压；否认抗凝药、抗血小板药及出血性疾病家族史。"
+            }
+          ],
+          "prompt": "患者血压已平稳、血肿未扩大，关于后续血压管理和再出血预防，哪项最恰当？",
+          "choices": [
+            {
+              "text": "继续平稳控制血压，避免骤升骤降，监测意识、瞳孔和神经功能，逐步恢复口服降压并随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "脑出血急性期应持续平稳控制血压并监测神经功能、意识、瞳孔和血糖；恢复期需二级预防，规律口服降压药，避免自行停药和血压波动。",
+              "new_status": "平稳控压",
+              "new_summary": "监测瞳孔与神经功能"
+            },
+            {
+              "text": "血压正常即可停用降压药，等出院后每周量一次血压，不需要监测意识与瞳孔",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "停药会导致再出血风险升高；意识、瞳孔和神经功能变化是血肿扩大或脑疝的早期信号，需密切监测。",
+              "new_status": "停降压药",
+              "new_summary": "再出血与脑疝风险"
+            },
+            {
+              "text": "血压越低越好，把收缩压长期维持在90 mmHg以下，以减少再次出血可能",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "过度降压会降低脑灌注，导致脑缺血和肾功能损伤；目标应个体化，避免低灌注。",
+              "new_status": "过度降压",
+              "new_summary": "脑灌注不足"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高血压性右侧偏瘫伴左侧基底节区脑出血（约30 mL）",
+        "tagline": "突发头痛呕吐加偏瘫，CT先确认出血；血压平稳降到140左右，别舌下含硝苯地平",
+        "myth_buster": "“血压高就赶紧舌下含硝苯地平把血压压下去”在脑出血中很危险。血压骤降可减少脑灌注；应在卒中团队指导下用可控静脉药平稳达标，同时评估凝血、血糖、颅内压和外科手术指征。",
+        "call_120_script": "58 岁男性突发剧烈头痛、呕吐、右侧肢体无力，血压212/118、嗜睡，头颅CT示左侧基底节出血约30 mL，请按脑出血急诊转运并避免血压骤降。",
+        "guideline_ref": "2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage（AHA/ASA，Stroke 2022，PMID 35579034）；ESO/EANS 2025 自发性脑出血指南（PMID 40401775）"
+      }
+    },
+    {
+      "id": "eme_basilar_occlusion",
+      "slot_label": "A04",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "10:10",
+      "scene": "卒中中心 · 头晕伴言语含糊",
+      "person": "66岁 · 女性 · 房颤病史",
+      "opening_quote": "“她今天早上还说头晕、看东西重影，说话含糊，现在怎么叫不醒了？”",
+      "soup_surface": "患者晨起后反复头晕、恶心、视物重影、言语含糊，随后出现右侧肢体无力、嗜睡，家属以为是耳石症，送到急诊时已呼之反应差。",
+      "background_story": "**现病史**：约3小时前出现头晕、复视、构音障碍，伴恶心、步态不稳，随后右侧肢体无力、嗜睡；无发热、头痛及外伤。**既往史**：房颤5年、高血压，均未规律治疗；否认糖尿病及近期手术。**用药**：平日服氨氯地平，未规律抗凝。**家属补充**：家属曾按颈椎病处理。",
+      "initial_vitals": "BP 168/92 mmHg | HR 96次/分、房颤 | RR 22次/分 | SpO2 94% | 嗜睡、构音障碍、右侧肢体肌力3级、双侧瞳孔不等大 | 头颅CT未见出血",
+      "initial_severity_key": "critical",
+      "initial_title": "头晕复视后意识变差",
+      "initial_summary": "房颤 · CT未见出血",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对起病时间、神经体征与血管评估",
+              "detail": "患者约3小时前突发头晕、复视、构音障碍，随后嗜睡、右侧肢体无力；房颤律，NIHSS 18分；头颅CT未见出血，血糖6.8 mmol/L；未行头颈CTA。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "患者突发头晕复视、嗜睡和右侧肢体无力，CT未见出血。下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "保护气道并急查头颈CTA，紧急联系卒中团队评估血管内取栓，不因CT早期阴性而延误",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "突发头晕、复视、构音障碍、肢体无力伴意识下降提示后循环卒中；房颤增加栓塞风险。CT早期可阴性，应尽快头颈CTA/MRA评估基底动脉闭塞，并在时间窗内多学科评估血管内取栓和静脉溶栓适应证。",
+              "new_status": "CTA并取栓评估",
+              "new_summary": "后循环卒中绿色通道"
+            },
+            {
+              "text": "按耳石症行手法复位，口服止晕药后回家观察，等次日神经内科门诊再复查",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "后循环卒中可迅速进展为基底动脉闭塞、脑干功能衰竭和呼吸停止；按耳石症复位回家会错过再灌注时间窗，可导致死亡或严重残疾。",
+              "new_status": "脑干功能衰竭",
+              "new_summary": "误当耳石症延误取栓"
+            },
+            {
+              "text": "先给阿司匹林并留观，等MRI明确梗死范围后再决定是否请卒中团队会诊",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "后循环卒中进展快，MRI不是启动血管评估的必要前条件；等待会延误CTA和取栓评估，且需先排除出血并评估溶栓适应证。",
+              "new_status": "等待MRI",
+              "new_summary": "错过再灌注时间窗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "头颈CTA示基底动脉中段闭塞，卒中团队行血管内取栓后血管再通，患者意识好转、右侧肌力恢复至4级，转卒中单元监护。",
+          "vitals": "BP 152/86 mmHg | HR 84次/分、房颤 | SpO2 97% | NIHSS 6分 | 右侧肌力4级",
+          "clues": [
+            {
+              "label": "询问房颤抗凝和发病前功能状态",
+              "detail": "患者房颤未规律抗凝，发病前生活自理；取栓后复查CT无出血转化。"
+            }
+          ],
+          "prompt": "患者取栓后血管再通、症状改善，关于房颤相关卒中二级预防，哪项最恰当？",
+          "choices": [
+            {
+              "text": "与卒中团队评估抗凝时机，筛查房颤和心源性栓塞，控制血压并随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "房颤是心源性栓塞的重要原因，后循环卒中二级预防需评估口服抗凝时机（结合梗死范围和出血转化风险），并进行房颤管理、血压控制和危险因素干预。",
+              "new_status": "评估抗凝时机",
+              "new_summary": "房颤卒中二级预防"
+            },
+            {
+              "text": "血管已通即可终身只服阿司匹林，不需要抗凝，也不必再评估房颤和血压",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "房颤相关栓塞性卒中通常需口服抗凝而非仅抗血小板；抗凝时机需个体化评估，同时控制血压和其他危险因素。",
+              "new_status": "抗栓方案不足",
+              "new_summary": "房颤未规范抗凝"
+            },
+            {
+              "text": "长期卧床休息，停用所有降压药，避免再次头晕，抗凝药由家属自行决定",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "长期卧床增加血栓和肺部感染风险；血压和抗凝需专业管理，不能自行停药。",
+              "new_status": "管理不当",
+              "new_summary": "忽视康复与二级预防"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性基底动脉闭塞（房颤相关后循环卒中，血管内取栓后再通）",
+        "tagline": "头晕复视加嗜睡或肢体无力，别按耳石症；CT阴性也要急查CTA，后循环卒中要取栓",
+        "myth_buster": "“CT没出血就等MRI”会错过后循环卒中再灌注窗口。基底动脉闭塞可表现为眩晕、复视、构音障碍、肢体无力和意识下降，进展快；突发神经功能缺损应立即卒中介入评估。",
+        "call_120_script": "66 岁女性房颤患者突发头晕、复视、构音障碍、右侧肢体无力和嗜睡，NIHSS 18分，CT未见出血，请按急性后循环卒中转运并提前通知卒中中心。",
+        "guideline_ref": "ESO/ESMINT 2024 guideline on acute management of basilar artery occlusion（PMID 39043395/38752743）；2024 中国急性缺血性卒中诊治指南相关推荐"
+      }
+    },
+    {
+      "id": "eme_hsv_encephalitis",
+      "slot_label": "A05",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "11:20",
+      "scene": "卒中中心 · 发热伴精神行为异常",
+      "person": "45岁 · 男性 · 平时体健",
+      "opening_quote": "“他发了两天烧，今天开始胡言乱语、认不出家人，还抽了一次，是不是烧坏脑子了？”",
+      "soup_surface": "患者发热2天，头痛、乏力，今日出现精神行为异常、答非所问、不认识家人，并出现一次全身抽搐；家属送来急诊，无外伤及饮酒史。",
+      "background_story": "**现病史**：发热38.5–39℃，伴头痛、恶心，近1日出现记忆混乱、言语不连贯、视幻觉，抽搐1次持续约1分钟自行停止。**既往史**：体健，无癫痫、精神病史及免疫抑制。**用药**：未服抗生素、抗病毒药及免疫抑制剂。**家属补充**：患者近期无旅游史，家中无类似发热者。",
+      "initial_vitals": "BP 138/84 mmHg | HR 104次/分 | T 39.0℃ | SpO2 96% | 意识模糊、注意力不集中、近事记忆丧失 | 颈抵抗可疑 | 血糖 6.2 mmol/L",
+      "initial_severity_key": "critical",
+      "initial_title": "发热两天后胡言乱语抽搐",
+      "initial_summary": "近事记忆丧失 · 精神行为异常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估意识、脑膜刺激征并完善影像和腰穿",
+              "detail": "患者注意力不集中、近事记忆明显丧失、言语混乱；颈抵抗可疑，无局灶肢体瘫；血糖6.2 mmol/L，头颅CT未见出血；拟行腰穿和头颅MRI，MRI示双侧颞叶异常信号。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "患者发热、意识模糊、抽搐，MRI示双侧颞叶异常信号。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "保持气道通畅并控制抽搐，尽快静脉阿昔洛韦，完善腰穿HSV-PCR但不等待结果",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "发热、精神行为异常、记忆障碍、抽搐及颞叶异常信号高度提示单纯疱疹病毒性脑炎。应尽早经验性静脉阿昔洛韦（10 mg/kg q8h，肾功能调整），不能等待PCR结果；同时控制癫痫、维持气道和颅内压，完善腰穿和脑电图。",
+              "new_status": "阿昔洛韦经验性治疗",
+              "new_summary": "不等PCR启动抗病毒"
+            },
+            {
+              "text": "先按普通感冒退热处理，等腰穿HSV-PCR结果回报阳性后再开始阿昔洛韦",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "HSV脑炎可迅速进展为惊厥持续状态、脑水肿、脑疝和死亡；抗病毒治疗的获益依赖早期启动，等待PCR会延误抢救。",
+              "new_status": "脑水肿脑疝",
+              "new_summary": "等待PCR延误抗病毒"
+            },
+            {
+              "text": "按精神分裂症给予抗精神病药镇静，不查腰穿也不做脑电图，观察72小时",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "急性精神行为异常伴发热、抽搐和记忆障碍需优先排查中枢感染；抗精神病药可能降低癫痫阈值并掩盖意识变化。",
+              "new_status": "遗漏中枢感染",
+              "new_summary": "按精神疾病处理风险高"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉阿昔洛韦治疗3天后患者体温降至37.4℃，意识较前清楚，未再抽搐；腰穿HSV-PCR阳性，MRI仍示双侧颞叶病灶，继续抗病毒并监测肾功能和颅内压。",
+          "vitals": "BP 132/80 mmHg | HR 88次/分 | T 37.4℃ | SpO2 97% | 意识嗜睡但可唤醒 | 无新发抽搐",
+          "clues": [
+            {
+              "label": "询问免疫状态和用药史",
+              "detail": "患者无免疫抑制、化疗或器官移植史；腰穿压力轻度升高，脑脊液以淋巴细胞为主，HSV-PCR阳性。"
+            }
+          ],
+          "prompt": "患者确诊HSV脑炎，抗病毒治疗中，关于疗程和随访，哪项最恰当？",
+          "choices": [
+            {
+              "text": "完成足疗程静脉阿昔洛韦并监测肾功能，复查脑脊液和神经功能，随访后遗症",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "HSV脑炎需足疗程静脉阿昔洛韦（免疫正常者通常14–21天），根据肾功能调整剂量并监测肾功能；复查脑脊液和神经心理学评估，注意癫痫、记忆障碍等后遗症。",
+              "new_status": "足疗程抗病毒",
+              "new_summary": "监测肾功与神经后遗症"
+            },
+            {
+              "text": "体温正常即可停用阿昔洛韦，不复查脑脊液，回家休养，抽搐也可能不再发作",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "体温正常不代表病毒清除，过早停药可复发；需完成疗程并随访神经功能。",
+              "new_status": "过早停药",
+              "new_summary": "复发与后遗症风险"
+            },
+            {
+              "text": "改用口服阿昔洛韦维持一年，不需要静脉诱导治疗，也不必监测肾功能",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "重症HSV脑炎需静脉阿昔洛韦诱导治疗，口服药生物利用度不足；肾功能监测和疗程评估必需。",
+              "new_status": "用药途径不当",
+              "new_summary": "口服药不能替代静脉诱导"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "单纯疱疹病毒性脑炎（HSV-1，MRI双侧颞叶异常信号，HSV-PCR阳性）",
+        "tagline": "发热加精神异常抽搐，关键问“记不记得”；尽早阿昔洛韦，别等PCR和MRI",
+        "myth_buster": "“发烧说胡话就是烧坏脑子/精神病”不可取。HSV脑炎典型表现为发热、头痛、意识障碍、近事记忆丧失、精神行为异常和抽搐，颞叶受累常见；经验性阿昔洛韦不能等确诊结果。",
+        "call_120_script": "45 岁男性发热2天、意识模糊、近事记忆丧失并抽搐，MRI示双侧颞叶异常信号，请按疑似病毒性脑炎急诊处理并尽早静脉阿昔洛韦，注意气道保护。",
+        "guideline_ref": "Management of suspected viral encephalitis in adults — Association of British Neurologists and British Infection Association National Guidelines. J Infect 2012（PMID 22120595）；The management of encephalitis: clinical practice guidelines by the Infectious Diseases Society of America. Clin Infect Dis 2008（PMID 18582201）"
+      }
+    },
+    {
+      "id": "eme_hypokalemic_periodic_paralysis",
+      "slot_label": "A06",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "12:00",
+      "scene": "急诊内科 · 突发四肢无力",
+      "person": "26岁 · 男性 · 昨晚聚餐后",
+      "opening_quote": "“昨晚吃了火锅、喝了不少饮料，今早醒来四肢都动不了，是不是中风了？”",
+      "soup_surface": "年轻男性晨起突发四肢对称性无力，下肢重于上肢，不能站立；无感觉障碍、言语含糊、面瘫及大小便失禁。无发热、外伤和剧烈运动。",
+      "background_story": "**现病史**：昨晚高碳水饮食并饮酒，今晨醒后四肢无力，近端明显。**既往史**：类似发作1次，补钾后好转；无家族类似病史。**用药**：未服药物、利尿剂及甲状腺药。**家属补充**：患者近期体重下降、怕热多汗。",
+      "initial_vitals": "BP 126/78 mmHg | HR 82次/分 | RR 18次/分 | SpO2 98% | 四肢近端肌力2级、远端3级，腱反射减弱，深浅感觉正常 | 血钾 2.1 mmol/L（参考 3.5–5.5）| 血镁 0.78 mmol/L | 心电图：U波、QT延长",
+      "initial_severity_key": "high_risk",
+      "initial_title": "晨起突发四肢对称无力",
+      "initial_summary": "血钾2.1 · 心电图U波",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对电解质、心电图与脑神经体征",
+              "detail": "血钾2.1 mmol/L、血镁0.78 mmol/L，心电图U波及QT延长；无感觉障碍、脑神经受累和呼吸明显费力；甲状腺功能待回报，期间持续心电和呼吸监测。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "年轻男性晨起四肢对称性无力，血钾2.1 mmol/L。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "静脉补钾并持续心电监护，复查血钾和血镁，评估甲状腺功能和尿钾，纠正诱因",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "低钾血症可致肌无力和恶性心律失常，补钾应通过口服或稀释后静脉缓慢输注（外周浓度通常不超过40 mmol/L），并持续心电、血钾监测。年轻亚洲男性反复低钾麻痹需查甲状腺功能（甲状腺毒症性周期性麻痹）、尿钾和血镁。",
+              "new_status": "规范补钾",
+              "new_summary": "心电监护并查甲功"
+            },
+            {
+              "text": "口服补钾后观察数小时，症状缓解即可离院，不复查血钾、心电图和甲状腺功能",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "低钾导致肌无力时需监测纠正速度和血钾，症状缓解不代表病因已查清；不查甲状腺功能会漏掉甲状腺毒症性周期性麻痹。",
+              "new_status": "症状缓解离院",
+              "new_summary": "复查与病因筛查不足"
+            },
+            {
+              "text": "不稀释静脉推注10%氯化钾10 mL，以尽快纠正低钾和肢体无力",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "静脉直接推注氯化钾可在数秒内导致高钾血症、心脏骤停；补钾必须稀释后缓慢静脉输注并持续心电监测。",
+              "new_status": "高钾心脏骤停",
+              "new_summary": "静脉推注氯化钾致死"
+            }
+          ]
+        },
+        {
+          "evolution_text": "缓慢静脉补钾并口服补钾后，患者血钾升至3.6 mmol/L，四肢肌力恢复至5级；甲状腺功能回报TSH 0.01 mIU/L、FT4升高，诊断甲状腺毒症性低钾周期性麻痹，予抗甲状腺治疗和普萘洛尔。",
+          "vitals": "BP 124/76 mmHg | HR 96次/分 | SpO2 98% | 血钾 3.6 mmol/L | 四肢肌力5级 | 无心律失常",
+          "clues": [
+            {
+              "label": "询问甲状腺症状和既往发作诱因",
+              "detail": "患者近1个月怕热、多汗、心悸、体重下降，未查甲状腺；本次发作前有高碳水饮食和饮酒，无家族性周期性麻痹史。"
+            }
+          ],
+          "prompt": "患者肌力恢复、甲功提示甲状腺毒症，关于预防再次低钾麻痹，哪项最恰当？",
+          "choices": [
+            {
+              "text": "控制甲亢，避免高碳水饮食和饮酒，必要时非选择性β阻滞剂预防，复查血钾",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "甲状腺毒症性周期性麻痹的治疗根本是控制甲亢，并避免高碳水、饮酒、剧烈运动后休息等诱因；发作期补钾并监测，非选择性β阻滞剂可减少发作；需复查甲状腺功能和血钾。",
+              "new_status": "控制甲亢",
+              "new_summary": "避免诱因并监测血钾"
+            },
+            {
+              "text": "肌力恢复正常即可停用抗甲状腺药，继续高碳水饮食，发作时再自行补钾",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "未控制甲亢会反复低钾麻痹并增加心律失常风险；自行补钾也可能过量，需医生指导。",
+              "new_status": "未控制甲亢",
+              "new_summary": "诱因与甲亢均未控制"
+            },
+            {
+              "text": "长期口服排钾利尿剂预防发作，不需要复查甲状腺功能和血钾，正常饮食即可",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "排钾利尿剂会加重低钾，方向完全相反；应控制甲亢、避免诱因并监测电解质。",
+              "new_status": "用药相反",
+              "new_summary": "利尿剂加重低钾"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "甲状腺毒症性低钾周期性麻痹",
+        "tagline": "高碳水后突发四肢软瘫别当中风，查血钾和心电图；缓慢补钾，别推注氯化钾",
+        "myth_buster": "年轻男性突发对称性四肢无力不一定是中风，低钾周期性麻痹尤其甲状腺毒症相关者常在高碳水、饮酒后发作；静脉补钾必须稀释慢滴并心电监护，直接推注可致死。",
+        "call_120_script": "26 岁男性聚餐后晨起四肢不能动，血钾2.1 mmol/L、心电图U波，请按低钾麻痹急诊处理并持续心电监护，避免直接静脉推钾。",
+        "guideline_ref": "The role of nephrologists in management of hypokalemic periodic paralysis: a case report. J Med Case Rep 2022（PMID 35144692）；Changing Management Guidelines in Thyrotoxic Hypokalemic Periodic Paralysis. J Emerg Med 2018（PMID 29871829）"
+      }
+    },
+    {
+      "id": "eme_metastatic_spinal_cord_compression",
+      "slot_label": "A07",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "12:40",
+      "scene": "急诊神经诊室 · 腰背痛伴下肢无力",
+      "person": "62岁 · 女性 · 乳腺癌术后",
+      "opening_quote": "“腰背痛了半个月，这两天腿越来越没劲，今天小便也解不出来了，是不是腰椎间盘突出？”",
+      "soup_surface": "患者乳腺癌术后5年，近半个月进行性腰背痛，夜间加重，双下肢无力、麻木，今日排尿困难；查体双下肢肌力3级、T10平面感觉减退、腱反射亢进、双侧Babinski征阳性，无发热及外伤。",
+      "background_story": "**现病史**：腰背痛半个月，夜间明显，伴双下肢进行性无力、麻木及排尿困难。**既往史**：乳腺癌术后5年，曾化疗，未规律复查；否认糖尿病及腰椎手术史。**用药**：口服对乙酰氨基酚，未用抗凝药。**家属补充**：患者近1个月体重下降。",
+      "initial_vitals": "BP 142/86 mmHg | HR 88次/分 | T 36.7℃ | SpO2 97% | 双下肢肌力3级，T10感觉减退，双下肢腱反射亢进，Babinski征阳性 | 膀胱残余尿 450 mL | 血钙 2.4 mmol/L",
+      "initial_severity_key": "high_risk",
+      "initial_title": "进行性腰痛后下肢无力尿难解",
+      "initial_summary": "感觉平面T10 · 腱反射亢进",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善胸椎MRI并评估神经功能",
+              "detail": "胸椎MRI示T8–T9椎体转移伴硬膜外软组织肿块压迫脊髓；双下肢肌力3级、T10平面感觉减退、腱反射亢进；膀胱残余尿450 mL，无发热及外伤。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "乳腺癌患者出现进行性下肢无力、感觉平面和尿潴留，MRI已见硬膜外压迫。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "静脉地塞米松并制动，紧急联系脊柱外科和放疗科评估减压或紧急放疗，同时留置导尿",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "恶性肿瘤脊髓压迫是急症，需立即静脉地塞米松并制动，尽快多学科评估手术减压或急诊放疗以保留神经功能；同时处理尿潴留、疼痛和深静脉血栓风险。",
+              "new_status": "激素并多学科评估",
+              "new_summary": "紧急减压或放疗"
+            },
+            {
+              "text": "继续口服止痛药并回家卧床休息，预约两周后到骨科门诊复查MRI和肿瘤标志物",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "脊髓压迫若延误，神经功能多不可逆；两周后复查会错过减压或放疗窗口。",
+              "new_status": "延误减压",
+              "new_summary": "等待两周风险极高"
+            },
+            {
+              "text": "先安排腰椎牵引和推拿按摩，等疼痛缓解后再考虑进一步检查脊髓和肿瘤情况",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "脊髓压迫延误处理导致不可逆截瘫和大小便功能障碍。",
+              "feedback": "牵引、推拿不能解除硬膜外肿瘤压迫，还可能加重脊柱不稳和神经损伤；应尽快激素和放疗或手术减压。",
+              "new_status": "不可逆截瘫",
+              "new_summary": "延误致永久神经损害"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予地塞米松和留置导尿后，患者下肢肌力稳定在3级；脊柱外科行椎板减压和肿瘤切除，术后放疗，肌力恢复至4级，排尿改善。",
+          "vitals": "BP 136/82 mmHg | HR 80次/分 | SpO2 98% | 双下肢肌力4级 | 感觉平面改善 | 自主排尿恢复",
+          "clues": [
+            {
+              "label": "询问既往乳腺肿瘤随访及骨转移筛查",
+              "detail": "患者乳腺癌术后未规律复查，近期体重下降；无其他脏器转移报告，骨扫描和全身评估正在进行。"
+            }
+          ],
+          "prompt": "患者减压术后神经功能改善，关于乳腺癌骨转移随访和脊髓压迫预防，哪项最恰当？",
+          "choices": [
+            {
+              "text": "规律肿瘤科随访并评估骨转移，出现新发背痛、下肢无力或大小便异常及时就诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "乳腺癌骨转移常见，应规律随访、按指征抗骨吸收治疗；新发持续背痛、夜间痛、下肢无力、感觉平面或大小便异常要警惕脊髓压迫，尽早MRI和肿瘤科评估，避免推拿牵引。",
+              "new_status": "规律随访",
+              "new_summary": "警惕脊髓压迫红旗"
+            },
+            {
+              "text": "神经功能恢复后无需再复查肿瘤，背痛时自行推拿按摩，出现瘫痪再就医",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "脊髓压迫可复发，推拿和延误会造成不可逆神经损害；需肿瘤科和放疗科随访。",
+              "new_status": "随访缺失",
+              "new_summary": "复发压迫风险"
+            },
+            {
+              "text": "停用所有抗肿瘤治疗，只靠止痛药和卧床休息，不再做任何影像检查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "停止抗肿瘤治疗会加速病情，卧床不能预防脊髓压迫复发；需综合治疗和随访。",
+              "new_status": "放弃治疗",
+              "new_summary": "肿瘤进展风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "乳腺癌脊柱转移致恶性脊髓压迫症（T8–T9硬膜外压迫）",
+        "tagline": "癌症患者背痛加下肢无力尿难解，别当腰椎间盘；尽快激素和MRI，减压放疗要争分夺秒",
+        "myth_buster": "“癌症患者腰痛就是骨转移疼，吃点止痛药就行”会漏掉脊髓压迫。新发背痛伴下肢无力、麻木、感觉平面、腱反射亢进或大小便障碍是急症，延误减压可致永久截瘫。",
+        "call_120_script": "62 岁女性乳腺癌术后出现进行性背痛、双下肢无力、T10感觉平面和尿潴留，MRI示T8–T9硬膜外转移压迫脊髓，请按恶性脊髓压迫急诊转运并提前通知脊柱外科和放疗科。",
+        "guideline_ref": "Emergency treatment of malignant extradural spinal cord compression: an evidence-based guideline. J Clin Oncol 1998（PMID 9552073）；ASTRO 2024 症状性骨转移放疗临床实践指南（PMID 38788923）"
+      }
+    },
+    {
+      "id": "eme_ureteral_colic",
+      "slot_label": "A08",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "13:20",
+      "scene": "急诊内科 · 突发腰腹绞痛",
+      "person": "38岁 · 男性 · 办公室职员",
+      "opening_quote": "“右边腰突然疼得像刀割，一直往下腹和睾丸串，恶心得直吐，是不是拉伤了？”",
+      "soup_surface": "患者突发右侧腰腹部绞痛，向右侧腹股沟放射，伴恶心呕吐、尿频，尿色偏红；无发热、寒战及外伤。查体右肾区叩击痛，腹软，无压痛反跳痛。",
+      "background_story": "**现病史**：突发右腰腹绞痛，阵发性，坐卧不宁，伴恶心、呕吐及尿色偏红。**既往史**：否认结石、泌尿系手术及高血压糖尿病。**用药**：未服止痛药及抗凝药。**家属补充**：患者平时久坐、饮水少，昨晚吃烧烤饮酒。",
+      "initial_vitals": "BP 148/92 mmHg | HR 96次/分 | T 36.9℃ | SpO2 98% | 右肾区叩击痛，腹软无压痛反跳痛 | 尿常规：红细胞3+、白细胞少许 | 血肌酐 88 μmol/L（参考 57–111）| WBC 8.2×10⁹/L",
+      "initial_severity_key": "moderate",
+      "initial_title": "突发右腰腹绞痛向腹股沟放射",
+      "initial_summary": "右肾区叩击痛 · 尿红细胞3+",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善泌尿系影像与感染筛查",
+              "detail": "泌尿系平扫CT示右输尿管中段约6 mm结石，伴右肾轻度积水；无发热，WBC 8.2，血肌酐88 μmol/L，尿培养待回报。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "患者突发右腰腹绞痛，CT已见输尿管结石。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "给予非甾体抗炎药镇痛止吐，补液并观察排石，安排泌尿外科随访，警惕感染和梗阻",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "急性肾绞痛首选非甾体抗炎药镇痛，可加止吐药；适度补液、α受体阻滞剂可作为排石辅助，6 mm结石多可期待排出。需筛查发热、脓尿、梗阻、无尿或孤立肾等高危情况，后者需紧急减压。",
+              "new_status": "镇痛排石",
+              "new_summary": "警惕感染梗阻红旗"
+            },
+            {
+              "text": "仅口服抗生素和退热药，不给予镇痛和补液，等结石自行排出后再到门诊复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "无发热和脓毒症时抗生素不能缓解绞痛，也不是排石治疗；应充分镇痛、评估梗阻和感染风险。",
+              "new_status": "镇消失误",
+              "new_summary": "未镇痛且抗生素滥用"
+            },
+            {
+              "text": "大量饮水并做跳跃运动，要求当天排出结石，即使疼痛加重也不使用镇痛药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "强行大量饮水和剧烈跳跃可能加重呕吐、疼痛，梗阻时增加肾盂压力；镇痛快，结石排出需时间和个体化评估。",
+              "new_status": "过度运动",
+              "new_summary": "粗暴排石增加风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "予双氯芬酸镇痛、甲氧氯普胺止吐和补液后，患者疼痛明显缓解；泌尿外科建议口服药物排石并2周后复查超声，患者询问何时需要急诊。",
+          "vitals": "BP 132/84 mmHg | HR 82次/分 | SpO2 98% | 疼痛评分 2/10 | 无发热",
+          "clues": [
+            {
+              "label": "询问结石排出情况和既往泌尿病史",
+              "detail": "患者未排出结石，既往无结石史；泌尿外科交代可观察排石，若发热、持续呕吐、无尿或疼痛无法控制需及时复诊。"
+            }
+          ],
+          "prompt": "患者疼痛缓解准备离院，关于输尿管结石随访和急诊指征，哪项最恰当？",
+          "choices": [
+            {
+              "text": "按泌尿外科计划随访影像，出现发热寒战、持续呕吐、无尿或剧痛不缓解及时急诊",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "输尿管结石可自行排出，但梗阻合并感染可迅速发展为脓毒症，孤立肾或双侧梗阻可致无尿和急性肾损伤；出现发热、持续呕吐、无尿、肾功能恶化或镇痛无效需紧急处理。",
+              "new_status": "明确随访",
+              "new_summary": "掌握感染梗阻急诊指征"
+            },
+            {
+              "text": "疼痛缓解即说明结石已排出，不需要复查影像，多喝水即可，出现发热也不用处理",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "疼痛缓解不等于结石排出，还需影像随访；梗阻合并感染可致命，发热不能忽视。",
+              "new_status": "误判排出",
+              "new_summary": "结石仍可残留梗阻"
+            },
+            {
+              "text": "长期口服抗生素预防感染，不复查影像，等结石痛到无法忍受时再就医",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "无症状菌尿和单纯结石不需要长期预防性抗生素，会诱导耐药；应复查结石位置和有无梗阻。",
+              "new_status": "过度用抗菌药",
+              "new_summary": "延误梗阻评估"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧输尿管结石（约6 mm）伴急性肾绞痛、轻度肾积水",
+        "tagline": "突发腰腹痛向腹股沟放射先镇痛；结石6 mm可随访排石，但发热无尿要急诊",
+        "myth_buster": "肾绞痛不能只靠抗生素和退热药；无感染的结石也不需要常规抗菌药。真正需要紧急处理的是结石梗阻合并感染（发热寒战）、孤立肾或双侧梗阻导致无尿、持续呕吐和肾功能恶化。",
+        "call_120_script": "38 岁男性突发右腰腹绞痛、右肾区叩击痛、尿红细胞3+，CT示右输尿管6 mm结石伴轻度肾积水，如发热寒战、无尿或疼痛持续不缓解请急诊。",
+        "guideline_ref": "EAU Guidelines on Diagnosis and Conservative Management of Urolithiasis. Eur Urol 2016（PMID 26318710）；2024 中国泌尿系结石诊治指南相关推荐"
+      }
+    },
+    {
+      "id": "eme_hypocalcemic_tetany",
+      "slot_label": "A09",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "14:00",
+      "scene": "急诊内科 · 手足抽搐伴喉鸣",
+      "person": "35岁 · 女性 · 甲状腺术后2周",
+      "opening_quote": "“这两天嘴唇和手指发麻，今天手突然抽成鸡爪样，喘气也有点费劲，是不是缺钙？”",
+      "soup_surface": "患者甲状腺全切术后2周，近2日口周及指尖麻木，今晨突发双腕屈曲、手指强直，伴面部肌肉抽动和轻度喉鸣；无发热、腹泻及颈部外伤。",
+      "background_story": "**现病史**：甲状腺全切术后2周，出院带碳酸钙和骨化三醇，患者因症状不明显自行减量；近2日出现口周、指尖麻木及手足抽搐。**既往史**：体健，无癫痫及肾病。**用药**：碳酸钙、骨化三醇（近期减量）。**家属补充**：患者未按医嘱复查血钙和甲状旁腺激素。",
+      "initial_vitals": "BP 128/80 mmHg | HR 96次/分 | RR 22次/分 | SpO2 95% | T 36.6℃ | Chvostek征阳性、Trousseau征阳性 | 血钙 1.52 mmol/L（参考 2.11–2.52）| 血磷 1.8 mmol/L（参考 0.85–1.45）| 血镁 0.70 mmol/L | 心电图QTc 520 ms",
+      "initial_severity_key": "critical",
+      "initial_title": "甲状腺术后2周手足抽搐",
+      "initial_summary": "血钙1.52 · Chvostek阳性",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对血钙、白蛋白、血镁与心电图",
+              "detail": "血总钙1.52 mmol/L、白蛋白38 g/L，校正钙仍低；血磷1.8 mmol/L、血镁0.70 mmol/L，PTH明显降低；心电图QTc 520 ms；术后病理良性，颈部切口无红肿。",
+              "score_delta": -16,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "甲状腺术后患者出现口周麻木、手足抽搐和喉鸣，血钙1.52 mmol/L。下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "静脉缓慢推注葡萄糖酸钙并心电监护，随后口服钙剂和活性维生素D，复查血钙和PTH",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "症状性低钙血症需静脉补钙（葡萄糖酸钙稀释后缓慢静注/输注）并持续心电监护，警惕喉痉挛、心律失常和抽搐；随后口服钙剂和活性维生素D，纠正低镁，监测血钙、磷和PTH。",
+              "new_status": "静脉补钙",
+              "new_summary": "心电监护并查PTH"
+            },
+            {
+              "text": "仅增加口服碳酸钙剂量并多喝牛奶，暂不静脉补钙，一周后到门诊复查血钙和PTH",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "患者已有手足抽搐和喉鸣，口服补钙起效慢，不能处理急性症状性低钙；需静脉补钙并监护。",
+              "new_status": "口服补钙延迟",
+              "new_summary": "喉痉挛与心律失常风险"
+            },
+            {
+              "text": "静脉快速推注碳酸氢钠并让患者快速深呼吸，观察手足抽搐和喉鸣是否缓解",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "快速深呼吸导致呼吸性碱中毒，会降低游离钙并加重抽搐；碳酸氢钠不是低钙血症治疗，可能加重病情。",
+              "new_status": "碱中毒加重",
+              "new_summary": "过度通气诱发手足搐搦"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉葡萄糖酸钙治疗后手足抽搐缓解、喉鸣消失，血钙升至1.92 mmol/L；继续口服碳酸钙和骨化三醇，复查PTH仍低，内分泌科考虑甲状旁腺功能减退，长期补钙和活性维生素D。",
+          "vitals": "BP 124/78 mmHg | HR 84次/分 | SpO2 98% | 血钙 1.92 mmol/L | 无手足抽搐 | QTc 460 ms",
+          "clues": [
+            {
+              "label": "询问患者用药依从性与术后随访",
+              "detail": "患者自行将碳酸钙和骨化三醇减量，未按时复查血钙和PTH；无颈部血肿、声音嘶哑及吞咽困难。"
+            }
+          ],
+          "prompt": "患者低钙症状缓解，关于术后甲状旁腺功能减退的长期管理，哪项最恰当？",
+          "choices": [
+            {
+              "text": "规律口服钙剂和活性维生素D，按内分泌科计划复查血钙、PTH和肾功能",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "术后甲状旁腺功能减退常需长期补钙和活性维生素D，剂量根据血钙、PTH、尿钙和症状调整；需监测高钙尿症和肾结石风险。患者需理解不能自行减量，出现口周麻木、手足抽搐或喉鸣要及时就医。",
+              "new_status": "规范长期补充",
+              "new_summary": "监测血钙尿钙和PTH"
+            },
+            {
+              "text": "血钙正常即可停用所有钙剂和活性维生素D，仅靠多喝牛奶，不需要复查PTH和尿钙",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "甲状旁腺功能减退患者停用活性维生素D会再次低钙；牛奶不能替代药物，需监测尿钙和肾功能。",
+              "new_status": "自行停药",
+              "new_summary": "低钙复发风险"
+            },
+            {
+              "text": "长期大剂量补钙但不监测尿钙和肾功能，认为补得越多越能预防抽搐发作",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "过量补钙可致高钙尿、肾结石和肾功能损害；需个体化剂量并监测。",
+              "new_status": "过量补钙",
+              "new_summary": "高钙尿与肾结石风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "甲状腺术后甲状旁腺功能减退致急性低钙血症（手足抽搐、喉鸣）",
+        "tagline": "甲状腺术后手足抽搐喉鸣，先静脉补钙心电监护；长期口服钙和活性维生素D别自行减量",
+        "myth_buster": "甲状腺术后“手脚发麻、抽筋”不是小事，可能是甲状旁腺损伤导致低钙；口服钙片起效慢，出现手足抽搐、喉鸣或QT延长必须静脉补钙并监护，长期需活性维生素D和血钙尿钙监测。",
+        "call_120_script": "35 岁女性甲状腺术后2周出现口周麻木、手足抽搐和喉鸣，血钙1.52 mmol/L、QTc 520 ms，请按急性低钙血症急诊处理并准备静脉葡萄糖酸钙和心电监护。",
+        "guideline_ref": "American Thyroid Association Statement on Postoperative Hypoparathyroidism: Diagnosis, Prevention, and Management in Adults. Thyroid 2018（PMID 29848235）；Revised European Society of Endocrinology Clinical Practice Guideline: Treatment of Chronic Hypoparathyroidism in Adults. Eur J Endocrinol 2025（PMID 41231236）"
+      }
+    },
+    {
+      "id": "eme_boerhaave_esophageal_rupture",
+      "slot_label": "A10",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "14:45",
+      "scene": "急诊外科 · 剧烈呕吐后胸痛",
+      "person": "52岁 · 男性 · 聚餐后",
+      "opening_quote": "“喝完酒吐得厉害，吐完突然胸口像被撕开一样疼，喘气也疼，是不是胃病犯了？”",
+      "soup_surface": "患者聚餐饮酒后剧烈呕吐数次，随后突发下胸及上腹撕裂样剧痛，向背部放射，伴呼吸困难、出汗；查体上腹压痛，颈部及前胸壁可触及捻发音。",
+      "background_story": "**现病史**：饮酒后剧烈呕吐，突发撕裂样胸痛、呼吸困难、出汗，疼痛向背部放射。**既往史**：反酸、烧心多年，未规律治疗；否认冠心病、高血压及胸部外伤。**用药**：未服抗凝药及止痛药。**家属补充**：患者吸烟20年，饮酒史多年。",
+      "initial_vitals": "BP 132/84 mmHg | HR 118次/分 | RR 26次/分 | SpO2 92% | T 37.5℃ | 上腹轻压痛 | 颈部、前胸壁皮下气肿（捻发音阳性）",
+      "initial_severity_key": "critical",
+      "initial_title": "剧烈呕吐后撕裂样胸痛气促",
+      "initial_summary": "皮下气肿 · SpO2 92%",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善胸部CT与食管损伤评估",
+              "detail": "胸部CT示纵隔气肿、左侧胸腔积液及食管下段周围渗出；心电图无ST段抬高，肌钙蛋白正常；颈部及前胸壁可触及皮下气肿；腹部CT未见游离气体。",
+              "score_delta": -18,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "患者剧烈呕吐后突发撕裂样胸痛、呼吸困难，CT示纵隔气肿和左侧胸腔积液。下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "禁食并静脉补液，给予广谱抗生素和镇痛，紧急请胸外科会诊并安排急诊内镜或水溶性造影评估",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "典型呕吐后胸痛、皮下气肿和纵隔气肿提示自发性食管破裂（Boerhaave综合征），需禁食、静脉补液、广谱抗生素、镇痛和胸腔引流，尽快胸外科评估手术或内镜治疗；水溶性造影或CT可定位破口。",
+              "new_status": "胸外科急诊评估",
+              "new_summary": "禁食抗感染并引流"
+            },
+            {
+              "text": "按胃食管反流口服抑酸药和促动力药，留观一晚，明早症状不缓解再复查胸片",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "食管破裂可迅速进展为纵隔炎、脓毒症和休克，口服抑酸药和留观会延误引流和手术。",
+              "new_status": "延误手术",
+              "new_summary": "纵隔感染进展风险"
+            },
+            {
+              "text": "让患者回家继续口服胃药，疼痛明显时自行服用止痛药，等呕吐停止后再来复诊",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "食管破裂未处理会发展成严重纵隔炎、胸腔感染和脓毒性休克，可在数天内死亡；必须立即住院并外科/内镜处理。",
+              "new_status": "纵隔感染死亡",
+              "new_summary": "离院延误食管破裂"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者收入胸外科，禁食、静脉抗生素和胸腔闭式引流后行胸腔镜食管修补；术后ICU监护，引流液减少，体温下降，复查造影未见明显漏口。",
+          "vitals": "BP 126/80 mmHg | HR 92次/分 | T 37.4℃ | SpO2 96% | 胸腔引流少量淡血性液体 | WBC 11.2×10⁹/L",
+          "clues": [
+            {
+              "label": "询问患者呕吐诱因及既往消化道疾病",
+              "detail": "患者长期反酸、饮酒，本次聚餐后剧烈呕吐；无溃疡、食管狭窄及胸部手术史，术后病理为良性食管壁撕裂。"
+            }
+          ],
+          "prompt": "患者食管破裂修补术后恢复，关于出院后饮食和复诊，哪项最恰当？",
+          "choices": [
+            {
+              "text": "按胸外科计划逐步恢复饮食，避免饮酒和剧烈呕吐，出现发热胸痛及时就医",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "食管破裂修补术后需按医嘱逐步从禁食过渡到流质、软食，避免饮酒、暴食和剧烈呕吐；关注发热、胸痛、呼吸困难、吞咽困难和引流异常，定期胸外科复诊。",
+              "new_status": "循序渐进饮食",
+              "new_summary": "戒酒并警惕复发感染"
+            },
+            {
+              "text": "术后即可恢复饮酒和正常饮食，不需要复诊，胸痛时自行口服止痛药即可",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "饮酒和暴食可再次诱发剧烈呕吐和食管损伤；术后复诊和症状监测不可少。",
+              "new_status": "饮食不当",
+              "new_summary": "复发与感染风险"
+            },
+            {
+              "text": "长期留置胃管不拔，禁止经口进食一年，也不做营养支持和康复评估",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "长期禁食和留置胃管会导致营养不良、感染和心理问题；应在评估漏口愈合后逐步恢复经口饮食。",
+              "new_status": "过度禁食",
+              "new_summary": "营养不良与胃管并发症"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "自发性食管破裂（Boerhaave综合征，左侧胸腔积液、纵隔气肿）",
+        "tagline": "剧烈呕吐后撕裂胸痛加皮下气肿，别按胃病；禁食、抗感染、胸外科急诊引流修补",
+        "myth_buster": "剧烈呕吐后胸痛常被误当胃食管反流或心梗；若伴皮下气肿、纵隔气肿、胸腔积液和呼吸困难，要高度怀疑食管破裂。拖延可迅速进展为纵隔炎和脓毒性休克。",
+        "call_120_script": "52 岁男性饮酒后剧烈呕吐，突发撕裂样胸痛、气促、皮下气肿，CT示纵隔气肿和左侧胸腔积液，请按食管破裂急诊转运并禁食、建立静脉通路。",
+        "guideline_ref": "Boerhaave syndrome, a rare oesophageal rupture: a case report. Br Paramed J 2021（PMID 34421375）；Boerhaave's Syndrome. Intern Med 2022（PMID 34219113）"
+      }
+    },
+    {
+      "id": "eme_amatoxin_mushroom",
+      "slot_label": "A11",
+      "zone": "er_toxicology",
+      "zone_key": "er_toxicology",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "15:30",
+      "scene": "中毒抢救室 · 误食野蘑菇",
+      "person": "40岁 · 女性 · 周末郊游",
+      "opening_quote": "“吃了山里的白蘑菇，十几个小时后开始上吐下泻，现在好一点了，是不是就是普通吃坏肚子？”",
+      "soup_surface": "患者与家人郊游采食白色野蘑菇，约12小时后出现剧烈呕吐、腹痛和水样腹泻，现症状稍缓解；无发热、血便及意识障碍，同餐家人也有类似症状。",
+      "background_story": "**现病史**：进食野生蘑菇约12小时后出现恶心、呕吐、腹痛和腹泻，起初剧烈，就诊时症状稍缓解。**既往史**：体健，无肝病、肾病及饮酒史。**用药**：未服药物。**家属补充**：同餐2人也有呕吐腹泻；蘑菇照片已带来。",
+      "initial_vitals": "BP 104/66 mmHg | HR 112次/分 | T 37.2℃ | SpO2 97% | 皮肤干燥 | 上腹轻压痛 | 血肌酐 88 μmol/L | 血钾 3.2 mmol/L | ALT 62 U/L（参考 7–40）| AST 78 U/L | INR 1.05（参考 0.8–1.2）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "吃野蘑菇12小时后呕吐腹泻",
+      "initial_summary": "症状一度缓解 · 转氨酶升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对蘑菇种类、同餐者和肝肾功能",
+              "detail": "同餐家属也有呕吐腹泻；蘑菇照片已送毒物中心鉴定，结果未回报；ALT 62、AST 78、INR 1.05、肌酐88；血钾3.2；症状在12小时后出现并一度缓解，目前无黄疸和意识障碍。",
+              "score_delta": -16,
+              "target_severity_key": "very_high"
+            }
+          ],
+          "prompt": "患者误食野生蘑菇后12小时呕吐腹泻，目前症状稍缓解但肝功能开始异常。下一步最合理的处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "留观并静脉补液，连续监测肝功能、凝血和肾功能，联系毒物中心和肝病科评估解毒及肝移植指征",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "含鹅膏毒肽的蘑菇中毒常有潜伏期6–24小时后胃肠炎、假愈期和迟发性肝衰竭。应住院监测ALT、AST、胆红素、INR、肌酐和血糖，充分补液纠正电解质；早期可考虑活性炭（就诊早时）及毒物科评估，严重肝衰竭需转肝移植中心。",
+              "new_status": "住院监测",
+              "new_summary": "警惕迟发性肝衰竭"
+            },
+            {
+              "text": "症状缓解即可回家休息，多喝水观察，等出现黄疸、呕血或意识改变时再来复诊",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "蘑菇中毒常先出现胃肠炎后进入假愈期，随后暴发肝衰竭；症状缓解离院会错过监测和肝移植评估窗口。",
+              "new_status": "假愈期离院",
+              "new_summary": "迟发性肝衰竭极危险"
+            },
+            {
+              "text": "让患者口服止泻药把毒素排干净，回家观察，不需要复查肝功能、凝血和肾功能",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "鹅膏毒肽造成迟发性肝细胞坏死，病程中假愈期最长可达24–48小时，随后可急性肝衰竭、凝血障碍、肝性脑病死亡；离院和不监测可错过抢救时机。",
+              "new_status": "急性肝衰竭死亡",
+              "new_summary": "假愈期延误肝衰竭"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者留院补液后胃肠症状缓解，但24小时后ALT升至860、AST 1120、INR 1.8、总胆红素68 μmol/L，出现嗜睡；转ICU并联系肝移植中心，予N-乙酰半胱氨酸、维生素K等支持治疗。",
+          "vitals": "BP 108/68 mmHg | HR 104次/分 | T 37.0℃ | SpO2 96% | ALT 860 U/L | INR 1.8 | 总胆红素 68 μmol/L | 嗜睡",
+          "clues": [
+            {
+              "label": "询问同餐家属情况与蘑菇来源",
+              "detail": "同餐家人也需筛查肝肾功能；蘑菇由野外采摘，照片经毒物中心初步判断为鹅膏菌属；患者无既往肝病。"
+            }
+          ],
+          "prompt": "患者蘑菇中毒后出现急性肝损伤和凝血障碍，关于家属处置和恢复期建议，哪项最恰当？",
+          "choices": [
+            {
+              "text": "同餐家属即使无症状也需查肝肾功能和凝血并随访，患者按肝衰竭管理",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "同餐者可能摄入相同毒素，即使暂无症状也需检测并随访；患者需重症肝衰管理，病情稳定后评估肝移植和长期肝功能，出院后严禁再次采食野生蘑菇。",
+              "new_status": "同餐筛查",
+              "new_summary": "肝衰竭管理与宣教"
+            },
+            {
+              "text": "同餐家属无症状不用检查，患者肝功能正常后即可恢复饮酒和随意饮食，不需要随访",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "无症状同餐者可能存在亚临床肝损伤；恢复期仍需监测肝功能和凝血，饮酒会加重肝损伤。",
+              "new_status": "漏筛家属",
+              "new_summary": "亚临床肝损伤风险"
+            },
+            {
+              "text": "把剩下的野生蘑菇煮熟后继续吃，认为高温能破坏毒素，出现不适再就医",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "鹅膏毒肽耐热，烹调不能破坏；继续食用可再次中毒甚至致命。",
+              "new_status": "再次暴露",
+              "new_summary": "加热不能去除鹅膏毒肽"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "鹅膏菌属毒蕈中毒（迟发性急性肝损伤/急性肝衰竭高危）",
+        "tagline": "野蘑菇后12小时呕吐腹泻，症状缓解是假愈期；查肝功凝血并留观，迟发肝衰竭能致命",
+        "myth_buster": "“吐完就好了”是毒蘑菇中毒最危险的错觉。含鹅膏毒肽的蘑菇常在6–24小时潜伏后出现胃肠炎，随后进入假愈期，再发生暴发性肝衰竭；同餐者即使无症状也要筛查。",
+        "call_120_script": "40 岁女性进食野蘑菇12小时后呕吐腹泻，ALT 62、AST 78、INR 1.05，同餐者也有症状，请按毒蕈中毒急诊转运并连续监测肝功能、凝血和肾功能。",
+        "guideline_ref": "Acute mushrooms poisoning. Rev Clin Esp 2009（PMID 20067734）；EASL Clinical Practical Guidelines on the management of acute (fulminant) liver failure（J Hepatol 2017，PMID 28417882）；国家卫健委食源性疾病/毒蘑菇中毒处置相关指南"
+      }
+    },
+    {
+      "id": "eme_wasp_sting_rhabdo",
+      "slot_label": "A12",
+      "zone": "er_toxicology",
+      "zone_key": "er_toxicology",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "16:10",
+      "scene": "中毒抢救室 · 蜂蜇伤后茶色尿",
+      "person": "35岁 · 男性 · 户外工作",
+      "opening_quote": "“捅了马蜂窝，被蜇了十几口，身上又痛又肿，现在尿怎么像酱油一样黑？”",
+      "soup_surface": "患者被多只马蜂蜇伤头面、四肢，局部红肿疼痛，2小时后出现恶心、全身酸痛、尿色加深为酱油色；无呼吸困难、皮疹及意识障碍。",
+      "background_story": "**现病史**：户外工作时被蜂群蜇伤约15处，局部红肿疼痛，2小时后出现恶心、肌肉酸痛、酱油色尿。**既往史**：体健，无过敏史及肾病。**用药**：未服止痛药，局部涂牙膏。**家属补充**：患者饮水量少，蜇伤后未及时就医。",
+      "initial_vitals": "BP 118/74 mmHg | HR 110次/分 | RR 22次/分 | SpO2 97% | 头面四肢多处红肿、瘀点 | 尿色酱油样 | CK 12800 U/L（参考 40–200）| 血肌酐 142 μmol/L（参考 57–111）| 血钾 5.4 mmol/L | 血钙 1.90 mmol/L | 尿潜血3+、尿红细胞少",
+      "initial_severity_key": "very_high",
+      "initial_title": "蜂蜇伤后肌肉酸痛酱油尿",
+      "initial_summary": "CK 12800 · 肌酐升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善肌酶、肾功能、电解质与尿检",
+              "detail": "CK 12800 U/L、肌酐142 μmol/L、血钾5.4 mmol/L、血钙1.90 mmol/L；尿潜血3+而尿红细胞少；血压118/74 mmHg，无喘鸣、皮疹及低氧；蜇伤处约15处红肿。",
+              "score_delta": -16,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "患者蜂蜇伤后出现酱油色尿、肌酶明显升高和肌酐升高。下一步最合理的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "静脉补液维持尿量，监测肌酶、血钾和肾功能，处理高钾并请肾内科评估血液净化",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "蜂蜇伤可因毒素直接损伤横纹肌导致横纹肌溶解、肌红蛋白尿和急性肾损伤。应早期充分晶体液复苏、维持尿量，密切监测CK、血钾、血钙、肌酐、尿量和酸碱；高钾或容量超负荷需紧急处理，出现肾功能衰竭/难治性高钾考虑血液净化。",
+              "new_status": "补液并监测",
+              "new_summary": "防高钾与急性肾损伤"
+            },
+            {
+              "text": "口服止痛药和退热药后回家多喝水休息，等尿色转清后再到门诊复查肾功能和肌酶",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "患者已出现AKI和高钾，回家可能进展为少尿、严重高钾和心律失常；需住院补液和监测。",
+              "new_status": "离院延误",
+              "new_summary": "高钾与肾衰风险"
+            },
+            {
+              "text": "限制饮水并静脉用大剂量利尿剂排尿，减少尿液对肾脏刺激，暂不补液",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "横纹肌溶解AKI需要充足补液维持肾灌注，限水和强行利尿会加重肾损伤和电解质紊乱。",
+              "new_status": "补液方向错误",
+              "new_summary": "限水加重横纹肌溶解肾损"
+            }
+          ]
+        },
+        {
+          "evolution_text": "充分补液后尿量维持在约100 mL/h，CK降至6800 U/L，血肌酐158 μmol/L，血钾5.0 mmol/L；给予降钾措施和心电监护，请肾内科评估是否需要血液透析。",
+          "vitals": "BP 124/78 mmHg | HR 96次/分 | SpO2 97% | 尿量 100 mL/h | CK 6800 U/L | 肌酐 158 μmol/L | 血钾 5.0 mmol/L",
+          "clues": [
+            {
+              "label": "询问蜂种、蜇伤数量和既往过敏情况",
+              "detail": "患者被马蜂群蜇伤约15处，无过敏史；蜇伤后未及时冲洗和就医；目前无呼吸困难、低血压和全身皮疹。"
+            }
+          ],
+          "prompt": "患者经补液和高钾处理后病情趋稳，关于蜂蜇伤预防和复诊，哪项最恰当？",
+          "choices": [
+            {
+              "text": "住院监测肾功能、肌酶和电解质至稳定，局部清创防感染，告知防蜂和不要挤压伤口",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "蜂蜇伤严重程度与蜇伤数量、蜂种和个体过敏有关；多部位蜇伤需警惕横纹肌溶解、溶血、急性肾损伤、肝损伤和过敏反应。不要挤压毒刺或涂偏方，出现酱油尿、少尿、肿胀加重或呼吸困难应立即就医。",
+              "new_status": "监测至稳定",
+              "new_summary": "防蜂与横纹肌溶解宣教"
+            },
+            {
+              "text": "尿色变浅即可出院，不复查肌酶和肾功能，回家继续户外工作，不需要防蜂措施",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "尿色变浅不代表横纹肌溶解和AKI完全恢复，仍需监测CK和肌酐；再次蜂蜇可能更严重。",
+              "new_status": "过早出院",
+              "new_summary": "AKI监测不足"
+            },
+            {
+              "text": "口服抗生素和止痛药即可，不需要补液和复查电解质，蜂蜇伤不会伤肾",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "蜂蜇伤毒素可导致横纹肌溶解和AKI，补液和电解质监测是处理核心；抗生素对毒素无效。",
+              "new_status": "误判病情",
+              "new_summary": "忽视蜂毒肾毒性"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "蜂群蜇伤致横纹肌溶解并急性肾损伤（高钾、低钙）",
+        "tagline": "被蜂蜇后酱油尿、肌肉酸痛，是横纹肌溶解；早补液护肾，查肌酶血钾肌酐，别等少尿",
+        "myth_buster": "蜂蜇伤不只引起红肿和过敏；多只蜂蜇伤毒素可导致横纹肌溶解、溶血、急性肾损伤、肝损伤和心律失常。只涂牙膏、不补液、不查血钾肌酐非常危险。",
+        "call_120_script": "35 岁男性被马蜂蜇伤约15处，出现酱油色尿、CK 12800、肌酐142、血钾5.4，请按蜂蜇伤合并横纹肌溶解和急性肾损伤急诊处理，建立静脉通路并监测心电图。",
+        "guideline_ref": "Rhabdomyolysis-induced acute kidney injury from a small number of wasp stings. Rev Soc Bras Med Trop 2023（PMID 36700603）；Acute Kidney Injury Secondary to Rhabdomyolysis Due to Wasp Bite. Kathmandu Univ Med J 2023（PMID 39212025）；Rhabdomyolysis-associated Acute Kidney Injury. Indian J Nephrol 2023（PMID 37234438）"
+      }
+    },
+    {
+      "id": "eme_tetrodotoxin_pufferfish",
+      "slot_label": "A13",
+      "zone": "er_toxicology",
+      "zone_key": "er_toxicology",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "16:50",
+      "scene": "中毒抢救室 · 吃河豚后口唇麻木",
+      "person": "50岁 · 男性 · 聚餐",
+      "opening_quote": "“朋友说河豚处理干净了，吃了一小块，现在嘴唇和舌头麻，手脚也没劲，是不是过敏？”",
+      "soup_surface": "进食河豚肉约1小时后出现口唇、舌尖麻木，逐渐扩展到四肢，伴恶心、头晕、行走无力、说话含糊；无皮疹、喘息及腹痛。同餐者也出现口唇麻木。",
+      "background_story": "**现病史**：聚餐食用自制河豚，约1小时后口唇、舌麻木，逐渐向四肢发展，伴头晕、恶心、四肢无力、言语含糊。**既往史**：高血压，服氨氯地平；无过敏史及神经肌肉疾病。**用药**：氨氯地平。**家属补充**：同餐2人也有口唇麻木，已被送另一家医院。",
+      "initial_vitals": "BP 142/86 mmHg | HR 86次/分 | RR 20次/分 | SpO2 94% | 口唇及四肢麻木 | 四肢肌力4级、腱反射减弱 | 神志清楚",
+      "initial_severity_key": "critical",
+      "initial_title": "吃河豚1小时后口唇麻木无力",
+      "initial_summary": "麻木向四肢发展 · SpO2 94%",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对进食史、呼吸功能与同餐者情况",
+              "detail": "进食河豚约1小时起病，口唇舌麻木向四肢发展，四肢肌力4级，SpO2 94%，呼吸频率20次/分；同餐者也有类似症状；无皮疹、喘息及发热。",
+              "score_delta": -18,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            }
+          ],
+          "prompt": "患者进食河豚后出现进行性口唇麻木和四肢无力，下一步最合理的处理是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "保持气道通畅并吸氧，持续监测呼吸和血氧，准备气管插管，联系毒物中心并转ICU",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "河豚毒素（tetrodotoxin）阻断钠通道，引起进行性感觉麻木、弛缓性瘫痪和呼吸肌麻痹，无特效解毒剂。治疗以气道保护和呼吸支持为核心，持续监测SpO2/呼吸，必要时气管插管通气；不常规洗胃，仅极早期且气道已保护者由毒物中心个体化评估活性炭，无特效解毒剂。",
+              "new_status": "气道保护",
+              "new_summary": "监测呼吸并备插管"
+            },
+            {
+              "text": "按过敏给予抗组胺药和激素口服，留观2小时后若口唇麻木缓解即可回家",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "feedback": "河豚毒素中毒不是IgE介导过敏，抗组胺药和激素无效；症状可在数小时内进展为呼吸肌麻痹，不能留观2小时就回家。",
+              "new_status": "误按过敏",
+              "new_summary": "呼吸麻痹进展风险"
+            },
+            {
+              "text": "让患者回家喝热水休息，出现呼吸困难或说话不清时再自行打车来医院",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "河豚毒素可引起上行性弛缓性麻痹和呼吸肌麻痹，呼吸停止后数分钟即可心跳停止；离院会错过气道保护和机械通气时机，导致死亡。",
+              "new_status": "呼吸停止死亡",
+              "new_summary": "离院延误呼吸支持"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者收入抢救室，吸氧并持续监测；2小时后出现呼吸浅快、SpO2降至88%，予气管插管机械通气，转入ICU。4天后呼吸肌力恢复，成功拔管。",
+          "vitals": "BP 132/82 mmHg | HR 88次/分 | SpO2 96%（机械通气）| 四肢肌力3级 | 神志清楚",
+          "clues": [
+            {
+              "label": "询问河豚来源、烹饪方式和同餐情况",
+              "detail": "河豚为自行处理，卵巢和肝脏未完全去除；同餐2人均有口唇麻木，其中1人症状较重已插管。"
+            }
+          ],
+          "prompt": "患者经呼吸支持后恢复，关于河豚毒素中毒的救治和预防，哪项最恰当？",
+          "choices": [
+            {
+              "text": "继续呼吸支持至肌力恢复，观察自主呼吸，告知河豚毒素耐热且无特效解毒剂",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "河豚毒素稳定、耐热，普通烹饪不能破坏；无特效解毒剂，神经功能恢复可能需要数天至数周。治疗以气道管理、机械通气和器官支持为主，新斯的明等证据不足；应严禁自行处理食用河豚。",
+              "new_status": "支持治疗",
+              "new_summary": "呼吸支持至肌力恢复"
+            },
+            {
+              "text": "肌力稍恢复即可拔管回家，不需要观察呼吸，河豚毒素煮过后就没有毒了",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "河豚毒素耐热，煮熟不能去除；拔管前需确认自主呼吸和气道保护能力，避免再发呼吸衰竭。",
+              "new_status": "过早拔管",
+              "new_summary": "呼吸肌麻痹复发风险"
+            },
+            {
+              "text": "常规使用新斯的明作为特效解毒剂，不需要呼吸支持，症状会很快消失",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "新斯的明对河豚毒素中毒的疗效证据不足，不能替代呼吸支持；应密切监测呼吸功能。",
+              "new_status": "误信解毒剂",
+              "new_summary": "忽视呼吸支持"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "河豚毒素（Tetrodotoxin）中毒伴呼吸肌麻痹",
+        "tagline": "吃河豚后口唇麻木、四肢无力，最怕呼吸肌麻痹；吸氧监测呼吸，备气管插管，河豚毒素煮不掉",
+        "myth_buster": "河豚毒素不是过敏，也没有特效解毒剂；它阻断神经肌肉钠通道，可在数小时内导致上行性麻痹和呼吸停止。普通烹饪耐热不破坏毒素，同餐者即使症状轻也要急诊评估。",
+        "call_120_script": "50 岁男性进食自制河豚1小时后口唇麻木、四肢无力、说话含糊，SpO2 94%，同餐者也有症状，请按河豚毒素中毒急诊转运并准备气道保护和呼吸支持。",
+        "guideline_ref": "Tetrodotoxin poisoning. Adv Food Nutr Res 2007（PMID 17425946）；Case Report of Tetrodotoxin Poisoning from Lagocephalus sceleratus. Int J Environ Res Public Health 2022（PMID 36429360）；Is neostigmine effective in severe pufferfish-associated tetrodotoxin poisoning? Clin Toxicol 2015（PMID 25410493）"
+      }
+    },
+    {
+      "id": "eme_central_retinal_artery_occlusion",
+      "slot_label": "A14",
+      "zone": "er_ent_eye",
+      "zone_key": "er_ent_eye",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "17:30",
+      "scene": "急诊眼科 · 突发单眼失明",
+      "person": "68岁 · 男性 · 高血压房颤",
+      "opening_quote": "“刚才右眼突然看不见了，不疼不痒，像有人把窗帘拉上了，歇一会儿能好吗？”",
+      "soup_surface": "患者1小时前右眼突发无痛性视力丧失，眼前呈幕帘样遮挡，无眼红、眼痛、头痛及肢体无力；左眼视力正常。既往有短暂右眼黑矇2次。",
+      "background_story": "**现病史**：1小时前右眼突发无痛性视力丧失，无眼痛、畏光、流泪及闪光感。**既往史**：高血压、房颤（未规律抗凝）；既往短暂右眼黑矇2次，未重视；吸烟。**用药**：氨氯地平，未服抗凝药。**家属补充**：患者今晨活动时发病，无肢体无力及言语不清。",
+      "initial_vitals": "BP 158/90 mmHg | HR 92次/分、房颤 | SpO2 97% | 右眼视力手动，左眼0.8 | 右眼相对性传入性瞳孔障碍（RAPD）阳性 | 眼压 16 mmHg | 眼底：视网膜苍白、黄斑樱桃红斑",
+      "initial_severity_key": "critical",
+      "initial_title": "右眼突发无痛性失明",
+      "initial_summary": "黄斑樱桃红斑 · 房颤",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对视力、瞳孔和眼底检查",
+              "detail": "右眼视力手动，相对性传入性瞳孔障碍（RAPD）阳性，眼底见视网膜苍白水肿、黄斑樱桃红斑；眼压正常，无眼痛、前房炎症及眼球外伤；房颤律，血压158/90 mmHg。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "患者右眼突发无痛性视力丧失，眼底见黄斑樱桃红斑。下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "联系眼科和卒中中心，按急诊视网膜缺血评估静脉溶栓和房颤栓塞病因",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "视网膜中央动脉阻塞（CRAO）是急性缺血性卒中，应在时间窗内紧急眼科和卒中团队评估：眼科检查、病因筛查（颈动脉、心脏、房颤）、必要时按卒中路径考虑静脉溶栓；同时控制血压、抗凝策略和危险因素。",
+              "new_status": "卒中绿色通道",
+              "new_summary": "紧急评估再通与房颤"
+            },
+            {
+              "text": "滴人工泪液并口服维生素观察，预约明天上午眼科门诊复查视力和眼底",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "CRAO的视网膜光感受器对缺血极敏感，等待门诊会错过抢救窗口；需急诊处理。",
+              "new_status": "延误再通",
+              "new_summary": "光感受器不可逆损伤"
+            },
+            {
+              "text": "先在家休息观察一天，视力不恢复再去验光配镜，认为是老花眼或疲劳所致",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "视网膜缺血时间延长导致光感受器不可逆损伤，遗留永久性视力丧失。",
+              "feedback": "CRAO眼底已出现视网膜苍白和黄斑樱桃红斑，延误数小时可造成永久失明；不是老花眼，需急诊眼科/卒中中心处理。",
+              "new_status": "永久失明",
+              "new_summary": "延误再灌注窗口"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者转卒中中心，排查房颤为心源性栓塞，经评估后接受抗凝和危险因素管理；右眼视力部分恢复至指数/10 cm，左眼正常，眼科随访。",
+          "vitals": "BP 146/86 mmHg | HR 86次/分、房颤 | SpO2 98% | 右眼视力指数/10 cm | 左眼0.8",
+          "clues": [
+            {
+              "label": "询问既往黑矇和房颤抗凝情况",
+              "detail": "患者有2次短暂右眼黑矇，未就诊；房颤未规律抗凝，吸烟，高血压控制不佳。"
+            }
+          ],
+          "prompt": "患者CRAO后视力部分恢复，关于二级预防和对侧眼保护，哪项最恰当？",
+          "choices": [
+            {
+              "text": "规范房颤抗凝并控制血压和戒烟，出现新发视力下降或黑矇及时急诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "CRAO患者再发卒中、对侧眼CRAO和心肌梗死风险高，需规范房颤抗凝、控制血压、戒烟和多学科随访；新发黑矇或视力下降是再灌注/栓塞的预警，应立即就诊。",
+              "new_status": "规范二级预防",
+              "new_summary": "房颤抗凝与对侧眼监测"
+            },
+            {
+              "text": "视力恢复后停用抗凝药，继续吸烟，不需要复查血压和心脏情况",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "停抗凝会增加房颤栓塞复发风险，吸烟加重血管病；需持续二级预防。",
+              "new_status": "停二级预防",
+              "new_summary": "卒中复发风险高"
+            },
+            {
+              "text": "长期口服阿司匹林即可，不需要评估房颤和抗凝，视力下降也不用急诊",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "房颤相关栓塞通常需口服抗凝而非仅阿司匹林；新发视力下降需急诊评估。",
+              "new_status": "抗栓方案错误",
+              "new_summary": "漏掉心源性栓塞"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右眼视网膜中央动脉阻塞（CRAO，房颤相关心源性栓塞）",
+        "tagline": "突然单眼无痛失明、眼前幕帘遮挡，眼底樱桃红斑；当卒中处理，抢时间，别等明天门诊",
+        "myth_buster": "“眼睛不疼、歇一会儿就好”会错过视网膜中央动脉阻塞。CRAO是眼科卒中，视网膜光感受器对缺血极敏感；突发无痛性视力丧失需立即急诊，排查房颤、颈动脉病变和卒中危险因素。",
+        "call_120_script": "68 岁男性房颤患者突发右眼无痛性失明，眼底见视网膜苍白和黄斑樱桃红斑，请按视网膜中央动脉阻塞/急性卒中急诊转运并提前通知眼科和卒中中心。",
+        "guideline_ref": "A review of the management of central retinal artery occlusion. Taiwan J Ophthalmol 2022（PMID 36248088）；ESO guideline on visual impairment in stroke. Eur Stroke J 2025（PMID 40401755）"
+      }
+    },
+    {
+      "id": "eme_traumatic_hyphema",
+      "slot_label": "A15",
+      "zone": "er_ent_eye",
+      "zone_key": "er_ent_eye",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "18:10",
+      "scene": "急诊眼科 · 球类击伤后眼痛",
+      "person": "22岁 · 男性 · 大学生",
+      "opening_quote": "“打篮球被肘了一下眼睛，现在看东西模糊、眼睛疼，照镜子发现眼前有一层血，是不是休息一下就好？”",
+      "soup_surface": "右眼被肘击后疼痛、畏光、流泪、视物模糊，眼睑及眶周肿胀；无头痛、恶心呕吐及意识障碍，无眼球穿通伤史。",
+      "background_story": "**现病史**：打篮球时右眼被肘击，约1小时前出现疼痛、视物模糊、畏光。**既往史**：近视，无出血性疾病、眼部手术及抗凝药使用。**用药**：未服阿司匹林、华法林及止痛药。**家属补充**：同学曾让其回家冰敷休息。",
+      "initial_vitals": "BP 126/78 mmHg | HR 82次/分 | SpO2 98% | 右眼视力0.2 | 眼压 30 mmHg（参考 10–21）| 前房下方约1/3积血 | 瞳孔圆形、对光反射存在 | 眶周瘀斑、眼睑肿胀",
+      "initial_severity_key": "high_risk",
+      "initial_title": "右眼钝挫伤后视物模糊眼痛",
+      "initial_summary": "眼压30 mmHg · 视力0.2",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "评估视力、眼压、前房积血和眼球完整性",
+              "detail": "右眼视力0.2，眼压30 mmHg，前房下方约1/3积血，瞳孔圆形、对光反射存在，眼球完整无穿通伤；无头痛、呕吐及意识改变；眶周瘀斑、眼睑肿胀。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "患者右眼钝挫伤后视物模糊、眼痛，眼压30 mmHg，前房下方约1/3积血。下一步最合理的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "戴眼罩保护患眼，半卧位休息，避免阿司匹林和剧烈活动，请眼科急诊评估眼压和再出血风险",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "外伤性前房积血需眼科急诊评估：保护患眼、半卧位、限制活动、避免阿司匹林/NSAIDs和揉眼，控制眼压并密切观察再出血、角膜血染和视神经损伤；服用抗凝药者需评估逆转。",
+              "new_status": "眼罩半卧位",
+              "new_summary": "眼科评估眼压与再出血"
+            },
+            {
+              "text": "回家揉眼并用热毛巾热敷促进积血吸收，继续参加篮球训练，第二天再看眼科门诊",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "揉眼、热敷和剧烈运动会增加再出血和眼压升高风险，前房积血需急诊眼科处理。",
+              "new_status": "活动与揉眼",
+              "new_summary": "再出血风险增加"
+            },
+            {
+              "text": "仅滴抗生素眼药水后回家观察，不限制活动也不复查眼压，认为积血会自己吸收",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "前房再次出血和持续高眼压导致角膜血染、视神经损伤，遗留永久性视力下降。",
+              "feedback": "前房积血可再次出血并引起继发性青光眼、角膜血染和视神经损伤；眼压30 mmHg需眼科急诊降眼压和密切随访。",
+              "new_status": "永久视力损害",
+              "new_summary": "再出血与高眼压风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "眼科予降眼压滴眼液、半卧位和眼罩制动后，眼压降至20 mmHg，前房积血未扩大；复查超声未见视网膜脱离和眼球破裂，安排眼科门诊随访。",
+          "vitals": "BP 124/78 mmHg | HR 78次/分 | SpO2 98% | 右眼视力0.3 | 眼压 20 mmHg | 前房积血部分吸收",
+          "clues": [
+            {
+              "label": "询问患者凝血药使用和眼部既往史",
+              "detail": "患者未服阿司匹林、抗凝药，无出血性疾病及眼部手术史；右眼为钝挫伤，无穿通伤及晶状体脱位。"
+            }
+          ],
+          "prompt": "患者前房积血稳定，关于出院后护理和复诊，哪项最恰当？",
+          "choices": [
+            {
+              "text": "继续避免剧烈运动和揉眼，按计划复查眼压和前房积血，出现眼痛头痛及时急诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "前房积血吸收期间需监测眼压和再出血，避免剧烈运动、揉眼、阿司匹林/NSAIDs；出现剧烈眼痛、头痛、恶心呕吐、视力骤降要警惕高眼压，及时眼科急诊。",
+              "new_status": "规范复诊",
+              "new_summary": "监测眼压和再出血"
+            },
+            {
+              "text": "眼压正常即可恢复剧烈运动并服用阿司匹林止痛，不需要再复查眼科",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "阿司匹林和剧烈运动增加再出血风险，前房积血需按眼科计划复查。",
+              "new_status": "过早恢复活动",
+              "new_summary": "再出血风险"
+            },
+            {
+              "text": "长期遮盖患眼不复查，等视力完全恢复后再自行停用所有降眼压药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "长期遮盖影响观察瞳孔、眼压和再出血，需监测眼压和积血吸收；降眼压药需医生指导调整。",
+              "new_status": "缺乏随访",
+              "new_summary": "眼压监测不足"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右眼钝挫伤性前房积血（外伤性前房积血，继发性眼压升高）",
+        "tagline": "眼睛被球击后前房有血别揉别热敷；眼罩半卧、急诊查眼压，防再出血和青光眼",
+        "myth_buster": "前房积血不是普通眼周淤青。揉眼、热敷、剧烈运动和阿司匹林会增加再出血风险，再出血可导致角膜血染、青光眼和永久视力损害；需要眼科急诊评估眼压和眼球完整性。",
+        "call_120_script": "22 岁男性篮球击伤右眼后视物模糊、眼痛，前房下方约1/3积血、眼压30 mmHg，请按眼外伤/前房积血急诊处理并避免揉眼和剧烈活动。",
+        "guideline_ref": "Controversies in the pathophysiology and management of hyphema. Surv Ophthalmol 2016（PMID 26632664）；Pathophysiology and management of glaucoma and ocular hypertension related to trauma. Surv Ophthalmol 2020（PMID 32057763）"
+      }
+    }
+  ]
+}
