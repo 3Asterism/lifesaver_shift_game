@@ -368,7 +368,9 @@
               "score_delta": -18,
               "feedback": "危险且无效！服药已过数小时药物早被肠道吸收，家庭催吐易致误吸和食管撕裂，绝不能替代急诊活性炭评估与 NAC 解毒！",
               "new_status": "延误解毒+误吸风险",
-              "new_summary": "药物已吸收 · 肝损持续"
+              "new_summary": "药物已吸收 · 肝损持续",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失8小时NAC黄金解毒窗，进展为急性肝衰竭，若无肝移植将不可逆衰竭"
             }
           ]
         },
@@ -556,7 +558,9 @@
               "score_delta": -16,
               "feedback": "都过了 18 小时甲醇早已全部吸收入血，洗胃完全无效，耽误进入医院抗毒和血透的宝贵时间！",
               "new_status": "延误血液净化",
-              "new_summary": "错失早期阻断时机"
+              "new_summary": "错失早期阻断时机",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误解毒与血液透析，甲酸持续损伤视神经导致不可逆双目失明"
             }
           ]
         },
@@ -1006,7 +1010,9 @@
               "score_delta": -25,
               "feedback": "毁灭性延误！止痛药和热敷只会麻痹警报、加速缺血组织耗氧坏死；明天下午再去时睾丸早已发黑坏死，只能手术切除！",
               "new_status": "缺血坏死被迫切除",
-              "new_summary": "忍痛超12小时错失黄金窗"
+              "new_summary": "忍痛超12小时错失黄金窗",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误超过6至12小时黄金复位窗，患侧睾丸缺血坏死被迫手术切除"
             },
             {
               "text": "在网上搜“急性附睾炎”，买盒消炎药吃三天看看消不消肿",
@@ -1014,7 +1020,9 @@
               "score_delta": -22,
               "feedback": "泌尿外科头号误诊坑！青少年突发无发热的剧烈阴囊痛，在急诊彩超排除扭转之前，绝不能按普通发炎吃消炎药硬拖！",
               "new_status": "误当发炎致坏死",
-              "new_summary": "拖延错失手术复位机会"
+              "new_summary": "拖延错失手术复位机会",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误按附睾炎拖延错过复位窗，患侧睾丸不可逆缺血坏死被迫切除"
             }
           ]
         },
@@ -1293,7 +1301,9 @@
               "score_delta": -10,
               "feedback": "相反！大量排稀释尿会让血钠像坐火箭一样继续暴涨，直接加速脑桥脱水毁灭！",
               "new_status": "血钠失控飙升",
-              "new_summary": "利尿排自由水雪上加霜"
+              "new_summary": "利尿排自由水雪上加霜",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "血钠急剧飙升诱发渗透性脱髓鞘综合征，遗留终身四肢瘫痪与吞咽障碍"
             }
           ]
         },
@@ -1905,7 +1915,9 @@
               "target_severity_key": "critical",
               "feedback": "肠套叠自行复位的机会很小，拖延可导致肠壁缺血、坏死和穿孔，进而出现腹膜炎和感染性休克。热敷、按摩和喂奶都不能解除套叠，还会增加误吸风险并掩盖病情。",
               "new_status": "肠坏死与腹膜炎",
-              "new_summary": "延误外科复位窗口"
+              "new_summary": "延误外科复位窗口",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误灌肠复位窗口致肠管缺血坏死穿孔，被迫行大段肠切除术"
             }
           ]
         },
@@ -2115,7 +2127,9 @@
               "target_severity_key": "critical",
               "feedback": "频繁惊跳、呕吐、肢体抖动和站立不稳是手足口病重症的警示表现，可在数小时内进展为脑干脑炎、肺水肿和循环衰竭。居家等待会延误重症监护、气道保护和循环支持，可导致死亡或严重神经损伤。",
               "new_status": "重症进展致呼吸循环衰竭",
-              "new_summary": "延误重症救治窗口"
+              "new_summary": "延误重症救治窗口",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误脑干脑炎重症救治，存活后遗留不可逆中枢神经损伤与肢体瘫痪"
             },
             {
               "text": "口服镇静止惊药并盖上厚被子发汗，观察体温下降后精神和站立情况是否好转",
@@ -2752,7 +2766,9 @@
               "target_severity_key": "very_high",
               "feedback": "心电图上虽然节律可被电复律纠正，但在心房血栓风险未排除时直接复律，可能把左房或左心耳血栓送入体循环造成卒中；复律后是否抗凝取决于卒中风险评分，而不是看当下心率是否恢复。阿司匹林不能替代房颤的规范抗凝。",
               "new_status": "复律前血栓风险评估不足",
-              "new_summary": "漏掉复律前后抗凝保护"
+              "new_summary": "漏掉复律前后抗凝保护",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "房颤超48小时未抗凝即电复律，血栓脱落致脑栓塞遗留永久偏瘫失语"
             },
             {
               "text": "先服美托洛尔控制心率，预约两周后动态心电图，再决定是否抗凝",

@@ -104,6 +104,8 @@
               "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "汞持续蓄积致膜性肾病与神经损害不可逆，最终进展为慢性肾衰竭。",
               "feedback": "汞在体内蓄积与累积剂量相关，减量继续服用仍会持续损伤肾小球与神经系统，且家属同服已发病提示暴露量不低。继续用药可能使蛋白尿与肾功能损害由可逆转为不可逆。",
               "new_status": "继续蓄积",
               "new_summary": "减量不等于停暴露"
@@ -217,6 +219,8 @@
               "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误住院进展为急性肝衰竭与肝性脑病，丧失内科逆转窗需肝移植。",
               "feedback": "肝衰竭可在数日内快速进展，等 INR 超过 1.8 再住院往往已错过监护与移植评估窗口。门诊也无法及时发现低血糖、脑水肿与消化道出血等并发症。",
               "new_status": "延误住院",
               "new_summary": "错过肝衰竭监护窗"
@@ -226,6 +230,8 @@
               "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "肝衰竭预警期叠加可疑肝毒中药，诱发不可逆肝细胞坏死需行肝移植。",
               "feedback": "在肝损伤病因未明、凝血已异常时再加用成分不明的中药煎剂，可能叠加新的肝毒性成分。此时应以支持治疗、监测与移植评估为主，不宜再引入新的中草药。",
               "new_status": "叠加暴露",
               "new_summary": "肝衰期再加新药"

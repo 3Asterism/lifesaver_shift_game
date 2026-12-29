@@ -38,7 +38,7 @@ from .models import (
     SeverityEngine,
     discover_packs,
 )
-from .widgets import CaseCardWidget, ChoiceButton, SpectrumBarWidget
+from .widgets import CaseCardWidget, ChoiceButton, SpectrumBarWidget, StyledComboBox
 
 
 class MainWindow(QMainWindow):
@@ -94,10 +94,69 @@ class MainWindow(QMainWindow):
             QLabel { color: #0F172A; }
             QPushButton {
                 font-family: "Microsoft YaHei UI";
-                border-radius: 7px;
+                border-radius: 8px;
                 padding: 8px 14px;
             }
             QScrollArea { border: none; background: transparent; }
+            QToolTip {
+                background: #0F172A;
+                color: #F8FAFC;
+                border: 1px solid #334155;
+                border-radius: 6px;
+                padding: 6px 10px;
+                font-family: "Microsoft YaHei UI";
+                font-size: 9pt;
+            }
+            QScrollBar:vertical {
+                background: transparent;
+                width: 8px;
+                margin: 2px 0px 2px 0px;
+                border: none;
+            }
+            QScrollBar::handle:vertical {
+                background: rgba(15, 23, 42, 0.20);
+                min-height: 36px;
+                border-radius: 4px;
+            }
+            QScrollBar::handle:vertical:hover {
+                background: rgba(15, 23, 42, 0.38);
+            }
+            QScrollBar::handle:vertical:pressed {
+                background: rgba(2, 132, 199, 0.65);
+            }
+            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+                height: 0px;
+                background: none;
+                border: none;
+            }
+            QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+                background: transparent;
+            }
+            QScrollBar:horizontal {
+                background: transparent;
+                height: 8px;
+                margin: 0px 2px 0px 2px;
+                border: none;
+            }
+            QScrollBar::handle:horizontal {
+                background: rgba(15, 23, 42, 0.20);
+                min-width: 36px;
+                border-radius: 4px;
+            }
+            QScrollBar::handle:horizontal:hover {
+                background: rgba(15, 23, 42, 0.38);
+            }
+            QScrollBar::handle:horizontal:pressed {
+                background: rgba(2, 132, 199, 0.65);
+            }
+            QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+                width: 0px;
+                background: none;
+                border: none;
+            }
+            QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+                background: transparent;
+            }
             """
         )
         self.setCentralWidget(central)
@@ -108,7 +167,7 @@ class MainWindow(QMainWindow):
 
         # 1. 顶部抬头栏（左标题 + 中来电胶囊 + 右时钟与控制）
         header = QHBoxLayout()
-        header.setSpacing(14)
+        header.setSpacing(10)
 
         title_box = QVBoxLayout()
         title_box.setSpacing(0)
@@ -124,46 +183,34 @@ class MainWindow(QMainWindow):
 
         # 紧急来电胶囊
         self.call_pill = QFrame()
+        self.call_pill.setObjectName("CallPill")
+        self.call_pill.setMinimumWidth(150)
+        self.call_pill.setMaximumWidth(310)
+        self.call_pill.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.call_pill.setStyleSheet(
-            "QFrame { background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 18px; }"
+            "QFrame#CallPill { background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 17px; }"
         )
         pill_lay = QHBoxLayout(self.call_pill)
-        pill_lay.setContentsMargins(14, 6, 14, 6)
+        pill_lay.setContentsMargins(12, 6, 12, 6)
         self.lbl_call_pill = QLabel("☎ 值班就绪 · 等待来电")
+        self.lbl_call_pill.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.lbl_call_pill.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
-        self.lbl_call_pill.setStyleSheet("color: #92400E; background: transparent;")
+        self.lbl_call_pill.setStyleSheet("color: #92400E; background: transparent; border: none;")
         pill_lay.addWidget(self.lbl_call_pill)
-        header.addSpacing(12)
-        header.addWidget(self.call_pill, alignment=Qt.AlignmentFlag.AlignVCenter)
+        header.addSpacing(4)
+        header.addWidget(self.call_pill, stretch=1, alignment=Qt.AlignmentFlag.AlignVCenter)
 
-        header.addStretch(1)
+        header.addSpacing(6)
 
         # 题库切换 + 音频控制 + 重新值班
         ctrl_col = QVBoxLayout()
         ctrl_col.setSpacing(4)
         ctrl_top = QHBoxLayout()
-        ctrl_top.setSpacing(8)
+        ctrl_top.setSpacing(6)
 
-        self.cmb_pack = QComboBox()
+        self.cmb_pack = StyledComboBox(min_width=165, max_width=245)
         self.cmb_pack.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
-        self.cmb_pack.setStyleSheet(
-            """
-            QComboBox {
-                background: #FFFFFF;
-                color: #0F172A;
-                border: 1.5px solid #64748B;
-                border-radius: 6px;
-                padding: 4px 10px;
-                min-width: 190px;
-            }
-            QComboBox QAbstractItemView {
-                background: #FFFFFF;
-                color: #0F172A;
-                selection-background-color: #E0F2FE;
-                selection-color: #0F172A;
-            }
-            """
-        )
+        self.cmb_pack.setFixedHeight(32)
         for p in self.packs:
             if p.difficulty == "mixed":
                 label = f"{p.title}（{len(p.cases)}题）"
@@ -173,26 +220,9 @@ class MainWindow(QMainWindow):
             self.cmb_pack.addItem(label, p.pack_id)
         self.cmb_pack.currentIndexChanged.connect(self._on_pack_changed)
 
-        self.cmb_difficulty = QComboBox()
+        self.cmb_difficulty = StyledComboBox(min_width=110, max_width=142)
         self.cmb_difficulty.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
-        self.cmb_difficulty.setStyleSheet(
-            """
-            QComboBox {
-                background: #FFFFFF;
-                color: #0F172A;
-                border: 1.5px solid #64748B;
-                border-radius: 6px;
-                padding: 4px 8px;
-                min-width: 110px;
-            }
-            QComboBox QAbstractItemView {
-                background: #FFFFFF;
-                color: #0F172A;
-                selection-background-color: #E0F2FE;
-                selection-color: #0F172A;
-            }
-            """
-        )
+        self.cmb_difficulty.setFixedHeight(32)
         self.cmb_difficulty.addItem("🟢 简单", "easy")
         self.cmb_difficulty.addItem("🟡 中等", "medium")
         self.cmb_difficulty.addItem("🔴 困难", "hard")
@@ -204,24 +234,93 @@ class MainWindow(QMainWindow):
         self._sync_difficulty_combo()
 
         self.btn_mute = QPushButton("🔊 声音开")
+        self.btn_mute.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_mute.setFixedHeight(32)
         self.btn_mute.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
         self.btn_mute.setStyleSheet(
-            "QPushButton { background: #FFFFFF; border: 1.5px solid #64748B; color: #0F172A; padding: 4px 10px; }"
-            "QPushButton:hover { background: #F1F5F9; }"
+            """
+            QPushButton {
+                background: #FFFFFF;
+                border: 1.5px solid #94A3B8;
+                border-radius: 8px;
+                color: #0F172A;
+                padding: 0px 10px;
+            }
+            QPushButton:hover {
+                background: #F8FAFC;
+                border-color: #0284C7;
+                color: #0369A1;
+            }
+            QPushButton:pressed {
+                background: #E0F2FE;
+                border-color: #0369A1;
+            }
+            """
         )
         self.btn_mute.clicked.connect(self._toggle_mute)
 
         self.slider_vol = QSlider(Qt.Orientation.Horizontal)
+        self.slider_vol.setCursor(Qt.CursorShape.PointingHandCursor)
         self.slider_vol.setRange(0, 100)
         self.slider_vol.setValue(65)
-        self.slider_vol.setFixedWidth(84)
+        self.slider_vol.setFixedSize(76, 32)
+        self.slider_vol.setStyleSheet(
+            """
+            QSlider::groove:horizontal {
+                height: 6px;
+                background: #CBD5E1;
+                border-radius: 3px;
+            }
+            QSlider::sub-page:horizontal {
+                background: #0284C7;
+                border-radius: 3px;
+            }
+            QSlider::add-page:horizontal {
+                background: #CBD5E1;
+                border-radius: 3px;
+            }
+            QSlider::handle:horizontal {
+                background: #FFFFFF;
+                border: 2px solid #0284C7;
+                width: 14px;
+                height: 14px;
+                margin: -5px 0;
+                border-radius: 8px;
+            }
+            QSlider::handle:horizontal:hover {
+                background: #F0F9FF;
+                border: 2px solid #0369A1;
+            }
+            QSlider::handle:horizontal:pressed {
+                background: #0284C7;
+                border: 2px solid #0369A1;
+            }
+            """
+        )
         self.slider_vol.valueChanged.connect(self._on_volume_changed)
 
         self.btn_restart = QPushButton("🎲 随机换班")
+        self.btn_restart.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_restart.setFixedHeight(32)
         self.btn_restart.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
         self.btn_restart.setStyleSheet(
-            "QPushButton { background: #0F172A; color: #FFFFFF; padding: 4px 12px; }"
-            "QPushButton:hover { background: #1E293B; }"
+            """
+            QPushButton {
+                background: #0F172A;
+                border: 1.5px solid #0F172A;
+                border-radius: 8px;
+                color: #FFFFFF;
+                padding: 0px 14px;
+            }
+            QPushButton:hover {
+                background: #1E293B;
+                border-color: #00D2D3;
+            }
+            QPushButton:pressed {
+                background: #020617;
+                border-color: #06B6D4;
+            }
+            """
         )
         self.btn_restart.clicked.connect(self._restart_shift)
 
@@ -329,6 +428,8 @@ class MainWindow(QMainWindow):
             item = layout.takeAt(0)
             w = item.widget()
             if w is not None:
+                w.hide()
+                w.setParent(None)
                 w.deleteLater()
             elif item.layout() is not None:
                 self._clear_layout(item.layout())
@@ -628,14 +729,20 @@ class MainWindow(QMainWindow):
             active_red_flags=st.active_red_flags,
             expression_override=st.expression_override,
             bgm_override=st.bgm_override,
+            outcome_key=st.outcome_key,
         )
         tier = snap.tier
 
-        self.spectrum_bar.set_active_expression(snap.expression_index)
-        self.lbl_tier_banner.setText(f"{tier.name}（危险度 {snap.score} · 表情 #{snap.expression_index:02d}）")
-        self.lbl_tier_banner.setStyleSheet(
-            f"color: {tier.badge_bg if tier.tier < 7 else '#DC2626'}; font-weight: 900;"
-        )
+        if snap.outcome is not None:
+            self.spectrum_bar.set_active_expression(None)
+            self.lbl_tier_banner.setText(f"{snap.outcome.name}（危险度 {snap.score_display}）")
+            self.lbl_tier_banner.setStyleSheet("color: #6D28D9; font-weight: 900;")
+        else:
+            self.spectrum_bar.set_active_expression(snap.expression_index)
+            self.lbl_tier_banner.setText(f"{tier.name}（危险度 {snap.score} · 表情 #{snap.expression_index:02d}）")
+            self.lbl_tier_banner.setStyleSheet(
+                f"color: {tier.badge_bg if tier.tier < 7 else '#DC2626'}; font-weight: 900;"
+            )
 
         if self._shift_finished:
             self.audio.play_bgm(self.severity.debrief_bgm)
@@ -645,13 +752,16 @@ class MainWindow(QMainWindow):
     def _refresh_board(self):
         done = len(self.completed_cases)
         perfect = 0
+        poor_prog = 0
         fatals = 0
         deaths = 0
         in_hospital = 0
         for c in self.completed_cases:
             st = self.case_states[c.id]
-            if st.fatal_mistakes == 0 and not st.deceased:
+            if st.fatal_mistakes == 0 and not st.deceased and not st.poor_prognosis:
                 perfect += 1
+            if st.poor_prognosis:
+                poor_prog += 1
             if st.deceased:
                 deaths += 1
             fatals += st.fatal_mistakes
@@ -668,7 +778,7 @@ class MainWindow(QMainWindow):
             f"本班进度：已处理 {done} / {total}（在院 {in_hospital} · 候诊 {len(self.pending_pool)}）"
         )
         self.lbl_score_summary.setText(
-            f"安全化解：{perfect}  |  抢救无效：{deaths} / {self.death_limit}  |  致命踩坑：{fatals}"
+            f"安全化解：{perfect}  |  预后不良：{poor_prog}  |  抢救无效：{deaths} / {self.death_limit}  |  致命踩坑：{fatals}"
         )
 
     # ------------------------------------------------------------------ 左侧叙事与交互渲染
@@ -684,6 +794,7 @@ class MainWindow(QMainWindow):
             active_red_flags=st.active_red_flags,
             expression_override=st.expression_override,
             bgm_override=st.bgm_override,
+            outcome_key=st.outcome_key,
         )
         tier = snap.tier
 
@@ -702,10 +813,13 @@ class MainWindow(QMainWindow):
         lbl_loc.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
         lbl_loc.setStyleSheet("color: #334155;")
 
-        lbl_score = QLabel(f"{st.title}：{st.score}")
+        score_disp = snap.score_display or str(st.score)
+        pill_bg = snap.outcome.badge_bg if snap.outcome else tier.badge_bg
+        pill_fg = snap.outcome.badge_fg if snap.outcome else tier.badge_fg
+        lbl_score = QLabel(f"{st.title}：{score_disp}")
         lbl_score.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
         lbl_score.setStyleSheet(
-            f"background: {tier.badge_bg}; color: {tier.badge_fg}; padding: 3px 8px; border-radius: 6px;"
+            f"background: {pill_bg}; color: {pill_fg}; padding: 3px 8px; border-radius: 6px;"
         )
         meta_row.addWidget(lbl_diff)
         meta_row.addSpacing(4)
@@ -870,12 +984,21 @@ class MainWindow(QMainWindow):
                             """
                             QPushButton {
                                 text-align: left;
-                                background: #FFFFFF;
+                                background: #F0F9FF;
                                 border: 1.5px dashed #0284C7;
+                                border-radius: 9px;
                                 color: #0369A1;
-                                padding: 8px 12px;
+                                padding: 9px 14px;
                             }
-                            QPushButton:hover { background: #E0F2FE; }
+                            QPushButton:hover {
+                                background: #E0F2FE;
+                                border: 1.5px solid #0284C7;
+                                color: #0C4A6E;
+                            }
+                            QPushButton:pressed {
+                                background: #BAE6FD;
+                                border: 1.5px solid #0369A1;
+                            }
                             """
                         )
                         btn.clicked.connect(
@@ -943,6 +1066,10 @@ class MainWindow(QMainWindow):
                 deb_box.setStyleSheet(
                     "QFrame#DebriefBox { background: #181014; border: 2.5px solid #EF4444; border-radius: 8px; }"
                 )
+            elif st.poor_prognosis:
+                deb_box.setStyleSheet(
+                    "QFrame#DebriefBox { background: #1A1625; border: 2.5px solid #8B5CF6; border-radius: 8px; }"
+                )
             else:
                 deb_box.setStyleSheet(
                     "QFrame#DebriefBox { background: #0F172A; border: 2px solid #00D2D3; border-radius: 8px; }"
@@ -970,6 +1097,32 @@ class MainWindow(QMainWindow):
                     d_avoid.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                     d_avoid.setStyleSheet("color: #6EE7B7; background: transparent;")
                     dl.addWidget(d_avoid)
+            elif st.poor_prognosis:
+                d_pp = QLabel(f"🟣 预后不良 · 不可逆损害（转归节点：{st.prognosis_time or case.time_str} · 危险度 ?）")
+                d_pp.setWordWrap(True)
+                d_pp.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+                d_pp.setStyleSheet("color: #C4B5FD; background: transparent;")
+                dl.addWidget(d_pp)
+
+                if st.prognosis_summary:
+                    d_ps = QLabel(f"📉 不可逆转归：{st.prognosis_summary}")
+                    d_ps.setWordWrap(True)
+                    d_ps.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+                    d_ps.setStyleSheet("color: #FDE68A; background: transparent;")
+                    dl.addWidget(d_ps)
+
+                d_pr = QLabel(f"⚠ 延误 / 误治原因：{st.prognosis_reason}")
+                d_pr.setWordWrap(True)
+                d_pr.setFont(QFont("Microsoft YaHei UI", 9))
+                d_pr.setStyleSheet("color: #E2E8F0; background: transparent;")
+                dl.addWidget(d_pr)
+
+                if st.prognosis_avoid_action:
+                    d_pa = QLabel(f"🛡 本可如何避免（本步正确处置）：{st.prognosis_avoid_action}")
+                    d_pa.setWordWrap(True)
+                    d_pa.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                    d_pa.setStyleSheet("color: #6EE7B7; background: transparent;")
+                    dl.addWidget(d_pa)
 
             d_head = QLabel(f"🩺 真实诊断：{deb.diagnosis}")
             d_head.setFont(QFont("Microsoft YaHei UI", 11 if st.deceased else 12, QFont.Weight.Black))
@@ -996,7 +1149,7 @@ class MainWindow(QMainWindow):
             dl.addWidget(d_120)
             self.left_layout.addWidget(deb_box)
 
-            if st.completed and not st.deceased:
+            if st.completed and not st.deceased and not st.poor_prognosis:
                 perfect_discharge = st.perfect_choices == len(case.stages)
                 out_text = (
                     "🎉 完美医疗 · 患者已出院，床位已空出，下一位患者已补位"
@@ -1007,6 +1160,12 @@ class MainWindow(QMainWindow):
                 d_out.setWordWrap(True)
                 d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 d_out.setStyleSheet("color: #047857; background: transparent;")
+                self.left_layout.addWidget(d_out)
+            elif st.completed and st.poor_prognosis:
+                d_out = QLabel("🟣 预后不良 · 患者虽未当场死亡，但已遗留不可逆损害；卡片保留在看板警示，候诊患者已补位")
+                d_out.setWordWrap(True)
+                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setStyleSheet("color: #6D28D9; background: transparent;")
                 self.left_layout.addWidget(d_out)
 
             # 下一床来电 / 交班总结按钮
@@ -1023,8 +1182,10 @@ class MainWindow(QMainWindow):
                         color: #FFFFFF;
                         padding: 12px 16px;
                         border: none;
+                        border-radius: 9px;
                     }
                     QPushButton:hover { background: #0369A1; }
+                    QPushButton:pressed { background: #075985; }
                     """
                 )
                 btn_next.clicked.connect(lambda: self._activate_case(next_id, play_ring=True))
@@ -1040,8 +1201,10 @@ class MainWindow(QMainWindow):
                         color: #FFFFFF;
                         padding: 12px 16px;
                         border: none;
+                        border-radius: 9px;
                     }
                     QPushButton:hover { background: #047857; }
+                    QPushButton:pressed { background: #065F46; }
                     """
                 )
                 btn_summary.clicked.connect(self._show_shift_summary)
@@ -1157,6 +1320,8 @@ class MainWindow(QMainWindow):
 
         # 判定是否触发“操作直接致死”结局（target_severity_key == 'fatal' 或危险度跌穿 -100）
         triggers_death = (choice.target_severity_key == "fatal") or (st.score <= -100)
+        outcome_spec = self.severity.get_outcome(choice.outcome) if not triggers_death else None
+        triggers_poor_prognosis = outcome_spec is not None
         if triggers_death:
             elapsed = sum(s.time_advance_min for s in case.stages[: st.stage_index + 1])
             death_clock = self._advance_clock_str(case.time_str, elapsed)
@@ -1173,6 +1338,21 @@ class MainWindow(QMainWindow):
             if not st.bgm_override:
                 st.bgm_override = self.severity.pick_bgm_for_expression(32, fallback=self.severity.get_tier(-100).bgm)
             self.lbl_clock.setText(death_clock)
+        elif triggers_poor_prognosis:
+            elapsed = sum(s.time_advance_min for s in case.stages[: st.stage_index + 1])
+            prog_clock = self._advance_clock_str(case.time_str, elapsed)
+            st.poor_prognosis = True
+            st.outcome_key = outcome_spec.key
+            st.completed = True
+            st.prognosis_time = prog_clock
+            st.prognosis_summary = choice.prognosis_summary or choice.new_summary
+            st.prognosis_reason = choice.feedback
+            best_choice = next((ch for ch in stage.choices if ch.grade == "best"), None)
+            st.prognosis_avoid_action = best_choice.text if best_choice else case.debrief.tagline
+            st.title = choice.new_status or case.debrief.diagnosis
+            st.status_badge = outcome_spec.badge_text
+            st.summary = choice.new_summary or outcome_spec.badge_text
+            self.lbl_clock.setText(prog_clock)
         else:
             st.stage_index += 1
             # 病情演进：模拟时钟推进，强化临床实时紧迫感
@@ -1186,6 +1366,7 @@ class MainWindow(QMainWindow):
                     st.score = max(st.score, -12)
 
         # 完成结算：活着脱险 → 出院腾位并从候诊池补入下一位；
+        # 预后不良 → 保留深灰紫卡片在看板警示，不计入死亡名额，同时若有候诊患者则补位；
         # 抢救无效 → 死亡卡保留在 board 占位，累计到 death_limit 即本轮失败。
         if st.completed and case.id not in self._completed_ids:
             self._completed_ids.add(case.id)
@@ -1196,6 +1377,10 @@ class MainWindow(QMainWindow):
                 )
                 if deaths >= self.death_limit:
                     self._trigger_shift_failure()
+            elif st.poor_prognosis:
+                if self.pending_pool:
+                    self._admit_next_case(preferred_zone=case.zone)
+                    self._rebuild_board()
             else:
                 self.active_cases = [c for c in self.active_cases if c.id != case.id]
                 if self.pending_pool:
@@ -1269,13 +1454,18 @@ class MainWindow(QMainWindow):
         report_cases = self.completed_cases if self.completed_cases else self.active_cases
         total = len(report_cases)
         zero_fatal = sum(
-            1 for c in report_cases if self.case_states[c.id].fatal_mistakes == 0 and not self.case_states[c.id].deceased
+            1
+            for c in report_cases
+            if self.case_states[c.id].fatal_mistakes == 0
+            and not self.case_states[c.id].deceased
+            and not self.case_states[c.id].poor_prognosis
         )
+        poor_prog = sum(1 for c in report_cases if self.case_states[c.id].poor_prognosis)
         deaths = sum(1 for c in report_cases if self.case_states[c.id].deceased)
         total_fatals = sum(self.case_states[c.id].fatal_mistakes for c in report_cases)
         ratio = zero_fatal / max(1, total)
 
-        if ratio >= 0.92 and total_fatals == 0 and deaths == 0:
+        if ratio >= 0.92 and total_fatals == 0 and deaths == 0 and poor_prog == 0:
             rank = "S 级 · 黄金四分钟守护神"
         elif ratio >= 0.75 and deaths == 0:
             rank = "A 级 · 冷静救命官"
@@ -1288,7 +1478,7 @@ class MainWindow(QMainWindow):
             f"# {self.current_pack.title} · 值班交班复盘笔记",
             f"- 交班时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
             f"- 综合评级：**{rank}**",
-            f"- 零致命失误化解：**{zero_fatal} / {total}**  |  抢救无效死亡：**{deaths} 例**  |  致命踩坑：**{total_fatals} 次**",
+            f"- 零致命失误化解：**{zero_fatal} / {total}**  |  预后不良：**{poor_prog} 例**  |  抢救无效死亡：**{deaths} 例**  |  致命踩坑：**{total_fatals} 次**",
             "",
             "---",
             "",
@@ -1297,6 +1487,8 @@ class MainWindow(QMainWindow):
             st = self.case_states[c.id]
             if st.deceased:
                 mark = f"☠ 抢救无效（{st.death_time}）"
+            elif st.poor_prognosis:
+                mark = f"🟣 预后不良（{st.prognosis_summary or st.prognosis_time}）"
             elif st.fatal_mistakes == 0:
                 mark = "✅ 安全化解"
             else:

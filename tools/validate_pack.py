@@ -31,10 +31,17 @@ BG_SPOILER_WORDS = ("【", "名例", "陷阱", "伏笔", "死穴", "致命误区
 
 def load_rules():
     rules_path = ASSETS / "severity_rules.json"
+    sev_keys, red_flags = set(), set()
     if rules_path.exists():
         data = json.loads(rules_path.read_text(encoding="utf-8"))
-        return set(data.get("severity_presets", {}).keys()), set(data.get("red_flag_floors", {}).keys())
-    return set(), set()
+        sev_keys = set(data.get("severity_presets", {}).keys())
+        red_flags = set(data.get("red_flag_floors", {}).keys())
+    tiers_path = ASSETS / "tiers.json"
+    outcome_keys = set()
+    if tiers_path.exists():
+        tdata = json.loads(tiers_path.read_text(encoding="utf-8"))
+        outcome_keys = set(tdata.get("outcomes", {}).keys())
+    return sev_keys, red_flags, outcome_keys
 
 
 def load_scene_taxonomy():
@@ -74,7 +81,7 @@ def _check_override_and_asset(prefix: str, obj: dict, errors: list[str]):
 
 def validate_pack(path: Path, show_warnings: bool = True) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
-    valid_sev_keys, valid_red_flags = load_rules()
+    valid_sev_keys, valid_red_flags, valid_outcomes = load_rules()
     valid_scene_keys, zone_to_scene = load_scene_taxonomy()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -184,6 +191,16 @@ def validate_pack(path: Path, show_warnings: bool = True) -> tuple[list[str], li
                     errors.append(f"{prefix}.stages[{si}].choices[{chi}]: 非法 grade '{g}'")
                 if ch.get("target_severity_key") and valid_sev_keys and ch["target_severity_key"] not in valid_sev_keys:
                     errors.append(f"{prefix}.stages[{si}].choices[{chi}]: 未知 target_severity_key")
+                outcome = ch.get("outcome")
+                if outcome is not None:
+                    if valid_outcomes and outcome not in valid_outcomes:
+                        errors.append(f"{prefix}.stages[{si}].choices[{chi}]: 未知 outcome '{outcome}'")
+                    if g == "best":
+                        errors.append(f"{prefix}.stages[{si}].choices[{chi}]: grade='best' 不能配置 outcome='{outcome}'")
+                    if ch.get("target_severity_key") == "fatal":
+                        errors.append(f"{prefix}.stages[{si}].choices[{chi}]: target_severity_key='fatal' 与 outcome='{outcome}' 互斥")
+                    if not (ch.get("prognosis_summary") or "").strip():
+                        warnings.append(f"{prefix}.stages[{si}].choices[{chi}]: 配置了 outcome='{outcome}' 但缺少 prognosis_summary 不可逆转归说明")
                 for rf in ch.get("red_flags", []):
                     if valid_red_flags and rf not in valid_red_flags:
                         errors.append(f"{prefix}.stages[{si}].choices[{chi}]: 未知 choice red_flag '{rf}'")

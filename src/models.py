@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
-from .severity_engine import SeverityEngine, SeveritySnapshot, TierSpec
+from .severity_engine import OutcomeSpec, SeverityEngine, SeveritySnapshot, TierSpec
 
 DIFFICULTY_META = {
     "easy": ("🟢 简单", "#10B981", "#ECFDF5", "#065F46"),
@@ -28,6 +28,8 @@ class Clue:
     red_flags: List[str] = field(default_factory=list)
     expression_override: Optional[int] = None
     bgm_override: Optional[str] = None
+    outcome: Optional[str] = None  # 例如 "poor_prognosis"（非即刻死亡的不可逆预后不良）
+    prognosis_summary: str = ""    # 触发 outcome 时的简明不可逆转归说明
 
 
 @dataclass
@@ -42,6 +44,8 @@ class Choice:
     red_flags: List[str] = field(default_factory=list)
     expression_override: Optional[int] = None
     bgm_override: Optional[str] = None
+    outcome: Optional[str] = None  # 例如 "poor_prognosis"（非即刻死亡的不可逆预后不良）
+    prognosis_summary: str = ""    # 触发 outcome 时的简明不可逆转归说明
 
 
 @dataclass
@@ -117,6 +121,12 @@ class CaseRuntimeState:
     death_time: str = ""
     death_reason: str = ""
     death_avoid_action: str = ""
+    poor_prognosis: bool = False
+    outcome_key: Optional[str] = None
+    prognosis_time: str = ""
+    prognosis_summary: str = ""
+    prognosis_reason: str = ""
+    prognosis_avoid_action: str = ""
     score: int = 0
     title: str = ""
     summary: str = ""
@@ -125,6 +135,8 @@ class CaseRuntimeState:
     active_red_flags: List[str] = field(default_factory=list)
     expression_override: Optional[int] = None
     bgm_override: Optional[str] = None
+    outcome: Optional[str] = None  # 例如 "poor_prognosis"（非即刻死亡的不可逆预后不良）
+    prognosis_summary: str = ""    # 触发 outcome 时的简明不可逆转归说明
     choice_orders: List[List[int]] = field(default_factory=list)
     stage_index: int = 0
     stage_history: List[dict] = field(default_factory=list)
@@ -176,6 +188,8 @@ def load_pack(path: Path) -> PackData:
                     red_flags=list(ch.get("red_flags", [])),
                     expression_override=ch.get("expression_override"),
                     bgm_override=ch.get("bgm_override"),
+                    outcome=ch.get("outcome"),
+                    prognosis_summary=ch.get("prognosis_summary", ""),
                 )
                 for ch in st["choices"]
             ]
@@ -267,6 +281,7 @@ def discover_packs(packs_dir: Path, aggregate_scenes: bool = True) -> List[PackD
 
 __all__ = [
     "DIFFICULTY_META",
+    "OutcomeSpec",
     "SeverityEngine",
     "SeveritySnapshot",
     "TierSpec",

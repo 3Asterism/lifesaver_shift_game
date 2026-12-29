@@ -282,7 +282,9 @@
               "score_delta": -14,
               "feedback": "患者血压 128/78 且尿蛋白阴性，单纯按子痫处理会漏诊致命的颅内静脉窦血栓（CVST）！",
               "new_status": "漏诊颅内静脉窦血栓",
-              "new_summary": "未抗凝致血栓持续进展"
+              "new_summary": "未抗凝致血栓持续进展",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏诊颅内静脉窦血栓未及时抗凝，进展为大面积静脉脑梗遗留永久偏瘫"
             }
           ]
         },
@@ -1014,7 +1016,9 @@
               "score_delta": -22,
               "feedback": "灾难性失明悲剧！在等待活检的 4 天内，眼动脉被血管炎彻底堵死，患者右眼甚至双眼发生不可逆前部缺血性视神经病变永久失明！",
               "new_status": "眼动脉闭塞永久失明",
-              "new_summary": "等活检延迟激素致失明"
+              "new_summary": "等活检延迟激素致失明",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "等待活检延误激素冲击致眼动脉闭塞，引发不可逆单眼或双眼永久失明"
             },
             {
               "text": "按老年常见三叉神经痛给予口服卡马西平止痛，同时配常规活血滴眼液预约一周后眼科复查",
@@ -1022,7 +1026,9 @@
               "score_delta": -20,
               "feedback": "三叉神经痛不会引起血沉 96、低热、咀嚼下颌酸痛和突发黑朦，延误激素同样导致永久失明！",
               "new_status": "误当神经痛致失明",
-              "new_summary": "漏诊巨细胞动脉炎"
+              "new_summary": "漏诊巨细胞动脉炎",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误按三叉神经痛延误糖皮质激素治疗，视神经缺血坏死致永久失明"
             }
           ]
         },

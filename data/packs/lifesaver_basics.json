@@ -332,7 +332,9 @@
               "score_delta": -32,
               "feedback": "典型误区！冰块紧敷会造成冻伤叠加烫伤，清凉膏/牙膏类油膏会把余热封在真皮层继续烤伤，并大幅增加清创痛苦与感染风险！",
               "new_status": "创面加深感染",
-              "new_summary": "冻伤+牙膏封闭余热"
+              "new_summary": "冻伤+牙膏封闭余热",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "冻伤叠加余热封闭使创面加深，遗留严重感染与永久性增生性瘢痕。"
             },
             {
               "text": "用酒精消毒后的细针在边缘挑破较大水泡排出积液减轻张力，再覆盖干净纱布",
@@ -456,7 +458,9 @@
               "score_delta": -25,
               "feedback": "非常危险！残留毒气加上未彻底排出的碳氧血红蛋白，极易在睡梦中再次昏迷或留下严重脑损伤！",
               "new_status": "二次中毒风险",
-              "new_summary": "未就医排毒隐患极大"
+              "new_summary": "未就医排毒隐患极大",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未及时排毒并二次暴露，极易继发迟发性脑病，遗留不可逆认知与运动障碍。"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -789,7 +793,9 @@
               "score_delta": -10,
               "feedback": "无效且伤身！热射病是散热彻底崩溃，退烧药对它毫无作用，反而加重高温受损的肝肾负担；不立刻物理降温，等车到时可能已多脏器衰竭！",
               "new_status": "高热未退",
-              "new_summary": "退烧药对热射病无效"
+              "new_summary": "退烧药对热射病无效",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "高热未及时降温叠加退热药毒性，导致多脏器损伤及不可逆中枢神经后遗症。"
             }
           ]
         },
@@ -962,7 +968,9 @@
               "score_delta": -16,
               "feedback": "危险！细绳/电线会像刀一样割伤皮下神经和血管；只有直接压迫无效的致命肢体大出血，才在伤口近心端使用宽度 ≥5cm 的宽止血带并记下时间！",
               "new_status": "神经血管勒伤",
-              "new_summary": "细绳止血易致肢体坏死"
+              "new_summary": "细绳止血易致肢体坏死",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "细绳极高局部压强勒伤血管与神经，可致远端肢体缺血坏死及永久功能障碍。"
             }
           ]
         },
@@ -1127,7 +1135,9 @@
               "score_delta": -22,
               "feedback": "绝对禁忌！酸碱中和会瞬间释放大量反应热，直接把角膜烫熟加重双重化学与热力灼伤！",
               "new_status": "中和产热角膜穿孔",
-              "new_summary": "酸碱中和加重眼球损伤"
+              "new_summary": "酸碱中和加重眼球损伤",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "酸碱中和放热叠加碱液渗透，导致角膜严重坏死穿孔与不可逆永久失明。"
             },
             {
               "text": "用干净纱布蒙住右眼防止进灰，立刻打车狂奔去医院眼科急诊让医生用生理盐水专业冲洗",
@@ -1135,7 +1145,9 @@
               "score_delta": -20,
               "feedback": "致命延误！强碱在打车去医院的 20 分钟里早已穿透角膜进入前房，就地用自来水立刻冲比任何延迟的生理盐水都重要一百倍！",
               "new_status": "延误冲洗角膜混浊",
-              "new_summary": "途中强碱持续穿透眼球"
+              "new_summary": "途中强碱持续穿透眼球",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误就地冲洗致强碱穿透角膜进入前房，造成角膜混浊穿孔及永久性视力丧失。"
             }
           ]
         },
@@ -1244,7 +1256,9 @@
               "score_delta": -18,
               "feedback": "抗蛇毒血清是毒蛇咬伤唯一特效救命药，草药外敷和普通退烧针无法中和体内蛇毒！",
               "new_status": "延误血清注射窗",
-              "new_summary": "凝血障碍持续加重"
+              "new_summary": "凝血障碍持续加重",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失抗蛇毒血清救治窗，毒素持续扩散可致肢体广泛坏死截肢或急性肾衰竭。"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1301,7 +1315,9 @@
               "score_delta": -24,
               "feedback": "毁灭性好心办坏事！酒精会直接凝固蛋白杀死全部断指细胞；清水/盐水长时间浸泡会让血管内皮严重水肿胀破，显微镜下根本无法吻合，断指彻底报废！",
               "new_status": "断指细胞死亡报废",
-              "new_summary": "液体浸泡致无法再植"
+              "new_summary": "液体浸泡致无法再植",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "液体浸泡致断指细胞破坏与微血管水肿，彻底丧失再植条件，遗留永久手指缺损。"
             },
             {
               "text": "用干净塑料袋封装断指后，置于装满纯冰块的保温盒内低温冷冻保存以降低组织代谢",
@@ -1309,7 +1325,9 @@
               "score_delta": -22,
               "feedback": "直接接触纯冰块或干冰会导致断指零下冻伤，细胞内冰晶瞬间刺破全部细胞膜，同样彻底丧失再植条件！",
               "new_status": "断指冻伤无法接活",
-              "new_summary": "零下冰冻摧毁微血管"
+              "new_summary": "零下冰冻摧毁微血管",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "零下冰冻形成细胞内冰晶摧毁断指微血管，无法再植，造成永久性手指残缺。"
             }
           ]
         },
@@ -1417,7 +1435,9 @@
               "score_delta": -20,
               "feedback": "危险！舌下含服短效硝苯地平会引发断崖式低血压脑梗，且鼻后部动脉大出血拖延 1 小时极易失血性休克！",
               "new_status": "低血压脑缺血+失血",
-              "new_summary": "盲目猛降压叠加持续出血"
+              "new_summary": "盲目猛降压叠加持续出血",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "短效硝苯地平致血压断崖式骤降叠加失血，极易诱发脑梗死遗留永久偏瘫。"
             }
           ],
           "evolution_text": "数分钟后，现场局势进一步演变，你需要根据最新情况完成下一步关键判断。"
@@ -1625,7 +1645,9 @@
               "score_delta": -18,
               "feedback": "错！活性炭既不能中和酸性，也不能替代急诊胃镜对食管胃灼伤深度的关键分级。",
               "new_status": "低估食管狭窄穿孔风险",
-              "new_summary": "漏做关键内镜评估"
+              "new_summary": "漏做关键内镜评估",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏做急诊胃镜分级与规范干预，极易进展为重度瘢痕性食管狭窄致终身吞咽困难。"
             }
           ]
         }

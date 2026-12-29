@@ -35,6 +35,21 @@ class TierSpec:
 
 
 @dataclass(frozen=True)
+class OutcomeSpec:
+    """独立终局演出规格（如 poor_prognosis 预后不良），与 1..32 线性分值光谱解耦。"""
+    key: str
+    name: str
+    badge_text: str
+    score_display: str
+    card_bg: str
+    card_fg: str
+    badge_bg: str
+    badge_fg: str
+    expression_rel_path: str
+    bgm: str
+
+
+@dataclass(frozen=True)
 class SeveritySnapshot:
     """引擎输出的标准化音画表现快照，供 UI 与 AudioEngine 直接消费。"""
     score: int
@@ -43,6 +58,8 @@ class SeveritySnapshot:
     expression_path: Path
     bgm_rel_path: str
     active_red_flags: List[str]
+    outcome: Optional[OutcomeSpec] = None
+    score_display: str = ""
 
 
 class SeverityEngine:
@@ -75,6 +92,21 @@ class SeverityEngine:
             for t in tiers_cfg["tiers"]
         ]
         self._tiers_by_key: Dict[str, TierSpec] = {t.key: t for t in self.tiers}
+        self.outcomes: Dict[str, OutcomeSpec] = {
+            k: OutcomeSpec(
+                key=k,
+                name=str(v["name"]),
+                badge_text=str(v.get("badge_text", v["name"])),
+                score_display=str(v.get("score_display", "?")),
+                card_bg=str(v["card_bg"]),
+                card_fg=str(v["card_fg"]),
+                badge_bg=str(v["badge_bg"]),
+                badge_fg=str(v["badge_fg"]),
+                expression_rel_path=str(v["expression"]),
+                bgm=str(v["bgm"]),
+            )
+            for k, v in tiers_cfg.get("outcomes", {}).items()
+        }
 
         rules_path = assets_dir / "severity_rules.json"
         if rules_path.exists():
@@ -163,16 +195,34 @@ class SeverityEngine:
             return random.choice(entry) if entry else fallback
         return entry if entry else fallback
 
+    def get_outcome(self, outcome_key: Optional[str]) -> Optional[OutcomeSpec]:
+        if not outcome_key:
+            return None
+        return self.outcomes.get(outcome_key)
+
     def evaluate(
         self,
         score: int,
         active_red_flags: Optional[List[str]] = None,
         expression_override: Optional[int] = None,
         bgm_override: Optional[str] = None,
+        outcome_key: Optional[str] = None,
     ) -> SeveritySnapshot:
         """对外统一评估接口：输入状态，输出标准化的 UI/Audio 快照。"""
         s = self.clamp_score(score)
         tier = self.get_tier(s)
+        outcome = self.get_outcome(outcome_key)
+        if outcome is not None:
+            return SeveritySnapshot(
+                score=s,
+                tier=tier,
+                expression_index=0,
+                expression_path=self.assets_dir / outcome.expression_rel_path,
+                bgm_rel_path=bgm_override or outcome.bgm,
+                active_red_flags=list(active_red_flags or []),
+                outcome=outcome,
+                score_display=outcome.score_display,
+            )
         expr_idx = expression_override if expression_override is not None else self.get_expression_index(s)
         expr_idx = max(1, min(self.expression_count, int(expr_idx)))
         if bgm_override:
@@ -190,4 +240,6 @@ class SeverityEngine:
             expression_path=self.get_expression_path(expr_idx),
             bgm_rel_path=bgm,
             active_red_flags=list(active_red_flags or []),
+            outcome=None,
+            score_display=str(s),
         )

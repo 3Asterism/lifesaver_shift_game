@@ -226,7 +226,9 @@
               "target_severity_key": "high_risk",
               "feedback": "备孕期应常规补充叶酸，但不应在铁蛋白已高时盲目补铁；更重要的是，轻型地贫携带者常无任何自觉症状甚至 Hb 接近正常，仅凭配偶“无贫血感觉”跳过筛查可能遗漏高危妊娠风险。",
               "new_status": "遗漏筛查",
-              "new_summary": "错过婚前遗传阻断窗"
+              "new_summary": "错过婚前遗传阻断窗",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "遗漏配偶地贫筛查与遗传阻断，若同为携带者将面临重型地贫胎儿的高危妊娠结局。"
             }
           ]
         }
@@ -289,7 +291,9 @@
               "target_severity_key": "very_high",
               "feedback": "特发性周期性麻痹多表现为单纯细胞内外钾转移，不会伴发高氯性代谢性酸中毒、碱性尿与肾钙化。单补氯化钾无法纠正酸中毒，反而可能加重高氯血症并延误系统性自身免疫病治疗。",
               "new_status": "治标漏本",
-              "new_summary": "遗漏酸中毒与免疫病因"
+              "new_summary": "遗漏酸中毒与免疫病因",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏诊干燥综合征与远端肾小管酸中毒，慢性酸中毒持续进展致肾钙化与慢性肾衰竭。"
             },
             {
               "text": "按原发性醛固酮增多症安排肾上腺增强 CT 并经验性加用螺内酯保钾，两周后复查电解质",
@@ -338,7 +342,9 @@
               "target_severity_key": "very_high",
               "feedback": "仅处理局部口眼干而放任慢性代谢性酸中毒与失钾，不仅会反复发生危及生命的重度低钾麻痹与心律失常，还会持续进展为骨软化症、肾钙质沉着甚至慢性肾功能不全。",
               "new_status": "失代偿复发",
-              "new_summary": "放任系统受累进展"
+              "new_summary": "放任系统受累进展",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "放弃纠酸与系统干预，持续进展为骨软化、肾钙质沉着及终末期肾衰需终身透析。"
             }
           ]
         }
@@ -513,7 +519,9 @@
               "target_severity_key": "high_risk",
               "feedback": "尿白细胞与亚硝酸盐阴性、无尿路刺激征且尿红细胞以畸形红细胞为主，明确排除了普通膀胱炎。IgA 肾病的肉眼血尿虽常在数日内自行消退，但镜下血尿与蛋白尿会持续存在，误当尿感停诊会放任肾功能在数年内悄然恶化。",
               "new_status": "误当尿感",
-              "new_summary": "掩盖持续蛋白尿进展"
+              "new_summary": "掩盖持续蛋白尿进展",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误当尿感停诊，持续蛋白尿悄然毁损肾单位，进展至终末期肾衰需终身透析。"
             },
             {
               "text": "立即按急性肾小球肾炎给予大剂量静脉甲泼尼龙冲击三天，待血尿转清后再查尿蛋白",
@@ -553,7 +561,9 @@
               "target_severity_key": "very_high",
               "feedback": "IgA 肾病进展隐匿，血肌酐升高往往意味着大量肾单位已不可逆受损。持续蛋白尿 >1 g/d 伴血压偏高是进展至终末期肾病的核心危险因素，早期降蛋白尿与控压是保肾关键。",
               "new_status": "错失保肾窗",
-              "new_summary": "等到肌酐升高为时已晚"
+              "new_summary": "等到肌酐升高为时已晚",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续蛋白尿弃治至肌酐升高，肾单位不可逆丧失，进展至终末期肾衰竭需终身透析。"
             },
             {
               "text": "常规双侧扁桃体预防性切除并长期口服广谱抗生素预防感冒，暂不使用降压降蛋白药",
@@ -625,7 +635,9 @@
               "target_severity_key": "high_risk",
               "feedback": "牙髓炎疼痛常呈持续性钝痛或跳痛、夜间卧位加重且对冷热刺激敏感，不会表现为轻触嘴角即触发数秒电击痛且间歇完全正常。继续盲目拔牙会造成不可逆牙齿丧失而疼痛依旧。",
               "new_status": "继续误拔",
-              "new_summary": "把神经痛当牙髓炎处理"
+              "new_summary": "把神经痛当牙髓炎处理",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误把三叉神经痛当牙髓炎继续拔牙，造成健康恒牙不可逆永久丧失而剧痛依旧。"
             },
             {
               "text": "加量联合服用布洛芬与塞来昔布，并加用甲硝唑静脉滴注七天以控制局部无菌炎症",
@@ -849,7 +861,9 @@
               "target_severity_key": "critical",
               "feedback": "用“血钙正常”排除骨质疏松是极常见的致命误区。骨量严重流失时血钙依然正常，在未排除椎体压缩骨折前进行脊柱推拿复位，极易造成骨折加重甚至椎管内骨块移位致神经损伤。",
               "new_status": "骨折加重风险",
-              "new_summary": "误以血钙正常排骨松"
+              "new_summary": "误以血钙正常排骨松",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "新鲜椎体压缩骨折接受脊柱推拿，易致骨块移位压迫脊髓，遗留不可逆下肢瘫痪。"
             },
             {
               "text": "嘱其每天熬大骨头汤配合高剂量普通钙片自行调养三个月，无需拍片和做骨密度测定",
@@ -898,7 +912,9 @@
               "target_severity_key": "very_high",
               "feedback": "地舒单抗为可逆性 RANKL 抑制剂，停药或延迟注射后骨转换会迅速反跳，可能诱发多发性椎体骨折；如需停用必须按指南及时序贯双膦酸盐过渡，绝不能打完一针自行中断。",
               "new_status": "反跳骨折风险",
-              "new_summary": "忽略序贯治疗关键点"
+              "new_summary": "忽略序贯治疗关键点",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "地舒单抗停药未序贯衔接，引发反跳性多发椎体骨折，致脊柱严重畸形失能。"
             }
           ]
         }
@@ -961,7 +977,9 @@
               "target_severity_key": "critical",
               "feedback": "中心视力尚好仅说明脱离尚未波及黄斑中心凹（macula-on），这恰恰是挽救最佳视力的黄金窗口！拖延两周极易进展为累及黄斑的全视网膜脱离，导致永久性视力严重受损。",
               "new_status": "延误黄斑窗口",
-              "new_summary": "视力尚可误判为良性"
+              "new_summary": "视力尚可误判为良性",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "视网膜裂孔拖延两周致黄斑脱离，光感受器不可逆受损，遗留永久视力丧失。"
             },
             {
               "text": "嘱其坚持热敷并加大眼球转动操与眼眶按摩以促进玻璃体混浊吸收，同时继续晚间跑步",
@@ -970,7 +988,9 @@
               "target_severity_key": "critical",
               "feedback": "在存在玻璃体牵拉与视网膜裂孔高危状态时，按摩眼球、反复用力转眼及剧烈跑跳震动会加速液化玻璃体经裂孔进入视网膜下腔，促使裂孔扩大并诱发大范围视网膜脱离。",
               "new_status": "机械牵拉加重",
-              "new_summary": "按摩运动加速脱离进展"
+              "new_summary": "按摩运动加速脱离进展",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "裂孔期按摩眼球并剧烈运动，加速玻璃体牵拉致大范围视网膜脱离，遗留永久失明。"
             }
           ]
         },
@@ -1001,7 +1021,9 @@
               "target_severity_key": "critical",
               "feedback": "任何口服药物或滴眼液都无法封闭机械性视网膜裂孔或使脱离的视网膜自行复位。等待脱离扩散到黄斑再处理，即使日后手术解剖复位，中心视力也常遗留不可逆下降与视物变形。",
               "new_status": "黄斑脱离风险",
-              "new_summary": "保守拖延错失最佳时机"
+              "new_summary": "保守拖延错失最佳时机",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "视网膜裂孔保守观察一月致黄斑脱离，错过封孔黄金窗，遗留不可逆中心视力丧失。"
             },
             {
               "text": "仅处理右眼裂孔后便彻底痊愈，日后不再需要复查散瞳眼底，也可立即恢复高强度搏击运动",
@@ -1082,7 +1104,9 @@
               "target_severity_key": "very_high",
               "feedback": "普通 X 线平片无法看清声带表面早期黏膜病变，也无法替代电子喉镜的直视评估；在未明确声带形态与运动情况前让重度吸烟患者盲目等待三个月，极易错过早期喉癌保喉治疗时机。",
               "new_status": "检查选错",
-              "new_summary": "平片无法评估声带病变"
+              "new_summary": "平片无法评估声带病变",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "早期声门型喉癌未行喉镜而拖延三月，肿瘤分期进展，错失微创保喉根治窗口。"
             }
           ]
         },
@@ -1113,7 +1137,9 @@
               "target_severity_key": "high_risk",
               "feedback": "全喉切除术主要用于局部晚期或放疗后复发的喉癌患者；对局限在单侧声带且声带活动正常的 T1a 期病变，一刀切全喉切除会造成不必要的永久失声与造瘘负担，违背现代保喉肿瘤学原则。",
               "new_status": "过度毁损方案",
-              "new_summary": "忽略早期保喉标准方案"
+              "new_summary": "忽略早期保喉标准方案",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "早期喉癌过度行全喉切除，造成本可避免的永久性失声与终身颈部气管造瘘。"
             },
             {
               "text": "既然目前分期极早且不喘不疼，可先用中药清热利咽配合减量抽烟观察半年再决定手术",
@@ -1122,7 +1148,9 @@
               "target_severity_key": "critical",
               "feedback": "鳞状细胞癌一旦确诊绝不能消极等待，拖延半年可能导致肿瘤侵犯前联合、声带固定甚至颈部淋巴结转移，使原本可微创保喉根治的早期病变错失最佳窗口。",
               "new_status": "错失早期根治",
-              "new_summary": "延误导致分期进展"
+              "new_summary": "延误导致分期进展",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "确诊早期喉癌仍拖延半年，肿瘤局部浸润转移，错失保喉根治窗甚至危及生命。"
             }
           ]
         }

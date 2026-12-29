@@ -63,6 +63,8 @@
               "text": "将何首乌粉减量一半后继续服用，加用胃药和退黄茶，两周后复查肝功能",
               "grade": "suboptimal",
               "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "黄疸后仍持续暴露何首乌，进展为急性肝衰竭需行肝移植。",
               "feedback": "减量继续服用意味着肝毒性暴露仍在持续。何首乌相关肝损伤的严重程度与剂量、疗程相关，黄疸出现后仍继续用药可能进展为急性肝衰竭。",
               "new_status": "暴露持续",
               "new_summary": "减量不停药仍伤肝"
@@ -101,6 +103,8 @@
               "text": "同意患者在门诊继续口服保肝药，每周复查一次肝功能，待 INR 超过 2.0 再住院",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误住院进展为重度急性肝衰竭与脑水肿，丧失内科逆转窗需肝移植。",
               "feedback": "肝衰竭进展可以非常迅速，等 INR 超过 2.0 再住院会错过监护和肝移植评估窗口；门诊化验也不能及时发现脑水肿、低血糖和消化道出血。",
               "new_status": "延误住院",
               "new_summary": "错过肝衰竭监护窗"
@@ -109,6 +113,8 @@
               "text": "回家卧床休息并大量饮用蒲公英水，认为停掉何首乌后肝功能很快会自行恢复",
               "grade": "suboptimal",
               "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "忽视凝血障碍与肝性脑病延误救治，进展为不可逆肝衰竭需肝移植。",
               "feedback": "停用致病药物是基础，但已经出现凝血障碍与嗜睡，说明肝脏合成和解毒功能受损，靠卧床和草药茶无法逆转，还可能叠加新的肝毒性。",
               "new_status": "病情被低估",
               "new_summary": "忽视凝血与意识改变"
@@ -170,6 +176,8 @@
               "text": "按普通肝硬化给予利尿和保肝中成药，停用土三七即可，嘱其一个月后复查腹水",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失肝窦阻塞早期抗凝窗，进展为不可逆门脉高压与肝衰竭。",
               "feedback": "把土三七相关 HSOS 当作普通肝硬化会漏掉关键的血管阻塞病变；单纯利尿不能解除肝窦流出道梗阻，且病情可在数周内进展为肝衰竭或死亡。",
               "new_status": "误按肝硬化处理",
               "new_summary": "漏掉肝窦阻塞病变"
@@ -216,6 +224,8 @@
               "text": "出院后恢复每日土三七泡水，认为腹水消退说明药材已经起作用，只需坚持喝",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续重复暴露吡咯里西啶生物碱，致不可逆肝窦闭塞、门脉高压与肝衰竭。",
               "feedback": "腹水减轻是停用毒物和规范治疗的结果，继续服用土三七会再次造成肝窦内皮损伤，甚至进展为慢性肝病或肝衰竭。",
               "new_status": "恢复毒物暴露",
               "new_summary": "误把好转归功于土三七"
@@ -279,6 +289,8 @@
               "text": "加服“补肾壮腰”中成药并继续原清热药，观察夜尿是否减少，三个月后复查肌酐",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "马兜铃酸持续损伤加速肾间质纤维化，进展为不可逆终末期肾病需终身透析。",
               "feedback": "继续服用或换用其他“补肾”中成药可能造成新的马兜铃酸或重金属暴露；马兜铃酸肾病不会因继续服药自行缓解，拖延可进展至终末期肾病。",
               "new_status": "继续肾毒性暴露",
               "new_summary": "叠加补肾中药更伤肾"
@@ -287,6 +299,8 @@
               "text": "把肌酐升高归因于高血压肾损害，仅把缬沙坦加量，暂不安排进一步尿检和肾内科评估",
               "grade": "suboptimal",
               "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏诊并持续暴露马兜铃酸，肾功能不可逆恶化至终末期肾病需终身透析。",
               "feedback": "患者肾损伤并非单纯高血压所致，单靠加量降压药无法阻止间质纤维化；不复查尿检和肾功能、不请肾内科评估会漏掉马兜铃酸肾病及贫血、尿路上皮病变。",
               "new_status": "未进一步评估",
               "new_summary": "把肾损全归因于血压"
@@ -325,6 +339,8 @@
               "text": "把剩余龙胆泻肝丸继续吃完，增加补肾中药弥补肾损伤，等肌酐超过 300 再就诊",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "继续服含马兜铃酸成药致肾功能不可逆丧失，需终身透析且尿路癌风险大增。",
               "feedback": "继续用完暴露药物和叠加“补肾中药”会增加肾毒性，等肌酐超过 300 时往往已接近终末期肾病，错过保肾和并发症管理时机。",
               "new_status": "继续用药",
               "new_summary": "拖到肾功能更差才就诊"
@@ -498,6 +514,8 @@
               "text": "继续按原量服用牛黄解毒片通便，加服甲钴胺和补铁药，四周后再复查血常规",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "雄黄砷持续蓄积致不可逆多发性周围神经病、骨髓抑制及皮肤癌变高风险。",
               "feedback": "继续服用含雄黄制剂等于持续砷暴露，甲钴胺和补铁不能阻断神经与骨髓损伤；贫血和白细胞减少还需排除其他病因并动态监测。",
               "new_status": "持续砷暴露",
               "new_summary": "补维生素挡不住雄黄"
@@ -544,6 +562,8 @@
               "text": "把牛黄解毒片改成隔日一次长期服用，认为这样既能通便又不会造成砷蓄积",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "长期低剂量持续砷暴露致不可逆周围神经损害，并显著增加皮肤与内脏癌变风险。",
               "feedback": "隔日长期服用仍会持续摄入砷，雄黄没有安全的“长期通便”剂量，砷可在体内蓄积并增加皮肤癌、膀胱癌和肺癌风险。",
               "new_status": "长期低剂量暴露",
               "new_summary": "隔日服药仍有砷蓄积"
@@ -615,6 +635,8 @@
               "text": "把尿少归因于喝水少，继续原剂量服药并加服护肝片，周末再到门诊抽血",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "继续超量服雷公藤叠加多药毒性，进展为重度肾衰竭与骨髓抑制。",
               "feedback": "把尿少归因于饮水不足会掩盖急性肾损伤；继续服药和叠加“护肝片”不能阻断雷公藤及甲氨蝶呤的多器官毒性，延迟住院可能进展为急性肾衰竭或心源性休克。",
               "new_status": "延误评估",
               "new_summary": "利尿掩盖肾损伤信号"
@@ -645,6 +667,8 @@
               "text": "症状好转后按原加量方案继续服雷公藤多苷片，只要每月查一次肝功能即可",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "重启超量雷公藤且漏检肾功血象，致反复骨髓抑制与不可逆肾脏及生殖损害。",
               "feedback": "原加量方案已经造成多器官毒性，不能因为症状暂时好转就继续使用；每月一次肝功能也不足以监测肾损伤和骨髓抑制。",
               "new_status": "恢复原加量",
               "new_summary": "忽略肾与骨髓毒性"
@@ -1044,6 +1068,8 @@
               "grade": "suboptimal",
               "score_delta": -18,
               "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续服掺假降糖药且减少进食，诱发重度低血糖昏迷致不可逆脑损伤。",
               "feedback": "非法添加的格列本脲作用时间长，低血糖可反复发作并导致癫痫、昏迷甚至死亡；把心慌出汗误认为药效、减少主食并继续用药会加重低血糖，必须停药、补糖并留观。",
               "new_status": "继续用药风险",
               "new_summary": "心慌出汗被误当药效"
@@ -1145,6 +1171,8 @@
               "text": "按慢性胃炎和功能性便秘治疗，继续服中药粉观察两周，无效再做胃镜和肠镜",
               "grade": "suboptimal",
               "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "重度铅中毒仍持续暴露，进展为不可逆周围运动神经损害与慢性铅肾病。",
               "feedback": "继续服用会延长铅暴露并加重神经和造血系统损害；按胃炎/便秘治疗会漏诊中毒，延误驱铅时机。",
               "new_status": "继续暴露",
               "new_summary": "按胃病处理漏诊铅中毒"
@@ -1183,6 +1211,8 @@
               "text": "血铅下降后即可恢复服用药粉，锡壶只是饮酒习惯，与腹痛和贫血没有关系",
               "grade": "suboptimal",
               "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "恢复含铅药粉与锡壶暴露，导致不可逆周围神经病变与慢性肾间质纤维化。",
               "feedback": "恢复服用药粉会造成再次铅暴露；锡壶（铅锡合金）在盛放酸性或热酒时可释放铅，是常见的隐蔽来源。",
               "new_status": "恢复暴露",
               "new_summary": "锡壶烫酒也是铅来源"

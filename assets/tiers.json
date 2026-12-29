@@ -200,5 +200,18 @@
       "audio/bgm/bgm_e32_death100.ogg",
       "audio/bgm/bgm_e32_death_piano.ogg"
     ]
+  },
+  "outcomes": {
+    "poor_prognosis": {
+      "name": "预后不良 · 不可逆损害",
+      "badge_text": "预后不良",
+      "score_display": "?",
+      "card_bg": "#1B1A21",
+      "card_fg": "#F1F5F9",
+      "badge_bg": "#5B4B8A",
+      "badge_fg": "#EDE9FE",
+      "expression": "expressions/poor_prognosis.png",
+      "bgm": "audio/bgm/bgm_poor_prognosis.ogg"
+    }
   }
 }

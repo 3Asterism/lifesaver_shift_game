@@ -1105,7 +1105,9 @@
               "score_delta": -14,
               "feedback": "已经出现肌萎缩和肌力下降，提示正中神经受压较重；止痛药不能解除压迫，持续拖延可能导致不可逆的肌肉萎缩和手功能损害。",
               "new_status": "忽视手术指征",
-              "new_summary": "肌萎缩可能不可逆"
+              "new_summary": "肌萎缩可能不可逆",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "重度正中神经卡压延误减压，致大鱼际肌不可逆萎缩与永久性手部功能障碍。"
             },
             {
               "text": "先安排颈椎 MRI 排查神经根压迫，长期口服止痛药观察，暂不处理腕部",
@@ -1113,7 +1115,9 @@
               "score_delta": -12,
               "feedback": "麻木分布、夜间加重、腕部诱发试验和神经传导均支持腕管综合征；等肌萎缩更明显会延误减压时机，颈椎 MRI 不是当前重点。",
               "new_status": "延误手术评估",
-              "new_summary": "手功能损害风险"
+              "new_summary": "手功能损害风险",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "已现肌萎缩仍长期保守不予腕管减压，正中神经轴索坏死致永久手功能受损。"
             }
           ]
         }

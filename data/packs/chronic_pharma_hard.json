@@ -68,7 +68,9 @@
               "score_delta": -12,
               "feedback": "在急性肾损伤少尿期继续吃普利/沙坦和利尿剂，会持续维持低滤过压并推高致命高钾血症风险！",
               "new_status": "肾功持续恶化",
-              "new_summary": "未停ACEI致高钾风险"
+              "new_summary": "未停ACEI致高钾风险",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "少尿期继续用药维持肾小球低滤过压，肾损伤不可逆进展需长期透析"
             }
           ]
         },
@@ -272,7 +274,9 @@
               "score_delta": -14,
               "feedback": "横纹肌溶解肌酸激酶高达 34,200 时限液会瞬间把肾小管堵死致急性肾衰，且必须彻底停用他汀！",
               "new_status": "肌红蛋白堵死肾小管",
-              "new_summary": "限液未停他汀加重肾衰"
+              "new_summary": "限液未停他汀加重肾衰",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未停他汀且限液致肌红蛋白堵塞肾小管，进展为不可逆终末期肾衰竭"
             }
           ]
         },
@@ -377,7 +381,9 @@
               "score_delta": -12,
               "feedback": "单打维 K1 起效需 6–12 小时，对已出现黑便+头痛的 INR 9.6 活动性出血远水难救近火，必须联用 4F-PCC 快速逆转！",
               "new_status": "逆转过慢出血进展",
-              "new_summary": "单用维K1起效太慢"
+              "new_summary": "单用维K1起效太慢",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "单用维生素K1逆转过慢致颅内血肿扩大，遗留永久性偏瘫失语残疾"
             }
           ]
         },
@@ -1073,7 +1079,9 @@
               "score_delta": -10,
               "feedback": "严重踩雷！磺胺类和部分β-内酰胺本身就是 SJS/TEN 的头号高危诱因，且指南反对无感染证据盲目预防性广谱抗生素！",
               "new_status": "叠加新致敏药雪上加霜",
-              "new_summary": "误用磺胺加剧免疫风暴"
+              "new_summary": "误用磺胺加剧免疫风暴",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "叠加磺胺类致敏药加剧表皮黏膜坏死，遗留严重眼表角膜瘢痕失明"
             }
           ]
         },
@@ -1568,7 +1576,9 @@
               "score_delta": -16,
               "feedback": "不停碳酸锂会持续摧毁小脑浦肯野细胞，造成终身步态不稳和口齿不清的不可逆神经后遗症！",
               "new_status": "永久性小脑神经损伤",
-              "new_summary": "漏诊锂中毒未及时停药"
+              "new_summary": "漏诊锂中毒未及时停药",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续锂暴露摧毁小脑浦肯野细胞，遗留终身共济失调与构音障碍"
             }
           ]
         },
@@ -2514,7 +2524,9 @@
               "target_severity_key": "critical",
               "feedback": "重度低血糖是急诊最经典的“伪卒中”之一，国际卒中指南明确要求溶栓评估前必测并先纠正低血糖（本例已明确 2.1 mmol/L）。延迟静脉推注葡萄糖去等待影像会让严重神经低血糖持续加重，极易诱发惊厥、不可逆脑损伤甚至危及生命。",
               "new_status": "延误纠糖危重",
-              "new_summary": "未先纠正明确低血糖即走流程"
+              "new_summary": "未先纠正明确低血糖即走流程",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误静推葡萄糖致持续重度神经低血糖，引发不可逆低血糖脑病"
             }
           ]
         },

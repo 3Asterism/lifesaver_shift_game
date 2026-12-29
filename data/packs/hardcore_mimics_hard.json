@@ -1327,7 +1327,9 @@
               "score_delta": -10,
               "feedback": "严重漏治！酗酒者肠道根本吸收不了口服维生素 B1，持续输糖不给静脉大剂量硫胺素会在 24–48 小时内彻底引爆韦尼克-科萨科夫脑病，导致终身丧失近事记忆！",
               "new_status": "爆发韦尼克-科萨科夫脑病",
-              "new_summary": "漏给静脉B1致永久痴呆"
+              "new_summary": "漏给静脉B1致永久痴呆",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "输糖未补静脉大剂量硫胺素，诱发韦尼克-柯萨科夫脑病致永久记忆丧失"
             }
           ]
         },
@@ -1929,7 +1931,9 @@
               "target_severity_key": "critical",
               "feedback": "普通腰突绝不会伴随发热 38.4℃ 与 CRP 142/ESR 88，更经不起整整一周拖延！等一周后脓肿压死脊髓并波及全身菌血症，往往留下终身瘫痪与多器官感染重症风险。",
               "new_status": "不可逆截瘫与脓毒风险",
-              "new_summary": "误当腰突拖延一周"
+              "new_summary": "误当腰突拖延一周",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误当腰椎间盘突出拖延一周，脓肿压迫脊髓坏死致终身双下肢截瘫"
             },
             {
               "text": "安排再次腰背推拿正骨理疗松解筋膜并热敷观察，待体温自然退后再考虑完善神经检查",
@@ -1938,7 +1942,9 @@
               "target_severity_key": "critical",
               "feedback": "盲目按压推拿正中脊柱不仅会加剧化脓性脓肿对脆弱脊髓的挤压致当场瘫痪，还会把细菌猛烈挤入血流引爆重度脓毒症！",
               "new_status": "加重脊髓挤压与菌血症",
-              "new_summary": "禁忌推拿按压感染脊柱"
+              "new_summary": "禁忌推拿按压感染脊柱",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "禁忌脊柱推拿直接挤压硬膜外脓肿，导致急性不可逆脊髓损伤截瘫"
             }
           ]
         },
@@ -2251,7 +2257,9 @@
               "score_delta": -18,
               "feedback": "持续四周发热伴新发心脏杂音、脾大和心脏超声赘生物，已高度提示感染性心内膜炎。门诊退热治疗会掩盖病情，延误血培养、抗菌和外科评估，可能并发心力衰竭、瓣膜毁损或脑栓塞。",
               "new_status": "漏诊感染性心内膜炎",
-              "new_summary": "把持续发热当感冒"
+              "new_summary": "把持续发热当感冒",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏诊心内膜炎延误静脉抗感染，致主动脉瓣不可逆毁损或脑栓塞偏瘫"
             }
           ]
         },

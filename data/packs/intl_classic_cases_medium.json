@@ -199,7 +199,9 @@
               "score_delta": -16,
               "feedback": "视神经长时间受高压血肿压迫会发生不可逆萎缩失明，有严重视力视野恶化需尽早手术减压。",
               "new_status": "视神经不可逆萎缩",
-              "new_summary": "延误减压致永久失明"
+              "new_summary": "延误减压致永久失明",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "鞍区血肿持续压迫视交叉三个月，导致视神经不可逆萎缩与永久性失明。"
             }
           ]
         }
@@ -257,7 +259,9 @@
               "score_delta": -18,
               "feedback": "毁灭性延误！疼痛减轻是因为神经已被彻底压死，拖到下周做 MRI 时马尾神经早已不可逆坏死，患者将终身挂尿袋并截瘫。",
               "new_status": "马尾神经不可逆坏死",
-              "new_summary": "保守牵引致终身大小便失禁"
+              "new_summary": "保守牵引致终身大小便失禁",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失48小时黄金减压窗，马尾神经不可逆坏死，遗留永久截瘫与终身二便失禁。"
             },
             {
               "text": "先请专业推拿师行手法腰椎斜扳复位尝试把突出椎间盘按回原位，随后再行热敷观察排尿",
@@ -265,7 +269,9 @@
               "score_delta": -18,
               "feedback": "绝对禁忌！在巨大中央型椎间盘脱出压迫马尾神经时做暴力推拿斜扳，会瞬间把神经彻底剪断碾碎。",
               "new_status": "推拿碾碎马尾神经",
-              "new_summary": "暴力复位致完全截瘫"
+              "new_summary": "暴力复位致完全截瘫",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "暴力推拿斜扳直接碾挫马尾神经，造成不可逆完全性截瘫与终身二便失禁。"
             }
           ]
         },
@@ -745,7 +751,9 @@
               "score_delta": -22,
               "feedback": "急诊经典致盲医疗悲剧！654-2 和阿托品是强效抗胆碱散瞳药，打下去把本就堵塞的房角彻底锁死，眼压直冲 80 mmHg，右眼永久不可逆失明！",
               "new_status": "误用散瞳药致永久失明",
-              "new_summary": "654-2彻底堵死房角"
+              "new_summary": "654-2彻底堵死房角",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "抗胆碱药散瞳彻底锁死房角致眼压骤升，造成视神经不可逆萎缩与永久失明。"
             },
             {
               "text": "先滴用复方托吡卡胺快速散瞳以便医生彻底检查眼底排除视网膜出血，同时口服止吐药观察",
@@ -753,7 +761,9 @@
               "score_delta": -22,
               "feedback": "急性闭角型青光眼绝对禁止散瞳查眼底！托吡卡胺散瞳同样会瞬间引爆眼压炸裂失明。",
               "new_status": "散瞳引爆眼压失明",
-              "new_summary": "盲目散瞳雪上加霜"
+              "new_summary": "盲目散瞳雪上加霜",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "盲目散瞳诱发眼压急剧飙升，导致视神经不可逆萎缩与患眼永久性失明。"
             }
           ]
         },
@@ -1232,7 +1242,9 @@
               "score_delta": -10,
               "feedback": "抗生素和抗病毒药治疗无效并不能排除川崎病，继续等待热退会延误免疫球蛋白的治疗窗口。退热药只能暂时改善体温，不能预防冠状动脉损害。",
               "new_status": "治疗方向偏差",
-              "new_summary": "延误免疫球蛋白窗口"
+              "new_summary": "延误免疫球蛋白窗口",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误静脉丙种球蛋白治疗窗，显著增加冠状动脉瘤形成与终身缺血性心脏病风险。"
             },
             {
               "text": "按普通病毒疹处理，局部涂抹炉甘石洗剂并多喝水休息，一周后仍发热再到门诊复诊",
@@ -1241,7 +1253,9 @@
               "target_severity_key": "critical",
               "feedback": "川崎病的冠状动脉损害与发热持续时间相关，延迟诊断和治疗会显著增加冠状动脉瘤、血栓甚至猝死风险。把多系统表现当作普通病毒疹居家观察一周，可能错过最佳治疗窗口。",
               "new_status": "冠状动脉损害风险",
-              "new_summary": "错过早期治疗"
+              "new_summary": "错过早期治疗",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失10天内丙种球蛋白黄金窗，遗留冠状动脉瘤、血栓及永久心肌缺血后遗症。"
             }
           ]
         },
@@ -1487,7 +1501,9 @@
               "score_delta": -16,
               "feedback": "双侧肾上腺全切除仅用于极少数双侧增生且药物控制不佳等情况，会导致终身肾上腺皮质功能减退和替代治疗风险。该患者明确为左侧优势分泌，不应行双侧切除。",
               "new_status": "过度手术风险",
-              "new_summary": "误选双侧肾上腺切除"
+              "new_summary": "误选双侧肾上腺切除",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误切双侧肾上腺致肾上腺皮质功能永久丧失，需终身激素替代并伴危象风险。"
             }
           ]
         }
@@ -1580,7 +1596,9 @@
               "score_delta": -16,
               "feedback": "双侧肾上腺全切除不是垂体来源 Cushing 病的首选，术后需终身激素替代，且有 Nelson 综合征风险。仅在其他治疗失败且需控制高皮质醇血症时谨慎考虑。",
               "new_status": "过度手术风险",
-              "new_summary": "误选双侧肾上腺切除"
+              "new_summary": "误选双侧肾上腺切除",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "无指征切除双侧肾上腺致终身肾上腺皮质功能丧失，并诱发Nelson综合征风险。"
             },
             {
               "text": "继续单纯减肥和降糖治疗，等月经恢复后再考虑内分泌专科评估",

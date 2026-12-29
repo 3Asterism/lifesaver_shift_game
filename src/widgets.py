@@ -1,15 +1,17 @@
-"""自定义 UI 组件：事件卡片（CaseCardWidget）、可换行选项按钮（ChoiceButton）与 32 级表情光谱条（SpectrumBarWidget）。"""
+"""自定义 UI 组件：事件卡片（CaseCardWidget）、可换行选项按钮（ChoiceButton）、美化下拉框（StyledComboBox）与 32 级表情光谱条（SpectrumBarWidget）。"""
 from __future__ import annotations
 
 from typing import Dict, Optional
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QFont, QPixmap
+from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QComboBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QListView,
     QSizePolicy,
     QVBoxLayout,
     QWidget,
@@ -29,6 +31,137 @@ def _scene_subtitle(scene: str) -> str:
     return parts[0]
 
 
+class StyledComboBox(QComboBox):
+    """现代圆角下拉框：隐藏原生粗糙箭头，用抗锯齿 QPainter 绘制精致 chevron，并统一跨平台弹层样式。"""
+
+    def __init__(
+        self,
+        min_width: int = 110,
+        max_width: Optional[int] = None,
+        parent: Optional[QWidget] = None,
+    ):
+        super().__init__(parent)
+        self._hovered = False
+        self._popup_open = False
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.setMinimumWidth(min_width)
+        if max_width is not None:
+            self.setMaximumWidth(max_width)
+
+        # 使用 QListView 作为弹层视图，确保 macOS / Windows 上 ::item 样式完全一致
+        list_view = QListView(self)
+        list_view.setMouseTracking(True)
+        list_view.setSpacing(2)
+        list_view.setVerticalScrollMode(QListView.ScrollMode.ScrollPerPixel)
+        self.setView(list_view)
+
+        self.setStyleSheet(
+            """
+            QComboBox {
+                background: #FFFFFF;
+                color: #0F172A;
+                border: 1.5px solid #94A3B8;
+                border-radius: 8px;
+                padding: 4px 28px 4px 10px;
+            }
+            QComboBox:hover {
+                background: #F8FAFC;
+                border-color: #0284C7;
+            }
+            QComboBox:focus, QComboBox:on {
+                background: #FFFFFF;
+                border: 1.5px solid #0284C7;
+            }
+            QComboBox::drop-down {
+                subcontrol-origin: padding;
+                subcontrol-position: top right;
+                width: 26px;
+                border: none;
+                background: transparent;
+            }
+            QComboBox::down-arrow {
+                image: none;
+                width: 0px;
+                height: 0px;
+            }
+            QComboBox QAbstractItemView {
+                background: #FFFFFF;
+                color: #0F172A;
+                border: 1.5px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 4px;
+                outline: 0;
+                selection-background-color: #E0F2FE;
+                selection-color: #0369A1;
+            }
+            QComboBox QAbstractItemView::item {
+                min-height: 28px;
+                padding: 4px 10px;
+                border-radius: 6px;
+                color: #0F172A;
+            }
+            QComboBox QAbstractItemView::item:hover {
+                background: #F1F5F9;
+                color: #0F172A;
+            }
+            QComboBox QAbstractItemView::item:selected {
+                background: #E0F2FE;
+                color: #0369A1;
+            }
+            QComboBox QAbstractItemView::item:disabled {
+                color: #94A3B8;
+            }
+            """
+        )
+
+    def enterEvent(self, event):
+        self._hovered = True
+        self.update()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self._hovered = False
+        self.update()
+        super().leaveEvent(event)
+
+    def showPopup(self):
+        self._popup_open = True
+        self.update()
+        super().showPopup()
+
+    def hidePopup(self):
+        self._popup_open = False
+        self.update()
+        super().hidePopup()
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        color = QColor("#0284C7") if (self._hovered or self._popup_open or self.hasFocus()) else QColor("#475569")
+        pen = QPen(color, 1.8, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
+        painter.setPen(pen)
+
+        cx = self.width() - 15.0
+        cy = self.height() / 2.0
+        half_w = 4.2
+        half_h = 2.4
+
+        path = QPainterPath()
+        if self._popup_open:
+            path.moveTo(QPointF(cx - half_w, cy + half_h))
+            path.lineTo(QPointF(cx, cy - half_h))
+            path.lineTo(QPointF(cx + half_w, cy + half_h))
+        else:
+            path.moveTo(QPointF(cx - half_w, cy - half_h))
+            path.lineTo(QPointF(cx, cy + half_h))
+            path.lineTo(QPointF(cx + half_w, cy - half_h))
+        painter.drawPath(path)
+        painter.end()
+
+
 class ChoiceButton(QFrame):
     """支持多行自动换行的美观决策按钮，解决 QPushButton 长文本截断问题。"""
 
@@ -39,11 +172,13 @@ class ChoiceButton(QFrame):
         self.setObjectName("ChoiceBtn")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        self._apply_style(hovered=False)
+        self._hovered = False
+        self._pressed = False
+        self._apply_style()
 
         lay = QHBoxLayout(self)
-        lay.setContentsMargins(12, 10, 12, 10)
-        lay.setSpacing(10)
+        lay.setContentsMargins(14, 11, 14, 11)
+        lay.setSpacing(11)
 
         self.lbl_prefix = QLabel(prefix)
         self.lbl_prefix.setFixedSize(26, 26)
@@ -61,10 +196,19 @@ class ChoiceButton(QFrame):
         lay.addWidget(self.lbl_prefix, alignment=Qt.AlignmentFlag.AlignTop)
         lay.addWidget(self.lbl_text, stretch=1)
 
-    def _apply_style(self, hovered: bool):
-        if hovered:
+    def _apply_style(self):
+        if self._pressed:
             self.setStyleSheet(
-                "QFrame#ChoiceBtn { background: #0F172A; border: 2px solid #00D2D3; border-radius: 8px; }"
+                "QFrame#ChoiceBtn { background: #020617; border: 2px solid #06B6D4; border-radius: 10px; }"
+            )
+            if hasattr(self, "lbl_text"):
+                self.lbl_text.setStyleSheet("color: #F8FAFC; background: transparent; border: none;")
+                self.lbl_prefix.setStyleSheet(
+                    "background: #06B6D4; color: #020617; border-radius: 13px; border: none;"
+                )
+        elif self._hovered:
+            self.setStyleSheet(
+                "QFrame#ChoiceBtn { background: #0F172A; border: 2px solid #00D2D3; border-radius: 10px; }"
             )
             if hasattr(self, "lbl_text"):
                 self.lbl_text.setStyleSheet("color: #FFFFFF; background: transparent; border: none;")
@@ -73,7 +217,7 @@ class ChoiceButton(QFrame):
                 )
         else:
             self.setStyleSheet(
-                "QFrame#ChoiceBtn { background: #FFFFFF; border: 2px solid #1E293B; border-radius: 8px; }"
+                "QFrame#ChoiceBtn { background: #FFFFFF; border: 1.5px solid #475569; border-radius: 10px; }"
             )
             if hasattr(self, "lbl_text"):
                 self.lbl_text.setStyleSheet("color: #0F172A; background: transparent; border: none;")
@@ -82,17 +226,29 @@ class ChoiceButton(QFrame):
                 )
 
     def enterEvent(self, event):
-        self._apply_style(hovered=True)
+        self._hovered = True
+        self._apply_style()
         super().enterEvent(event)
 
     def leaveEvent(self, event):
-        self._apply_style(hovered=False)
+        self._hovered = False
+        self._pressed = False
+        self._apply_style()
         super().leaveEvent(event)
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
-            self.clicked.emit()
+            self._pressed = True
+            self._apply_style()
         super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        was_pressed = self._pressed
+        self._pressed = False
+        self._apply_style()
+        if was_pressed and event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.pos()):
+            self.clicked.emit()
+        super().mouseReleaseEvent(event)
 
 
 class CaseCardWidget(QFrame):
@@ -153,6 +309,7 @@ class CaseCardWidget(QFrame):
         layout.addWidget(self.lbl_icon, stretch=1)
 
         self._pixmap_cache: Dict[int, QPixmap] = {}
+        self._path_pixmap_cache: Dict[str, QPixmap] = {}
 
     def _get_expr_pixmap(self, expr_idx: int) -> QPixmap:
         if expr_idx not in self._pixmap_cache:
@@ -162,6 +319,14 @@ class CaseCardWidget(QFrame):
                 pm = pm.scaled(58, 58, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
             self._pixmap_cache[expr_idx] = pm
         return self._pixmap_cache[expr_idx]
+
+    def _get_path_pixmap(self, path_str: str) -> QPixmap:
+        if path_str not in self._path_pixmap_cache:
+            pm = QPixmap(path_str)
+            if not pm.isNull():
+                pm = pm.scaled(58, 58, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            self._path_pixmap_cache[path_str] = pm
+        return self._path_pixmap_cache[path_str]
 
     def update_state(self, state: CaseRuntimeState, selected: bool):
         self._selected = selected
@@ -194,25 +359,35 @@ class CaseCardWidget(QFrame):
             active_red_flags=state.active_red_flags,
             expression_override=state.expression_override,
             bgm_override=state.bgm_override,
+            outcome_key=state.outcome_key,
         )
         tier = snap.tier
+        outcome = snap.outcome
         expr_idx = snap.expression_index
 
+        card_bg = outcome.card_bg if outcome else tier.card_bg
+        card_fg = outcome.card_fg if outcome else tier.card_fg
+        score_text = snap.score_display or str(state.score)
+
         self.setStyleSheet(
-            f"QFrame#CaseCard {{ background: {tier.card_bg}; border: {border_width} solid {border_color}; border-radius: 6px; }}"
+            f"QFrame#CaseCard {{ background: {card_bg}; border: {border_width} solid {border_color}; border-radius: 6px; }}"
         )
-        self.lbl_slot.setStyleSheet(f"color: {tier.card_fg}; background: transparent; border: none;")
+        self.lbl_slot.setStyleSheet(f"color: {card_fg}; background: transparent; border: none;")
         self.lbl_title.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
         self.lbl_title.setText(state.title or self.case.initial_title)
-        self.lbl_title.setStyleSheet(f"color: {tier.card_fg}; background: transparent; border: none;")
+        self.lbl_title.setStyleSheet(f"color: {card_fg}; background: transparent; border: none;")
 
-        self.lbl_sub.setText(f"{state.summary} ({state.score})")
-        self.lbl_sub.setStyleSheet(f"color: {tier.card_fg}; background: transparent; border: none;")
+        self.lbl_sub.setText(f"{state.summary} ({score_text})")
+        self.lbl_sub.setStyleSheet(f"color: {card_fg}; background: transparent; border: none;")
 
         if state.deceased:
             badge_text = "☠ 抢救无效"
             badge_bg = "#111827"
             badge_fg = "#FFFFFF"
+        elif outcome is not None:
+            badge_text = outcome.badge_text
+            badge_bg = outcome.badge_bg
+            badge_fg = outcome.badge_fg
         elif state.completed and state.fatal_mistakes == 0:
             badge_text = "✓ 已化解"
             badge_bg = "#10B981"
@@ -228,7 +403,10 @@ class CaseCardWidget(QFrame):
 
         self.lbl_icon.setText("")
         self.lbl_icon.setStyleSheet("background: transparent; border: none;")
-        self.lbl_icon.setPixmap(self._get_expr_pixmap(expr_idx))
+        if outcome is not None:
+            self.lbl_icon.setPixmap(self._get_path_pixmap(str(snap.expression_path)))
+        else:
+            self.lbl_icon.setPixmap(self._get_expr_pixmap(expr_idx))
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
