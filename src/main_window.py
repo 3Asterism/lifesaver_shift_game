@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime
 from dataclasses import replace
+import html
 from pathlib import Path
 import random
+import re
 from typing import Dict, List, Optional, Tuple
 
 from PySide6.QtCore import Qt, QTimer
@@ -39,6 +41,28 @@ from .models import (
     discover_packs,
 )
 from .widgets import CaseCardWidget, ChoiceButton, SpectrumBarWidget, StyledComboBox
+
+
+def _md_to_html(text: str) -> str:
+    """将题库内联 Markdown（**加粗**、*斜体*、`行内代码`、换行）可靠转为 Qt RichText HTML。
+    相比 Qt 内置 CommonMark 解析器，能正确处理中文标点紧贴星号（如 **“...”**、**现病史**：）并清除孤立星号。
+    """
+    if not text:
+        return ""
+    s = html.escape(text, quote=False)
+    s = re.sub(r"`([^`\n]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^\n]+?)\*\*", r"<b>\1</b>", s)
+    s = s.replace("**", "")
+    s = re.sub(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)", r"<i>\1</i>", s)
+    s = s.replace("\n", "<br>")
+    return s
+
+
+def _make_md_label(text: str) -> QLabel:
+    lbl = QLabel(_md_to_html(text))
+    lbl.setTextFormat(Qt.TextFormat.RichText)
+    lbl.setWordWrap(True)
+    return lbl
 
 
 class MainWindow(QMainWindow):
@@ -711,7 +735,8 @@ class MainWindow(QMainWindow):
         elapsed = sum(s.time_advance_min for s in case.stages[: min(st.stage_index, max(0, len(case.stages) - 1))])
         self.lbl_clock.setText(self._advance_clock_str(case.time_str, elapsed))
         self.lbl_call_pill.setText(f"☎ {case.slot_label}来电 · {case.scene}")
-        self.lbl_guideline.setText(case.debrief.guideline_ref)
+        self.lbl_guideline.setTextFormat(Qt.TextFormat.RichText)
+        self.lbl_guideline.setText(_md_to_html(case.debrief.guideline_ref))
 
         self._sync_audio_and_spectrum()
         self._refresh_board()
@@ -899,9 +924,7 @@ class MainWindow(QMainWindow):
         lbl_quote.setFont(QFont("Microsoft YaHei UI", 15, QFont.Weight.Black))
         lbl_quote.setStyleSheet("color: #0F172A; background: transparent;")
 
-        lbl_surf = QLabel(case.soup_surface)
-        lbl_surf.setTextFormat(Qt.TextFormat.MarkdownText)
-        lbl_surf.setWordWrap(True)
+        lbl_surf = _make_md_label(case.soup_surface)
         lbl_surf.setFont(QFont("Microsoft YaHei UI", 10))
         lbl_surf.setStyleSheet("color: #334155; background: transparent;")
 
@@ -909,9 +932,7 @@ class MainWindow(QMainWindow):
         q_lay.addWidget(lbl_surf)
 
         if case.background_story:
-            lbl_bg = QLabel(case.background_story)
-            lbl_bg.setTextFormat(Qt.TextFormat.MarkdownText)
-            lbl_bg.setWordWrap(True)
+            lbl_bg = _make_md_label(case.background_story)
             lbl_bg.setFont(QFont("Microsoft YaHei UI", 9))
             lbl_bg.setStyleSheet(
                 "color: #1E293B; background: #F8FAFC; border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 2px;"
@@ -981,9 +1002,7 @@ class MainWindow(QMainWindow):
                 evo_note.setStyleSheet(f"color: {evo_note_color}; background: transparent;")
                 el.addWidget(evo_note)
                 if stage_obj.evolution_text:
-                    et = QLabel(stage_obj.evolution_text)
-                    et.setTextFormat(Qt.TextFormat.MarkdownText)
-                    et.setWordWrap(True)
+                    et = _make_md_label(stage_obj.evolution_text)
                     et.setFont(QFont("Microsoft YaHei UI", 9))
                     et.setStyleSheet("color: #0F172A; background: transparent;")
                     el.addWidget(et)
@@ -1025,9 +1044,7 @@ class MainWindow(QMainWindow):
                         t_lbl.setWordWrap(True)
                         t_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                         t_lbl.setStyleSheet("color: #9A3412; background: transparent;")
-                        d_lbl = QLabel(clue.detail)
-                        d_lbl.setTextFormat(Qt.TextFormat.MarkdownText)
-                        d_lbl.setWordWrap(True)
+                        d_lbl = _make_md_label(clue.detail)
                         d_lbl.setFont(QFont("Microsoft YaHei UI", 9))
                         d_lbl.setStyleSheet("color: #1E293B; background: transparent;")
                         cl.addWidget(t_lbl)
@@ -1086,8 +1103,7 @@ class MainWindow(QMainWindow):
                 hl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 hl.setStyleSheet(f"color: {fg}; background: transparent;")
 
-                bl = QLabel(h["feedback"])
-                bl.setWordWrap(True)
+                bl = _make_md_label(h["feedback"])
                 bl.setFont(QFont("Microsoft YaHei UI", 9))
                 bl.setStyleSheet("color: #1E293B; background: transparent;")
 
@@ -1163,8 +1179,7 @@ class MainWindow(QMainWindow):
                 d_dead.setStyleSheet("color: #F87171; background: transparent;")
                 dl.addWidget(d_dead)
 
-                d_cause = QLabel(f"💔 直接致死原因：{st.death_reason}")
-                d_cause.setWordWrap(True)
+                d_cause = _make_md_label(f"💔 直接致死原因：{st.death_reason}")
                 d_cause.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 d_cause.setStyleSheet("color: #FECACA; background: transparent;")
                 dl.addWidget(d_cause)
@@ -1189,8 +1204,7 @@ class MainWindow(QMainWindow):
                     d_ps.setStyleSheet("color: #FDE68A; background: transparent;")
                     dl.addWidget(d_ps)
 
-                d_pr = QLabel(f"⚠ 延误 / 误治原因：{st.prognosis_reason}")
-                d_pr.setWordWrap(True)
+                d_pr = _make_md_label(f"⚠ 延误 / 误治原因：{st.prognosis_reason}")
                 d_pr.setFont(QFont("Microsoft YaHei UI", 9))
                 d_pr.setStyleSheet("color: #E2E8F0; background: transparent;")
                 dl.addWidget(d_pr)
@@ -1206,18 +1220,15 @@ class MainWindow(QMainWindow):
             d_head.setFont(QFont("Microsoft YaHei UI", 11 if st.deceased else 12, QFont.Weight.Black))
             d_head.setStyleSheet("color: #00D2D3; background: transparent;")
 
-            d_tag = QLabel(f"💡 保命口诀：{deb.tagline}")
-            d_tag.setWordWrap(True)
+            d_tag = _make_md_label(f"💡 保命口诀：{deb.tagline}")
             d_tag.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
             d_tag.setStyleSheet("color: #F8FAFC; background: transparent;")
 
-            d_myth = QLabel(f"🚫 避坑红线：{deb.myth_buster}")
-            d_myth.setWordWrap(True)
+            d_myth = _make_md_label(f"🚫 避坑红线：{deb.myth_buster}")
             d_myth.setFont(QFont("Microsoft YaHei UI", 9))
             d_myth.setStyleSheet("color: #FCA5A5; background: transparent;")
 
-            d_120 = QLabel(f"📞 120 / 急诊沟通话术：{deb.call_120_script}")
-            d_120.setWordWrap(True)
+            d_120 = _make_md_label(f"📞 120 / 急诊沟通话术：{deb.call_120_script}")
             d_120.setFont(QFont("Microsoft YaHei UI", 9))
             d_120.setStyleSheet("color: #A7F3D0; background: transparent;")
 
