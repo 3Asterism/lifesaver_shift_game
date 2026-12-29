@@ -94,9 +94,11 @@ python tools/scene_report.py --cases
 
 #### 2.1 下拉框与场景展示
 
-- 场景下拉框只显示 4 个合并场景；旁边新增 `cmb_difficulty` 难度下拉框（简单 / 中等 / 困难），并显示当前场景各难度题数。
+- 场景下拉框只显示 4 个合并场景；旁边新增 `cmb_difficulty` 难度下拉框（简单 / 中等 / 困难 / 混合难度），并显示当前场景各难度题数。
+- 「🎲 混合难度」（data 值 `all`）取当前场景 `easy + medium + hard` 全量病例混抽，题数等于该场景病例总数；原有三档仍按 `case.difficulty` 单档过滤，互不影响。
 - `_difficulty_counts()`、`_sync_difficulty_combo()`、`_filtered_scene_pack()`、`_load_filtered_scene()`、`_on_difficulty_changed()`：按病例自身 `difficulty` 过滤出当前难度池，再送入动态队列。
 - 默认难度为 `easy`（若场景无简单题才回退到 medium/hard）；切换场景时保留当前难度，若该场景没有这一难度则自动选择可用难度。
+- 难度回退顺序为 `easy → medium → hard → all`；`DIFFICULTY_META` 同时新增 `"all": ("🎲 混合难度", ...)` 供班次栏与下拉框展示。
 - 右上角班次栏显示：`难度 · 班次时间 · 当前难度共 N 道题 · 抢救无效上限 3 例`。
 - 右侧看板容器改为 `QScrollArea`，可容纳动态变化的多区域卡片，不会因区域数增加而撑出窗口。
 - 看板每次最多随机展示 `max_active_zones = 4` 个区域（`_sample_shift_cases` 先随机选区域，再在这些区域内均衡抽满初始 8 张卡），避免 129 道病例全部平铺。

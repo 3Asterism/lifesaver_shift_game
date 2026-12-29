@@ -196,8 +196,9 @@ class MainWindow(QMainWindow):
         self.cmb_difficulty.addItem("🟢 简单", "easy")
         self.cmb_difficulty.addItem("🟡 中等", "medium")
         self.cmb_difficulty.addItem("🔴 困难", "hard")
+        self.cmb_difficulty.addItem("🎲 混合难度（全量）", "all")
         self.cmb_difficulty.setToolTip(
-            "简单：面向零基础；中等：进阶推理；困难：含较多医学数据与高阶重叠，建议有医学基础后再挑战"
+            "简单：面向零基础；中等：进阶推理；困难：含较多医学数据与高阶重叠；混合难度：把当前场景简单/中等/困难全部题目混在一起抽"
         )
         self.cmb_difficulty.currentIndexChanged.connect(self._on_difficulty_changed)
         self._sync_difficulty_combo()
@@ -503,7 +504,7 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def _difficulty_counts(pack: PackData) -> Dict[str, int]:
-        counts = {"easy": 0, "medium": 0, "hard": 0}
+        counts = {"easy": 0, "medium": 0, "hard": 0, "all": len(pack.cases)}
         for c in pack.cases:
             if c.difficulty in counts:
                 counts[c.difficulty] += 1
@@ -512,8 +513,8 @@ class MainWindow(QMainWindow):
     def _sync_difficulty_combo(self) -> None:
         """场景切换后刷新难度下拉框的各难度题数，并保持当前选择。"""
         counts = self._difficulty_counts(self.current_scene_pack)
-        pref = {"easy": "🟢 简单", "medium": "🟡 中等", "hard": "🔴 困难"}
-        order = ("easy", "medium", "hard")
+        pref = {"easy": "🟢 简单", "medium": "🟡 中等", "hard": "🔴 困难", "all": "🎲 混合难度"}
+        order = ("easy", "medium", "hard", "all")
         self.cmb_difficulty.blockSignals(True)
         for i, key in enumerate(order):
             self.cmb_difficulty.setItemText(i, f"{pref[key]}（{counts.get(key, 0)}）")
@@ -527,7 +528,10 @@ class MainWindow(QMainWindow):
         self.cmb_difficulty.blockSignals(False)
 
     def _filtered_scene_pack(self, difficulty: str) -> Optional[PackData]:
-        cases = [c for c in self.current_scene_pack.cases if c.difficulty == difficulty]
+        if difficulty == "all":
+            cases = list(self.current_scene_pack.cases)
+        else:
+            cases = [c for c in self.current_scene_pack.cases if c.difficulty == difficulty]
         if not cases:
             return None
         present = {c.zone for c in cases}
@@ -542,7 +546,7 @@ class MainWindow(QMainWindow):
     def _load_filtered_scene(self, auto_start: bool = True, randomize: bool = True) -> None:
         pack = self._filtered_scene_pack(self.current_difficulty)
         if pack is None:
-            for d in ("easy", "medium", "hard"):
+            for d in ("easy", "medium", "hard", "all"):
                 pack = self._filtered_scene_pack(d)
                 if pack is not None:
                     self.current_difficulty = d
@@ -1235,7 +1239,7 @@ class MainWindow(QMainWindow):
             self.current_scene_pack = self.packs[index]
             counts = self._difficulty_counts(self.current_scene_pack)
             if counts.get(self.current_difficulty, 0) == 0:
-                for d in ("easy", "medium", "hard"):
+                for d in ("easy", "medium", "hard", "all"):
                     if counts.get(d, 0) > 0:
                         self.current_difficulty = d
                         break
@@ -1243,7 +1247,7 @@ class MainWindow(QMainWindow):
             self._load_filtered_scene(auto_start=True)
 
     def _on_difficulty_changed(self, index: int):
-        order = ("easy", "medium", "hard")
+        order = ("easy", "medium", "hard", "all")
         if 0 <= index < len(order) and self.current_scene_pack is not None:
             self.audio.play_sfx("ui_click")
             self.current_difficulty = order[index]
