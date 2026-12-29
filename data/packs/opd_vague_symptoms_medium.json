@@ -1,0 +1,554 @@
+{
+  "pack_id": "opd_vague_symptoms_medium",
+  "title": "门诊非特异主诉 · 中等篇",
+  "subtitle": "10 道成人门诊问诊推理：当看似普通的小症状另有解释",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 17:30",
+  "zones": [
+    { "id": "zone_ent_eye", "name": "耳鼻喉与眼科门诊" },
+    { "id": "zone_neuro", "name": "神经与心理门诊" },
+    { "id": "zone_internal", "name": "内科与心血管门诊" }
+  ],
+  "cases": [
+    {
+      "id": "vs01_vestibular_neuritis_right",
+      "slot_label": "VS01",
+      "zone": "zone_neuro",
+      "scene_key": "outpatient",
+      "zone_key": "opd_neuro",
+      "difficulty": "medium",
+      "time_str": "08:40",
+      "scene": "综合医院 · 神经内科门诊",
+      "person": "34岁 · 女性 · 会计",
+      "opening_quote": "“两天前早上一起床就天旋地转，躺着不敢动，一动就想吐，今天稍微好点，可还是站不稳。”",
+      "soup_surface": "持续旋转性眩晕 2 天，程度比起病时略减，静卧稍缓解，快速转头或翻身时加重；伴恶心与站立不稳，无耳闷、无耳鸣、无听力下降，无肢体无力与言语不清。",
+      "background_story": "**现病史**：2 天前晨起突发旋转性眩晕并持续存在，伴恶心、呕吐 2 次，无黑矇与意识丧失；起病前 12 天曾有咽痛、低热 3 天，自服感冒药后缓解。**既往史**：否认偏头痛、耳疾与头部外伤，无高血压与糖尿病。**用药**：近 1 周仅服过一次感冒清热颗粒。**家族史**：无类似眩晕病史。",
+      "initial_vitals": "BP 128/78 mmHg | HR 88次/分 | T 36.8℃ | SpO2 99% | 指尖血糖 5.6 mmol/L（参考 3.9–6.1）| 血常规 WBC 7.2×10⁹/L（参考 3.5–9.5）| 血钾 4.1 mmol/L（参考 3.5–5.5）",
+      "initial_severity_key": "moderate",
+      "initial_title": "持续两天不敢翻身",
+      "initial_summary": "起床后旋转 · 无耳鸣",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "床旁眼动与前庭检查", "detail": "自发眼震：向右注视时呈水平旋转性、快相向右，向左注视时幅度减弱并反向；甩头试验右侧阳性，出现纠正性扫视；凝视诱发眼震与眼偏斜均阴性；闭目直立时向右侧偏斜。", "score_delta": -14 },
+            { "label": "追问起病前驱症状与听力情况", "detail": "起病前 12 天有咽痛与低热 3 天；本次全程无耳闷、无耳鸣、无听力下降，无头痛与畏光；双侧外耳道通畅，鼓膜完整、标志清晰。", "score_delta": -8 }
+          ],
+          "prompt": "结合持续两天的旋转感与床旁眼动检查结果，门诊当前最合理的处置方向是？",
+          "time_advance_min": 25,
+          "choices": [
+            { "text": "按外周前庭源性眩晕处理，短程糖皮质激素联合止吐，并尽早开始前庭康复训练", "grade": "best", "score_delta": 22, "feedback": "单向水平旋转性眼震、甩头试验右侧阳性而凝视诱发眼震阴性，符合急性单侧外周前庭病变，临床最常见为前庭神经炎。短程糖皮质激素可减轻前庭神经炎症，止吐药缓解急性期症状，尽早前庭康复训练能促进中枢代偿；耳石复位只适用于位置性眩晕，长期倍他司汀缺乏可靠证据。", "new_status": "启动前庭康复", "new_summary": "按外周性眩晕处理" },
+            { "text": "先按颈椎病与脑供血不足处理，安排颈椎牵引与活血化瘀输液，两周后复诊", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "患者无颈部外伤与活动诱因，眼震单向、甩头试验阳性，均指向外周前庭而非颈椎或后循环缺血。颈椎牵引无法纠正前庭张力失衡，还会延误前庭康复与中枢代偿的启动。", "new_status": "方向偏离", "new_summary": "误按颈椎病处理" },
+            { "text": "给予倍他司汀长期口服并嘱严格卧床静养，待眩晕完全消失后再下床活动", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "长期卧床会抑制前庭中枢代偿，使平衡障碍迁延；倍他司汀对前庭神经炎的疗效证据有限，不宜作为长期主力。应在可耐受范围内尽早下床活动并接受个体化前庭康复。", "new_status": "制动过度", "new_summary": "卧床延缓代偿" }
+          ]
+        },
+        {
+          "evolution_text": "3 天后复诊：眩晕程度较前减轻，可扶墙缓慢行走，自发眼震消失，甩头试验右侧仍阳性；纯音测听双耳听阈对称，均在 20 dB HL 以内；视频头脉冲检查示右侧水平半规管增益下降。",
+          "vitals": "BP 122/76 mmHg | HR 76次/分 | SpO2 99% | 纯音测听双耳平均听阈 18 dB HL（参考 ≤25）| 视频头脉冲右侧增益 0.62（参考 >0.8）",
+          "clues": [
+            { "label": "评估步态、跌倒风险与居住环境", "detail": "闭目直立仍轻度右倾，原地踏步 30 秒后向右偏转约 30°；患者独居，家中地面有翘起的地毯边缘，夜间需起身去卫生间。", "score_delta": -4 }
+          ],
+          "prompt": "眩晕明显减轻后，关于活动强度与康复安排，最符合当前证据的是？",
+          "choices": [
+            { "text": "鼓励在安全环境下逐步增加行走与前庭康复训练，两周后评估代偿情况再定复工", "grade": "best", "score_delta": 24, "feedback": "急性期后 1–2 周是前庭中枢代偿的关键窗口，循序渐进的步行与前庭康复可显著缩短失衡时间；甩头试验转阴常需数周至数月，不能作为继续卧床的依据。独居且地面不平者需同时改造居家环境以降低跌倒风险。", "new_status": "康复推进", "new_summary": "逐步恢复日常活动" },
+            { "text": "继续卧床休息直至甩头试验完全转阴，期间避免任何头部转动与外出活动", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "以甩头试验是否转阴作为起床标准并不合理，该体征可持续数周至数月。长期卧床会延缓前庭代偿，并增加下肢静脉血栓与体能下降的风险。", "new_status": "代偿延迟", "new_summary": "以体征转阴为起床标准" },
+            { "text": "恢复日常剧烈运动并自行停用全部药物，眩晕发作时服用镇静类药物压制症状", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "前庭功能尚未代偿时恢复剧烈运动容易跌倒受伤；用镇静类药物压制症状会抑制前庭代偿，反而延长病程。", "new_status": "康复失当", "new_summary": "镇静药掩盖症状" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧前庭神经炎（急性单侧外周前庭病）",
+        "tagline": "持续眩晕加单向眼震、甩头阳性，多为外周前庭；早下床做前庭康复，别长期躺平静养",
+        "myth_buster": "持续几天的旋转性眩晕常被当成颈椎病或脑供血不足；单向水平旋转性眼震、甩头试验阳性、无听力下降与中枢体征，更支持外周前庭神经炎，长期卧床与长期倍他司汀都不是正确方向。",
+        "call_120_script": "若眩晕同时出现言语含糊、口角歪斜、视物成双、面部或肢体麻木无力、行走不能走直线，请立即拨打 120 按卒中绿色通道处理；单纯眩晕伴恶心可先平卧、避免跌倒，由家属陪同就诊。",
+        "guideline_ref": "中华医学会神经病学分会《眩晕诊治多学科专家共识》（中华神经科杂志 2017 年第 50 卷）；Strupp M, Brandt T. Vestibular neuritis（Seminars in Neurology, 2009；出处需人工复核）；Bhattacharyya N, et al. Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update)（Otolaryngol Head Neck Surg, 2017；出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs02_unilateral_ear_fullness_npc",
+      "slot_label": "VS02",
+      "zone": "zone_ent_eye",
+      "scene_key": "outpatient",
+      "zone_key": "opd_ent",
+      "difficulty": "medium",
+      "time_str": "09:20",
+      "scene": "综合医院 · 耳鼻喉科门诊",
+      "person": "46岁 · 男性 · 长途货车司机",
+      "opening_quote": "“右边耳朵像塞了团棉花，闷了快两个月，捏鼻子鼓气能通一下，过一会儿又堵上。”",
+      "soup_surface": "右耳闷胀、听东西发闷近 2 个月，捏鼻鼓气后可短暂好转；近 1 个月晨起回吸痰中偶带暗红色血丝，自认为上火了。无耳痛、无流脓、无发热，无眩晕与头痛。",
+      "background_story": "**现病史**：2 个月前无诱因出现右耳闷胀与听力发闷，驾驶时需调高收音机音量；曾在药店购买清热解毒口服液与滴耳液，症状无改善。**既往史**：慢性咽炎 5 年，无中耳炎与耳部手术史。**个人史**：吸烟 20 年，每日约 20 支；饮酒每周 2–3 次；长期长途驾驶，作息不规律。**家族史**：否认鼻咽部肿瘤家族史。",
+      "initial_vitals": "BP 136/84 mmHg | HR 76次/分 | T 36.5℃ | SpO2 98% | 右耳纯音气导平均听阈 38 dB HL（参考 ≤25）| 右耳鼓室图 B 型（参考 A 型）| 血常规 WBC 6.9×10⁹/L（参考 3.5–9.5）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "右耳闷了两个月",
+      "initial_summary": "鼓气能通 · 反复发闷",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "耳内镜检查与鼻咽部间接视诊", "detail": "右耳鼓膜完整、色泽淡黄，可见液平面，活动度下降；左耳鼓膜正常。间接鼻咽镜下见鼻咽顶后壁偏右侧黏膜表面不平，附少量血性分泌物，触碰易出血。", "score_delta": -20 },
+            { "label": "追问回吸痰带血与颈部情况", "detail": "近 1 个月晨起回吸痰中带暗红色血丝 3–4 次；右侧下颌角后方可触及一枚约 2.0 cm 质韧淋巴结，活动度差、无压痛。", "score_delta": -16 }
+          ],
+          "prompt": "面对成人单侧耳闷两月、鼓室图 B 型并伴回吸痰带血，门诊最应优先安排的是？",
+          "time_advance_min": 30,
+          "choices": [
+            { "text": "当日行鼻咽镜检查并取可疑组织活检，同时安排鼻咽部增强 MRI 与颈部超声", "grade": "best", "score_delta": 24, "feedback": "成人单侧分泌性中耳炎伴回吸痰带血与无痛性颈部淋巴结，需优先排除鼻咽部占位。鼻咽镜直视下活检是确诊依据，增强 MRI 用于判断颅底与咽旁间隙受累，颈部超声评估淋巴结性质，三者共同决定分期与治疗路径。", "new_status": "锁定鼻咽部", "new_summary": "鼻咽镜加活检" },
+            { "text": "按分泌性中耳炎口服抗生素与黏液促排剂，一个月后复查鼓室图再评估", "grade": "suboptimal", "score_delta": -20, "outcome": "poor_prognosis", "prognosis_summary": "鼻咽部病灶继续向颅底与颈部淋巴结进展，错失根治性放疗窗口。", "target_severity_key": "very_high", "feedback": "分泌性中耳炎在该患者只是咽鼓管受压的结果，抗生素与促排剂无法处理鼻咽部病灶。以一个月为观察期会显著推迟确诊，局部晚期病变的根治机会与听力、吞咽功能的保全都会变差。", "new_status": "延误确诊", "new_summary": "把耳闷当成炎症" },
+            { "text": "先做颞骨高分辨率 CT 排查中耳乳突病变，两周后复诊再决定是否查鼻咽", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "颞骨高分辨率 CT 主要显示中耳、乳突与骨性结构，对鼻咽部黏膜病变分辨率有限；以影像替代鼻咽镜可能漏诊，若因此拉长随访间隔将延误诊治。", "new_status": "检查偏斜", "new_summary": "只看中耳不看鼻咽" }
+          ]
+        },
+        {
+          "evolution_text": "鼻咽镜活检病理回报：非角化性未分化癌；鼻咽部增强 MRI 示鼻咽顶后壁肿块累及右侧咽隐窝，右侧咽后及 II 区淋巴结转移；EBV DNA 定量 8.6×10³ copies/mL。",
+          "vitals": "BP 132/80 mmHg | HR 78次/分 | EBV DNA 8.6×10³ copies/mL（参考 <5.0×10²）| 肝肾功能正常",
+          "clues": [
+            { "label": "与患者沟通诊疗计划与随访安排", "detail": "患者希望先处理耳朵，担心放疗影响工作；询问是否需要先手术切除颈部肿块。", "score_delta": 0 }
+          ],
+          "prompt": "病理与分期检查完成后，关于后续诊疗路径与沟通，最恰当的是？",
+          "choices": [
+            { "text": "转诊肿瘤放疗科，以根治性调强放疗为主的综合治疗，同期处理右耳积液", "grade": "best", "score_delta": 24, "feedback": "鼻咽癌对放疗敏感，非角化性未分化型以根治性调强放疗为核心，局部晚期联合化疗；分泌性中耳炎源于咽鼓管受压，应在抗肿瘤治疗同时行鼓膜置管引流，改善听力与耳闷，避免反复穿刺。", "new_status": "进入根治流程", "new_summary": "放疗为主综合治疗" },
+            { "text": "先行颈部淋巴结清扫手术，术后再决定是否需要放疗与药物治疗方案", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "鼻咽癌的治疗以放疗为主，先做颈部淋巴结清扫既不能清除鼻咽原发灶，还会推迟放疗开始时间并增加手术并发症。颈部肿块的处理应在分期完成后由多学科讨论决定。", "new_status": "顺序颠倒", "new_summary": "先手术推迟放疗" },
+            { "text": "先观察三个月，待耳闷或颈部肿块明显变化后再开始抗肿瘤治疗", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "very_high", "feedback": "确诊后等待三个月会显著增加肿瘤进展与远处转移风险，局部晚期病例的放疗敏感性也会随肿瘤负荷增大而下降。", "new_status": "延误治疗", "new_summary": "确诊后仍在等待" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "鼻咽癌（非角化性未分化型，局部晚期）继发右侧分泌性中耳炎",
+        "tagline": "成人单侧耳闷超过四周、鼓室图 B 型，务必查鼻咽；回吸痰带血与无痛颈部包块更不能等",
+        "myth_buster": "成人单侧中耳炎很少是普通感冒的后遗症；咽鼓管被鼻咽部肿物堵塞才是耳闷的根源，反复抗炎与反复穿刺只会掩盖病情、推迟确诊。",
+        "call_120_script": "若出现大量鼻出血、呼吸困难、剧烈头痛、视物成双或颈部肿块迅速增大，应立即急诊；常规应尽快到耳鼻喉科完成鼻咽镜检查与活检。",
+        "guideline_ref": "Chen YP, Chan ATC, Le QT, et al. Nasopharyngeal carcinoma. Lancet. 2019;394(10192):64–80；中国临床肿瘤学会（CSCO）鼻咽癌诊疗指南 2023（出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs03_optic_neuritis_right",
+      "slot_label": "VS03",
+      "zone": "zone_ent_eye",
+      "scene_key": "outpatient",
+      "zone_key": "opd_eye",
+      "difficulty": "medium",
+      "time_str": "10:10",
+      "scene": "综合医院 · 眼科门诊",
+      "person": "29岁 · 女性 · 平面设计师",
+      "opening_quote": "“右眼这三天看东西像蒙了层灰，颜色也变淡了，转眼球的时候眼眶后面还酸胀痛。”",
+      "soup_surface": "右眼视力 3 天内进行性下降至 0.3，伴眼球转动痛与色彩变淡；无眼红、无分泌物、无眼压升高感；左眼视物清楚。近期加班多，每天盯屏幕十余小时。",
+      "background_story": "**现病史**：3 天前右眼视物发雾，逐渐加重至看手机字迹困难，转眼时右眼眶后酸胀痛；曾在药店购买人工泪液，滴用后无改善。**既往史**：半年前双下肢麻木 2 周后自行缓解，1 年前曾有短暂复视 3 天后消失，均未就诊。**用药**：无长期用药，未戴隐形眼镜。**家族史**：否认视神经疾病与风湿免疫病史。",
+      "initial_vitals": "BP 118/72 mmHg | HR 78次/分 | 右眼视力 0.3（参考 ≥1.0）| 左眼视力 1.0 | 右眼眼压 15 mmHg（参考 10–21）| 右眼相对传入性瞳孔障碍阳性 | 红绿色觉检查右眼辨认错误 4/6",
+      "initial_severity_key": "high_risk",
+      "initial_title": "右眼三天看不清",
+      "initial_summary": "转眼作痛 · 颜色变淡",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "眼底与视野检查", "detail": "右眼视盘边界轻度模糊、充血，未见出血与渗出，黄斑区反光尚可；视野检查示右眼中心暗点，左眼视野正常；眼球运动时疼痛评分 4/10。", "score_delta": -16 },
+            { "label": "追问既往神经症状与用药史", "detail": "半年前曾有双下肢麻木 2 周后自行缓解；1 年前有过一次短暂复视，持续 3 天后消失。无长期用药，无结核与肝炎病史。", "score_delta": -12 }
+          ],
+          "prompt": "面对单眼亚急性视力下降伴眼球转动痛与色觉减退，门诊最恰当的下一步处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            { "text": "当日安排眼眶与颅脑增强 MRI，同时启动静脉糖皮质激素冲击治疗", "grade": "best", "score_delta": 24, "feedback": "单眼亚急性视力下降、眼球转动痛、色觉减退，伴相对传入性瞳孔障碍与中心暗点，是视神经病变的典型组合。需尽快以增强 MRI 明确视神经与脑白质受累范围，并尽早启动静脉大剂量糖皮质激素冲击，同时排查中枢脱髓鞘病灶。", "new_status": "启动冲击治疗", "new_summary": "眼眶与颅脑 MRI" },
+            { "text": "按视疲劳与干眼处理，开具人工泪液与缓解疲劳滴眼液，两周后复查视力", "grade": "suboptimal", "score_delta": -20, "outcome": "poor_prognosis", "prognosis_summary": "视神经炎症持续未控，轴索变性后遗留右眼永久性视力低下与色觉缺失。", "target_severity_key": "very_high", "feedback": "把视神经的急性炎症当作视疲劳或干眼处理，会错过糖皮质激素冲击的最佳窗口；轴索在持续炎症中变性后，视力与色觉损害往往不可逆。", "new_status": "延误治疗", "new_summary": "误当视疲劳干眼" },
+            { "text": "先验光配镜并口服维生素 B 族观察，一个月后复查视力与视野变化", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "验光配镜无法改善视神经传导障碍，口服维生素 B 族也没有抗炎作用；一个月后再复查会使炎症持续存在，增加永久性视功能损害风险。", "new_status": "方向偏离", "new_summary": "配镜掩盖真问题" }
+          ]
+        },
+        {
+          "evolution_text": "眼眶及颅脑增强 MRI：右侧视神经全程增粗并强化，脑白质可见 2 处直径小于 1 cm 的卵圆形病灶，部分垂直于侧脑室；血清 AQP4 抗体与 MOG 抗体均阴性；甲泼尼龙 1 g/d 冲击 3 天后改为口服减量，右眼视力回升至 0.7。",
+          "vitals": "BP 120/74 mmHg | HR 80次/分 | 右眼视力 0.7（参考 ≥1.0）| 右眼眼压 16 mmHg（参考 10–21）| 血常规、肝肾功能、凝血功能正常",
+          "clues": [
+            { "label": "询问患者对复发与长期用药的担忧", "detail": "患者担心视力再次下降，询问激素要吃多久、是否需要终身服药，以及将来能否正常怀孕。", "score_delta": 0 }
+          ],
+          "prompt": "激素冲击后视力部分回升，关于疗程与长期随访，最恰当的是？",
+          "choices": [
+            { "text": "完成激素减量疗程，同时转神经内科评估中枢脱髓鞘风险并安排定期复查 MRI", "grade": "best", "score_delta": 24, "feedback": "视神经炎经激素冲击后视力多可回升，但病程中发现的脑白质病灶提示中枢脱髓鞘风险；需完成减量疗程并转神经内科评估，定期复查 MRI 与神经功能，警惕后续发生多发性硬化。", "new_status": "规范随访", "new_summary": "评估中枢脱髓鞘风险" },
+            { "text": "视力既已回升即可自行停用全部激素，也无需再做神经系统随访与影像复查", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "激素应按疗程逐渐减量，骤然停药可能诱发视神经炎症反跳；视力回升也不代表中枢病灶消失，放弃神经系统随访会漏掉后续脱髓鞘事件。", "new_status": "随访中断", "new_summary": "自行停药" },
+            { "text": "长期口服大剂量激素维持两年以防复发，暂不安排神经内科评估与影像复查", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "长期大剂量激素并无预防复发的作用，反而带来骨质疏松、感染、血糖升高等风险；视神经炎后的核心是评估中枢脱髓鞘风险，而不是长期激素维持。", "new_status": "用药失当", "new_summary": "长期激素预防复发" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧视神经炎（伴脑白质脱髓鞘病灶，需警惕多发性硬化）",
+        "tagline": "单眼视力骤降加转眼痛、颜色变淡，按视神经急症处理；激素冲击要足量，随访要查中枢",
+        "myth_buster": "看电脑久了眼睛花解释不了单眼视力在三天内掉到 0.3、颜色变淡并伴眼球转动痛；人工泪液、配镜与维生素 B 族都解决不了视神经的炎症，拖延会留下永久性视力损害。",
+        "call_120_script": "单眼或双眼视力在数小时至数天内急剧下降，伴眼球转动痛、色觉减退或视野缺损，应尽快到有眼科急诊的医院就诊；若同时出现肢体无力、麻木或排尿困难，按神经系统急症急诊处理。",
+        "guideline_ref": "Beck RW, Cleary PA, Anderson MM, et al. A randomized, controlled trial of corticosteroids in the treatment of acute optic neuritis. N Engl J Med. 1992;326(9):581–588；中华医学会眼科学分会神经眼科学组《视神经炎诊断和治疗专家共识（2014）》（出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs04_fibromyalgia_widespread_pain",
+      "slot_label": "VS04",
+      "zone": "zone_internal",
+      "scene_key": "outpatient",
+      "zone_key": "opd_rheum",
+      "difficulty": "medium",
+      "time_str": "10:50",
+      "scene": "综合医院 · 风湿免疫科门诊",
+      "person": "41岁 · 女性 · 小学教师",
+      "opening_quote": "“全身到处都酸痛快一年了，肩膀后背腰腿换着地方疼，查了两次血都说正常，晚上还总睡不踏实。”",
+      "soup_surface": "全身多部位慢性酸痛近 1 年，呈弥漫性、位置不固定，伴晨起僵硬约 20 分钟、持续疲乏与睡眠浅多梦；无关节肿胀，无发热、皮疹、口腔溃疡与脱发，体重无下降。",
+      "background_story": "**现病史**：1 年前起渐觉颈肩、腰背与双下肢游走性酸痛，劳累与受凉后加重，休息后部分缓解；曾在外院查血常规、风湿三项与甲状腺功能均未见异常，间断按摩与理疗效果短暂。**既往史**：无外伤与关节手术史，月经规律。**用药**：疼痛明显时偶服布洛芬。**家族史**：母亲自中年起有类似全身酸痛。",
+      "initial_vitals": "BP 112/70 mmHg | HR 72次/分 | T 36.5℃ | ESR 12 mm/h（参考 0–20）| CRP 2.1 mg/L（参考 <5.0）| 血常规 WBC 6.1×10⁹/L（参考 3.5–9.5）| TSH 2.4 mIU/L（参考 0.27–4.2）| 血肌酐 62 μmol/L（参考 41–81）",
+      "initial_severity_key": "moderate",
+      "initial_title": "全身换着地方酸痛",
+      "initial_summary": "化验正常 · 睡不好",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "系统查体与压痛点评估", "detail": "全身 18 个指定部位中 13 处按压出现明显疼痛，双侧对称；各外周关节无肿胀、无压痛、活动度正常；肌力 5 级，未见肌萎缩；皮肤无皮疹与色素改变。", "score_delta": -10 },
+            { "label": "追问疲劳、睡眠与情绪量表", "detail": "疲劳严重度评分 6/9；匹兹堡睡眠质量指数 14 分；PHQ-9 9 分、GAD-7 8 分；常感头脑昏沉，近 1 年因疼痛减少外出与家务。", "score_delta": -6 }
+          ],
+          "prompt": "结合弥漫性疼痛、对称压痛点与各项炎症指标正常，门诊最合理的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            { "text": "按中枢敏化性疼痛管理，给予患者教育、渐进有氧运动与睡眠调整，必要时加用度洛西汀", "grade": "best", "score_delta": 22, "feedback": "广泛分布的慢性疼痛、对称性多部位压痛、持续疲乏与睡眠障碍，而炎症指标、肌力与关节检查均正常，符合中枢敏化机制主导的慢性疼痛。一线处理是患者教育、渐进有氧运动、睡眠与认知行为干预，药物可选度洛西汀、普瑞巴林等。", "new_status": "启动综合管理", "new_summary": "教育加运动为主" },
+            { "text": "继续安排全身 PET-CT 与多次肌电图，力求找到隐藏的器质性病因后再治疗", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "在无体重下降、发热、皮疹与炎症指标升高的情况下，反复全身影像与肌电图收益极低，还可能带来假阳性结果与不必要的活检。过度检查会强化患者对严重疾病的担忧，加重症状。", "new_status": "过度检查", "new_summary": "反复全身筛查" },
+            { "text": "长期规律服用泼尼松与布洛芬控制疼痛，并减少日常活动以避免症状进一步加重", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "糖皮质激素对这类疼痛没有适应证，长期使用带来骨质疏松、感染与代谢紊乱；NSAIDs 对中枢敏化性疼痛效果有限。减少活动会进一步降低体能、加重僵硬与疲劳。", "new_status": "用药失当", "new_summary": "激素加制动" }
+          ]
+        },
+        {
+          "evolution_text": "按计划治疗 8 周后复诊：疼痛数字评分由 7 分降至 4 分，睡眠由 5 小时延长至 6.5 小时；复查 ESR 10 mm/h、CRP 1.8 mg/L，体重稳定，未见关节肿胀与新发皮疹。",
+          "vitals": "BP 110/70 mmHg | HR 70次/分 | ESR 10 mm/h（参考 0–20）| CRP 1.8 mg/L（参考 <5.0）| 疼痛数字评分 4 分（参考 0）",
+          "clues": [
+            { "label": "讨论运动计划与复发预防", "detail": "患者反映工作繁忙时容易中断锻炼，疼痛加重时倾向自行加倍服药；希望了解是否需要每年复查全身影像。", "score_delta": 0 }
+          ],
+          "prompt": "症状部分缓解后，关于长期管理与随访，最恰当的是？",
+          "choices": [
+            { "text": "维持规律有氧运动与睡眠管理，按疗效逐步调整药物，不安排无指征的全身影像", "grade": "best", "score_delta": 24, "feedback": "此类慢性疼痛以运动与睡眠管理为核心，疗效需数周至数月显现，药物按症状与耐受逐步调整；无红旗表现时不需要反复全身影像，随访以功能与症状评分为主。", "new_status": "稳定随访", "new_summary": "以功能评分为主" },
+            { "text": "疼痛缓解后即停用全部药物并恢复熬夜加班，疼痛加重时自行加倍剂量", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "症状缓解后立即停用全部干预并恢复熬夜，很容易复发；自行加倍剂量会增加药物不良反应，不能替代规律运动与睡眠管理。", "new_status": "依从性差", "new_summary": "自行加倍剂量" },
+            { "text": "加用大剂量激素追求完全无痛，并每年安排一次全身 PET-CT 复查", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "大剂量激素对这类疼痛无效且风险明确；在无症状变化时每年做全身 PET-CT 缺乏价值，反而增加辐射与假阳性带来的侵入性检查。", "new_status": "过度治疗", "new_summary": "激素加年检影像" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "纤维肌痛综合征（中枢敏化相关慢性弥漫性疼痛）",
+        "tagline": "全身痛、睡不好、化验却正常，别只找炎症；教育加运动是主线，激素与阿片都不是答案",
+        "myth_buster": "化验正常不等于没病或装病；纤维肌痛是中枢疼痛处理异常，靠规律运动、睡眠管理与认知行为治疗，反复全身筛查与长期激素只会带来更多伤害。",
+        "call_120_script": "本病以门诊随访为主；若出现发热、关节红肿热痛、进行性肌无力、皮疹或体重快速下降，需及时返院排查其他疾病。",
+        "guideline_ref": "Macfarlane GJ, Kronisch C, Dean LE, et al. EULAR revised recommendations for the management of fibromyalgia. Ann Rheum Dis. 2017;76(2):318–328"
+      }
+    },
+    {
+      "id": "vs05_panic_disorder_chest",
+      "slot_label": "VS05",
+      "zone": "zone_neuro",
+      "scene_key": "outpatient",
+      "zone_key": "opd_psych",
+      "difficulty": "medium",
+      "time_str": "14:00",
+      "scene": "综合医院 · 睡眠与心理门诊",
+      "person": "27岁 · 男性 · 程序员",
+      "opening_quote": "“这个月已经三次突然心慌、胸口发紧、喘不上气，感觉自己快不行了，十几分钟又慢慢好了。”",
+      "soup_surface": "近 1 个月 3 次发作性心悸、胸闷、出汗、手抖与强烈濒死感，每次持续 10–20 分钟自行缓解；发作间期完全正常，可正常工作与运动；发作多在加班后或地铁拥挤时出现。",
+      "background_story": "**现病史**：1 个月内 3 次突发心悸伴胸闷、出汗与手抖，自测心率最快约 130 次/分，发作时不敢活动，十余分钟后逐渐缓解；两次夜间到急诊查心电图与心肌酶均未见异常。**既往史**：无高血压、糖尿病与心脏病史；每天饮咖啡约 2 杯，近 1 个月加班频繁。**用药**：无长期用药。**家族史**：父亲有长期失眠。",
+      "initial_vitals": "BP 124/78 mmHg | HR 92次/分 | SpO2 98% | T 36.6℃ | 发作时指尖血糖 5.8 mmol/L（参考 3.9–6.1）| 静息心电图窦性心律、QTc 408 ms（参考 <440）| 肌钙蛋白 I 0.004 ng/mL（参考 <0.04）",
+      "initial_severity_key": "moderate",
+      "initial_title": "反复突然心慌濒死感",
+      "initial_summary": "十几分钟自行缓解",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "追问发作诱因与回避行为", "detail": "发作常无固定诱因，安静时亦可出现；近 2 周开始回避地铁与会议，担心再次发作时无法脱身；夜间入睡前反复担心心脏问题，已两次夜间到急诊检查。", "score_delta": -12 },
+            { "label": "复查心电图、甲功与动态心电监测", "detail": "24 小时动态心电图：窦性心律，偶发房性早搏 12 次，未见室性心动过速与长间歇；TSH 2.0 mIU/L（参考 0.27–4.2）、FT4 16.2 pmol/L（参考 12–22）；血常规与电解质正常。", "score_delta": -6 }
+          ],
+          "prompt": "在心血管急症已被排查的前提下，针对反复发作的心悸与濒死感，门诊最恰当的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            { "text": "按焦虑谱系发作处理，安排认知行为治疗并起始 SSRI，同时说明症状可逆", "grade": "best", "score_delta": 22, "feedback": "发作性心悸、胸闷、出汗与濒死感在 20 分钟内自行缓解，发作间期完全正常，动态心电图与甲功均无异常，符合惊恐发作的临床特征。一线治疗是认知行为治疗联合 SSRI；向患者说明发作虽难受但不会造成心脏损害，是打破恐惧循环的关键。", "new_status": "规范治疗", "new_summary": "心理治疗加 SSRI" },
+            { "text": "继续按冠心病处理，重复冠脉 CTA 与运动平板检查，暂不干预回避行为", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "在肌钙蛋白、动态心电图与甲功均正常、发作短暂且自行缓解的情况下，重复冠脉 CTA 与运动平板难以提高诊断收益，还会强化疾病恐惧；回避行为若不加干预会逐渐泛化。", "new_status": "过度检查", "new_summary": "反复排查冠心病" },
+            { "text": "发作时含服硝酸甘油并随身携带，频繁发作时长期服用短效苯二氮䓬类", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "硝酸甘油对非冠脉性心悸无效，还可能引起低血压与头痛；长期使用短效苯二氮䓬类易产生依赖并削弱认知行为治疗的效果，只适合短期过渡。", "new_status": "用药失当", "new_summary": "硝酸甘油加安定" }
+          ]
+        },
+        {
+          "evolution_text": "规范治疗 10 周后复诊：发作由每月 3 次降至 1 次，已能乘坐地铁，回避行为明显减少；PHQ-9 5 分、GAD-7 6 分，均较治疗前下降。",
+          "vitals": "BP 118/74 mmHg | HR 76次/分 | PHQ-9 5 分（参考 <5）| GAD-7 6 分（参考 <5）",
+          "clues": [
+            { "label": "询问用药依从性与停药打算", "detail": "患者自觉已明显好转，询问能否立刻停用抗抑郁药；目前为舍曲林 50 mg 每日一次，已服 10 周，无明显不良反应。", "score_delta": 0 }
+          ],
+          "prompt": "症状明显缓解后，关于药物疗程与停药方式，最恰当的是？",
+          "choices": [
+            { "text": "维持有效剂量继续治疗 6–12 个月，配合认知行为治疗，停药时缓慢减量", "grade": "best", "score_delta": 24, "feedback": "惊恐障碍的药物治疗需足疗程，症状缓解后一般继续维持 6–12 个月再缓慢减量，配合认知行为治疗可降低复发；骤停 SSRI 可能出现撤药反应与症状反跳。", "new_status": "足疗程维持", "new_summary": "缓慢减量防复发" },
+            { "text": "症状消失后即可自行停用抗抑郁药，改为发作时临时服用短效镇静药物", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "moderate", "feedback": "症状消失即自行停药，复发率明显升高；以短效镇静药按需替代，会形成依赖并掩盖焦虑的长期管理。", "new_status": "复发风险", "new_summary": "骤停后按需镇静" },
+            { "text": "长期固定使用短效苯二氮䓬类替代抗抑郁药，不再安排心理治疗与随访", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "moderate", "feedback": "长期固定使用苯二氮䓬类易出现耐受、依赖并影响认知与平衡，不能替代 SSRI 与心理治疗；取消随访会漏掉共病抑郁与自杀风险的评估。", "new_status": "替代失当", "new_summary": "长期依赖镇静药" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "惊恐障碍（伴广场回避）",
+        "tagline": "反复十几分钟自行缓解的心悸濒死感，先排心肺急症，再按焦虑谱系规范治疗",
+        "myth_buster": "反复急诊心电图正常，不等于开点安定就完事；惊恐障碍的一线是认知行为治疗联合 SSRI 足疗程，长期靠短效苯二氮䓬会依赖并加重回避。",
+        "call_120_script": "胸痛持续超过 20 分钟不缓解、伴大汗、晕厥、血压下降或心电图异常时，仍应按胸痛中心流程急诊；已确诊的惊恐发作可通过缓慢腹式呼吸等待其自行缓解。",
+        "guideline_ref": "NICE guideline CG113. Generalised anxiety disorder and panic disorder in adults: management（2011，2020 年更新）；中华医学会精神医学分会《中国焦虑障碍防治指南（第二版）》（2019；出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs06_restless_legs_iron",
+      "slot_label": "VS06",
+      "zone": "zone_neuro",
+      "scene_key": "outpatient",
+      "zone_key": "opd_psych",
+      "difficulty": "medium",
+      "time_str": "14:40",
+      "scene": "综合医院 · 睡眠门诊",
+      "person": "38岁 · 女性 · 超市收银员",
+      "opening_quote": "“一到晚上躺下，两条腿里面就像有蚂蚁爬、发酸发胀，下地走走才舒服，一晚上要起来好几回。”",
+      "soup_surface": "近 2 年夜间卧床后双小腿深部出现难以描述的酸胀与虫爬感，活动或下地行走数分钟即缓解，安静与夜间加重；伴入睡困难与白天困倦，工作时需频繁起身活动。",
+      "background_story": "**现病史**：2 年前起夜间出现双小腿深部不适，逐渐加重至每晚多次，需下地行走或拉伸缓解；曾按缺钙服用钙片半年，无明显改善。**既往史**：孕 2 产 1，月经量偏多，近 3 年每次经期需用卫生巾 20 余片；无糖尿病与肾病。**饮食**：以素食为主，未规律补铁。**家族史**：母亲自年轻时也有夜间腿难受需下地行走的情况。",
+      "initial_vitals": "BP 108/68 mmHg | HR 70次/分 | 血常规 Hb 112 g/L（参考 115–150）、MCV 78 fL（参考 82–100）| 血清铁蛋白 18 μg/L（参考 15–150）| 血肌酐 58 μmol/L（参考 41–81）| TSH 2.1 mIU/L（参考 0.27–4.2）",
+      "initial_severity_key": "low_risk",
+      "initial_title": "夜里双腿无处安放",
+      "initial_summary": "起来走走才舒服",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "追问症状昼夜规律与缓解方式", "detail": "症状均在晚间 21 点后出现，午后偶有轻微感觉；下地行走或拉伸小腿 3–5 分钟内明显缓解，重新躺下后 10 分钟内再次出现；按摩与热水泡脚仅短暂有效。", "score_delta": -8 },
+            { "label": "追问缺铁相关病史与用药", "detail": "近 3 年月经量多，每次用卫生巾 20 余片；长期素食，未规律补铁；无黑便与痔血。母亲自年轻时也有夜间腿难受需下地行走的情况。", "score_delta": -6 }
+          ],
+          "prompt": "结合夜间加重的活动后缓解特征与铁蛋白水平，门诊下一步最恰当的是？",
+          "time_advance_min": 20,
+          "choices": [
+            { "text": "评估缺铁原因并规范补铁，复查铁蛋白达标后再评估症状，必要时加用加巴喷丁类", "grade": "best", "score_delta": 22, "feedback": "症状在夜间静息时出现、活动后数分钟内缓解，伴入睡困难与白天困倦，符合不宁腿综合征的临床诊断标准。铁蛋白 18 μg/L 提示铁储备不足，应查缺铁原因并规范补铁；铁蛋白升至 75 μg/L 以上后再评估症状，必要时加用加巴喷丁类或普瑞巴林。", "new_status": "纠正铁储备", "new_summary": "补铁后再评估" },
+            { "text": "按肌肉劳损开具肌松药与活血中成药，嘱睡前热敷小腿并观察三个月", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "moderate", "feedback": "肌松药与活血中成药对该病缺乏证据；症状由中枢铁缺乏与多巴胺能功能异常驱动，不纠正铁储备很难改善，热敷只能短暂缓解。", "new_status": "方向偏离", "new_summary": "按劳损处理" },
+            { "text": "直接长期使用多巴胺受体激动剂控制症状，不再评估铁状态与贫血原因", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "多巴胺受体激动剂虽能短期缓解症状，但长期使用易出现症状加重与冲动控制障碍；未纠正缺铁时疗效差，且更容易出现这些不良反应。", "new_status": "用药顺序错", "new_summary": "跳过补铁直接加药" }
+          ]
+        },
+        {
+          "evolution_text": "口服铁剂 12 周复查：铁蛋白升至 86 μg/L，血红蛋白 124 g/L；夜间腿部不适由每晚 5–6 次降至 2 次，入睡时间缩短。妇科超声示子宫多发肌瘤，最大 4 cm，月经量多。",
+          "vitals": "BP 106/66 mmHg | HR 72次/分 | Hb 124 g/L（参考 115–150）| 血清铁蛋白 86 μg/L（参考 15–150）",
+          "clues": [
+            { "label": "讨论铁剂疗程与妇科随访", "detail": "患者询问铁剂是否需要一直吃，月经量多是否需要处理，以及症状反复时能否自行加用安眠药。", "score_delta": 0 }
+          ],
+          "prompt": "铁蛋白已回升但症状仍部分存在，关于后续处理最恰当的是？",
+          "choices": [
+            { "text": "继续补铁并转妇科评估月经过多病因，随访铁蛋白与症状变化再调整用药", "grade": "best", "score_delta": 24, "feedback": "铁剂需在铁蛋白达标后继续巩固一段时间，并同时处理缺铁病因；月经过多由子宫肌瘤引起时应转妇科评估，否则铁储备会再次下降，症状随之反复。", "new_status": "病因同治", "new_summary": "补铁加妇科评估" },
+            { "text": "铁蛋白已正常即可停用铁剂且不再复查，症状反复时临时服用安眠药物", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "铁蛋白刚达标即停用铁剂，若病因未去除，储备会很快耗尽并复发；用安眠药掩盖夜间症状不能改善疾病本身，还可能带来依赖与跌倒风险。", "new_status": "停药过早", "new_summary": "铁储备再次下降" },
+            { "text": "加用多巴胺受体激动剂并停用铁剂，以免长期补铁引起胃肠不适反应", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "症状仍存在时应先确认铁蛋白是否充分达标与服药依从性，而不是停铁换药；贸然加用多巴胺受体激动剂会增加症状加重与冲动控制障碍的风险。", "new_status": "换药失当", "new_summary": "停铁加激动剂" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "不宁腿综合征（缺铁相关，继发于月经过多）",
+        "tagline": "夜里腿难受、下地走走就好，先查铁蛋白；补铁到位再谈加药，别急着上多巴胺激动剂",
+        "myth_buster": "夜间腿部不适常被当成缺钙、受凉或腰椎问题；不宁腿的关键是静息加重、活动缓解、夜间明显，铁蛋白低于 75 μg/L 时规范补铁可显著改善症状。",
+        "call_120_script": "本病门诊诊治即可；若出现进行性肢体麻木无力、大小便障碍，或贫血加重伴心悸气促，需及时就诊。",
+        "guideline_ref": "Winkelman JW, Armstrong MJ, Allen RP, et al. Practice guideline summary: Treatment of restless legs syndrome in adults（Neurology, 2016；出处需人工复核）；Allen RP, et al. Restless legs syndrome/Willis-Ekbom disease diagnostic criteria: updated IRLSSG consensus（Sleep Medicine, 2014；出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs07_cluster_headache",
+      "slot_label": "VS07",
+      "zone": "zone_neuro",
+      "scene_key": "outpatient",
+      "zone_key": "opd_neuro",
+      "difficulty": "medium",
+      "time_str": "15:10",
+      "scene": "综合医院 · 神经内科门诊",
+      "person": "33岁 · 男性 · 酒吧调酒师",
+      "opening_quote": "“最近两周每天凌晨两三点，右眼眶后面像被锥子扎一样疼，疼得我在屋里来回走，右眼还一直流泪流鼻涕。”",
+      "soup_surface": "近 2 周每晚凌晨 2–3 点定时出现右侧眼眶深部剧痛，每次持续 40–90 分钟，伴右眼流泪、结膜充血、右侧鼻塞流涕与眼睑轻度水肿；白天完全正常。疼痛剧烈时坐立不安、来回踱步。",
+      "background_story": "**现病史**：2 周前起夜间定时出现右侧眼眶深部剧痛，最初每两晚一次，近 1 周每晚发作 1–2 次；曾按鼻窦炎口服抗生素 10 天，症状无改善。**既往史**：无高血压与头部外伤史，无类似头痛史。**个人史**：吸烟 10 年，每日约 20 支；每周饮酒 3 次。**家族史**：父亲有长期头痛史。",
+      "initial_vitals": "BP 132/80 mmHg | HR 84次/分 | T 36.4℃ | 右眼眼压 16 mmHg（参考 10–21）| 右眼结膜充血、流泪 | 鼻窦 CT：双侧上颌窦黏膜轻度增厚，未见积液与骨质破坏 | 血常规 WBC 7.4×10⁹/L（参考 3.5–9.5）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "凌晨右眼眶定时剧痛",
+      "initial_summary": "流泪鼻塞 · 白天如常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "追问发作频率、持续时间与诱因", "detail": "近 2 周每日发作 1–2 次，均在夜间同一时段；饮酒当晚发作更重；发作时无法静卧，需来回走动；两次发作之间完全无痛。", "score_delta": -10 },
+            { "label": "神经系统查体与眼眶检查", "detail": "右侧瞳孔 4 mm、左侧 3.5 mm，对光反射灵敏对称；右眼睑轻度下垂，眼球活动正常，无复视；角膜反射对称；四肢肌力与感觉正常，病理征阴性。", "score_delta": -6 }
+          ],
+          "prompt": "面对定时发作的单侧眼眶剧痛伴同侧流泪鼻塞，且鼻窦 CT 仅轻度黏膜增厚，门诊最恰当的处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            { "text": "按三叉自主神经性头痛处理，急性期给予高流量吸氧与曲普坦类，转神经内科随访", "grade": "best", "score_delta": 22, "feedback": "单侧眼眶深部剧痛、定时夜间发作，伴同侧流泪、结膜充血与鼻塞流涕，且发作间期完全正常，符合三叉自主神经性头痛的特征。急性期高流量吸氧与曲普坦类有效，应转神经内科规范预防治疗并记录发作日记。", "new_status": "急性期处理", "new_summary": "吸氧加曲普坦" },
+            { "text": "继续按鼻窦炎口服抗生素与鼻用激素四周，观察头痛是否随炎症消退缓解", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "鼻窦 CT 仅见轻度黏膜增厚，无法解释定时发作的剧烈眶周疼痛与自主神经症状；长期抗生素既无效，又会推迟正确的预防治疗。", "new_status": "误治鼻窦炎", "new_summary": "抗生素反复无效" },
+            { "text": "长期每日服用复方止痛片预防发作，疼痛时加量，暂不安排专科随访", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "复方止痛片长期每日使用会导致药物过度使用性头痛，并可能造成肝肾功能损害；单纯加量不能缩短发作，还会掩盖病情变化。", "new_status": "止痛药过度", "new_summary": "每日复方止痛片" }
+          ]
+        },
+        {
+          "evolution_text": "神经内科予高流量吸氧与曲普坦类急性期治疗后，发作程度减轻、持续时间缩短；加用维拉帕米预防，心电图 PR 间期 168 ms，心率 66 次/分。",
+          "vitals": "BP 128/78 mmHg | HR 66次/分 | PR 间期 168 ms（参考 120–200）| 每周发作次数由 5 次降至 2 次",
+          "clues": [
+            { "label": "核对吸烟饮酒与发作日记", "detail": "患者每日吸烟约 20 支，饮酒当晚发作更重；已记录两周发作时间，集中在凌晨 2–3 点。", "score_delta": 0 }
+          ],
+          "prompt": "预防用药起效后，关于疗程、监测与生活方式，最恰当的是？",
+          "choices": [
+            { "text": "继续维拉帕米并定期复查心电图，严格戒烟限酒，记录发作日记后逐步减量", "grade": "best", "score_delta": 24, "feedback": "维拉帕米是此类头痛预防的一线药物，需从小剂量开始并定期复查心电图，关注 PR 间期与心率；吸烟与饮酒是明确诱因，应严格戒除。发作周期结束后逐步减量而非骤停。", "new_status": "规范预防", "new_summary": "监测心电图加戒烟" },
+            { "text": "改用长期口服泼尼松维持半年，期间不必复查心电图与发作频率变化", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "长期口服激素并非此类头痛的规范预防方案，长期使用带来骨质疏松、感染与代谢紊乱；不复查心电图会漏掉维拉帕米的心脏传导抑制。", "new_status": "预防失当", "new_summary": "长期激素替代" },
+            { "text": "发作完全消失后即可停用维拉帕米，恢复原有吸烟与饮酒习惯并暂停随访", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "维拉帕米骤停可能引起反跳；继续吸烟与饮酒会维持高频发作，使预防治疗难以奏效，也不利于判断疗程何时结束。", "new_status": "复发风险", "new_summary": "骤停并恢复烟酒" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "丛集性头痛（发作性，右侧）",
+        "tagline": "定时定点单侧眼眶剧痛伴流泪鼻塞，是神经血管性头痛；高流量吸氧与曲普坦是急性期主力",
+        "myth_buster": "单侧眼痛流涕反复发作不等于鼻窦炎；长期抗生素与每日复方止痛片既无效，又可能造成药物过度使用性头痛。",
+        "call_120_script": "首次出现雷击样剧痛，或伴发热颈强、意识改变、肢体无力、视物成双时，应立即急诊排除蛛网膜下腔出血等继发性头痛；已确诊者可先吸氧并联系神经内科。",
+        "guideline_ref": "Headache Classification Committee of the International Headache Society. The International Classification of Headache Disorders, 3rd edition. Cephalalgia. 2018;38(1):1–211；中华医学会神经病学分会《中国丛集性头痛诊断和治疗指南（2022）》（出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs08_essential_tremor",
+      "slot_label": "VS08",
+      "zone": "zone_neuro",
+      "scene_key": "outpatient",
+      "zone_key": "opd_neuro",
+      "difficulty": "medium",
+      "time_str": "15:40",
+      "scene": "综合医院 · 神经内科门诊",
+      "person": "58岁 · 男性 · 退休中学教师",
+      "opening_quote": "“手抖了五六年了，端茶杯、夹菜、写字的时候抖得厉害，喝点酒反倒稳一些，家里人说我这几年越来越明显。”",
+      "soup_surface": "双上肢姿势性与动作性震颤 5 年余，端碗、倒水、写字时明显，安静放松时减轻，少量饮酒后震颤幅度减小；动作变慢不明显，行走与转身正常，无跌倒。",
+      "background_story": "**现病史**：5 年前起双手在持物时抖动，逐渐加重至影响板书与签名；近半年端碗时偶有洒汤，社交场合感到尴尬。**既往史**：高血压 6 年，服氨氯地平控制；无甲状腺疾病与头部外伤史；未用过抗精神病药与甲氧氯普胺。**个人史**：偶饮白酒，约每周 1 次。**家族史**：父亲与姑母均有双手抖动史。",
+      "initial_vitals": "BP 138/82 mmHg | HR 76次/分 | T 36.6℃ | TSH 1.9 mIU/L（参考 0.27–4.2）| 双手姿势性震颤 4–6 Hz | 步态与后拉试验正常 | 血常规、肝肾功能正常",
+      "initial_severity_key": "low_risk",
+      "initial_title": "端杯子时手抖五年",
+      "initial_summary": "动作时明显 · 饮酒减轻",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "震颤专科查体与用药核对", "detail": "双上肢平举时可见明显粗大震颤，指鼻试验终末无加重；写字呈波浪状大字；双上肢肌张力齿轮样增高阴性，动作速度与幅度正常；无静止性震颤，无面具脸与摆臂减少。", "score_delta": -10 },
+            { "label": "追问家族史与加重因素", "detail": "父亲与姑母均有双手抖动史；饮啤酒约 100 mL 后 20 分钟内震颤明显减轻，数小时后恢复；近半年因写字困难减少板书与签名。", "score_delta": -6 }
+          ],
+          "prompt": "结合姿势性动作性震颤、家族史与查体无运动迟缓，门诊最恰当的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            { "text": "按特发性震颤评估，必要时小剂量普萘洛尔或扑米酮治疗，随访有无运动迟缓", "grade": "best", "score_delta": 22, "feedback": "双上肢姿势性与动作性震颤、家族史阳性、少量饮酒后减轻，而肌张力、动作速度与步态均正常，符合特发性震颤的临床特征。症状影响书写与进食时可小剂量普萘洛尔或扑米酮治疗，并随访是否出现运动迟缓等帕金森综合征表现。", "new_status": "规范评估", "new_summary": "小剂量β阻滞剂" },
+            { "text": "直接按帕金森病启用左旋多巴长期治疗，不再区分震颤类型与诱发因素", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "特发性震颤以小脑-丘脑-皮质环路振荡为机制，左旋多巴无效；长期使用还可能带来恶心、体位性低血压与异动症等不良反应，并掩盖真正的诊断。", "new_status": "诊断错位", "new_summary": "误用左旋多巴" },
+            { "text": "建议立即行脑深部电刺激手术评估，暂不尝试规范的口服药物治疗方案", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "脑深部电刺激适用于药物难治且功能障碍明显的患者，需先规范口服药物试验与专科评估；未经药物治疗直接进入手术评估属于过度治疗。", "new_status": "过度治疗", "new_summary": "跳过药物治疗" }
+          ]
+        },
+        {
+          "evolution_text": "小剂量普萘洛尔治疗后震颤幅度下降约一半，写字与端碗明显改善；心率 62 次/分、血压 126/76 mmHg；复查未见动作迟缓与步态异常。",
+          "vitals": "BP 126/76 mmHg | HR 62次/分 | 双手姿势性震颤幅度较前下降约 50% | 步态与后拉试验正常",
+          "clues": [
+            { "label": "询问用药反应与家族成员情况", "detail": "患者父亲与姑母均有双手抖动，饮酒后减轻；患者希望知道是否需要长期服药、会不会遗传给子女。", "score_delta": 0 }
+          ],
+          "prompt": "震颤部分控制后，关于长期用药与随访，最恰当的是？",
+          "choices": [
+            { "text": "维持最低有效剂量并定期测心率血压，出现动作变慢或行走困难时复诊", "grade": "best", "score_delta": 24, "feedback": "普萘洛尔以最低有效剂量维持，需监测心率与血压，避免突然加量；出现动作变慢、行走困难或震颤性质改变时应及时复诊，警惕向帕金森综合征或其他病因演变。", "new_status": "稳定随访", "new_summary": "最低有效剂量" },
+            { "text": "震颤改善后自行加倍剂量以求完全不抖，不再监测心率与血压变化", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "high_risk", "feedback": "自行加倍剂量会加重心动过缓与低血压风险，且不能带来成比例的症状改善；不监测心率血压容易发生跌倒与晕厥。", "new_status": "加量风险", "new_summary": "心动过缓低血压" },
+            { "text": "加用长效苯二氮䓬类维持，停用普萘洛尔并取消后续随访计划安排", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "长期苯二氮䓬类会耐受、依赖并增加跌倒风险；停用普萘洛尔则失去针对震颤的治疗，取消随访也无法识别病因变化。", "new_status": "换药失当", "new_summary": "停β阻滞剂换安定" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "特发性震颤（双上肢姿势性与动作性震颤）",
+        "tagline": "端碗写字时抖、静止时轻、饮酒后减轻，多为特发性震颤；别直接按帕金森病上左旋多巴",
+        "myth_buster": "手抖不等于帕金森病；帕金森以静止性震颤加运动迟缓为主，特发性震颤是动作性震颤、常有家族史，用左旋多巴无效。",
+        "call_120_script": "本病门诊随访；若震颤突然加重，或伴言语含糊、口角歪斜、单侧肢体无力、行走困难，应立即急诊。",
+        "guideline_ref": "Bhatia KP, Bain P, Bajaj N, et al. Consensus Statement on the classification of tremors. Mov Disord. 2018;33(1):75–87；中华医学会神经病学分会帕金森病及运动障碍学组《特发性震颤诊断与治疗中国专家共识》（出处需人工复核）"
+      }
+    },
+    {
+      "id": "vs09_postural_tachycardia",
+      "slot_label": "VS09",
+      "zone": "zone_internal",
+      "scene_key": "outpatient",
+      "zone_key": "opd_cardio",
+      "difficulty": "medium",
+      "time_str": "16:00",
+      "scene": "综合医院 · 心内科门诊",
+      "person": "24岁 · 女性 · 在读研究生",
+      "opening_quote": "“这两个月一站起来就心慌、头晕、眼前发黑，站久了腿还发紫，躺下就好多了，校医院说我是压力大没休息好。”",
+      "soup_surface": "近 2 个月久站或快速起身后出现心悸、头晕、乏力与视物发暗，平卧数分钟可缓解；伴双手发凉、下肢站立时颜色变深；无胸痛、无晕厥跌倒，无发热与腹泻。",
+      "background_story": "**现病史**：1 个月前曾发热、腹泻 3 天，自行缓解；此后渐觉站立时心慌，最长一次在教室站立 20 分钟后需坐下休息。**既往史**：无心脏病与贫血史，月经量正常。**生活**：备考期间每日饮水不足 800 mL，常跳过早餐；近 3 个月体重下降 2 kg。**用药**：无长期用药，未用减肥药与利尿剂。**家族史**：母亲有低血压。",
+      "initial_vitals": "卧位 BP 108/68 mmHg、HR 62次/分 | 站立 10 分钟 BP 102/66 mmHg、HR 118次/分 | SpO2 99% | Hb 128 g/L（参考 115–150）| TSH 2.2 mIU/L（参考 0.27–4.2）| 血钠 138 mmol/L（参考 137–147）",
+      "initial_severity_key": "low_risk",
+      "initial_title": "一站起来就心慌",
+      "initial_summary": "躺下就缓解",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "复核体位变化时的心率与血压", "detail": "由卧位转为站立后 10 分钟内，心率由 62 次/分升至 118 次/分，收缩压下降 6 mmHg，无晕厥；平卧 5 分钟后心率回落至 70 次/分。站立时双足皮肤发紫，抬高下肢后颜色恢复。", "score_delta": -12 },
+            { "label": "追问近期饮水、饮食与体重变化", "detail": "备考期间每日饮水不足 800 mL，常跳过早餐；近 3 个月体重下降 2 kg；无呕吐腹泻，无利尿剂与减肥药使用；24 小时尿钠 78 mmol（参考 40–220）。", "score_delta": -6 }
+          ],
+          "prompt": "结合体位试验中心率明显增快而血压基本稳定，门诊下一步最合理的是？",
+          "time_advance_min": 25,
+          "choices": [
+            { "text": "按体位性心动过速评估，增加水盐摄入并循序进行下肢力量与耐力训练", "grade": "best", "score_delta": 22, "feedback": "立位 10 分钟心率增加超过 30 次/分而血压无明显下降，伴慢性体位性症状与下肢变色，符合体位性心动过速综合征的表现。基础治疗是增加水盐摄入、避免长时间站立、循序进行下肢力量与耐力训练。", "new_status": "启动基础治疗", "new_summary": "水盐加运动训练" },
+            { "text": "按焦虑状态开始长期口服抗焦虑药，暂不处理饮水与体位耐受的问题", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "把体位性心悸简单归为焦虑并长期用抗焦虑药，会掩盖核心的血容量与自主神经调节问题；不纠正饮水与体位耐受，症状会持续并加重回避。", "new_status": "标签化处理", "new_summary": "误当焦虑开药" },
+            { "text": "嘱严格卧床休息并限制每日饮水量，避免站立时出现头晕与跌倒风险", "grade": "suboptimal", "score_delta": -16, "target_severity_key": "high_risk", "feedback": "限制饮水会进一步减少血容量，加重立位心动过速；长期卧床导致体能下降与肌肉泵功能减弱，反而使症状更难恢复。", "new_status": "处置相反", "new_summary": "卧床加限水" }
+          ]
+        },
+        {
+          "evolution_text": "执行 8 周后复诊：立位心率由 118 次/分降至 96 次/分，头晕发作由每周 5 次减至 1 次，已能连续站立 30 分钟；体重回升 1 kg。",
+          "vitals": "卧位 BP 110/70 mmHg、HR 68次/分 | 立位 10 分钟 BP 104/68 mmHg、HR 96次/分",
+          "clues": [
+            { "label": "讨论夏季与感染期注意事项", "detail": "患者询问考试熬夜、感冒腹泻时是否需要调整方案，以及症状反复能否自行加用升压药物。", "score_delta": 0 }
+          ],
+          "prompt": "症状改善后，关于长期管理与复发预防，最恰当的是？",
+          "choices": [
+            { "text": "继续水盐补充与规律运动，感染或高温时加强监测，症状反复时复诊调整", "grade": "best", "score_delta": 24, "feedback": "此类体位性心动过速的长期管理依赖持续的水盐补充与规律运动；感染、高温、熬夜与月经期容易诱发加重，应提前加强监测并在症状反复时复诊调整方案。", "new_status": "长期管理", "new_summary": "夏季感染期加强监测" },
+            { "text": "症状好转即恢复熬夜与少量饮水习惯，头晕时自行含服升压药物处理", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "恢复熬夜与少量饮水会迅速抵消疗效；自行含服升压药可能引起卧位高血压与头痛，需在医生指导下使用。", "new_status": "依从性差", "new_summary": "自行含服升压药" },
+            { "text": "长期自行服用大剂量氟氢可的松，不再监测血压、血钾与肾功能情况", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "长期大剂量氟氢可的松可导致高血压、低钾与水肿，必须监测电解质与肾功能，不能自行长期服用。", "new_status": "用药风险", "new_summary": "低钾与高血压" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "体位性心动过速综合征（POTS，病毒感染后）",
+        "tagline": "站起来心慌、躺下就好，先量体位心率血压；水盐补充加运动康复是基础",
+        "myth_buster": "年轻人久站心慌并不都是焦虑；立位心率增加超过 30 次/分而血压无明显下降，是体位性心动过速的关键线索，单纯抗焦虑药与卧床限水会越治越差。",
+        "call_120_script": "若出现真正晕厥伴外伤、持续胸痛、呼吸困难、黑便或明显脱水，应立即急诊；单纯体位性心悸可先平卧并补充水分。",
+        "guideline_ref": "Sheldon RS, Grubb BP, Olshansky B, et al. 2015 Heart Rhythm Society expert consensus statement on the diagnosis and treatment of postural tachycardia syndrome, inappropriate sinus tachycardia, and vasovagal syncope. Heart Rhythm. 2015;12(6):e41–e63"
+      }
+    },
+    {
+      "id": "vs10_chronic_rhinosinusitis_polyps",
+      "slot_label": "VS10",
+      "zone": "zone_ent_eye",
+      "scene_key": "outpatient",
+      "zone_key": "opd_ent",
+      "difficulty": "medium",
+      "time_str": "16:30",
+      "scene": "综合医院 · 耳鼻喉科门诊",
+      "person": "45岁 · 男性 · 公交司机",
+      "opening_quote": "“鼻子堵了快两年，闻不到味儿，早上起来老觉得有东西往嗓子眼流，喷了通鼻子的药能通气两小时，过后更堵。”",
+      "soup_surface": "双侧鼻塞近 2 年，逐渐加重，伴嗅觉明显减退、黏稠鼻涕向后鼻孔流、夜间张口呼吸与晨起咽干；间断使用鼻减充血喷剂后短期通畅。无发热、无面部剧痛，无鼻出血。",
+      "background_story": "**现病史**：2 年前起双侧鼻塞，感冒后加重且不再完全缓解；近 1 年嗅觉明显减退，做饭时闻不到气味；曾在社区医院按鼻炎口服抗生素与中成药多次，效果不佳。**既往史**：季节性过敏性鼻炎 8 年，未规律用药；否认哮喘与阿司匹林类药物反应。**用药**：间断使用鼻减充血喷剂与生理盐水冲洗。**家族史**：无鼻部手术史。",
+      "initial_vitals": "BP 128/80 mmHg | HR 78次/分 | T 36.6℃ | SpO2 98% | 血常规 WBC 6.6×10⁹/L（参考 3.5–9.5）、嗜酸性粒细胞 0.62×10⁹/L（参考 0.02–0.52）",
+      "initial_severity_key": "low_risk",
+      "initial_title": "鼻子堵了两年闻不到",
+      "initial_summary": "鼻涕倒流 · 张口睡觉",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            { "label": "鼻内镜检查与嗅觉评估", "detail": "双侧中鼻道可见灰白色、半透明、表面光滑的隆起组织，触之不易出血，右侧达中鼻甲前端；鼻腔黏膜水肿，中鼻道有黏脓性分泌物；嗅觉识别测试 12 项中仅正确 4 项。", "score_delta": -10 },
+            { "label": "追问过敏史、哮喘与用药情况", "detail": "有季节性过敏性鼻炎 8 年，未规律用药；否认喘息与夜间憋醒；近 1 年未使用口服或鼻用糖皮质激素，仅间断用生理盐水冲洗。", "score_delta": -6 }
+          ],
+          "prompt": "结合两年双侧鼻塞、嗅觉减退与鼻内镜所见，门诊最恰当的初始处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            { "text": "长期规范使用鼻用糖皮质激素并每日鼻腔盐水冲洗，3 个月后评估疗效", "grade": "best", "score_delta": 22, "feedback": "双侧鼻塞超过 12 周、嗅觉减退伴黏脓涕倒流，鼻内镜见中鼻道半透明隆起组织，符合慢性鼻-鼻窦炎伴鼻息肉的临床特征。初始治疗为长期鼻用糖皮质激素联合每日鼻腔盐水冲洗，疗程至少 12 周后再评估。", "new_status": "规范药物治疗", "new_summary": "鼻用激素加冲洗" },
+            { "text": "反复口服抗生素与短程鼻减充血剂，症状缓解即停药，暂不用鼻用激素", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "此类息肉以嗜酸性炎症为主，抗生素对息肉本身无效；短程减充血剂只能暂时通气，长期使用还会造成反跳性鼻塞，且不使用鼻用激素会错失缩小息肉的机会。", "new_status": "治疗无效", "new_summary": "抗生素加喷鼻剂" },
+            { "text": "直接安排功能性鼻内镜手术，术前不做规范药物治疗与影像评估", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "功能性鼻内镜手术有明确指征，但需在规范药物治疗与影像评估之后进行；未经药物治疗直接手术，既不符合诊疗路径，也可能因炎症未控制而复发。", "new_status": "手术过急", "new_summary": "跳过药物治疗" }
+          ]
+        },
+        {
+          "evolution_text": "规范鼻用激素与盐水冲洗 12 周复诊：鼻塞评分由 8 分降至 5 分，嗅觉无改善；复查鼻内镜见鼻腔隆起组织体积无明显缩小，鼻窦 CT 仍示双侧筛窦与上颌窦弥漫性病变。",
+          "vitals": "BP 126/78 mmHg | HR 76次/分 | 鼻塞视觉模拟评分 5 分（参考 0）| 嗅觉识别测试 4/12",
+          "clues": [
+            { "label": "讨论手术时机与术后随访", "detail": "患者希望根治鼻塞并恢复嗅觉，询问手术能否一次解决，术后是否需要继续用药。", "score_delta": 0 }
+          ],
+          "prompt": "规范药物治疗效果有限，关于下一步处理最恰当的是？",
+          "choices": [
+            { "text": "转耳鼻喉科评估鼻内镜手术，术后继续鼻用激素与冲洗并定期随访", "grade": "best", "score_delta": 24, "feedback": "规范药物治疗 12 周后鼻塞与嗅觉无改善、影像仍示弥漫性病变，具备手术指征。术后仍需长期鼻用激素与盐水冲洗，并定期鼻内镜随访，以减少复发。", "new_status": "进入手术评估", "new_summary": "术后仍需用药" },
+            { "text": "继续原方案再观察一年，暂不评估手术，也不复查鼻窦影像变化", "grade": "suboptimal", "score_delta": -12, "target_severity_key": "moderate", "feedback": "继续原方案观察一年而不评估手术，会延长嗅觉丧失时间，部分患者的嗅觉损害将难以恢复。", "new_status": "延误手术", "new_summary": "嗅觉损害迁延" },
+            { "text": "改用长期口服糖皮质激素替代鼻用激素，尽量避免手术治疗的选择", "grade": "suboptimal", "score_delta": -14, "target_severity_key": "high_risk", "feedback": "长期口服激素的全身不良反应远大于鼻用激素，且不能替代手术治疗；以口服激素回避手术会持续累积骨质疏松、血糖升高等风险。", "new_status": "用药不当", "new_summary": "长期全身激素" }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "慢性鼻-鼻窦炎伴双侧鼻息肉（嗜酸性炎症为主）",
+        "tagline": "鼻塞两年、嗅觉减退、鼻涕倒流，别只当鼻炎；鼻用激素加冲洗是基础，规范无效再谈手术",
+        "myth_buster": "长期鼻塞与嗅觉减退不是鼻炎老毛病；反复抗生素与短效通鼻喷剂既不能缩小息肉，还可能造成药物性鼻炎与耐药。",
+        "call_120_script": "若出现眶周肿胀、眼球活动受限、视力下降、剧烈头痛高热或大量鼻出血，应立即急诊；常规病例门诊随访即可。",
+        "guideline_ref": "Fokkens WJ, Lund VJ, Hopkins C, et al. European Positional Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020;58(Suppl S29):1–464；中华耳鼻咽喉头颈外科杂志编辑委员会《中国慢性鼻窦炎诊断和治疗指南（2018）》（出处需人工复核）"
+      }
+    }
+  ]
+}
