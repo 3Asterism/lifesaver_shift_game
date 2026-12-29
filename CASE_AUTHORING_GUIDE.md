@@ -64,9 +64,14 @@
 | `cardiac_arrest` | 呼吸心跳骤停 | `<= -92`（直接进入濒危急症） |
 | `irreversible_death` | 抢救无效/不可逆死亡 | `= -100`（纯白遗照卡） |
 
-### 接口 3：数值微调与单点演出覆写（可选）
+### 接口 3：数值微调、独立终局（`poor_prognosis`）与单点演出覆写（可选）
 
 - **数值微调**：`score_delta`（整数，如线索揭晓 `-24`，正确救命决策 `+28`，致命错误 `-20`）。
+- **独立终局「预后不良」（`outcome: "poor_prognosis"` + `prognosis_summary`）**：
+  - 对齐原作者视频中“未当场死亡，但遗留不可逆器官衰竭/终身残疾”的转归演出（如肾功能不可逆衰竭需终身透析、视网膜脱离黄斑失明、睾丸扭转坏死切除、马尾综合征截瘫、早期肿瘤延误错失根治窗等）。
+  - 在对应错误 `choice` 中增加 `"outcome": "poor_prognosis"` 和 `"prognosis_summary": "<15–38字冷静客观的不可逆临床转归说明>"`；配置定义在 `assets/tiers.json` 的 `outcomes.poor_prognosis` 中，与 1–32 线性光谱完全解耦。
+  - 触发后会即刻终止本病例，右侧卡片切换为深灰紫底 + 专属紫色忧伤表情 + 分值 `?` + `预后不良` 徽章并保留在看板警示，播放专属大提琴 BGM（`bgm_poor_prognosis.ogg`），左侧展示独立「预后不良」终局复盘卡，**不计入临床死亡上限**。
+  - **互斥与医学红线**：严禁用于 `grade: "best"` 或 `target_severity_key: "fatal"`（校验器会直接报错）；普通轻症、自限性疾病或短期可逆的次优失误严禁硬加（宁缺毋滥）。
 - **单点覆写**（可选，一般无需填写）：`expression_override`（`1`–`32`）与 `bgm_override`（如 `"audio/bgm/bgm_tier9_abyss.ogg"`），用于特殊戏剧张力演出。
 
 ---
@@ -135,6 +140,8 @@
               "grade": "best",           // "best" | "suboptimal" | "fatal"
               "score_delta": 28,
               "target_severity_key": null,// 可选，如致命错误直接写 "fatal"
+              "outcome": null,           // 可选，非即刻致死但导致不可逆器官损害/残疾时写 "poor_prognosis"（与 best / fatal 互斥）
+              "prognosis_summary": "",   // 可选，配合 outcome="poor_prognosis" 填写 15–38 字客观不可逆转归说明
               "feedback": "即时医学点评",
               "new_status": "看板角标",
               "new_summary": "看板新副标"
