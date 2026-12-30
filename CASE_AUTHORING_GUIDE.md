@@ -170,15 +170,23 @@
 
 ---
 
+## 四之补充、医学 Wiki 词典接入规范（`assets/medical_glossary.json`）
+
+- 游戏已接入全局数据驱动的医学词典悬浮卡（`src/glossary.py` + `assets/medical_glossary.json` + `WikiTextLabel`/`WikiPopover`）：题面、线索、**决策选项内**、反馈及复盘中命中的药物、检查指标、疗法操作与医学名词会自动加下划线并着色；点击弹出可关闭释义卡，且**在选项内点击词条不会误触发选答**。
+- **扩题同步义务**：新增病例中凡出现**玩家（非医学生）可能看不懂且尚未收录在 `assets/medical_glossary.json` 的药物、疗法/手术、化验/影像缩写或专有名词**，作者/Agent 必须将其按标准结构（`id`/`term`/`aliases`/`category`/`summary`/`mechanism`/`caution`）追加到 `assets/medical_glossary.json` 末尾（`category` 仅限 `"药物"`、`"检查/指标"`、`"处置/手术"`、`"医学名词"`），只写通用科普释义、严禁剧透单题答案，亦不得删除已有词条。
+
+---
+
 ## 五、可直接复制给其他 AI Agent 的扩题 Prompt 模板
 
 ```text
-请先阅读项目根目录下的 CASE_AUTHORING_GUIDE.md 与 assets/severity_rules.json，
-然后为本游戏创作一个新的【medium / hard】难度医疗急救海龟汤题库 JSON，保存到 data/packs/<你的文件名>.json。
+请先阅读项目根目录下的 AGENT_CASE_GENERATOR_PROMPT.md、CASE_AUTHORING_GUIDE.md、assets/severity_rules.json 与 assets/medical_glossary.json，
+然后为本游戏创作一个新的【easy / medium / hard】难度医疗急救海龟汤题库 JSON，保存到 data/packs/<你的文件名>.json。
 
 要求：
-1. 包含 6 道面向大学生及以上受众的“高误导性伪装急症”案例（严禁在汤面和初始标题直接剧透真实诊断）。
-2. 每道题必须基于真实急诊医学论文或权威指南（如 NEJM、Lancet、AHA、ESC、BMJ、中华急诊医学杂志），并在 debrief.guideline_ref 中准确注明出处。
-3. 严格通过 initial_severity_key、score_delta、red_flags、target_severity_key 接口对接 SeverityEngine，不要修改任何 Python 代码。
-4. 写完后运行 `python tools/validate_pack.py data/packs/<你的文件名>.json` 确保 0 错误通过校验。
+1. 包含 15–20 道面向大学生及以上受众的成人典型病例（严禁在汤面、初始标题、背景和第 1 阶段提问提前剧透真实诊断）。
+2. 每道题必须基于真实急诊/临床医学论文或权威指南（如 NEJM、Lancet、AHA、ESC、BMJ），所有 PMID 须经 PubMed E-utilities 实查核验 0 错配。
+3. 严格通过 initial_severity_key、score_delta、red_flags、target_severity_key、outcome 接口对接 SeverityEngine，不要修改 Python 源码或其他已有题库 JSON。
+4. 同步核查新题中涉及的所有药物、疗法/手术、检查缩写与专业医学名词（尤其出现在选项中的词）：凡 assets/medical_glossary.json 尚未收录的，必须按规范追加对应词条（只追加不删旧词，释义保持通用防透题）。
+5. 写完后运行 `python tools/validate_pack.py data/packs/<你的文件名>.json`、`python tools/validate_pack.py --all`、`python tools/audit_outcome_logic.py` 及 Wiki 覆盖检查，确保 0 错误、0 质量提示通过。
 ```

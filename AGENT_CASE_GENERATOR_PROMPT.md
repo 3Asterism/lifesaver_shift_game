@@ -20,6 +20,7 @@
 > - 10 档配色/BGM 配置：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\assets\tiers.json`
 > - 红旗规则表：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\assets\severity_rules.json`
 > - 临床配图目录：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\assets\illustrations\`
+> - 医学 Wiki 词典配置：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\assets\medical_glossary.json`
 > - BGM 音频目录：`C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\assets\audio\bgm\`
 
 ---
@@ -294,14 +295,43 @@
 
 ---
 
+## 四之补充、医学 Wiki 悬浮词典联动与同步增补规范（必读！）
+
+游戏已内置**数据驱动的医学词典 Wiki 功能**（引擎：`src/glossary.py`，词库真源：`assets/medical_glossary.json`，UI：`WikiTextLabel` + `WikiPopover`）：
+- **自动渲染范围**：开局汤面、背景病史、体征/化验、病情演进、线索详情、**决策选项按钮内文字**、抉择反馈与复盘卡中，凡命中 `assets/medical_glossary.json` 的词条均会自动显示为**着色带下划线可点击词**；玩家点击后弹出悬浮释义卡片（支持右上角 `✕`、`Esc`、切题自动关闭），且**在选项按钮内点击词条会拦截事件，绝不会误触提交选项**。
+- **加题 Agent 必履职责（缺词必补）**：
+  1. 写完新题库后，必须对照 `assets/medical_glossary.json` 核查本题库所有**药物名称/药类、特殊疗法/手术/急救操作、检验/影像缩写与普通人看不懂的医学专有名词**（尤其出现在**决策选项**里的药物与疗法！）。
+  2. 凡是 `assets/medical_glossary.json` 中**尚未收录**的药物、疗法或专有名词，加题 Agent **必须负责按下方标准格式追加进 `assets/medical_glossary.json`**（只追加新条目，严禁删除、覆盖或改坏已有词条，且 `id`、`term` 与 `aliases` 须全词库唯一）。
+  3. **词条防透题红线**：Wiki 释义面向全库通用，只写客观通俗的药理/检查/操作百科知识，**严禁针对某一道具体题目剧透谜底**；一般不把某题独有的确诊病名直接加入词条，以免在开局或线索区提前泄题。
+  4. **标准词条 Schema**（追加至 `assets/medical_glossary.json` 的 `entries` 数组末尾，`id` 顺延编号如 `term_193`）：
+     ```json
+     {
+       "id": "term_193",
+       "term": "标准中文词条名（如：左卡尼汀）",
+       "aliases": ["常见别名或英文缩写（如无填 []）"],
+       "category": "药物",
+       "summary": "一句话通俗释义（面向非医学背景普通人：它是什么、干什么用）",
+       "mechanism": "1–2 句简明作用原理或临床常见场景",
+       "caution": "1 句核心临床注意或常见避坑提醒（通用知识，不剧透单题答案）"
+     }
+     ```
+     - `category` 仅限 4 类：`"药物"`、`"检查/指标"`、`"处置/手术"`、`"医学名词"`。
+     - 同一词条若有多个常用简称（如 `"低分子肝素"` / `"依诺肝素"`、`"β 受体阻滞剂"` / `"β 阻滞剂"`），统一收拢到 `aliases`，引擎会自动按**最长匹配优先**并保护英文缩写词边界（如 `CTA`/`INR`/`DKA` 不会误伤英文单词子串）。
+
+---
+
 ## 七、提交前必跑的自检命令
 
-生成完 JSON 后，务必在 PowerShell 中运行以下绝对路径校验命令，修复所有报错并尽量清零质量提示：
+生成完 JSON（及同步补全 `assets/medical_glossary.json`）后，务必运行以下校验命令，修复所有报错并尽量清零质量提示：
 
 ```powershell
-python "C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\tools\validate_pack.py" "C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\data\packs\<你的文件名>.json"
+python tools/validate_pack.py data/packs/<你的文件名>.json
 # 全部题库联合校验：
-python "C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\tools\validate_pack.py" --all
-# 冒烟测试（确保 UI 与引擎启动无报错）：
-python "C:\Users\A3ter1sm\.gemini\antigravity\scratch\lifesaver_shift_game\main.py" --smoke-test
+python tools/validate_pack.py --all
+# 结局逻辑只读审计：
+python tools/audit_outcome_logic.py
+# 核验新题库的 Wiki 词典命中覆盖率与 JSON 合法性：
+python -c "import json; from pathlib import Path; from src.glossary import MedicalGlossary; g=MedicalGlossary(Path('assets')); p=json.loads(Path('data/packs/<你的文件名>.json').read_text(encoding='utf-8')); hits=sum(1 for c in p['cases'] if g._pattern and g._pattern.search(json.dumps(c, ensure_ascii=False))); print(f'Wiki entries={len(g.entries_by_id)}, pack coverage={hits}/{len(p[\"cases\"])}')"
+# 冒烟测试（若环境已安装 PySide6，确保 UI 与引擎启动无报错）：
+python main.py --smoke-test
 ```
