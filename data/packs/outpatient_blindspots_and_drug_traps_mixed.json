@@ -1,0 +1,2243 @@
+{
+  "pack_id": "outpatient_blindspots_and_drug_traps_mixed",
+  "title": "门诊隐匿盲区与用药陷阱 · 综合篇",
+  "subtitle": "面向大学生及以上 · 20 道成人门诊与急诊易误判真实病例",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 23:59",
+  "zones": [
+    {
+      "id": "opd_derm",
+      "name": "皮肤性病科门诊"
+    },
+    {
+      "id": "opd_dental",
+      "name": "口腔科门诊"
+    },
+    {
+      "id": "opd_checkup",
+      "name": "体检与报告解读中心"
+    },
+    {
+      "id": "opd_eye",
+      "name": "眼科门诊"
+    },
+    {
+      "id": "er_obgyn_peds",
+      "name": "急诊妇产 / 儿科"
+    },
+    {
+      "id": "opd_resp",
+      "name": "呼吸内科门诊"
+    },
+    {
+      "id": "opd_imaging",
+      "name": "检验 / 影像 / 内镜中心"
+    },
+    {
+      "id": "opd_breast",
+      "name": "乳腺外科门诊"
+    },
+    {
+      "id": "opd_ent",
+      "name": "耳鼻喉科门诊"
+    },
+    {
+      "id": "opd_general",
+      "name": "全科 / 社区门诊"
+    },
+    {
+      "id": "opd_infection",
+      "name": "感染 / 发热门诊"
+    },
+    {
+      "id": "opd_digest",
+      "name": "消化内科 / 肝病门诊"
+    },
+    {
+      "id": "opd_rheum",
+      "name": "风湿免疫门诊"
+    },
+    {
+      "id": "opd_nutrition",
+      "name": "营养 / 减重门诊"
+    },
+    {
+      "id": "opd_internal",
+      "name": "普通内科门诊"
+    },
+    {
+      "id": "opd_cardio",
+      "name": "心内科 / 高血压门诊"
+    },
+    {
+      "id": "opd_surgery",
+      "name": "外科 / 骨科门诊"
+    },
+    {
+      "id": "opd_renal",
+      "name": "肾内科门诊"
+    }
+  ],
+  "cases": [
+    {
+      "id": "pg_pathergy_ulcer",
+      "slot_label": "C01",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "09:10",
+      "scene": "综合医院皮肤科门诊 · 复诊换药",
+      "person": "36岁 · 女性 · 溃疡性结肠炎病史5年",
+      "opening_quote": "“两周前小腿磕破个小口子，外科切开清创两次还挂了头孢，结果烂洞越清越大，疼得睡不着。”",
+      "soup_surface": "患者右小腿前侧见直径约 4.5 cm 深溃疡，边缘呈紫红色且向皮下潜行卷曲，周围皮肤暗红肿胀，疼痛剧烈与表面红肿范围不成比例。",
+      "background_story": "既往溃疡性结肠炎 5 年，近 2 个月大便次数增多伴偶发黏液血便，自行停用美沙拉嗪。两周前右小腿被桌角轻碰出现红紫脓疱，外院按皮肤脓肿先后两次行局部切开扩创引流，并静滴头孢曲松 7 天，每次清创后溃疡边缘均在 48 小时内迅速向外扩展。",
+      "initial_vitals": "T 37.6°C | BP 118/74 mmHg | HR 88次/分 | WBC 11.4×10⁹/L（参考 3.5–9.5）| CRP 68 mg/L（参考 <5）",
+      "initial_severity_key": "moderate",
+      "initial_title": "清创后越烂越大的小腿溃疡",
+      "initial_summary": "抗感染无效 · 边缘紫红潜行",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核创面培养与既往穿刺部位皮肤反应",
+              "detail": "两次深部组织细菌、真菌及分枝杆菌培养均回报阴性；患者前臂静脉留置针拔除后的针眼处，24 小时内新发一处紫红色痛性无菌性脓疱。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合无菌培养、清创后扩大及针刺新发脓疱，目前最妥当的临床处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "暂停外科扩创手术，行溃疡边缘组织活检排除感染后启动系统性糖皮质激素治疗",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "患者伴发溃疡性结肠炎、溃疡边缘紫红潜行、培养阴性且针刺与清创后均出现新发或加重病灶（同形反应 / pathergy），高度符合坏疽性脓皮病（PG）。它属于中性粒细胞性非感染性炎症，停止创伤性清创并系统应用糖皮质激素或免疫抑制剂才是关键。",
+              "new_status": "激素控制炎症",
+              "new_summary": "避免同形反应扩大"
+            },
+            {
+              "text": "按耐药菌感染升级为万古霉素联合美罗培南，并在全麻下再次彻底扩大清创范围",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "反复扩创诱发剧烈同形反应，致小腿大面积软组织毁损及长期难愈创面。",
+              "feedback": "坏疽性脓皮病存在典型同形反应，任何切割、扩创或缝合刺激都会募集大量中性粒细胞使溃疡成倍扩大。盲目全麻扩大清创不仅无效，还会造成大面积皮肤软组织缺损与永久瘢痕挛缩。",
+              "new_status": "清创诱发恶化",
+              "new_summary": "同形反应致创面失控"
+            },
+            {
+              "text": "保持现有头孢曲松方案不变，改为每日两次高锰酸钾溶液浸泡并加压包扎观察",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "单纯继续无效抗生素与局部消毒浸泡无法阻断异常的自身炎症级联，溃疡仍会持续向深部扩展并加重剧痛，延误系统性免疫调节治疗时机。",
+              "new_status": "炎症持续进展",
+              "new_summary": "未触及免疫性病因"
+            }
+          ]
+        },
+        {
+          "evolution_text": "组织活检示真皮大量中性粒细胞浸润且特殊染色未见病原体。停用外科清创并予口服泼尼松联合温和湿性敷料 10 天后，溃疡疼痛明显减轻，紫红潜行边缘变平并出现新生肉芽组织。",
+          "vitals": "T 36.7°C | BP 116/72 mmHg | HR 76次/分 | CRP 16 mg/L（参考 <5）",
+          "clues": [
+            {
+              "label": "沟通后续慢病随访与创面护理要点",
+              "detail": "患者询问溃疡愈合后日常护理，以及此前停用的肠道药物是否需要重新评估。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于该病后续长期管理与复发预防，哪项医嘱最符合临床规范？",
+          "choices": [
+            {
+              "text": "消化科同步规范控制溃疡性结肠炎，缓慢减停激素并尽量减少不必要的皮肤穿刺创伤",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "约半数坏疽性脓皮病合并炎症性肠病或风湿血液系统基础病，同步控制原发病、按医嘱缓慢减量激素并减少医源性皮肤创伤，才能有效降低复发率。",
+              "new_status": "规范随访",
+              "new_summary": "同步控制原发病灶"
+            },
+            {
+              "text": "待小腿疼痛减轻后即可一次性停用口服激素，改用外用莫匹罗星软膏长期涂抹巩固",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "糖皮质激素骤停极易诱发坏疽性脓皮病反跳复发，且外用抗生素软膏对无菌性中性粒细胞炎症无预防作用。",
+              "new_status": "复发隐患",
+              "new_summary": "过早骤停激素易反跳"
+            },
+            {
+              "text": "趁目前肉芽生长良好尽快预约植皮清创手术，把残余紫暗色皮缘全部修剪干净",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "在炎症尚未完全静止、免疫抑制未稳定达标前贸然行植皮修剪，供皮区与受皮区均可因同形反应出现新溃疡。",
+              "new_status": "创伤风险",
+              "new_summary": "过早手术诱发新病灶"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "坏疽性脓皮病（Pyoderma gangrenosum，伴同形反应）",
+        "tagline": "清创越清越烂、培养屡次阴性，先想坏疽性脓皮病",
+        "myth_buster": "带“脓皮”二字却不是细菌化脓感染，而是一种中性粒细胞性自身炎症皮肤病；盲目切开清创会触发同形反应让溃烂迅速恶化。",
+        "call_120_script": "该病通常属皮肤科/风湿免疫科专科急诊评估，若伴高热寒战或大面积皮肤感染休克征象再呼叫 120。",
+        "guideline_ref": "Pyoderma Gangrenosum: An Updated Literature Review on Established and Emerging Pharmacological Treatments (Am J Clin Dermatol 2022, PMID: 35606650)"
+      }
+    },
+    {
+      "id": "submandibular_sialolithiasis",
+      "slot_label": "C02",
+      "zone": "opd_dental",
+      "zone_key": "opd_dental",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "10:05",
+      "scene": "综合医院口腔颌面外科门诊 · 初诊",
+      "person": "33岁 · 男性 · 互联网产品经理",
+      "opening_quote": "“右边下巴底下反复肿了一个月，奇怪的是每次吃酸辣饭菜就鼓起大包胀痛，吃完一两小时又慢慢消下去。”",
+      "soup_surface": "患者右侧下颌下区轻度饱满，皮肤无明显发红破溃，口底右侧舌下皱襞略红肿，无张口受限或呼吸困难。",
+      "background_story": "平素饮水偏少，常喝浓茶和咖啡。近 1 个月反复在午晚餐进食时出现右下颌下区迅速肿大伴胀痛，以为是“上火淋巴结发炎”，自行间断服用阿莫西林 2 周仍反复发作。",
+      "initial_vitals": "T 36.8°C | BP 122/78 mmHg | HR 78次/分 | WBC 7.2×10⁹/L（参考 3.5–9.5）",
+      "initial_severity_key": "low_risk",
+      "initial_title": "一吃饭就鼓包的下颌肿块",
+      "initial_summary": "进食肿痛 · 餐后自行消退",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行口内外双手触诊与颌下腺超声检查",
+              "detail": "口底右侧导管走行区可触及一粒绿豆大小硬结并伴明显压痛；颌下腺超声示右侧颌下腺导管中段强回声团伴声影，长径约 6 mm，远端导管扩张。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合“进食期肿痛”病史与超声发现，下一步最合理的临床处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "明确导管内结石梗阻，充分补液促唾液分泌并由口腔颌面外科评估涎腺镜或口内取石",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "典型“进食综合征”（进食时唾液大量分泌但被结石堵住导管，引发腺体急性肿痛，餐后缓慢排出而消肿）叠加超声强回声伴声影，明确为颌下腺导管结石。6 mm 中段结石自排概率低，应由专科评估微创涎腺镜或口内切开取石。",
+              "new_status": "专科微创评估",
+              "new_summary": "明确结石梗阻定位"
+            },
+            {
+              "text": "按慢性化脓性淋巴结炎继续口服头孢克肟两周，同时嘱患者每日用力揉捏硬结帮助消散",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "单纯抗菌药物无法消除机械性结石梗阻，盲目用力揉捏反而易损伤脆弱的导管黏膜、诱发逆行细菌感染或急性化脓性颌下腺炎。",
+              "new_status": "梗阻未解除",
+              "new_summary": "揉捏加重导管水肿"
+            },
+            {
+              "text": "直接安排颈部粗针穿刺活检排除恶性肿瘤，并要求患者近两周严格禁食酸味和固体食物",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "超声已清晰显示导管内钙化强回声及远端扩张，典型良性结石无需贸然粗针穿刺腺体，过度穿刺反而可能引起血肿或涎瘘。",
+              "new_status": "过度有创检查",
+              "new_summary": "偏离结石取石路径"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者接受局麻下经口内小切口微创取出一枚 6 mm 黄白色结石，保留了完整颌下腺功能，术后 1 周进食已无任何肿痛。",
+          "vitals": "T 36.6°C | BP 118/76 mmHg | HR 74次/分 | 右侧口底创面愈合良好",
+          "clues": [
+            {
+              "label": "交代日常防复发与术后红旗随访要点",
+              "detail": "患者询问今后饮食饮水应如何调整，以及出现哪些情况需要及时返院。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "针对颌下腺结石术后预防复发与家庭观察，哪项健康指导最准确？",
+          "choices": [
+            {
+              "text": "日常足量饮水、保持口腔卫生并轻柔顺导管按摩，若出现高热或口底剧痛肿胀及时复诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "充足饮水可稀释唾液、减少钙盐沉积，保持口腔清洁能防止逆行感染；一旦出现高热、口底抬高或张口吞咽受限，提示可能继发间隙感染需及时就医。",
+              "new_status": "顺利康复",
+              "new_summary": "掌握防复发与红旗"
+            },
+            {
+              "text": "今后需终生严格低钙饮食并彻底戒掉牛奶豆制品，以免饮食中的钙质再次在导管内沉积",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "涎石形成主要与唾液淤滞、脱水、局部感染及导管解剖弯曲有关，与正常膳食钙摄入并无直接因果关系，盲目低钙饮食反而损害骨骼健康。",
+              "new_status": "饮食误区",
+              "new_summary": "过度限钙缺乏依据"
+            },
+            {
+              "text": "此后只要再次出现下颌轻微发胀，立即自行连续口服广谱抗生素七天即可彻底根治",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "结石复发或导管狭窄属机械性梗阻，未经评估反复自服抗生素既不能疏通导管，还会增加耐药菌感染风险。",
+              "new_status": "滥用抗菌药",
+              "new_summary": "忽视复查导管通畅"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "右侧颌下腺导管结石（Submandibular sialolithiasis）",
+        "tagline": "一吃酸辣下巴鼓包、餐后消退，多半是唾液腺导管结石",
+        "myth_buster": "很多人把下颌区反复肿痛当成“上火淋巴结炎”猛吃消炎药，其实“进食期肿痛”是涎腺导管结石最典型的特征，需要口腔颌面外科超声/CT定位并解除梗阻。",
+        "call_120_script": "常规门诊就诊即可；仅当继发口底蜂窝织炎出现高热、舌体抬高、呼吸或吞咽困难时需立即急诊或呼叫 120。",
+        "guideline_ref": "Managing Sialolithiasis (J Oral Maxillofac Surg 2021, PMID: 34215413)"
+      }
+    },
+    {
+      "id": "ocp_hepatic_adenoma",
+      "slot_label": "C03",
+      "zone": "opd_checkup",
+      "zone_key": "opd_checkup",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "11:20",
+      "scene": "综合医院体检报告解读中心 · 咨询",
+      "person": "32岁 · 女性 · 企业法务",
+      "opening_quote": "“单位体检 B 超查出肝右叶有个 5.8 厘米的包块，我平时一点不痛，今年正打算备孕，是不是良性血管瘤不用管？”",
+      "soup_surface": "患者一般情况良好，无黄疸、腹痛及消瘦，体检报告单提示“肝右叶实质性富血供占位，大小约 5.8×5.1 cm，边界尚清，建议进一步增强影像评估”。",
+      "background_story": "无乙肝、丙肝及肝硬化病史，不饮酒。因痛经及避孕需求连续口服复方短效避孕药（含炔雌醇）已 7 年，近半年计划停药备孕。",
+      "initial_vitals": "BP 114/72 mmHg | HR 74次/分 | AFP 2.4 ng/mL（参考 <7）| ALT 26 U/L（参考 7–40）| HBsAg 阴性",
+      "initial_severity_key": "low_risk",
+      "initial_title": "体检发现 5.8 cm 肝脏占位",
+      "initial_summary": "长期服避孕药 · 无症状计划备孕",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查阅肝胆特异性对比剂增强 MRI 报告",
+              "detail": "肝右叶见 5.8 cm 富血供病灶，动脉期均匀强化、肝胆期呈低信号，可见局灶性脂肪变性及少量陈旧性微出血灶，未见典型血管瘤向心性填充或中央瘢痕征象。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合长期含雌激素用药史与增强 MRI 表现，当前最稳妥的临床决策是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "停用含雌激素避孕药、暂缓妊娠计划，尽快转诊肝胆外科评估限期切除或介入治疗",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "育龄女性长期服用含雌激素复方避孕药，出现非肝硬化背景的富血供伴脂变及微出血肝占位，高度提示肝细胞腺瘤（HCA）。直径 ≥5 cm 的肝细胞腺瘤存在显著自发破裂腹腔大出血及恶变风险，妊娠期高雌激素更会促其迅速增大破裂，应停药避孕并由肝胆外科积极干预。",
+              "new_status": "停药转肝胆外科",
+              "new_summary": "规避破裂大出血风险"
+            },
+            {
+              "text": "既然甲胎蛋白正常且无肝硬化背景，可按良性结节处理，正常停药备孕并一年后复查超声",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "大肝细胞腺瘤在妊娠雌激素刺激下自发破裂，引发失血性休克与母胎危象。",
+              "feedback": "甲胎蛋白正常不能排除肝细胞腺瘤的出血与恶变潜能；直径 ≥5 cm 的腺瘤若直接进入妊娠，孕期雌激素飙升极易诱发灾难性肿瘤破裂出血。",
+              "new_status": "带瘤妊娠高危",
+              "new_summary": "忽略破裂与恶变窗"
+            },
+            {
+              "text": "直接按肝血管瘤安排经皮穿刺射频消融，同时继续口服原避孕药维持月经周期稳定",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "影像已明确排除典型肝血管瘤，且继续摄入外源性雌激素会持续刺激腺瘤增殖，未经肝胆多学科评估与停药就贸然处理不符合规范。",
+              "new_status": "方案偏差",
+              "new_summary": "未停雌激素刺激源"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者改用非激素避孕方式，停药 3 个月后复查 MRI 病灶仍达 5.4 cm，遂在肝胆外科顺利接受腹腔镜下肝肿瘤切除术，病理证实为炎症型肝细胞腺瘤，无恶变。",
+          "vitals": "BP 116/74 mmHg | HR 72次/分 | 术后肝功能指标恢复正常",
+          "clues": [
+            {
+              "label": "解答术后备孕时机与长期避孕方式咨询",
+              "detail": "患者恢复良好，询问今后备孕是否安全，以及日后能否再服用含雌激素类避孕药或保健品。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于肝细胞腺瘤术后备孕与长期随访，哪项建议最严谨？",
+          "choices": [
+            {
+              "text": "今后避免使用含雌激素药物，术后复查无残余复发后再备孕，并在孕期定期超声监测肝脏",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "肝细胞腺瘤对雌激素高度敏感，术后应终身避免含雌激素制剂，待切口与肝功能完全恢复并确认无多发残留灶后再安全备孕，孕期规律超声随访即可。",
+              "new_status": "安全随访",
+              "new_summary": "规避雌激素与复发"
+            },
+            {
+              "text": "只要完整切除肿瘤即彻底治愈，今后可放心恢复口服短效避孕药且无需再做肝脏影像复查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "部分患者肝内可能存在微小多发腺瘤灶，重新暴露于外源性雌激素仍有诱发新发或残余灶增大的风险。",
+              "new_status": "随访缺失",
+              "new_summary": "忽视雌激素复发风险"
+            },
+            {
+              "text": "由于曾患肝脏腺瘤，今后终身均不宜再次怀孕，也无需进行任何常规腹部超声体检",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "单发肝细胞腺瘤经规范切除且无残留病灶后，多数女性可在医生评估下安全妊娠，无需过度恐慌剥夺生育可能。",
+              "new_status": "过度限制",
+              "new_summary": "评估结论过于极端"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "口服避孕药相关肝细胞腺瘤（Hepatocellular adenoma，>5 cm）",
+        "tagline": "年轻女性长期服避孕药查出大肝占位，别轻率当成无害血管瘤",
+        "myth_buster": "并非所有良性肝占位都能“观察不管”。直径 ≥5 cm 的肝细胞腺瘤在雌激素或妊娠刺激下可能自发破裂大出血，必须停用含雌激素药物并由肝胆外科评估干预。",
+        "call_120_script": "若已知肝腺瘤患者突发右上腹剧痛、头晕出冷汗或晕厥，高度警惕肿瘤破裂内出血，需立即拨打 120 转送具备肝胆外科及介入能力的医院。",
+        "guideline_ref": "Hepatocellular adenoma update: diagnosis, molecular classification, and clinical course (Br J Radiol 2024, PMID: 39235933)"
+      }
+    },
+    {
+      "id": "steroid_induced_glaucoma",
+      "slot_label": "C04",
+      "zone": "opd_eye",
+      "zone_key": "opd_eye",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "13:30",
+      "scene": "综合医院眼科门诊 · 复诊",
+      "person": "34岁 · 男性 · 建筑设计师",
+      "opening_quote": "“我眼睛一点不疼也不红，就是近两个月总撞到门框，晚上看路灯还有彩虹圈，配了新眼镜也没看清楚。”",
+      "soup_surface": "患者双眼外观无充血，双侧中心矫正视力仍达 0.9，但自述视野两侧发暗、上下楼梯容易踏空。",
+      "background_story": "既往高度近视 600 度及春季过敏性结膜炎。8 个月前因眼痒自行网购含妥布霉素地塞米松的复方滴眼液，觉得“一滴就不痒不红”，此后几乎每天点 3–4 次已连续使用半年有余，从未测过眼压。",
+      "initial_vitals": "BP 120/76 mmHg | 右眼眼压 36 mmHg | 左眼眼压 34 mmHg（参考 10–21 mmHg）| 双眼矫正视力 0.9",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "不红不痛但视野缩窄",
+      "initial_summary": "长期点复方眼药水 · 眼压显著升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查眼底视盘杯盘比与视野计结果",
+              "detail": "眼底检查示双眼视盘杯盘比（C/D）扩大至 0.75，视神经纤维层明显变薄；视野检查示双眼鼻侧阶梯及弓形暗点缺损，前房角镜示房角宽大开放。",
+              "score_delta": -18
+            }
+          ],
+          "prompt": "结合长期用药史、高眼压与视盘视野损害，此刻最关键的眼科处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即在眼科指导下停用含激素滴眼液，启用局部降眼压药物并密切监测眼压与视神经",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "长期滥用含地塞米松等糖皮质激素的滴眼液会引起小梁网房水流出阻力增高，诱发无痛性、隐匿进展的糖皮质激素性青光眼。及时停用激素并启动规范降眼压治疗，才能保住残余视神经功能。",
+              "new_status": "停激素降眼压",
+              "new_summary": "及时止损保护视神经"
+            },
+            {
+              "text": "既然中心矫正视力仍有 0.9 且无眼痛，先减量使用原滴眼液并配戴防蓝光眼镜观察一月",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续高眼压致视神经节细胞不可逆凋亡，视野进展为管状视野乃至永久性失明。",
+              "feedback": "开角型及激素性青光眼早期中心视力常保持良好，但周边视野正悄无声息地被永久吞噬。继续使用激素滴眼液且不降眼压，将造成不可逆的视神经萎缩与失明。",
+              "new_status": "视神经不可逆损毁",
+              "new_summary": "延误降压致视野丧失"
+            },
+            {
+              "text": "立即安排双眼激光周边虹膜切除术解除瞳孔阻滞，术后继续原抗过敏滴眼液控制眼痒",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "房角镜已证实前房角宽大开放，并非房角关闭导致的急性闭角型青光眼；虹膜激光打孔无法解决小梁网激素阻力，且不停用激素眼压仍会居高不下。",
+              "new_status": "术式不对症",
+              "new_summary": "未停用致病激素源"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用含地塞米松眼药水并联合拉坦前列素及布林佐胺滴眼液 4 周后，双眼眼压平稳降至 15 mmHg，过敏性眼痒改用非激素抗组胺滴眼液控制良好，视野缺损未再扩大。",
+          "vitals": "右眼眼压 15 mmHg | 左眼眼压 14 mmHg | 视盘杯盘比 0.75（稳定）",
+          "clues": [
+            {
+              "label": "确认过敏季替代用药与长期随访计划",
+              "detail": "患者担心明年春天花粉季眼痒复发，询问还能否偶尔点一两次激素眼药水，以及受损视野能否恢复。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于激素性青光眼患者今后的用药安全与预后，哪项宣教最准确？",
+          "choices": [
+            {
+              "text": "已受损视野无法逆转，今后过敏优先选非激素滴眼液，确需用激素须在眼科监测眼压下短用",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "青光眼视神经损害不可逆，目标在于长期保住现有视野；激素敏感人群（尤其合并高度近视者）应优先用奥洛他定等非激素抗过敏滴眼液，切忌自行长期点用含“松/龙”字样眼药水。",
+              "new_status": "长期护眼达标",
+              "new_summary": "建立眼压监测意识"
+            },
+            {
+              "text": "只要停药后眼压降回正常范围，之前缺损的周边视野会在半年内随着神经修复完全恢复",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "视神经节细胞一旦因长期高眼压凋亡便无法再生，降眼压只能阻止进一步恶化，不能恢复已经丧失的视野，因此预防与早筛至关重要。",
+              "new_status": "预后误判",
+              "new_summary": "高估视神经再生能力"
+            },
+            {
+              "text": "眼压恢复正常后即可停用所有降眼压眼药水，且今后可放心使用不含防腐剂的激素滴眼液",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "引起眼压升高的是糖皮质激素成分本身而非防腐剂；是否能减停降眼压药必须依据多次复查眼压与视野稳定情况由眼科医师决定。",
+              "new_status": "再次用药风险",
+              "new_summary": "混淆激素与防腐剂"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "糖皮质激素性青光眼（Steroid-induced glaucoma）",
+        "tagline": "含“松/龙”的眼药水别当日常润眼液，无痛高眼压会悄悄偷走视野",
+        "myth_buster": "很多人认为“青光眼一定会剧烈眼痛头痛”，其实激素性青光眼和开角型青光眼一样几乎不痛不红，中心视力早期也正常，等撞到门框时往往已造成不可逆视野缺损。",
+        "call_120_script": "常规眼科急诊或专科门诊处理即可；若突发剧烈眼痛、恶心呕吐、视力骤降伴角膜雾状混浊则需立即急诊降眼压。",
+        "guideline_ref": "Steroid-induced glaucoma: Epidemiology, pathophysiology, and clinical management (Surv Ophthalmol 2020, PMID: 32057761)"
+      }
+    },
+    {
+      "id": "hg_wernicke_encephalopathy",
+      "slot_label": "C05",
+      "zone": "er_obgyn_peds",
+      "zone_key": "er_obgyn_peds",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "21:15",
+      "scene": "综合医院急诊妇产抢救室 · 夜间转诊",
+      "person": "28岁 · 女性 · 孕 13 周",
+      "opening_quote": "“吐了快一个月什么都吃不下，刚在外院连挂了两天葡萄糖水，今天突然看东西重影、走路像踩棉花，记不清刚才说过的话。”",
+      "soup_surface": "患者消瘦脱水貌，反应迟钝、对近期时间地点定向力减退，双眼向两侧凝视时可见明显水平眼球震颤，站立摇晃不稳。",
+      "background_story": "既往体健，本次初次妊娠。孕 8 周起剧烈频繁呕吐，近 4 周体重下降 7 kg，仅能抿少量温水。近 48 小时在社区诊所连续静脉输注 5% 及 10% 葡萄糖注射液补液，未补充任何维生素制剂，今晨起出现复视及意识朦胧。",
+      "initial_vitals": "T 36.5°C | BP 96/60 mmHg | HR 112次/分 | 指尖血糖 5.4 mmol/L | 尿酮体 +++ | 血钾 3.1 mmol/L（参考 3.5–5.5）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "妊娠剧吐补糖后复视恍惚",
+      "initial_summary": "眼震共济失调 · 意识渐趋迟钝",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "神经科床旁查体并急查电解质与头颅 MRI 预约",
+              "detail": "查体见双侧外展神经轻度受限伴水平及垂直眼球震颤、指鼻试验欠稳准、近事记忆明显缺失；血钠 134 mmol/L，肝肾功能轻度异常，无颈强直及病理征。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合长期妊娠剧吐、静滴葡萄糖后突发眼震与意识障碍，首要抢救顺序是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即大剂量静脉补充维生素 B1（硫胺素）并同步纠钾补液，严禁先继续推注高糖",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "持续妊娠剧吐数周已耗尽体内仅能维持约 18 天的硫胺素（维生素 B1）储备，外院单独静滴葡萄糖会加速消耗残留硫胺素，直接诱发妊娠期韦尼克脑病（眼肌麻痹、共济失调、精神意识障碍三联征）。必须立即大剂量静脉给与硫胺素，切不可等待 MRI 或血硫胺素结果。",
+              "new_status": "静注硫胺素抢救",
+              "new_summary": "及时阻断脑干丘脑损伤"
+            },
+            {
+              "text": "先快速静脉推注 50% 葡萄糖液纠正饥饿性酮症，待头颅 MRI 明确病变后再决定用药",
+              "grade": "fatal",
+              "score_delta": -24,
+              "target_severity_key": "fatal",
+              "red_flags": [
+                "altered_consciousness",
+                "irreversible_death"
+              ],
+              "feedback": "在体内硫胺素严重枯竭状态下继续推注高浓度葡萄糖，会使丙酮酸脱氢酶通路彻底崩溃、乳酸在丘脑与脑干急剧堆积，迅速诱发昏迷、呼吸循环中枢衰竭与母胎死亡。",
+              "new_status": "脑干衰竭死亡",
+              "new_summary": "未补硫胺素先推高糖"
+            },
+            {
+              "text": "按妊娠期精神焦虑先予地西泮镇静并继续维持 5% 葡萄糖氯化钠静滴，明早请心理科会诊",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误硫胺素治疗致乳头体与丘脑坏死，遗留永久柯萨科夫记忆缺失。",
+              "feedback": "将急性器质性脑病误当孕期焦虑并继续输注含糖液，会错过可逆转治疗窗口，导致不可逆的柯萨科夫精神病（永久近事遗忘与虚构）及不良妊娠结局。",
+              "new_status": "遗留永久脑损伤",
+              "new_summary": "错失可逆转治疗窗口"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即静脉给予维生素 B1 500 mg（每日 3 次）联合生理盐水纠钾及止吐支持治疗。次日头颅 MRI 示双侧丘脑内侧与导水管周围对称性 FLAIR 高信号，证实临床判断；用药 48 小时后患者神志明显转清，复视与眼震逐步减轻。",
+          "vitals": "BP 108/68 mmHg | HR 86次/分 | 尿酮体 ± | 血钾 3.9 mmol/L | 胎心监测正常",
+          "clues": [
+            {
+              "label": "向产科与家属交代后续营养支持及预防要点",
+              "detail": "患者病情趋稳后准备转回产科病房继续止吐与肠内外营养过渡。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于严重妊娠剧吐患者在急诊或病房静脉补液时，哪项原则最能防止此类悲剧重演？",
+          "choices": [
+            {
+              "text": "持续呕吐超过两周或伴明显体重下降者，静脉输注任何含糖液前均应常规先补充维生素 B1",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "不仅限于酗酒人群，妊娠剧吐、减重手术后或长期禁食者同样是韦尼克脑病高危人群，“先补硫胺素、再输葡萄糖”是临床补液的保命铁律。",
+              "new_status": "平稳转科",
+              "new_summary": "掌握先补B1再补糖原则"
+            },
+            {
+              "text": "只要静脉补液时把 10% 葡萄糖换成 5% 低浓度葡萄糖，就不会消耗体内维生素 B1 储备",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "无论 5% 还是 10% 葡萄糖进入细胞代谢均依赖硫胺素作为焦磷酸硫胺素辅酶，未补硫胺素前输注任何浓度葡萄糖都可能触发急性脑病。",
+              "new_status": "机制误区",
+              "new_summary": "低估低浓度糖液风险"
+            },
+            {
+              "text": "静脉补充一次维生素 B1 后症状好转即可立即停药，后续改回纯葡萄糖水静脉营养",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "确诊或高度疑似韦尼克脑病需连续数日足量静脉给药并序贯口服维持至正常进食，单次小剂量给药不足以修复中枢代谢缺口。",
+              "new_status": "疗程不足",
+              "new_summary": "过早停用硫胺素维持"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "妊娠剧吐继发韦尼克脑病（Wernicke encephalopathy）",
+        "tagline": "孕吐数周先补 B1 再输糖，眼震重影莫当孕期劳累",
+        "myth_buster": "韦尼克脑病绝非酗酒者专属。严重妊娠剧吐 3–4 周即可耗空维生素 B1 储备，此时若先挂葡萄糖水会瞬间耗竭残余 B1 引发致命脑干丘脑损伤。",
+        "call_120_script": "孕 13 周持续剧吐 4 周，补糖后突发眼球震颤、复视、步态不稳和意识模糊，需紧急送往有产科和神经科急诊的医院，并提示切勿先输高糖。",
+        "guideline_ref": "Gestational malnutrition, hyperemesis gravidarum, and Wernicke's encephalopathy: What is missing? (Nutr Clin Pract 2022, PMID: 36250744)"
+      }
+    },
+    {
+      "id": "late_postpartum_eclampsia",
+      "slot_label": "C06",
+      "zone": "er_obgyn_peds",
+      "zone_key": "er_obgyn_peds",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "23:40",
+      "scene": "综合医院急诊妇产抢救室 · 深夜来诊",
+      "person": "31岁 · 女性 · 顺产后第 7 天",
+      "opening_quote": "“生完宝宝回家一周了，从傍晚开始后脑勺炸裂一样疼，看手机字发花，上腹也憋闷想吐，是不是坐月子吹风着凉了？”",
+      "soup_surface": "患者产后第 7 天，面色略潮红，双手扶额表情痛苦，自述眼前偶发闪光点与视物模糊，无发热，恶露量正常无异味。",
+      "background_story": "孕期产检血压全程 110–124/70–78 mmHg，无蛋白尿，一周前足月顺产一健康男婴，产后 48 小时血压正常出院。今晚在家测电子血压计显示 172/108 mmHg，家人认为“孩子已经生出来就不会有妊高症”，先给她吃了 1 片布洛芬但头痛持续加重。",
+      "initial_vitals": "T 36.8°C | BP 174/110 mmHg | HR 96次/分 | SpO2 98% | 尿蛋白 ++ | 膝腱反射亢进（+++）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "产后第 7 天剧烈头痛高血压",
+      "initial_summary": "视物模糊 · 反射亢进血压飙升",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查血小板、肝酶、肌酐及神经系统体征",
+              "detail": "PLT 102×10⁹/L（参考 125–350），ALT 88 U/L（参考 7–40），肌酐 84 μmol/L；患者对光敏感，双侧踝阵挛阳性，随时存在全身抽搐风险。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "面对产后第 7 天突发重度高血压伴视物模糊与反射亢进，当前首要抢救措施是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即静脉负荷并维持硫酸镁解痉防抽搐，同时规范静脉拉贝洛尔或口服硝苯地平降压",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "子痫前期和子痫并非分娩即刻消失，迟发性产后子痫前期/子痫常在产后 48 小时至 6 周内新发（高峰为产后 3–7 天），即使孕期血压完全正常也可能发生。立即启动硫酸镁预防抽搐并规范降压是防止产后子痫与脑出血的核心。",
+              "new_status": "硫酸镁解痉降压",
+              "new_summary": "阻断产后子痫抽搐"
+            },
+            {
+              "text": "既然已经分娩不存在胎盘因素，予口服布洛芬镇痛及安定助眠后让家属带回月子中心休息",
+              "grade": "fatal",
+              "score_delta": -24,
+              "target_severity_key": "fatal",
+              "red_flags": [
+                "altered_consciousness",
+                "irreversible_death"
+              ],
+              "feedback": "重度产后高血压伴视物模糊、上腹痛及反射亢进是产后子痫与颅内出血的极高危前兆，且非甾体抗炎药（布洛芬）会进一步升高血压、加重肾损伤。放回院外后突发全身强直阵挛抽搐合并脑出血导致死亡。",
+              "new_status": "产后子痫脑出血",
+              "new_summary": "院外抽搐致颅内出血"
+            },
+            {
+              "text": "先安排静脉推注呋塞米强力利尿排钠，待明天上午做完头颅磁共振后再决定是否用降压药",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "BP ≥160/110 mmHg 伴严重靶器官预警症状属于产科高血压急症，必须在 30–60 分钟内启动降压与硫酸镁解痉，不可等待择期影像，且无肺水肿时单靠强力利尿会加重血管痉挛与血容量不足。",
+              "new_status": "延误解痉降压",
+              "new_summary": "持续面临抽搐卒中风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊迅速启动静脉硫酸镁解痉及拉贝洛尔规范降压，1 小时后血压平稳降至 142/88 mmHg，剧烈头痛与眼前闪光感明显缓解，未发生子痫抽搐，急诊头颅 CT 排除颅内出血。",
+          "vitals": "BP 140/86 mmHg | HR 82次/分 | 呼吸 16次/分 | 尿量 60 mL/h | 膝腱反射存在",
+          "clues": [
+            {
+              "label": "核对住院期间硫酸镁安全监护与产后镇痛避坑",
+              "detail": "患者转入产科重症病房继续 24 小时硫酸镁维持治疗，家属询问产后切口或宫缩痛能否继续用布洛芬。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在硫酸镁维持治疗与产后出院随访阶段，哪项管理原则最安全规范？",
+          "choices": [
+            {
+              "text": "密切监测呼吸频率、尿量与膝腱反射防镁中毒，产后避用布洛芬并在出院后规律监测血压",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "使用硫酸镁期间须严密监测呼吸（≥16 次/分）、尿量（≥25 mL/h）及膝腱反射，并备好葡萄糖酸钙拮抗；产后高血压患者镇痛优先对乙酰氨基酚，避免 NSAIDs 诱发血压反弹。",
+              "new_status": "平稳监护",
+              "new_summary": "规范防镁中毒与随访"
+            },
+            {
+              "text": "只要血压降到 140/90 mmHg 以下即可直接停用硫酸镁，切口疼痛仍可常规口服布洛芬缓解",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "硫酸镁通常需规范维持 24 小时以度过抽搐高发窗，不可见血压稍降即骤停；且 NSAIDs 在血压未稳控制前易导致水钠潴留和血压再度飙升。",
+              "new_status": "停药过早",
+              "new_summary": "存在反跳抽搐隐患"
+            },
+            {
+              "text": "为彻底防止抽搐应将硫酸镁滴速加倍并持续连用七天，期间无需特意观察膝腱反射和尿量",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "硫酸镁治疗窗较窄且经肾脏排泄，擅自加倍滴速且不监测反射与尿量极易引发急性高镁血症，导致呼吸肌麻痹甚至心脏骤停。",
+              "new_status": "镁中毒风险",
+              "new_summary": "忽视血镁安全监测"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "迟发性产后子痫前期伴严重表现（Late postpartum preeclampsia）",
+        "tagline": "生完孩子不是“安全线”，产后 6 周内头痛眼花飙血压同样要命",
+        "myth_buster": "很多人以为“生完胎盘娩出就不会再得子痫”，实际上高达约三分之一的子痫可发生在产后，哪怕孕期产检全程正常，产后 3–10 天突发剧烈头痛、视物模糊或血压 ≥160/110 mmHg 仍是致命急症。",
+        "call_120_script": "产后第 7 天女性突发剧烈头痛、视物模糊、上腹不适，测血压 174/110 mmHg，疑似迟发性产后子痫前期/子痫危象，请优先送往具备产科抢救能力的医院。",
+        "guideline_ref": "Postpartum preeclampsia or eclampsia: defining its place and management among the hypertensive disorders of pregnancy (Am J Obstet Gynecol 2022, PMID: 35177218)"
+      }
+    },
+    {
+      "id": "nitrofurantoin_chronic_ild",
+      "slot_label": "C07",
+      "zone": "opd_resp",
+      "zone_key": "opd_resp",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:15",
+      "scene": "综合医院呼吸内科门诊 · 慢咳复诊",
+      "person": "64岁 · 女性 · 退休会计",
+      "opening_quote": "“干咳气短快四个月了，爬两层楼就喘，吃止咳药和消炎药都不管用，我平时除了预防尿路感染吃点小药片，别的病都没有。”",
+      "soup_surface": "患者静息尚平稳，轻度活动后即感气促，双肺底听诊可闻及细小“爆裂音”（Velcro 啰音），无双下肢明显浮肿，无发热咳黄痰。",
+      "background_story": "无吸烟史，无粉尘或养鸟养宠物暴露史。两年前因反复膀胱炎就诊，此后一直自行每晚睡前口服呋喃妥因 100 mg 预防尿路感染，至今已连续服用 18 个月未再复诊评估。",
+      "initial_vitals": "T 36.6°C | BP 128/76 mmHg | HR 84次/分 | 静息 SpO2 94%（步行后降至 88%）| BNP 62 pg/mL（参考 <100）",
+      "initial_severity_key": "moderate",
+      "initial_title": "干咳气短 4 个月伴双肺底啰音",
+      "initial_summary": "活动血氧下降 · 长期服预防用药",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查阅胸部高分辨率 CT（HRCT）与肺功能报告",
+              "detail": "胸部 HRCT 示双下肺胸膜下弥漫性网格影、磨玻璃影及轻度牵拉性支气管扩张；肺功能提示限制性通气功能障碍伴一氧化碳弥散量（DLCO）降至预计值 56%，自身免疫风湿抗体谱阴性。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合长期服药史、双肺底爆裂音及 HRCT 弥散下降，当前最核心的干预处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "高度警惕长期用药所致肺毒性，立即停用呋喃妥因并完善呼吸科随访评估是否需短期激素",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "连续服用呋喃妥因超过 6 个月是经典却常被漏诊的慢性药物性间质性肺病诱因，多见于中老年女性长期预防尿路感染者。最关键的第一步是立刻永久停用呋喃妥因，避免肺部炎症演变为不可逆蜂窝肺纤维化。",
+              "new_status": "停用致病药物",
+              "new_summary": "阻断药物性肺纤维化"
+            },
+            {
+              "text": "按老年隐匿性左心衰加用口服呋塞米利尿，同时维持每晚呋喃妥因预防尿路感染复发",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续暴露于呋喃妥因致双肺不可逆纤维化及慢性呼衰，需长期家庭氧疗。",
+              "feedback": "BNP 正常且无下肢水肿已不支持心衰，HRCT 明确提示间质性肺病变；若继续长期服用呋喃妥因，肺泡间质将不可逆纤维化，最终导致慢性呼吸衰竭。",
+              "new_status": "进展性肺纤维化",
+              "new_summary": "未停药致不可逆肺损"
+            },
+            {
+              "text": "按非典型社区肺炎联用左氧氟沙星两周，若咳嗽仍不缓解再行支气管镜肺泡灌洗排查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "患者无发热及感染血象，呈慢性隐匿限制性通气与弥散下降，盲目加用抗菌药不仅无效，还延误了停用真正致病药物的时间窗。",
+              "new_status": "抗感染无效",
+              "new_summary": "遗漏核心药物病史"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即永久停用呋喃妥因并由呼吸科给予短期小剂量糖皮质激素过渡治疗。3 个月后复查，患者干咳与气短明显缓解，步行后血氧回升至 95%，HRCT 磨玻璃影较前显著吸收。",
+          "vitals": "静息 SpO2 97% | 步行后 SpO2 95% | DLCO 回升至预计值 74%",
+          "clues": [
+            {
+              "label": "与患者讨论今后复发性尿路感染的替代预防方案",
+              "detail": "患者担心停用呋喃妥因后膀胱炎反复发作，询问以后若再尿频尿痛能否短期再吃几天呋喃妥因。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于曾发生呋喃妥因肺毒性的患者，今后用药与随访哪项原则最稳妥？",
+          "choices": [
+            {
+              "text": "将呋喃妥因列入终身禁用药物清单，尿路感染改由泌尿科评估局部雌激素或非同类抗菌方案",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "一旦发生过药物性肺毒性，再次暴露极易触发更迅猛的急性或亚急性肺损伤；绝经后女性复发性尿路感染可优先考虑局部雌激素软膏、足量饮水及非同类短期规范用药。",
+              "new_status": "安全替代预防",
+              "new_summary": "避免再次药物暴露"
+            },
+            {
+              "text": "只要把呋喃妥因剂量减半且只在尿痛发作时吃三天，一般就不会再次引发肺间质损伤",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "呋喃妥因肺毒性兼具氧化应激与免疫超敏机制，减量或短程再次使用仍可诱发严重肺损伤，属于明确再激发禁忌。",
+              "new_status": "再暴露高危",
+              "new_summary": "忽视药物再激发风险"
+            },
+            {
+              "text": "今后只要每月定期拍一次普通胸片，就可以在症状出现前安全继续长期口服预防性抗生素",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "普通胸片对早期轻度间质性改变敏感度有限，且无指征长期口服抗菌药本身既增加耐药也带来肝肺神经多重毒性风险。",
+              "new_status": "监测盲区",
+              "new_summary": "过度依赖预防抗菌药"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "长期呋喃妥因所致慢性药物性间质性肺病（Nitrofurantoin pulmonary toxicity）",
+        "tagline": "久咳气短查不出原因，一定把长期吃的“小药片”全摊在医生桌上",
+        "myth_buster": "呋喃妥因并非绝对无害的“尿路小药片”。长期（尤其超过 6 个月）用于预防尿路感染可隐匿诱发慢性间质性肺病甚至肺纤维化，问诊时漏报长期用药极易被误诊为特发性肺纤维化或心衰。",
+        "call_120_script": "常规呼吸科门诊停药评估即可；若突发急性发热、剧烈喘憋、静息血氧低于 90% 则需立即急诊或呼叫 120。",
+        "guideline_ref": "Nitrofurantoin-Induced Pulmonary Toxicity: Mechanisms, Diagnosis, and Management (Toxics 2025, PMID: 40423461)"
+      }
+    },
+    {
+      "id": "ct_contrast_extravasation",
+      "slot_label": "C08",
+      "zone": "opd_imaging",
+      "zone_key": "opd_imaging",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "15:00",
+      "scene": "综合医院影像科 CT 增强候诊区 · 突发",
+      "person": "52岁 · 男性 · 体检复查腹部增强 CT",
+      "opening_quote": "“刚才推造影剂那一下右胳膊针眼附近特别胀痛，现在整条前臂鼓得发硬，手指头有点发麻发凉，护士帮我热敷揉揉是不是就能散开？”",
+      "soup_surface": "患者右侧前臂肘窝远端留置针区域明显隆起肿胀，范围约 12×8 cm，皮肤紧绷发白，触之张力极高，患者诉持续烧灼样胀痛。",
+      "background_story": "既往高血压 6 年，无糖尿病。方才行腹部增强 CT 检查时使用高压注射器以 3.5 mL/s 速率推注非离子型碘对比剂，估计约 85 mL 外渗至右侧前臂皮下及筋膜间隙，机器报警后立即停止了注射。",
+      "initial_vitals": "BP 146/88 mmHg | HR 92次/分 | 右手桡动脉搏动略弱 | 右指尖毛细血管充盈时间 3.5 秒（延长）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "增强 CT 大量造影剂外渗",
+      "initial_summary": "前臂发硬紧绷 · 指端麻木充盈慢",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查右前臂皮肤水疱、感觉与被动伸指痛",
+              "detail": "前臂肿胀区局部皮肤已显苍白紧绷，右手拇指与示指掌侧痛觉减退，医生轻度被动伸展患者手指时诱发前臂深部剧烈牵拉痛。",
+              "score_delta": -18
+            }
+          ],
+          "prompt": "面对大容量对比剂高压外渗伴指端麻木及被动伸指痛，此刻最正确的处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即停止注射并拔针、抬高患肢，严禁热敷揉搓并即刻请手外科/整形外科紧急会诊评估",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "碘对比剂大容量（尤其 >50–100 mL）高压外渗合并皮肤苍白、感觉异常、毛细血管充盈延长与被动伸指痛，是骨筋膜室综合征与皮肤坏死的明确红旗！严禁揉搓加压，须立即抬高患肢并请外科紧急评估是否需筋膜室切开减压。",
+              "new_status": "外科紧急评估",
+              "new_summary": "及时识别筋膜室预警"
+            },
+            {
+              "text": "用热毛巾持续热敷并由远向近端用力按摩推开硬结，口服止痛药后离院自行观察 24 小时",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "热敷挤压加重筋膜室高压，延误减压致前臂肌肉缺血挛缩及皮肤坏死。",
+              "feedback": "面对已出现神经血管受压征象的大容量对比剂外渗，用力揉搓与热敷会扩大高渗液扩散、加重局部渗出和组织缺血，放回家观察将错过筋膜室减压黄金窗，遗留永久肢体功能障碍。",
+              "new_status": "缺血坏死风险",
+              "new_summary": "误当普通跑针延误减压"
+            },
+            {
+              "text": "立即用 50% 硫酸镁湿敷并用弹性绷带紧密加压包扎整个前臂，防止对比剂继续向周围扩散",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "弹性绷带紧密加压包扎会直接推高本就危险的筋膜室内压力，雪上加霜地阻断前臂动脉与微循环灌注，是明确的外科禁忌。",
+              "new_status": "加重血运受阻",
+              "new_summary": "加压包扎抬高室内压"
+            }
+          ]
+        },
+        {
+          "evolution_text": "影像科立即拔针抬高患肢并启动急诊手外科会诊，经床旁评估及时行小切口抽吸减压及冷敷观察，2 小时后右前臂张力显著下降，指端转暖、麻木感与被动伸指痛消失，保住了完整手部功能。",
+          "vitals": "BP 126/78 mmHg | HR 78次/分 | 右手桡动脉搏动有力 | 指尖充盈时间 <2 秒",
+          "clues": [
+            {
+              "label": "复盘增强检查防外渗与后续复查沟通",
+              "detail": "患者次日复查患肢肿胀明显消退，询问以后再做增强 CT 时患者自己能做哪些配合。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于增强 CT/MRI 注射对比剂时的患者配合与外渗早期识别，哪项做法最科学？",
+          "choices": [
+            {
+              "text": "推注瞬间若穿刺处出现刺痛或明显肿胀应立即出声或按报警球提示技师，切忌强忍不动",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "高压注射器流速快，患者在推注初期一旦感觉局部异常胀痛及时发声或按压通话球，可在仅外渗几毫升时立刻中止，将组织损伤风险降到最低。",
+              "new_status": "安全复诊",
+              "new_summary": "掌握检查中即时呼救"
+            },
+            {
+              "text": "只要做增强检查时坚持把针扎在手背小静脉上，就能比肘部粗静脉更安全地避免药液外渗",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "手背、腕部及足背小静脉管壁薄、皮下组织疏松，高压注射时外渗和皮肤坏死风险反而远高于肘前粗大静脉。",
+              "new_status": "穿刺认知偏差",
+              "new_summary": "忽略粗静脉保护意义"
+            },
+            {
+              "text": "外渗只要当时皮肤没有起水疱就说明已无大碍，离院后无需再观察手指颜色、温度或麻木",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "部分对比剂外渗引起的迟发性组织水肿、水疱或神经血管压迫可在数小时内逐步加重，离院前必须确认无红旗征象并交代 24 小时内观察要点。",
+              "new_status": "随访盲区",
+              "new_summary": "忽视迟发性肿胀演变"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "增强 CT 碘对比剂高压外渗损伤（伴早期骨筋膜室预警）",
+        "tagline": "造影剂大量外渗不是普通输液跑针，发硬发麻绝不能热敷加压揉搓",
+        "myth_buster": "不少人把 CT 造影剂外渗当成普通输液鼓包，习惯热敷用力揉散或绑绷带；但大容量高压外渗伴皮肤苍白、指端麻木或被动伸指痛时，可能迅速演变为骨筋膜室综合征，必须立刻抬高患肢并请外科评估。",
+        "call_120_script": "院内影像科可直接启动急诊外科会诊；若离院后外渗肢体出现进行性剧痛、起水疱、发白发紫或手指麻木无法伸直，需立即前往急诊外科。",
+        "guideline_ref": "MRI and CT contrast media extravasation: A systematic review (Medicine 2018, PMID: 29489663)"
+      }
+    },
+    {
+      "id": "breast_fat_necrosis_mimic",
+      "slot_label": "C09",
+      "zone": "opd_breast",
+      "zone_key": "opd_breast",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "10:40",
+      "scene": "综合医院乳腺外科门诊 · 初诊",
+      "person": "45岁 · 女性 · 中学教师",
+      "opening_quote": "“上周洗澡摸到右胸外上方有个很硬的疙瘩，皮还有点往里凹，网上搜说这肯定是晚期乳腺癌，我想找中医推拿散结不敢做穿刺。”",
+      "soup_surface": "患者情绪紧张，右乳外上象限可触及一处约 2.2 cm 质硬、边界欠清、无明显压痛的结节，表面皮肤可见轻度酒窝样牵拉凹陷，腋窝未触及明显肿大淋巴结。",
+      "background_story": "无乳腺癌及卵巢癌家族史，去年年度体检乳腺超声未见异常。详细追问得知，2 个月前乘车遇急刹车，右胸前壁曾被安全带斜向剧烈勒伤，当时局部大片青紫淤血，约 3 周后淤青消退，随后原位逐渐摸到硬块。",
+      "initial_vitals": "T 36.5°C | BP 126/80 mmHg | HR 82次/分 | 双侧乳头无血性溢液",
+      "initial_severity_key": "moderate",
+      "initial_title": "外伤后质硬乳腺肿块伴凹陷",
+      "initial_summary": "外观酷似恶性 · 拒绝穿刺想推拿",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善双侧乳腺超声与钼靶（X线）影像评估",
+              "detail": "乳腺超声示右乳外上浅层脂肪内见 2.1 cm 不均质低回声团块，后方伴部分声影，BI-RADS 4A 类；钼靶见局部密度增高影伴早期蛋壳样弧形钙化。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合明确安全带钝挫伤史及 BI-RADS 4A 影像表现，此刻最规范的诊疗路径是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "安抚患者情绪，解释外伤性脂肪坏死可伪装恶性征象，安排超声引导下空芯针穿刺明确病理",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "乳腺外伤或术后极易形成“乳腺脂肪坏死”，它在触诊（质硬、皮肤凹陷）和超声/钼靶上都高度伪装乳腺癌。对 BI-RADS 4 类肿块，既不能因为“有过外伤”就直接放任不管，更不能暴力推拿，超声引导空芯针穿刺活检是安全且确切区分良恶性的金标准。",
+              "new_status": "规范穿刺活检",
+              "new_summary": "病理金标准精准排雷"
+            },
+            {
+              "text": "既然明确有安全带撞伤史且去年体检正常，直接按良性淤血硬结处理，安排美容院热敷推拿散结",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "临床上不少患者恰恰是因为胸部外伤后才偶然摸到早已存在的隐匿乳腺癌，且暴力推拿不仅无法“散结”，还可能加重局部出血坏死或在万一为恶性时促发播散。",
+              "new_status": "漏诊与损伤风险",
+              "new_summary": "盲目推拿未做病理排查"
+            },
+            {
+              "text": "因皮肤出现凹陷且报告提示 4A 类，为防止穿刺引起肿瘤转移直接跳过活检安排乳房全切手术",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未经病理确诊即盲目行乳房切除术，将良性乳腺脂肪坏死当作癌症过度毁损器官。",
+              "feedback": "大量循证证据早已证实规范空芯针穿刺不会导致乳腺癌转移；未取得病理诊断便贸然切除乳房，会把良性脂肪坏死当成癌症误切，造成不可逆的身心与躯体创伤。",
+              "new_status": "过度切除误伤",
+              "new_summary": "跳过活检误切良性病变"
+            }
+          ]
+        },
+        {
+          "evolution_text": "超声引导下空芯针穿刺病理回报：大量坏死脂肪细胞、泡沫状组织细胞及异物巨细胞反应，未见任何异型上皮及恶性细胞，与影像定位完全吻合，确诊为外伤后乳腺脂肪坏死。",
+          "vitals": "BP 118/74 mmHg | HR 74次/分 | 穿刺点无血肿感染",
+          "clues": [
+            {
+              "label": "沟通良性确诊后的处理方案与年度筛查计划",
+              "detail": "患者如释重负，询问这块硬结是否需要尽快手术切除，以及穿刺后会不会留下隐患。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于病理明确且影像吻合的良性乳腺脂肪坏死，后续管理哪项最恰当？",
+          "choices": [
+            {
+              "text": "无需盲目手术切除，定期超声随访观察硬结软化吸收情况，并按年龄坚持规范乳腺筛查",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "影像与病理完全一致的乳腺脂肪坏死属于良性自限性病变，不会恶变，多数可随时间逐步软化缩小或形成典型良性油性囊肿/钙化，常规随访即可。",
+              "new_status": "解除警报",
+              "new_summary": "良性随访无需过度手术"
+            },
+            {
+              "text": "脂肪坏死属于乳腺癌前病变，即使病理良性也应在三个月内扩大切除周围正常腺体预防癌变",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "乳腺脂肪坏死是无菌性皂化与纤维化修复过程，并非癌前病变，也不增加日后患乳腺癌的风险，无需扩大切除。",
+              "new_status": "过度焦虑",
+              "new_summary": "误把良性坏死当癌前"
+            },
+            {
+              "text": "既然本次病理良性，今后十年都不必再做乳腺超声或钼靶体检，以免再次产生假阳性恐慌",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "45 岁以上女性仍应按指南坚持常规年度乳腺影像筛查，不能因单次良性穿刺结果放弃长期健康管理。",
+              "new_status": "筛查中断",
+              "new_summary": "忽视适龄常规体检"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "外伤后乳腺脂肪坏死（Fat necrosis of the breast）",
+        "tagline": "撞伤后乳房摸到硬块别盲目推拿，也别跳过穿刺活检",
+        "myth_buster": "乳腺脂肪坏死是乳腺外科最著名的“良性伪装者”，摸起来既硬又可能牵拉皮肤凹陷；既不能因“怕穿刺扩散”拒绝活检，也不能凭“撞过”就放弃排癌。",
+        "call_120_script": "常规乳腺外科门诊规范检查与穿刺评估即可，无需拨打 120。",
+        "guideline_ref": "Fat necrosis in the Breast: A systematic review of clinical (Lipids Health Dis 2019, PMID: 31185981)"
+      }
+    },
+    {
+      "id": "odontogenic_maxillary_sinusitis",
+      "slot_label": "C10",
+      "zone": "opd_ent",
+      "zone_key": "opd_ent",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "15:40",
+      "scene": "综合医院耳鼻喉科门诊 · 难治性鼻窦炎复诊",
+      "person": "38岁 · 男性 · 室内设计师",
+      "opening_quote": "“右边鼻子堵了三个月，总擤出臭味黄绿脓涕，连换了三轮抗生素和鼻喷激素，刚停药两天臭味又回来了。”",
+      "soup_surface": "患者仅右侧鼻塞明显、伴持续性单侧恶臭脓涕及右侧面颊闷胀，左侧鼻腔完全通畅，无发热，无过敏性打喷嚏史。",
+      "background_story": "近 3 个月先后在多家诊所按“慢性细菌性鼻窦炎”规范服用阿莫西林克拉维酸、头孢呋辛及左氧氟沙星各 10–14 天，配合糠酸莫米松鼻喷雾剂与生理盐水洗鼻，用药时略减轻，一停药即刻复发。追问得知 1 年前右上后槽牙曾做过根管治疗，偶有咬硬物隐约发酸。",
+      "initial_vitals": "T 36.7°C | BP 122/78 mmHg | HR 76次/分 | 右中鼻道见黏稠黄绿色脓性分泌物",
+      "initial_severity_key": "low_risk",
+      "initial_title": "屡治不愈的单侧恶臭脓涕",
+      "initial_summary": "三轮抗生素无效 · 仅右侧单发",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "仔细阅片鼻窦冠状位薄层 CT（重点看上颌窦底壁）",
+              "detail": "右侧上颌窦内大部软组织密度影伴气液平，左侧各鼻窦清晰；右侧上颌第一磨牙根管充填欠密合，腭根尖区见 7 mm 圆形骨质破坏透亮影，已穿破上颌窦底壁骨板。",
+              "score_delta": -12
+            }
+          ],
+          "prompt": "面对三轮抗感染无效的单侧恶臭上颌窦炎与磨牙根尖穿破窦底，最核心的治疗方向是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "明确牙源性上颌窦炎，联合口腔科彻底处理病灶磨牙，并由耳鼻喉科评估窦口引流方案",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "成人单侧难治性恶臭脓涕中，高达 25%–40% 为牙源性上颌窦炎，常因上颌磨牙根尖炎症穿透窦底导致厌氧菌持续播散。不拔除或彻底再治疗病灶牙，再怎么换抗生素或单做洗鼻都会反复复发。",
+              "new_status": "口耳联合根治",
+              "new_summary": "直击磨牙根尖病灶源"
+            },
+            {
+              "text": "既然常规口服抗生素均已耐药，直接住院静脉输注更高级广谱抗生素两周后再观察鼻涕变化",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "根尖病灶源源不断向封闭的上颌窦内排入厌氧菌与坏死物，单纯升级静脉抗生素只能暂时压制症状，停药后仍会迅速复发，还增加菌群失调与耐药风险。",
+              "new_status": "治标不治本",
+              "new_summary": "忽视牙源性感染源头"
+            },
+            {
+              "text": "不必处理没有剧烈疼痛的右上磨牙，直接预约鼻内镜下单纯上颌窦开放冲洗手术即可根治",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "约半数牙源性上颌窦炎患者并无明显牙痛，但若跳过口腔科牙源病灶处理而只做鼻窦手术，窦底感染源仍在，术后极易迁延流脓甚至形成口腔上颌窦瘘。",
+              "new_status": "漏治病灶牙",
+              "new_summary": "单纯鼻窦手术易复发"
+            }
+          ]
+        },
+        {
+          "evolution_text": "耳鼻喉科与口腔科多学科会诊后，口腔科先对右上第一磨牙行显微根管再治疗消除根尖感染，配合短程针对厌氧菌抗菌治疗与鼻腔冲洗；6 周后复查，右侧恶臭脓涕完全消失，CT 示上颌窦黏膜基本恢复正常。",
+          "vitals": "T 36.6°C | BP 118/76 mmHg | 右中鼻道清洁通畅 | 无恶臭分泌物",
+          "clues": [
+            {
+              "label": "总结单侧鼻窦症状就医时的排查意识",
+              "detail": "患者感叹“牙根本不怎么疼，真没想到鼻子臭了三个月居然是牙根引起的”。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "成人出现长期单侧鼻塞、恶臭脓涕时，以下哪项临床认知最符合诊疗规范？",
+          "choices": [
+            {
+              "text": "单侧鼻窦病变须常规排查牙源性感染、真菌球及鼻腔占位，不能一直按普通感冒鼻炎吃药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "普通病毒性或过敏性鼻炎多为双侧对称表现；持续单侧鼻塞、恶臭脓涕或涕中带血是耳鼻喉科重要红旗，需尽早行鼻内镜及鼻窦 CT 重点排查牙源性病变、真菌球与肿瘤。",
+              "new_status": "规范康复",
+              "new_summary": "掌握单侧鼻症状红旗"
+            },
+            {
+              "text": "只有当上排牙齿出现剧烈跳痛或牙龈鼓脓包时，才需要考虑鼻窦炎与牙齿存在关联",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "已做过根管治疗的死髓牙往往缺乏明显牙痛信号，临床上相当比例的牙源性上颌窦炎几乎没有牙痛主诉，极易漏诊。",
+              "new_status": "排查盲区",
+              "new_summary": "低估无痛病灶牙危害"
+            },
+            {
+              "text": "鼻窦炎只要擤出黄绿色浓涕就必须立即加倍服用青霉素类抗生素，连续吃满一个月才停药",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "鼻涕变黄绿多反映中性粒细胞髓过氧化物酶参与，并不等同于必须长程强效抗生素；盲目久服抗生素无法替代病因排查。",
+              "new_status": "用药误区",
+              "new_summary": "误把涕色当用药指征"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "牙源性单侧上颌窦炎（Odontogenic maxillary sinusitis）",
+        "tagline": "单侧鼻塞伴恶臭脓涕反复不愈，别忘查查上排后槽牙根尖",
+        "myth_buster": "很多人以为“牙不痛就跟牙没关系”，但做过根管治疗的死髓磨牙根尖发炎常无明显牙痛，却能悄悄穿破上颌窦底导致顽固单侧恶臭鼻窦炎。",
+        "call_120_script": "常规耳鼻喉科与口腔科联合门诊诊治即可；仅当伴眼眶红肿眼球突出、视力下降或高热剧烈头痛（警惕眶内/颅内并发症）时需急诊就医。",
+        "guideline_ref": "Expert consensus on odontogenic maxillary sinusitis multi-disciplinary treatment (Int J Oral Sci 2024, PMID: 38302479)"
+      }
+    },
+    {
+      "id": "swallow_syncope_vagal",
+      "slot_label": "C11",
+      "zone": "opd_general",
+      "zone_key": "opd_general",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "09:50",
+      "scene": "社区全科门诊 · 晕厥初诊",
+      "person": "56岁 · 男性 · 物流调度员",
+      "opening_quote": "“最近两个月一喝冰汽水或者大口吞米饭，胸口发闷紧接着眼前一黑就晕过去几秒，醒来一点事没有，是不是低血糖犯了？”",
+      "soup_surface": "患者神志清、步态稳，发作均精准发生在吞咽冷饮或较干固体食物后的 3–5 秒内，意识丧失约 5–8 秒后迅速自醒，无抽搐及大小便失禁。",
+      "background_story": "既往轻度反流性食管炎 3 年，偶服法莫替丁；无糖尿病、高血压及脑卒中史。发作时家人曾立即测指尖血糖为 6.8 mmol/L，但患者仍坚信是“饿过头或颈椎压迫血管”，打算买点糖果和颈托应对。",
+      "initial_vitals": "BP 126/78 mmHg | HR 64次/分 | 静息 12 导联心电图：窦性心律，PR 间期 196 ms | 指尖血糖 6.4 mmol/L",
+      "initial_severity_key": "moderate",
+      "initial_title": "吞咽冷饮后反复短暂晕厥",
+      "initial_summary": "数秒自醒 · 血糖与静息心电正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "安排动态心电图（Holter）记录进食期间心律",
+              "detail": "24 小时 Holter 恰好捕获一次喝冰水后晕厥发作：吞咽后第 4 秒出现长达 5.2 秒的完全性房室传导阻滞伴心室停搏，随后自行恢复窦性心律。",
+              "score_delta": -16,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "结合吞咽诱发心室停搏 5.2 秒的动态心电图结果，下一步最稳妥的临床安排是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "暂停冷饮与大口快吞，尽快转诊心内科评估起搏器指征并由消化科排查食管结构病变",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "吞咽性晕厥是典型迷走神经介导的反射性晕厥：食管机械扩张或冷刺激经迷走传入神经反射性抑制窦房结/房室结，引起数秒心脏停搏。长达 5.2 秒停搏存在跌倒外伤及猝死风险，须由心内科评估永久起搏器植入，同时胃镜排查食管器质性疾病。",
+              "new_status": "心消联合评估",
+              "new_summary": "明确迷走反射性停搏"
+            },
+            {
+              "text": "既然静息心电图与血糖都正常，先嘱患者随身携带含糖饮料和颈椎牵引器观察三个月",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "动态心电图已证实超过 5 秒的严重房室传导阻滞与心室停搏，与低血糖或颈椎病无关；放任不管极易在进食或驾车饮水时发生严重摔伤甚至致命心律失常。",
+              "new_status": "停搏风险未解",
+              "new_summary": "误当良性低血糖观察"
+            },
+            {
+              "text": "立即开具口服美托洛尔减慢基础心率波动，同时安排急诊头颅血管造影排查脑动脉狭窄",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "美托洛尔等 β 受体阻滞剂会进一步抑制窦房结与房室结传导，加重吞咽诱发的心动过缓与长间歇停搏，在此场景下属于明确反向用药。",
+              "new_status": "反向加重阻滞",
+              "new_summary": "β阻滞剂恶化传导阻滞"
+            }
+          ]
+        },
+        {
+          "evolution_text": "心内科完善电生理评估并排除结构性心脏病，消化科胃镜发现食管下段轻度憩室合并反流。因长间歇反复伴晕厥，患者顺利接受双腔起搏器植入并规范抑酸治疗，此后进食饮水再未发生黑矇。",
+          "vitals": "BP 122/76 mmHg | HR 68次/分（起搏感知功能良好）| SpO2 99%",
+          "clues": [
+            {
+              "label": "交代出院后日常饮食与复诊注意事项",
+              "detail": "患者询问今后饮食节奏、用药避坑及驾车安全如何把握。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于此类吞咽诱发晕厥的康复随访，哪项生活与医疗建议最科学？",
+          "choices": [
+            {
+              "text": "细嚼慢咽、避免过冷碳酸饮料并定期随访起搏器程控，开药前主动告知缓慢性心律失常史",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "减少冷刺激与食管骤然扩张可降低迷走反射触发频率，定期程控随访并避免误服加重房室传导阻滞的药物，是长期安全管理的关键。",
+              "new_status": "平稳随访",
+              "new_summary": "规避诱因与定期程控"
+            },
+            {
+              "text": "只要装完起搏器就可以彻底恢复冰饮大口吞咽，且今后终身无需再回心内科做程控检查",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "起搏器电池寿命、电极阈值及心律事件记录均需按医嘱定期程控随访，不可植入后一劳永逸。",
+              "new_status": "漏失程控随访",
+              "new_summary": "忽视器械定期维护"
+            },
+            {
+              "text": "每次吃饭前先自行含服一片阿托品预防心跳变慢，日常无需调整进食温度和速度",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "常规口服抗胆碱药副作用大（口干、排尿困难、青光眼与心悸风险），且无法替代规范起搏器保护与饮食节律调整。",
+              "new_status": "药物滥用隐患",
+              "new_summary": "不规范自服抗胆碱药"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "吞咽性晕厥（Swallow syncope，迷走神经介导高度房室传导阻滞）",
+        "tagline": "一吞冷饮就眼前发黑，别都怪低血糖，可能是迷走神经让心跳骤停几秒",
+        "myth_buster": "很多人把反复短暂晕厥归因于低血糖或颈椎病，但静息心电图正常绝不能排除发作性心脏停搏，捕捉发作瞬间心律的动态心电图（Holter）才是破案关键。",
+        "call_120_script": "若进食时晕厥伴跌倒头部外伤、意识持续不醒超过 1 分钟或胸痛呼吸困难，应立即拨打 120。",
+        "guideline_ref": "Swallow (deglutition) syncope (Postgrad Med J 2016, PMID: 27001863)"
+      }
+    },
+    {
+      "id": "enteric_fever_travel_relapse",
+      "slot_label": "C12",
+      "zone": "opd_infection",
+      "zone_key": "opd_infection",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "周二 15:10",
+      "scene": "感染科发热门诊 · 3 号诊室",
+      "person": "周先生，31 岁，跨境设备安装工程师",
+      "opening_quote": "从南亚出差回来十来天了，连烧六天越烧越高，社区当重感冒开了药还是浑身发烫。",
+      "soup_surface": "31 岁男，南亚出差返程后持续阶梯式高热 6 天伴乏力、轻度腹胀及干咳，自服解热镇痛药反复回升，就诊感染科。",
+      "background_story": "患者 10 天前结束南亚某工业区三周出差回国，期间曾在当地路边摊多次用餐并饮用加冰冷饮。6 天前开始午后低热，随后体温逐日攀升至 39.0–39.5℃，伴食欲减退、轻微腹胀、淡漠乏力及偶发干咳，无明显咽痛流涕或剧烈腹泻。社区医院曾按病毒性感冒给予中成药及布洛芬，退热数小时后体温再次反弹。",
+      "initial_vitals": {
+        "bp": "116/72 mmHg",
+        "hr": 76,
+        "spo2": 98,
+        "temp": 39.4,
+        "rr": 18
+      },
+      "initial_severity_key": "moderate",
+      "initial_title": "归国后持续高热伴脉搏偏缓，待查病因",
+      "initial_summary": "患者连续高热 6 天，常规感冒药与退烧药仅短暂压温，需结合南亚差旅史完善床旁查体与化验排查特定输入性感染。",
+      "clues": [],
+      "stages": [
+        {
+          "stage_title": "第一阶段 · 发热门诊初筛与经验性抗感染抉择",
+          "prompt": "患者精神略显淡漠，连续高热 6 天未见好转。结合差旅史与床旁线索，当前门诊最关键的规范处置方案是什么？",
+          "time_advance_min": 30,
+          "clues": [
+            {
+              "label": "细查胸腹部体征与体温脉搏关系",
+              "detail": "体温 39.4℃ 而静息心率仅 76 次/分（高热未见相应心动过速）；前胸及上腹皮肤散在 6 枚直径 2–4 mm 淡红色斑丘疹，指压可褪色；腹软，右下腹轻压痛，脾肋下 1 cm 质软可触及。",
+              "score_delta": -6,
+              "red_flags": []
+            },
+            {
+              "label": "查血常规、肝功能及常见呼吸道/虫媒快检",
+              "detail": "白细胞 3.4×10⁹/L，中性粒细胞 64%，嗜酸性粒细胞绝对值 0.00×10⁹/L，血小板 128×10⁹/L；ALT 92 U/L，CRP 68 mg/L；甲/乙型流感核酸及登革热 NS1 抗原均为阴性。",
+              "score_delta": -6,
+              "red_flags": []
+            }
+          ],
+          "choices": [
+            {
+              "text": "用药前采集双套血培养标本送检，收治留观并经验性静脉应用头孢曲松或阿奇霉素治疗。",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "规范精准。用药前留取双套血培养是确诊及获取药敏的金标准；鉴于南亚输入株对氟喹诺酮普遍高度耐药，经验性首选静脉头孢曲松（或口服/静脉阿奇霉素）覆盖，可有效控制菌血症并降低肠出血与穿孔风险。",
+              "new_status": "留观精准抗感染",
+              "new_summary": "已留血培养并予敏感方案覆盖"
+            },
+            {
+              "text": "按差旅后常见肠道细菌感染门诊处方口服左氧氟沙星一周，嘱居家多饮水并择期复诊评估。",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "南亚及东南亚地区该病原体对环丙沙星、左氧氟沙星等氟喹诺酮类耐药率极高。未留血培养即单用左氧氟沙星口服，极易导致临床治疗失败、高热迁延进入第 2–3 周并诱发严重肠道并发症。",
+              "new_status": "耐药风险高热持续",
+              "new_summary": "经验性氟喹诺酮易治疗失败"
+            },
+            {
+              "text": "按重症病毒感染先予静脉地塞米松联合解热镇痛药强力退热，待体温平稳后再行病原排查。",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "非危重昏迷休克状态下常规使用糖皮质激素退热，不仅会暂时压低体温掩盖病情进展，还可能抑制局部免疫、加重回肠末段淋巴滤泡坏死溃疡，增加后续消化道出血与穿孔风险。",
+              "new_status": "激素掩盖病情进展",
+              "new_summary": "症状被压制而肠道风险升高"
+            }
+          ]
+        },
+        {
+          "stage_title": "第二阶段 · 住院期间突发腹痛与急腹症预警",
+          "prompt": "住院第 2 天（病程第 8 天）血培养回报革兰阴性杆菌生长，正进一步鉴定药敏。午后患者突发右下腹撕裂样剧痛伴出冷汗及黑便一次，此时应如何处置？",
+          "evolution_text": "患者面色苍白，痛苦蜷曲，腹部明显紧张拒按，心率骤升而血压较前明显下滑，提示肠道深溃疡可能已并发穿孔及消化道出血。",
+          "vitals": {
+            "bp": "92/58 mmHg",
+            "hr": 118,
+            "spo2": 97,
+            "temp": 38.6,
+            "rr": 24
+          },
+          "clues": [
+            {
+              "label": "急查腹部体征与血红蛋白变化",
+              "detail": "全腹压痛伴明显反跳痛及肌紧张，以右下腹为著，肠鸣音明显减弱；急查血红蛋白较昨日下降 26 g/L（由 142 g/L 降至 116 g/L），大便隐血强阳性。",
+              "score_delta": -10,
+              "red_flags": []
+            },
+            {
+              "label": "床旁立位腹平片及腹部平扫 CT",
+              "detail": "影像可见右侧膈下新月形游离气体影，回盲部肠壁明显增厚伴盆腹腔少量游离积液。",
+              "score_delta": -10,
+              "red_flags": []
+            }
+          ],
+          "choices": [
+            {
+              "text": "予禁食胃肠减压与晶体液复苏备血，维持敏感静脉抗菌方案并请普外科急会诊行穿孔修补。",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "处置果断规范。膈下游离气体伴明显腹膜刺激征已明确空腔脏器穿孔，迅速禁食减压、液体复苏备血、覆盖革兰阴性菌与厌氧菌并尽早外科手术修补冲洗，是挽救生命的关键。",
+              "new_status": "外科急诊手术修补",
+              "new_summary": "快速复苏并进入急诊外科通路"
+            },
+            {
+              "text": "暂按抗菌药相关胃肠道反应加用静脉抑酸止血药继续保守观察，次日清晨再复查腹部影像。",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误肠穿孔手术诱发弥漫性粪性腹膜炎与休克，遗留广泛肠粘连及肠功能受损",
+              "feedback": "已出现膈下游离气体与腹膜刺激征却按药物反应拖延至次日，肠内容物持续漏入腹腔将迅速发展为弥漫性粪性腹膜炎与感染性休克，即便后续勉强救回也常遗留广泛肠粘连与长期消化吸收障碍。",
+              "new_status": "弥漫性腹膜炎危重",
+              "new_summary": "错失急诊手术窗致重度并发症"
+            },
+            {
+              "text": "考虑腹胀便秘引发肠痉挛，先予大量温肥皂水高压灌肠通便并嘱经口饮用高渗糖盐水补液。",
+              "grade": "fatal",
+              "score_delta": -25,
+              "target_severity_key": "fatal",
+              "feedback": "回肠末段深溃疡穿孔状态下严禁灌肠或经口进食进水。高压灌肠液与口服液体将把大量含菌粪便冲入腹腔，瞬间引爆重度脓毒性休克与多器官功能衰竭致死。",
+              "new_status": "脓毒性休克死亡",
+              "new_summary": "穿孔期高压灌肠致爆发性休克"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "伤寒（肠热病，Enteric fever，伴回肠末段穿孔并发症）",
+        "tagline": "归国高热伴相对缓脉、玫瑰疹与嗜酸粒细胞归零，慎用氟喹诺酮并严防肠穿孔。",
+        "myth_buster": "伤寒并非只表现为剧烈腹泻，成人患者早期反而常以便秘或轻度腹胀、持续阶梯高热、相对缓脉和白细胞偏低为特征，极易被误当病毒感冒。南亚输入性伤寒沙门菌对氟喹诺酮耐药极高，且激素退热或穿孔时灌肠均属高危误区。",
+        "call_120_script": "医生您好，患者 31 岁男性，从南亚出差回国后持续高热八天，血培养已报革兰阴性杆菌，刚刚突发剧烈右下腹痛、黑便、腹壁发硬、心率 118 次/分、血压 92/58 mmHg，怀疑伤寒并发肠穿孔与消化道出血，目前正在禁食平卧，请紧急外科与急救介入。",
+        "guideline_ref": "Basnyat B, Qamar FN, Rupali P, Ahmed T, Parry CM. Enteric fever. BMJ. 2021;372:n437. PMID: 33637488."
+      }
+    },
+    {
+      "id": "paederus_dermatitis_summer",
+      "slot_label": "C13",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "16:15",
+      "scene": "综合医院皮肤科门诊 · 暑期急诊",
+      "person": "28岁 · 男性 · 高校博士生",
+      "opening_quote": "“昨晚熬夜开窗写论文，脖子边痒了一下我顺手一巴掌拍死了只黑红相间的小飞虫，今天醒来脖子发红起了一排小脓疱，又火辣又疼。”",
+      "soup_surface": "患者左侧颈部见一条长约 6 cm、边界清晰的线状水肿性红斑，表面密集针头大小黄白色小脓疱，且左肘屈侧对应贴合皮肤也出现对称性“亲吻样”红斑。",
+      "background_story": "既往体健，无水痘或带状疱疹复发史。昨晚拍死虫子后没洗手又顺手摸了下左肘内侧，今晨感觉颈部火辣灼痛，室友说这是“缠腰龙长脖子上了”，劝他买阿昔洛韦再涂点牙膏和白酒杀毒。",
+      "initial_vitals": "T 36.7°C | BP 118/74 mmHg | HR 76次/分 | 无发热及神经放射痛",
+      "initial_severity_key": "benign",
+      "initial_title": "拍虫后颈部条索状灼痛脓疱",
+      "initial_summary": "边界清晰 · 伴肘部对称接触斑",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对皮损形态、分布规律与虫体接触细节",
+              "detail": "皮损严格呈条带状刷痕样外观，仅局限于拍打及手指沾染部位，未按神经节段分布，亦无阵发性电击样神经痛；肘窝屈侧见典型对称接触性皮炎（亲吻征）。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合拍死黑红小虫史、条索状红斑脓疱及“亲吻征”，此刻最恰当的处理是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即用流动清水和温和肥皂水彻底洗净皮肤，局部冷敷并外用炉甘石或弱中效激素药膏",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "这是典型的隐翅虫皮炎：隐翅虫并不叮咬人，但拍碎后体液释放强刺激性隐翅虫素（pederin），可在接触部位引发条索状红斑、灼痛和无菌性脓疱，皮肤贴合处还会出现“亲吻征”。第一时间肥皂水清洗稀释毒液，配合冷敷和外用糖皮质激素软膏即可迅速控制炎症。",
+              "new_status": "规范清洗抗炎",
+              "new_summary": "及时清除隐翅虫素"
+            },
+            {
+              "text": "按颈部带状疱疹立即口服足量阿昔洛韦抗病毒，并用 75% 酒精用力擦破全部小脓疱消毒",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "隐翅虫皮炎属于毒液接触性皮炎而非病毒感染，口服阿昔洛韦无效；用酒精大力擦破脓疱不仅剧痛，还会把残余毒液涂抹扩散并诱发继发细菌感染与色素沉着。",
+              "new_status": "加重灼伤感染",
+              "new_summary": "误治并人为扩散毒液"
+            },
+            {
+              "text": "在红斑表面厚涂薄荷牙膏、风油精或花露水清凉止痛，再用创可贴密封贴紧防止见风",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "牙膏、风油精等刺激物与封闭敷贴会锁住残留隐翅虫素、加重皮肤化学性灼伤与糜烂，延长愈合时间并增加留疤风险。",
+              "new_status": "刺激加重糜烂",
+              "new_summary": "偏方封闭锁住毒液"
+            }
+          ]
+        },
+        {
+          "evolution_text": "经肥皂水彻底清洗、冷湿敷及外用糠酸莫米松乳膏 4 天后，颈部灼痛完全消失，小脓疱干燥结痂，未继发细菌感染。",
+          "vitals": "T 36.5°C | 颈部红斑明显淡化 | 无眼周波及",
+          "clues": [
+            {
+              "label": "普及夏夜防虫与遇虫正确驱离方法",
+              "detail": "患者询问宿舍纱窗破损处常飞进这种小虫，下次落在脸上或脖子上应该怎么办。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "夏秋夜间若发现黑红相间的细长隐翅虫落在皮肤上，哪项现场应对最安全？",
+          "choices": [
+            {
+              "text": "切忌直接拍打或揉搓，应轻轻吹落或用纸片拂走，若不慎拍碎及时用肥皂水冲洗且勿揉眼",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "隐翅虫本身不主动叮咬，吹走或纸片拨落就能零伤害避险；若沾染毒液后用手揉眼，可能引起严重化学性结膜角膜炎，必须先洗手再触碰眼周。",
+              "new_status": "顺利痊愈",
+              "new_summary": "掌握吹落不拍打原则"
+            },
+            {
+              "text": "只要用纸巾隔着手指把它按死在皮肤上，毒液就会全部被纸巾吸走不会伤到表皮",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "隔着纸巾用力按压同样会挤破虫体，高浓度毒液直接渗透纸巾接触皮肤，仍会引发明显条索状灼伤皮炎。",
+              "new_status": "防护误区",
+              "new_summary": "按压仍致毒液渗漏"
+            },
+            {
+              "text": "皮肤出现红斑后应每天用热水烫洗三次促进血液循环，待水疱全部挤干才能涂抹药膏",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "热水烫洗会扩张血管加剧水肿灼痛，自行挤破水疱脓疱更易导致继发细菌感染和色素沉着。",
+              "new_status": "护理不当",
+              "new_summary": "烫洗挤压延缓愈合"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "隐翅虫皮炎（Paederus dermatitis）",
+        "tagline": "黑红小虫落身上别拍打，轻轻吹走最安全；拍碎后肥皂水快冲别揉眼",
+        "myth_buster": "隐翅虫皮炎因呈条状红斑加小脓疱极易被误当成带状疱疹乱吃抗病毒药，或涂牙膏风油精加重糜烂；记住“吹走不拍、肥皂水洗、冷敷抗炎”即可。",
+        "call_120_script": "一般皮肤科门诊处理即可；若毒液不慎入眼致剧烈眼痛、畏光流泪或视力模糊，应立即大量生理盐水/清水冲洗并眼科急诊。",
+        "guideline_ref": "Paederus dermatitis (Indian J Dermatol Venereol Leprol 2017, PMID: 28584222)"
+      }
+    },
+    {
+      "id": "eosinophilic_esophagitis_impaction",
+      "slot_label": "C14",
+      "zone": "opd_digest",
+      "zone_key": "opd_digest",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:40",
+      "scene": "综合医院消化内科门诊 · 吞咽梗阻复诊",
+      "person": "31岁 · 男性 · 软件工程师",
+      "opening_quote": "“近一年吃米饭、鸡胸肉经常卡在胸口下不去，得猛灌两杯水才顺下去；按反流性食管炎吃了半年奥美拉唑，还是动不动噎住。”",
+      "soup_surface": "患者体型匀称无消瘦，自述吃流食完全顺畅，但吃干饭或瘦肉时频繁出现胸骨后滞留感，昨晚甚至卡住半小时险些去急诊。",
+      "background_story": "自幼有季节性过敏性鼻炎和轻度特应性皮炎史，无饮酒吸烟史。过去 6 个月在外院按胃食管反流病间断口服奥美拉唑，烧心感略减但食物卡顿次数反增，每次进餐都要切碎食物并大量配水。",
+      "initial_vitals": "BP 118/74 mmHg | HR 74次/分 | 血常规嗜酸性粒细胞比例 7.2%（参考 0.4–8.0%）| Hb 146 g/L",
+      "initial_severity_key": "moderate",
+      "initial_title": "吃干饭反复噎住且抑酸不佳",
+      "initial_summary": "过敏体质青年 · 频繁食物卡顿",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查阅胃镜直视表现与食管多点黏膜活检报告",
+              "detail": "胃镜见食管中下段黏膜纵行沟纹、白色渗出斑及同心圆环状改变（“气管样食管”），无明显肿瘤或溃疡；食管上中下段多点活检示每高倍镜视野（HPF）嗜酸性粒细胞达 38 个（诊断阈值 ≥15/HPF）。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合过敏史、食物嵌顿及食管活检嗜酸性粒细胞显著升高，下一步最规范的治疗是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "明确嗜酸性粒细胞性食管炎，启动局部吞服型糖皮质激素或规范饮食剔除并随访胃镜",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "有过敏背景的年轻成人反复出现固体食物吞咽梗阻/嵌顿、对常规 PPI 反应不佳，胃镜见环状沟纹及活检 ≥15 个嗜酸性粒细胞/HPF，是典型的嗜酸性粒细胞性食管炎（EoE）。规范局部吞服型激素（如布地奈德混悬液）或目标食物剔除疗法可控制黏膜炎症、防止进展为不可逆食管纤维狭窄。",
+              "new_status": "规范抗炎控制",
+              "new_summary": "阻断食管纤维化狭窄"
+            },
+            {
+              "text": "既然胃镜未见肿瘤和溃疡，继续加倍奥美拉唑剂量并嘱患者每次噎住时大口喝醋顺下食物",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "EoE 患者的食管黏膜极其脆弱如“绉纸”，食物嵌顿时强行大口灌水、喝醋或吞饭团极易导致食管黏膜撕裂甚至急性食管穿孔（Boerhaave 风险），且单靠加倍抑酸无法逆转纤维化。",
+              "new_status": "穿孔与狭窄隐患",
+              "new_summary": "强吞冲下易撕裂食管"
+            },
+            {
+              "text": "按食管真菌性炎症口服氟康唑两周，同时直接安排外科行食管下段括约肌切开手术",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "胃镜下白色渗出斑实为嗜酸性微脓肿而非念珠菌感染，且 EoE 并非贲门失弛缓症，盲目抗真菌或行括约肌切开术均偏离病因。",
+              "new_status": "误诊漏治",
+              "new_summary": "混淆白斑与真菌感染"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者接受局部吞服型布地奈德混悬液规范治疗 8 周并调整易致敏食物（乳制品/小麦），吞咽梗阻感显著消失；复查胃镜示食管白斑与纵行沟纹明显消退，活检嗜酸性粒细胞降至 4/HPF。",
+          "vitals": "BP 116/72 mmHg | HR 72次/分 | 进食固体食物顺畅无卡顿",
+          "clues": [
+            {
+              "label": "交代长期维持管理与突发食物嵌顿急诊指征",
+              "detail": "患者询问症状好了以后能否立刻停药，以及万一哪天又卡住食物吐口水该怎么办。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于嗜酸性粒细胞性食管炎的长期随访与突发食物嵌顿应急，哪项指导最准确？",
+          "choices": [
+            {
+              "text": "该病易复发需遵医嘱维持治疗与复查；若突发完全吞不下口水或胸痛须急诊内镜取出勿硬吞",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "EoE 属于慢性免疫介导疾病，停药后复发率高，需维持治疗防止管腔纤维狭窄；一旦突发完全性食物嵌顿（连唾液都咽不下），必须急诊胃镜安全取出，切忌吞馒头或喝碳酸饮料硬冲。",
+              "new_status": "长期达标随访",
+              "new_summary": "掌握维持与急诊红旗"
+            },
+            {
+              "text": "只要复查一次胃镜好转即可终身停药，以后万一再噎住趁早大口喝热汤就能顺下去",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "过早彻底停药后多数患者数月内组织学复发并悄然形成食管狭窄，且热汤强冲完全嵌顿的食物存在烫伤与食管穿孔双重风险。",
+              "new_status": "复发穿孔风险",
+              "new_summary": "忽视慢性维持必要性"
+            },
+            {
+              "text": "吞服局部激素药液后应迅速大量喝水漱口并随即进餐，以防药物残留在食管表面造成刺激",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "吞服型局部激素恰恰需要药液短暂涂覆食管黏膜发挥局部抗炎作用，规范用法为吞服后 30 分钟内暂不饮水进食（但可轻漱口吐出防口腔念珠菌）。",
+              "new_status": "用法反向",
+              "new_summary": "立即饮水冲走局部药效"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "嗜酸性粒细胞性食管炎（Eosinophilic esophagitis，EoE）",
+        "tagline": "过敏体质年轻人吃干饭总噎住、抑酸无效，胃镜别漏做食管活检",
+        "myth_buster": "很多人把反复吞咽卡顿当成“吃太快”或“反流性食管炎”，但 EoE 需靠胃镜下多点活检（≥15 个嗜酸性粒细胞/HPF）才能确诊，长期漏治会进展为食管狭窄与急性嵌顿穿孔。",
+        "call_120_script": "若突发食物完全卡死食管、连唾液都无法下咽、剧烈胸痛或颈部皮下捻发感，需立即急诊或拨打 120 排查食管嵌顿与穿孔。",
+        "guideline_ref": "ACG Clinical Guideline: Diagnosis and Management of Eosinophilic Esophagitis (Am J Gastroenterol 2025, PMID: 39745304)"
+      }
+    },
+    {
+      "id": "reactive_arthritis_post_enteric",
+      "slot_label": "C15",
+      "zone": "opd_rheum",
+      "zone_key": "opd_rheum",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "10:25",
+      "scene": "综合医院风湿免疫科门诊 · 关节肿痛初诊",
+      "person": "29岁 · 男性 · 健身教练",
+      "opening_quote": "“半个月前吃坏肚子拉了几天，这周右膝盖和左脚踝突然肿得下不了地，脚后跟也疼，眼睛还发红，验血尿酸正常，医生说不是痛风。”",
+      "soup_surface": "患者扶拐步入诊室，右膝关节明显肿胀积液、皮温略高，左踝及右侧跟腱附着点压痛显著，双眼球结膜轻度充血伴少量分泌物。",
+      "background_story": "3 周前在外聚餐后出现发热、腹痛、水样腹泻 4 天，粪便培养曾提示沙门菌阳性，对症补液后腹泻已完全自愈。无痛风及外伤史，无不洁性接触史，外院因关节肿痛经验性给予静脉头孢曲松 5 天但关节肿胀无明显缓解。",
+      "initial_vitals": "T 37.4°C | BP 120/76 mmHg | HR 82次/分 | ESR 58 mm/h（参考 <15）| CRP 46 mg/L（参考 <5）| 血尿酸 340 μmol/L",
+      "initial_severity_key": "moderate",
+      "initial_title": "腹泻痊愈后突发膝踝肿痛眼红",
+      "initial_summary": "下肢不对称关节炎 · 伴跟腱痛结膜炎",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行右膝关节穿刺抽液检查与 HLA-B27 检测",
+              "detail": "关节液呈淡黄浑浊、白细胞 18×10⁹/L，革兰染色、细菌培养及偏振光显微镜查尿酸盐/焦磷酸钙结晶均完全阴性；HLA-B27 阳性，类风湿因子及抗 CCP 抗体阴性。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合沙门菌肠炎史、关节液无菌无结晶、跟腱附着点炎及眼红，当前最规范的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "明确肠道感染后反应性关节炎，停用无效长程抗生素，首选足量 NSAIDs 抗炎并请眼科排查葡萄膜炎",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "在沙门菌、志贺菌或弯曲菌肠炎痊愈 1–4 周后，出现下肢不对称寡关节炎、跟腱附着点炎及眼部受累，且关节液无菌无结晶，是典型的反应性关节炎（属脊柱关节炎谱系）。它由感染触发的无菌性免疫反应介导，长程抗生素对肠道触发型无效，应首选 NSAIDs 抗炎并务必请眼科区分结膜炎与前葡萄膜炎。",
+              "new_status": "规范抗炎护眼",
+              "new_summary": "停无效抗菌药防虹膜炎"
+            },
+            {
+              "text": "按难治性化脓性关节炎立即升级万古霉素联合切开关节镜清创灌洗，禁止使用止痛抗炎药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "关节液涂片与培养均已明确阴性、无高热寒战毒血征象，盲目行关节镜清创手术和升级强效抗生素不仅带来不必要创伤，还延误了真正有效的抗炎止痛治疗。",
+              "new_status": "过度外科抗菌",
+              "new_summary": "误把无菌关节炎当化脓"
+            },
+            {
+              "text": "按不典型痛风立即启动大剂量非布司他降尿酸，同时口服秋水仙碱并嘱卧床休息暂缓眼科检查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "偏振光显微镜已排除尿酸盐结晶且血尿酸正常，反应性关节炎并非痛风；盲目使用降尿酸药毫无依据，且忽略眼红可能掩盖的急性前葡萄膜炎风险。",
+              "new_status": "误当痛风处置",
+              "new_summary": "漏查眼部葡萄膜炎"
+            }
+          ]
+        },
+        {
+          "evolution_text": "眼科裂隙灯检查排除了前葡萄膜炎，确诊为轻度无菌性结膜炎。停用抗生素并规律口服塞来昔布联合冰敷及渐进康复锻炼 4 周后，膝踝肿痛与眼红明显消退，CRP 回落至正常。",
+          "vitals": "T 36.6°C | BP 118/74 mmHg | CRP 4.2 mg/L（参考 <5）| 右膝积液基本吸收",
+          "clues": [
+            {
+              "label": "交代后续复发预警与慢性转归随访要点",
+              "detail": "患者询问 HLA-B27 阳性是否意味着一定会变成强直性脊柱炎，以及今后出现哪些症状需要尽快复诊。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "针对反应性关节炎恢复期随访与 HLA-B27 阳性解读，哪项沟通最客观准确？",
+          "choices": [
+            {
+              "text": "多数可在数月内缓解，但 HLA-B27 阳性者易复发或慢性化，若再出现眼痛畏光或晨僵背痛需及时复诊",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "大多数反应性关节炎呈自限性（3–12 个月缓解），但 HLA-B27 阳性提示复发或向慢性脊柱关节炎演变风险略高，需警惕急性眼痛畏光（葡萄膜炎）及炎性腰背痛，持续不缓解时可由风湿科加用柳氮磺吡啶等改善病情药物。",
+              "new_status": "科学随访康复",
+              "new_summary": "警惕复发与眼部红旗"
+            },
+            {
+              "text": "只要查出 HLA-B27 阳性就必然在一年内发展为重度强直性脊柱炎，应立即终生注射生物制剂",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "普通人群中亦有 4%–8% 携带 HLA-B27 却终身不发病，单凭基因阳性既不能确诊强直性脊柱炎，也不构成立即终身使用生物制剂的指征。",
+              "new_status": "过度医疗恐慌",
+              "new_summary": "误解HLA-B27阳性意义"
+            },
+            {
+              "text": "既然源头是肠道细菌感染，今后每季度自行口服一周左氧氟沙星即可彻底避免关节炎再次复发",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "预防性滥用氟喹诺酮类抗生素既不能预防反应性关节炎复发，反而可能带来跟腱炎/断裂风险（尤其在已有跟腱附着点炎时雪上加霜）。",
+              "new_status": "用药反伤跟腱",
+              "new_summary": "喹诺酮加重跟腱风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "肠道感染后反应性关节炎（Reactive arthritis）",
+        "tagline": "拉肚子好转后突现膝踝肿痛、脚跟痛加眼红，警惕无菌性反应性关节炎",
+        "myth_buster": "反应性关节炎不是关节里进了细菌，而是肠道或泌尿道感染触发的免疫“误伤”；排除化脓性关节炎后，长程抗生素通常无效，规范 NSAIDs 抗炎与眼科裂隙灯排查才是关键。",
+        "call_120_script": "常规风湿免疫科及眼科门诊诊治即可；若出现高热寒战、单个关节极度红肿热痛无法活动，需急诊优先排除化脓性关节炎。",
+        "guideline_ref": "Reactive Arthritis Update: Spotlight on New and Rare Infectious Agents Implicated as Pathogens (Curr Rheumatol Rep 2021, PMID: 34196842)"
+      }
+    },
+    {
+      "id": "chronic_hypervitaminosis_a_iih",
+      "slot_label": "C16",
+      "zone": "opd_nutrition",
+      "zone_key": "opd_nutrition",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "13:55",
+      "scene": "综合医院营养与内科联合门诊 · 头痛排查",
+      "person": "30岁 · 女性 · 新媒体运营",
+      "opening_quote": "“头胀痛了快两个月，早晨刚醒和躺平时最重，这周看电脑字幕偶发重影，皮肤还大片掉皮干裂，我每天吃那么多护眼护肤补剂怎么还越来越差？”",
+      "soup_surface": "患者口唇干裂脱屑、手掌及小腿皮肤明显干燥脱皮、头发稀疏易断，神经查体无肢体偏瘫，自述弯腰或咳嗽时全头搏动性胀痛加剧。",
+      "background_story": "既往体健，BMI 20.5 kg/m²（非肥胖）。过去 9 个月为“抗老淡斑护眼”，同时每日网购服用高浓缩鱼肝油、视黄醇抗衰胶囊及多维复合片，折合每日摄入预成型维生素 A 约 45,000 IU（成人安全上限 UL 为 10,000 IU/天），还曾间断外用高浓度维 A 酸。",
+      "initial_vitals": "BP 116/74 mmHg | HR 78次/分 | ALT 112 U/L（参考 7–40）| 血钙 2.74 mmol/L（参考 2.11–2.52）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "吃补剂后晨起头痛复视脱皮",
+      "initial_summary": "转氨酶轻高血钙偏高 · 伴视物重影",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完善眼底检查、头颅 MRI/MRV 与腰穿测压",
+              "detail": "眼底镜见双侧视乳头显著水肿伴边缘模糊；头颅 MRI/MRV 排除颅内肿瘤与静脉窦血栓；腰椎穿刺脑脊液初压高达 310 mmH2O（参考 80–180），脑脊液生化常规正常，血清视黄醇浓度明显超标。",
+              "score_delta": -18
+            }
+          ],
+          "prompt": "结合长期超量维生素 A 摄入、双侧视乳头水肿与高颅压，最关键的临床处理是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "明确慢性维生素 A 中毒致颅内压增高，立即停用全部含维 A 补剂并予乙酰唑胺降颅压护视力",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "脂溶性维生素 A 在肝脏蓄积极难快速排出，长期每日超量摄入可诱发假性脑瘤（继发性颅内压增高，表现为晨起加重的头痛、双侧视乳头水肿与外展神经麻痹复视）、皮肤脱屑、肝损及高钙血症。必须立即全面停用所有含视黄醇/鱼肝油补剂，并在神经科与眼科协作下用乙酰唑胺降颅压以保护视神经。",
+              "new_status": "停补剂降颅压",
+              "new_summary": "保住视神经阻断中毒"
+            },
+            {
+              "text": "既然头颅 MRI 排除了脑肿瘤，按普通偏头痛口服止痛药并继续服用护眼鱼肝油帮助缓解复视",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续高颅压压迫双侧视神经致不可逆萎缩失明，并进展为慢性肝纤维化。",
+              "feedback": "高颅压伴视乳头水肿若未停用致病维生素 A 且不降颅压，视神经会因持续缺血水肿发生不可逆萎缩失明，同时肝脏星状细胞持续蓄积可致肝硬化。",
+              "new_status": "视神经萎缩风险",
+              "new_summary": "继续服毒补剂加重高颅压"
+            },
+            {
+              "text": "因皮肤干燥脱屑与转氨酶升高，先予大剂量静脉糖皮质激素冲击并加服护肝片观察一个月",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "未识别并停用真正的致病元凶（过量维生素 A）而盲目大剂量使用糖皮质激素，不仅无助于清除体内蓄积，停减激素时反而易诱发颅内压反跳恶化。",
+              "new_status": "未除致病源",
+              "new_summary": "遗漏补剂中毒真凶"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即停用所有鱼肝油与视黄醇类补剂，并口服乙酰唑胺降颅压治疗 6 周后，患者头痛与复视完全消退，眼底视乳头水肿明显减轻，ALT 与血钙恢复至正常范围。",
+          "vitals": "BP 114/72 mmHg | ALT 28 U/L | 血钙 2.34 mmol/L | 视野检查正常",
+          "clues": [
+            {
+              "label": "开展营养补剂安全上限与备孕避坑宣教",
+              "detail": "患者后怕地表示以前一直觉得“维生素多吃点总没坏处”，并询问动物肝脏和胡萝卜今后还能不能吃。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于维生素 A 的科学补充与食品安全，哪项营养科普最准确？",
+          "choices": [
+            {
+              "text": "脂溶性维生素 A 易蓄积中毒且有致畸性，切忌叠加多种补剂，日常靠蔬果 β-胡萝卜素更安全",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "植物中的 β-胡萝卜素按需转化、不会导致维生素 A 中毒（过量仅引起可逆性皮肤发黄）；而补剂和动物肝脏中的预成型视黄醇易在体内蓄积，成人长期切勿超过 10,000 IU/天，备孕及孕早期更须严防过量致畸。",
+              "new_status": "科学营养康复",
+              "new_summary": "区分视黄醇与胡萝卜素"
+            },
+            {
+              "text": "只要把鱼肝油换成更贵的进口天然维生素 A 软胶囊，因为来源天然就不会在肝脏蓄积中毒",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "无论天然提取还是人工合成，只要是预成型维生素 A（视黄醇/视黄酯），超量摄入后在体内的代谢蓄积与毒性完全相同。",
+              "new_status": "天然补剂误区",
+              "new_summary": "忽视剂量与蓄积本质"
+            },
+            {
+              "text": "以后必须彻底戒掉胡萝卜、南瓜、芒果等所有橙黄色蔬果，否则仍会再次引发颅内压升高",
+              "grade": "suboptimal",
+              "score_delta": -10,
+              "feedback": "橙黄色蔬果所含为维生素 A 原（β-胡萝卜素），人体对其向维生素 A 的转化受负反馈调节，正常食用不会诱发高颅压或肝毒性。",
+              "new_status": "过度忌口",
+              "new_summary": "混淆胡萝卜素与视黄醇"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "慢性维生素 A 中毒致继发性颅内压增高（Hypervitaminosis A）",
+        "tagline": "脂溶性维生素不是吃越多越补，叠加高剂量鱼肝油会伤肝、伤视神经",
+        "myth_buster": "很多人把叠加吃多种网红补剂当成“精致养生”，却忽略了预成型维生素 A（视黄醇）极易在体内蓄积，超量服用数月即可引起假性脑瘤高颅压、肝损与脱发脱皮。",
+        "call_120_script": "常规神经内科与眼科急诊/专科门诊评估即可；若突发剧烈头痛伴喷射性呕吐、意识障碍或单眼/双眼视力骤降，需立即急诊就医。",
+        "guideline_ref": "Clinical Spectrum and Management of Hypervitaminosis A: A Systematic Review of Case-Based Evidence (Clin Chim Acta 2026, PMID: 42176931)"
+      }
+    },
+    {
+      "id": "pyridoxine_excess_neuropathy",
+      "slot_label": "C17",
+      "zone": "opd_internal",
+      "zone_key": "opd_internal",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "15:20",
+      "scene": "综合医院普通内科门诊 · 肢体麻木排查",
+      "person": "42岁 · 男性 · 金融分析师",
+      "opening_quote": "“最近三个月双脚底像套了厚袜子、走路踩棉花，晚上关灯差点摔倒；我查网上说手脚麻是缺维生素 B，赶紧把 B 族加倍吃了反而越来越麻。”",
+      "soup_surface": "患者神志清、四肢肌力基本正常，但闭目直立时身体明显摇晃（Romberg 征阳性），双下肢远端呈对称性袜套样针刺觉与震动觉减退。",
+      "background_story": "无糖尿病、酗酒及化疗药物史。过去 8 个月因高强度加班抗疲劳，每日同时服用大剂量“高能 B 族复合片”、健身蛋白粉强化剂及 2–3 罐功能能量饮料，核对成分表发现其每日仅维生素 B6（吡哆醇）合计摄入高达 260 mg（成人推荐日需量仅约 1.3–1.7 mg）。近 1 个月自觉脚麻后又自行将 B 族片加倍。",
+      "initial_vitals": "BP 124/78 mmHg | HR 76次/分 | 空腹血糖 5.1 mmol/L | 糖化血红蛋白 5.3% | 维生素 B12 620 pg/mL（正常）",
+      "initial_severity_key": "moderate",
+      "initial_title": "越补 B 族越重的双足袜套麻木",
+      "initial_summary": "踩棉花感共济失调 · 血糖与 B12 正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核查血清吡哆醇（维生素 B6）水平与神经肌电图",
+              "detail": "血清维生素 B6（磷酸吡哆醛）浓度高达正常上限的 8 倍；肌电图提示双下肢纯感觉性轴索型周围神经损害，运动神经传导基本保留。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合高剂量叠加摄入史、血 B6 剧增及纯感觉神经病表现，当前最核心的干预处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即停用所有含维生素 B6 的补剂与功能饮料，神经科随访并开展平衡与步态康复训练",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "水溶性维生素并非全无过量风险！维生素 B6（吡哆醇）是少数明确具有剂量依赖性神经毒性的水溶性维生素，长期每日超量摄入会损伤背根神经节大直径感觉神经纤维，导致对称性袜套样麻木与感觉性共济失调。立即彻底停用所有含 B6 来源是唯一根本治法。",
+              "new_status": "彻底停用B6来源",
+              "new_summary": "阻断背根神经节损伤"
+            },
+            {
+              "text": "既然肌电图提示周围神经轴索受损，立即加用含高剂量 B1/B6/B12 的复合营养神经针剂静滴",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续超量吡哆醇致背根神经节坏死，遗留永久深感觉缺失与步态障碍。",
+              "feedback": "临床上最遗憾的医源性陷阱就是看到“周围神经病变”习惯性开复方维生素 B 针剂，结果把本就中毒的维生素 B6 推向更高浓度，造成不可逆的背根神经节坏死。",
+              "new_status": "加重神经毒性",
+              "new_summary": "反向加量致不可逆损伤"
+            },
+            {
+              "text": "按隐匿性糖尿病前期先予二甲双胍改善胰岛素抵抗，同时仅把能量饮料减半继续服原 B 族片",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "患者血糖与糖化血红蛋白均完全正常，并非糖尿病周围神经病变；继续服用高剂量 B 族片无法阻断神经轴索的持续变性。",
+              "new_status": "病因误判",
+              "new_summary": "未停高剂量B6药源"
+            }
+          ]
+        },
+        {
+          "evolution_text": "全面停用高剂量 B 族补剂与功能饮料后，前两周麻木感略有短暂波动（“滑行现象”），随后 4 个月内双足麻木与踩棉花感稳步减轻，闭目站立平衡明显改善。",
+          "vitals": "BP 120/76 mmHg | 血清维生素 B6 恢复正常范围 | Romberg 征转阴",
+          "clues": [
+            {
+              "label": "向患者科普水溶性维生素安全边界与叠加盲区",
+              "detail": "患者惊讶地表示一直听说“水溶性维生素吃多了会随尿排掉，根本不会中毒”。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于维生素 B6 过量与日常营养补充剂使用，哪项认知最符合临床事实？",
+          "choices": [
+            {
+              "text": "水溶性维生素 B6 长期超量同样伤神经，服用多种补剂与功能饮料前须核对成分表总剂量",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "不同品牌的复合维生素、褪黑素软糖、镁片和功能饮料常同时添加维生素 B6，叠加后极易悄无声息突破安全上限，定期核对总剂量才能避免“补出神经病”。",
+              "new_status": "稳步恢复",
+              "new_summary": "破除水溶性绝对安全观"
+            },
+            {
+              "text": "停用维生素 B6 两周内若麻木没有迅速消失，说明不是中毒所致，应重新恢复补充以防缺乏",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "维生素 B6 神经病存在著名的“停药滑行现象”（coasting），停药后数周内症状可能先短暂持续甚至微重，随后才需数月缓慢修复，切勿误判而重新服药。",
+              "new_status": "误判恢复节奏",
+              "new_summary": "忽视停药滑行现象"
+            },
+            {
+              "text": "只要每次吃高剂量 B 族片后多喝两升白开水把尿冲淡，就能完全避免维生素 B6 蓄积伤神经",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "多喝水无法抵消高浓度吡哆醇对背根神经节及活性酶的竞争性抑制毒性，控制摄入总量在安全范围内才是根本。",
+              "new_status": "代谢误区",
+              "new_summary": "误信多喝水可解毒"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "慢性维生素 B6（吡哆醇）过量所致感觉性周围神经病",
+        "tagline": "手脚麻木别盲目加倍吃 B 族，维生素 B6 补过头反而把神经补坏",
+        "myth_buster": "“水溶性维生素多吃会随尿排掉、绝对安全”是一个流传甚广的误区。长期叠加高剂量 B 族补剂、功能饮料导致维生素 B6 超标，恰恰会引发袜套样麻木与踩棉花感。",
+        "call_120_script": "常规内科及神经内科门诊评估即可；若突发急性双下肢无力进展迅速或伴呼吸吞咽困难，需立即急诊排除吉兰-巴雷综合征或脊髓压迫。",
+        "guideline_ref": "The Role of Vitamin B6 in Peripheral Neuropathy: A Systematic Review (Nutrients 2023, PMID: 37447150)"
+      }
+    },
+    {
+      "id": "adult_aortic_coarctation_htn",
+      "slot_label": "C18",
+      "zone": "opd_cardio",
+      "zone_key": "opd_cardio",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "11:05",
+      "scene": "综合医院心内科高血压门诊 · 青年难治性高血压",
+      "person": "27岁 · 男性 · 建筑结构工程师",
+      "opening_quote": "“我才二十七岁，不胖也不怎么吃咸，吃了三种降压药血压还是 170 多，最近跑步小腿老发酸发沉，总觉得是熬夜压力大。”",
+      "soup_surface": "患者体格偏壮、上肢肌肉较发达，静息右上臂血压明显升高，诉近半年常有劳累后头痛、偶发鼻出血及快走时双小腿乏力酸胀。",
+      "background_story": "24 岁体检即发现血压 166/98 mmHg，外院按原发性高血压先后联合氨氯地平、缬沙坦与氢氯噻嗪规律服药，上臂血压仍持续波动在 165–178/94–104 mmHg。既往仅常规测过右上臂血压，从未测过四肢血压或听诊背部血管杂音。",
+      "initial_vitals": "右上臂 BP 176/98 mmHg | HR 78次/分 | 血钾 4.1 mmol/L | 肌酐 78 μmol/L | 心电图：左心室高电压",
+      "initial_severity_key": "high_risk",
+      "initial_title": "青年三联降压仍 176 mmHg",
+      "initial_summary": "运动小腿发酸 · 常规仅测右上臂",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行四肢同步血压测量、股动脉触诊与胸背部听诊",
+              "detail": "右上臂 BP 176/98 mmHg，右下肢腘动脉 BP 仅 116/74 mmHg（上肢比下肢高 60 mmHg）；双侧股动脉搏动明显微弱且较桡动脉显著延迟；左肩胛间区可闻及收缩期血管杂音。",
+              "score_delta": -18,
+              "red_flags": [
+                "aortic_catastrophe"
+              ]
+            }
+          ],
+          "prompt": "面对上肢高压、下肢低压伴股动脉延迟及肩胛间区杂音，当前最关键的下一步是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "高度提示成人主动脉缩窄，安排主动脉 CTA 与心脏超声明确狭窄并转心脏大血管中心评估",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "青年难治性高血压合并上肢血压显著高于下肢（差值 ≥20 mmHg）、桡-股动脉脉搏延迟及背部收缩期杂音，是成人先天性主动脉缩窄的经典体征。应尽快行胸主动脉 CTA 与经胸超声心动图（同步排查合并二叶式主动脉瓣），评估经导管覆膜支架或外科矫治，避免脑出血或主动脉夹层。",
+              "new_status": "CTA明确缩窄",
+              "new_summary": "锁定继发性高血压真凶"
+            },
+            {
+              "text": "直接加用第四种强效扩血管降压药将上臂血压迅速压到 110/70 mmHg，半年后再复查门诊",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未解除主动脉狭窄且激进降压致肾脏低灌注，并遗留脑出血与夹层隐患。",
+              "feedback": "主动脉缩窄属于解剖机械梗阻，强行把上臂血压大幅压低会使狭窄远端的肾脏与下肢血压跌至缺血阈值诱发肾损伤，且不解除缩窄患者仍长期面临脑出血、心衰及主动脉破裂高危风险。",
+              "new_status": "远端低灌注风险",
+              "new_summary": "忽视解剖狭窄盲目强降"
+            },
+            {
+              "text": "按运动性下肢动脉粥样硬化先开具阿托伐他汀与阿司匹林，嘱加强长跑锻炼改善侧支循环",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "27 岁青年突发上下肢压差 60 mmHg 及背部杂音绝非普通动脉硬化；在严重主动脉缩窄伴上肢高血压未矫治前鼓励剧烈长跑，极易诱发高血压危象、主动脉夹层或颅内动脉瘤破裂。",
+              "new_status": "运动危象隐患",
+              "new_summary": "漏诊先天大血管畸形"
+            }
+          ]
+        },
+        {
+          "evolution_text": "胸主动脉 CTA 证实左锁骨下动脉远端主动脉峡部重度局限性缩窄（最窄处内径 4 mm）伴丰富肋间侧支循环，超声提示合并二叶式主动脉瓣。患者在心脏大血管中心顺利完成经皮主动脉覆膜支架置入术，术后上下肢压差降至 6 mmHg。",
+          "vitals": "右上臂 BP 128/78 mmHg | 下肢 BP 124/76 mmHg | HR 72次/分 | 股动脉搏动有力",
+          "clues": [
+            {
+              "label": "交代矫治术后终身随访与血压/脑血管筛查要点",
+              "detail": "患者术后血压明显回落，询问支架放好后是不是就彻底痊愈、以后不用再查心脏和血管了。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于成人主动脉缩窄支架矫治术后的长期管理，哪项随访建议最符合指南？",
+          "choices": [
+            {
+              "text": "需终身在成人先心病门诊定期随访，监测四肢血压、支架区再狭窄/动脉瘤及二叶主动脉瓣功能",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "即使成功解除解剖缩窄，成人患者仍可能存在残余高血压、支架处再缩窄或假性动脉瘤风险，且常合并二叶主动脉瓣与颅内动脉瘤，必须终身定期心血管影像与血压随访。",
+              "new_status": "规范先心随访",
+              "new_summary": "长期守护大血管与瓣膜"
+            },
+            {
+              "text": "只要术后第一次复查上臂血压正常，就可以立即停用全部降压药且无需再做影像复查",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "由于长期动脉顺应性重塑，约半数成人缩窄矫治后仍需长期小剂量降压管理，且必须定期影像学排查再缩窄或动脉瘤形成。",
+              "new_status": "随访脱管",
+              "new_summary": "忽视残余高压与再狭窄"
+            },
+            {
+              "text": "术后只要平时测血压只看左手臂数值达标即可，不需要再做双上肢或上下肢血压对比",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "若支架邻近左锁骨下动脉开口，单测左上臂可能掩盖再缩窄或压差变化，随访时常规核对右上臂与下肢血压差才是可靠哨兵。",
+              "new_status": "监测盲区",
+              "new_summary": "单侧测压易漏再缩窄"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "成人先天性主动脉缩窄（Coarctation of the aorta）",
+        "tagline": "年轻人难治性高血压，别忘量一下下肢血压、摸一摸股动脉",
+        "myth_buster": "青年高血压绝不能直接贴上“熬夜原发性高血压”标签；一次免费的上下肢血压对比和股动脉触诊，就能揪出潜伏二十余年的主动脉缩窄，避免中青年脑出血或夹层悲剧。",
+        "call_120_script": "常规心内科/心脏大血管中心评估即可；若突发撕裂样胸背痛、剧烈炸裂头痛或意识障碍，应立即呼叫 120 排查主动脉夹层或颅内出血。",
+        "guideline_ref": "Long-term mortality and cardiovascular burden for adult survivors of coarctation of the aorta (Heart 2019, PMID: 30923175)"
+      }
+    },
+    {
+      "id": "post_colonoscopy_splenic_rupture",
+      "slot_label": "C19",
+      "zone": "opd_surgery",
+      "zone_key": "opd_surgery",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "16:40",
+      "scene": "综合医院普外科急诊门诊 · 检查后复诊",
+      "person": "58岁 · 女性 · 退休教师",
+      "opening_quote": "“昨天下午做完无痛肠镜，医生说肠道干干净净连息肉都没切，可今早开始左上腹越来越疼，连左肩膀也跟着酸痛，站起来就头晕冒冷汗。”",
+      "soup_surface": "患者面色苍白，半坐位护腹，左上腹压痛伴轻度肌紧张，自述左侧肩顶部持续放射性酸痛（Kehr 征），无便血、无发热，排气排便已恢复。",
+      "background_story": "既往曾行阑尾切除术，无抗凝药使用史。16 小时前常规体检行无痛结肠镜检查，肠镜报告仅提示“结肠脾曲通过略费力，全结肠未见息肉或肿物，未做活检及切除”。家属以为只是“做肠镜打气没排干净”，在家帮她顺时针用力揉了半小时肚子并热敷，结果腹痛头晕更重。",
+      "initial_vitals": "BP 88/54 mmHg | HR 116次/分 | SpO2 98% | 血红蛋白 84 g/L（昨日术前 126 g/L）",
+      "initial_severity_key": "very_high",
+      "initial_title": "无痛肠镜后腹痛左肩痛低血压",
+      "initial_summary": "血红蛋白骤降 · 面色苍白休克预警",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "立即床旁腹部 FAST 超声并核对立位腹平片",
+              "detail": "床旁 FAST 超声示脾周及肝肾隐窝大量无回声游离液性暗区，脾包膜连续性中断；立位腹平片未见膈下游离气体。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "面对无痛肠镜后血压 88/54、血红蛋白骤降 42 g/L 及脾周大量积液，首要抢救决策是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即建立双静脉通路液体复苏与备血，急诊增强 CT 或直接联合外科/介入行脾动脉栓塞或手术",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "结肠镜后脾破裂虽罕见却极其凶险，多因镜身通过结肠脾曲时牵拉脾结肠韧带或既往腹腔粘连撕裂脾包膜所致，即便未切息肉也可在术后 24 小时内发生。左上腹痛 + 左肩放射痛（Kehr 征）+ 休克 + 血红蛋白骤降高度指向腹腔内出血，必须立刻抗休克复苏并由外科/介入紧急止血。",
+              "new_status": "抗休克紧急止血",
+              "new_summary": "及时识破迟发性脾破裂"
+            },
+            {
+              "text": "既然肠镜未切息肉且腹平片无膈下游离气体，按肠镜注气腹胀予解痉药加腹部热敷留观六小时",
+              "grade": "fatal",
+              "score_delta": -24,
+              "target_severity_key": "fatal",
+              "red_flags": [
+                "shock",
+                "irreversible_death"
+              ],
+              "feedback": "没有膈下游离气体只能排除典型消化道穿孔，绝不能排除实质脏器破裂内出血！在血压 88/54 mmHg 且血红蛋白骤降 42 g/L 的失血性休克状态下仅予热敷解痉，迅速进展为失血性休克心跳骤停死亡。",
+              "new_status": "失血性休克死亡",
+              "new_summary": "误当肠镜胀气延误止血"
+            },
+            {
+              "text": "先立即安排急诊二次结肠镜复查，直视下寻找肠壁隐匿出血点并尝试内镜下钛夹止血",
+              "grade": "fatal",
+              "score_delta": -22,
+              "target_severity_key": "fatal",
+              "red_flags": [
+                "shock",
+                "irreversible_death"
+              ],
+              "feedback": "出血位于腹腔内的脾脏而非肠腔内（无便血且超声见大量腹腔游离积液），强行二次肠镜充气牵拉会瞬间撕大脾脏裂口并诱发麻醉循环崩溃，直接导致术中死亡。",
+              "new_status": "二次肠镜致大出血",
+              "new_summary": "充气牵拉撕大脾脏裂口"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊迅速双通道补液输血稳定血压，增强 CT 证实脾脏 III 级包膜下撕裂伴活动性造影剂外溢。介入科紧急行选择性脾动脉栓塞术成功止血，保住了大部分脾脏实质，术后 12 小时血压与血红蛋白企稳。",
+          "vitals": "BP 116/72 mmHg | HR 82次/分 | Hb 98 g/L（稳定）| 腹痛显著缓解",
+          "clues": [
+            {
+              "label": "复盘肠镜术后居家红旗症状与康复随访",
+              "detail": "家属深感后怕，询问以后做完胃肠镜回家，哪些症状属于正常胀气、哪些情况需要尽快返院。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于无痛结肠镜检查离院后的自我观察，哪项安全提醒最准确？",
+          "choices": [
+            {
+              "text": "轻度胀气排气后应很快缓解，若出现持续加重的左上腹痛、左肩放射痛、头晕或冷汗须立即急诊",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "肠镜后普通注气腹胀随排气多在数小时内消退；若腹痛持续加重、放射至左肩（膈肌受血液刺激的 Kehr 征）或伴头晕心慌，哪怕没切息肉也必须立即急诊排查穿孔或脾破裂。",
+              "new_status": "保脾止血脱险",
+              "new_summary": "牢记肠镜术后红旗"
+            },
+            {
+              "text": "只要肠镜报告写着未切息肉且没有拉血便，回家后无论肚子怎么痛都可以靠揉腹热敷缓解",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "脾破裂属于腹腔内实质脏器出血，既不表现便血也常发生在未做切除的诊断性肠镜后；用力揉腹和热敷会加速内出血。",
+              "new_status": "危险护理误区",
+              "new_summary": "忽视非穿孔内出血"
+            },
+            {
+              "text": "肠镜后所有严重并发症都会在检查室苏醒的半小时内发作，只要顺利走出医院就无需担忧",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "结肠镜相关脾破裂与迟发性穿孔常在检查后 6–48 小时内逐渐显露症状，出院后 2–3 天内仍须保持警惕。",
+              "new_status": "时间窗盲区",
+              "new_summary": "低估迟发性并发症"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "结肠镜检查后迟发性脾破裂（Post-colonoscopy splenic injury）",
+        "tagline": "肠镜没切息肉也会伤到脾，术后左上腹痛连着左肩痛、头晕冷汗快急诊",
+        "myth_buster": "很多人以为肠镜只怕“切息肉出血或穿孔”，但镜身过脾曲时的牵拉也可致迟发性脾破裂内出血；没有便血、立位腹平片无游离气体绝不等于安全。",
+        "call_120_script": "58 岁女性昨日行无痛结肠镜后今晨突发左上腹痛放射至左肩，伴头晕冷汗、血压 88/54 mmHg，高度警惕腹腔内出血/脾破裂，请立即 120 急救转运。",
+        "guideline_ref": "Splenic injury associated with colonoscopy in hospitalized patients: Incidence, risk factors, management, and outcome (Endosc Int Open 2024, PMID: 39691743)"
+      }
+    },
+    {
+      "id": "acute_phosphate_nephropathy",
+      "slot_label": "C20",
+      "zone": "opd_renal",
+      "zone_key": "opd_renal",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:55",
+      "scene": "综合医院肾内科门诊 · 肌酐异常复诊",
+      "person": "66岁 · 女性 · 高血压病史 12 年",
+      "opening_quote": "“上个月做肠镜前喝了清肠药水，当时拉得有点脱水没怎么喝水，今天复查体检发现血肌酐从 72 飙到 268，我平时腰也不疼小便也正常啊。”",
+      "soup_surface": "患者一般情况尚可，无明显浮肿、肉眼血尿或皮疹，无发热腰痛，但肾功能化验单提示 5 周内血肌酐从基线 72 μmol/L 跃升至 268 μmol/L。",
+      "background_story": "既往高血压 12 年，长期规律口服厄贝沙坦联合氢氯噻嗪控压，基线肾功能稳定（eGFR 76 mL/min）。5 周前预约肠镜检查时，因嫌大桶聚乙二醇液体太多难喝，自行改用了两瓶口服磷酸钠盐溶液清肠，检查前后因怕腹胀仅喝了不到 600 mL 白开水，且当天照常服用了降压利尿药。",
+      "initial_vitals": "BP 134/82 mmHg | HR 76次/分 | 血肌酐 268 μmol/L（参考 41–81）| 血磷 1.82 mmol/L（参考 0.85–1.51）| 血钙 2.02 mmol/L（参考 2.11–2.52）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "清肠后 5 周血肌酐飙升 3 倍",
+      "initial_summary": "口服磷酸钠清肠 · 伴高磷低钙",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核尿沉渣、泌尿系超声与必要时肾活检评估",
+              "detail": "尿常规示蛋白阴性、无明显红白细胞管型；泌尿系超声排除结石与尿路梗阻；肾活检初筛提示肾小管内可见弥漫性无定形磷酸钙结晶沉积。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合口服磷酸钠清肠、饮水不足叠加降压利尿药及高磷低钙肾损，此刻最妥当的处理是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即暂停肾毒性与利尿药物、肾内科规范评估水电解质与肾活检，严禁再使用含磷清肠剂",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "老年高血压患者在服用沙坦类/普利类及利尿剂背景下，使用口服磷酸钠溶液清肠且补水不足，会在肾小管内形成高浓度磷酸钙结晶沉积，引发隐匿但可致慢性不可逆肾损害的“急性磷酸钠肾病”。应及时停用加重低灌注或肾毒性药物，由肾内科规范支持与长期肾脏保护随访。",
+              "new_status": "肾科规范护肾",
+              "new_summary": "阻断肾小管持续损伤"
+            },
+            {
+              "text": "既然尿蛋白阴性且没有浮肿腰痛，先按一过性脱水嘱回家多喝骨头汤补钙，半年后再复查肌酐",
+              "grade": "suboptimal",
+              "score_delta": -20,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "磷酸钙持续沉积致肾小管间质不可逆纤维化，进展为重度慢性肾脏病。",
+              "feedback": "急性磷酸钠肾病早期常无蛋白尿和浮肿，极易被误当普通脱水放任不管；且高磷状态下盲目补高钙高磷饮食反而加重钙磷乘积沉积，延误诊治会遗留永久慢性肾功能不全。",
+              "new_status": "慢性肾损进展",
+              "new_summary": "误当轻度脱水失随访"
+            },
+            {
+              "text": "立即加大氢氯噻嗪利尿剂量冲刷肾小管，同时口服布洛芬预防肾间质无菌性炎症纤维化",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "加大噻嗪类利尿剂叠加非甾体抗炎药（布洛芬）会与厄贝沙坦构成“三重打击”，急剧恶化肾小球滤过压并加重急性肾损伤。",
+              "new_status": "叠加肾脏打击",
+              "new_summary": "利尿加NSAIDs雪上加霜"
+            }
+          ]
+        },
+        {
+          "evolution_text": "肾内科及时暂停氢氯噻嗪及潜在肾损药，精细纠偏血磷与血压并严密随访。3 个月后血肌酐部分回落并稳定在 158 μmol/L，进入慢性肾脏病规范保护随访阶段。",
+          "vitals": "BP 126/78 mmHg | 血肌酐 158 μmol/L | 血磷 1.24 mmol/L | 血钙 2.24 mmol/L",
+          "clues": [
+            {
+              "label": "指导患者今后做肠镜清肠方案的正确选择",
+              "detail": "患者询问今后若需要复查结肠镜，该如何既清干净肠道又不再伤害肾脏。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于老年人、高血压服用沙坦/利尿剂或已有肾损者，肠镜清肠最安全的原则是？",
+          "choices": [
+            {
+              "text": "优先选用等渗聚乙二醇（PEG）方案并按医嘱足量饮水，禁用口服磷酸钠盐类清肠剂",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "等渗聚乙二醇电解质散不经肠道吸收、不引起剧烈高磷血症与严重体液电解质转移，是老年人、慢肾病及服用 RAS 抑制剂/利尿剂人群最安全的肠道准备首选。",
+              "new_status": "安全护肾随访",
+              "new_summary": "明确PEG清肠首选"
+            },
+            {
+              "text": "今后只要把口服磷酸钠清肠药减半服用，就既能少喝水又完全不会再损伤肾小管功能",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "已有急性磷酸钠肾病史及慢性肾脏病患者属于含磷清肠剂的绝对禁忌人群，减半使用既清肠不彻底仍有再次诱发钙磷沉积的风险。",
+              "new_status": "再次伤肾隐患",
+              "new_summary": "忽略含磷泻剂禁忌"
+            },
+            {
+              "text": "今后凡是做肠镜前都应尽量少喝水减少排便脱水，并且照常加倍服用利尿降压药稳定血压",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "清肠本身会丢失大量肠液，刻意少喝水并叠加利尿剂会引发严重血容量不足与肾前性急性肾损伤，应遵医嘱足量饮水并提前咨询是否暂调利尿剂。",
+              "new_status": "脱水风险",
+              "new_summary": "清肠期控水叠加利尿"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "口服磷酸钠清肠剂所致急性磷酸钠肾病（Acute phosphate nephropathy）",
+        "tagline": "老人与慢病患者做肠镜清肠，选等渗聚乙二醇别贪省事喝磷酸钠",
+        "myth_buster": "很多人嫌聚乙二醇清肠水太多，私下换用小瓶口服磷酸钠盐溶液；但在高龄、脱水、服用普利/沙坦或利尿剂人群中，它可能在无痛无尿检异常的情况下悄悄引发不可逆的肾小管钙磷沉积损伤。",
+        "call_120_script": "常规肾内科门诊及住院评估即可；若出现少尿无尿、胸闷喘憋、肢体麻木心悸（警惕急性肾衰合并高钾血症）需立即急诊或拨打 120。",
+        "guideline_ref": "Acute phosphate nephropathy (Kidney Int 2009, PMID: 19675530)"
+      }
+    }
+  ]
+}
