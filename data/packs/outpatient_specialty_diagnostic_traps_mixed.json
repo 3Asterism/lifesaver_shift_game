@@ -1,0 +1,2164 @@
+{
+  "pack_id": "outpatient_specialty_diagnostic_traps_mixed",
+  "title": "专科门诊与检查盲区 · 综合篇",
+  "subtitle": "20 道成人皮肤五官呼吸感染与体检用药推理海龟汤",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 18:00",
+  "zones": [
+    {
+      "id": "opd_derm",
+      "name": "皮肤性病科门诊"
+    },
+    {
+      "id": "opd_resp",
+      "name": "呼吸内科门诊"
+    },
+    {
+      "id": "opd_infection",
+      "name": "感染 / 发热门诊"
+    },
+    {
+      "id": "opd_imaging",
+      "name": "检验 / 影像 / 内镜中心"
+    },
+    {
+      "id": "opd_internal",
+      "name": "普通内科门诊"
+    },
+    {
+      "id": "opd_eye",
+      "name": "眼科门诊"
+    },
+    {
+      "id": "opd_renal",
+      "name": "肾内科门诊"
+    },
+    {
+      "id": "opd_ent",
+      "name": "耳鼻喉科门诊"
+    },
+    {
+      "id": "opd_checkup",
+      "name": "体检与报告解读中心"
+    },
+    {
+      "id": "opd_rheum",
+      "name": "风湿免疫门诊"
+    },
+    {
+      "id": "opd_preventive",
+      "name": "预防接种 / 用药咨询门诊"
+    },
+    {
+      "id": "opd_nutrition",
+      "name": "营养 / 减重门诊"
+    }
+  ],
+  "cases": [
+    {
+      "id": "osp01_ppd_hair_dye_acd",
+      "slot_label": "S01",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "08:30",
+      "scene": "皮肤科门诊 · 上午初诊",
+      "person": "46岁 · 女性 · 会计",
+      "opening_quote": "“大夫，我从昨天半夜开始双侧眼皮肿得只剩一条缝，头皮又烫又痒，是不是肾出问题了？”",
+      "soup_surface": "患者戴着宽檐帽就诊，摘下帽子可见发际线边缘、耳廓及双上眼睑明显红肿渗液，额部散在密集小水疱，无咽痛、呼吸困难或下肢浮肿。",
+      "background_story": "既往体健，无慢性肾病、高血压及药物过敏史。三天前在家自行使用新买的深黑色植物概念染发剂遮盖白发，染后当晚未觉不适，48 小时后先出现头皮灼痒，继而蔓延至额头、耳缘与眼睑。",
+      "initial_vitals": "T 36.8℃ | BP 118/74 mmHg | HR 80次/分 | SpO2 99% | 尿常规蛋白(-)",
+      "initial_severity_key": "low_risk",
+      "initial_title": "头面眼睑突发红肿渗液",
+      "initial_summary": "发际耳缘水疱 · 尿蛋白阴性",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对染发剂成分表与皮损分布边界",
+              "detail": "染发剂成分表首位含 **对苯二胺（PPD）**；皮损集中于染发剂接触的头皮、发际线、双耳廓及疏松的眼睑组织，胸腹部皮肤完全正常，呼吸音清。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合暴露时间线与查体分布，门诊首要处置方案应为？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "生理盐水冷湿敷渗液处，予系统及局部糖皮质激素联合抗组胺药，并嘱彻底停用该染发剂",
+              "grade": "best",
+              "score_delta": 20,
+              "feedback": "染发 48–72 小时后在接触区及眼睑疏松组织出现红肿水疱，是典型的对苯二胺（PPD）迟发型（IV 型）过敏性接触性皮炎。急性渗出期宜冷湿敷配合规范糖皮质激素与抗组胺药控制炎症。",
+              "new_status": "规范抗炎",
+              "new_summary": "渗液红肿逐步受控"
+            },
+            {
+              "text": "外涂特比萘芬乳膏按头癣合并面部癣菌感染抗真菌治疗，同时口服头孢呋辛预防继发感染",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "无真菌镜检依据时误用抗真菌乳膏和口服抗菌药不仅对 IV 型过敏反应无效，基质成分还可能进一步刺激急性渗出皮损，加重红肿与继发致敏。",
+              "new_status": "用药偏离",
+              "new_summary": "皮损刺激渗出加重"
+            },
+            {
+              "text": "按急性肾小球肾炎收治肾内科，先予呋塞米口服利尿消肿并安排经皮肾穿刺活检评估",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "患者尿蛋白阴性、血压正常且伴发际线水疱渗液，眼睑高度水肿源于面部局部接触性变态反应而非肾源性水肿，盲目利尿与有创穿刺属过度诊疗。",
+              "new_status": "误诊分流",
+              "new_summary": "忽略局部接触过敏史"
+            }
+          ]
+        },
+        {
+          "evolution_text": "经过 5 天规范冷湿敷、短期口服泼尼松与抗组胺药治疗，患者眼睑肿胀基本消退，发际线水疱干涸结痂，皮肤灼痒明显减轻，复诊咨询以后能否换用其他染发产品。",
+          "vitals": "T 36.6℃ | BP 116/72 mmHg | HR 74次/分 | 眼睑肿胀消退",
+          "clues": [
+            {
+              "label": "追问患者后续染发打算与检测需求",
+              "detail": "患者表示半个月后有重要聚会，想换成另一种宣称“纯天然黑发”的氧化型染发剂，或提前在耳后涂一点试试看。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "皮损完全消退后，针对后续确诊与预防复发的宣教哪项最稳妥？",
+          "choices": [
+            {
+              "text": "待停用激素皮损痊愈后行标准斑贴试验明确致敏原，今后严格避开含 PPD 及交叉致敏染料",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "斑贴试验是诊断过敏性接触性皮炎的金标准，需在皮损愈合且停用系统激素后进行。对 PPD 致敏者常与甲苯二胺等氧化染料存在交叉过敏，标榜“植物”的氧化型染发剂常仍含此类成分。",
+              "new_status": "平稳脱险",
+              "new_summary": "明确致敏原与长期避坑"
+            },
+            {
+              "text": "只要更换为包装标注纯植物配方的深色氧化染发剂，即可跳过成分核对直接正常染发",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "市售多数深色“植物概念”永久性染发剂仍含 PPD 或其衍生物（如 PTD），再次接触会诱发更迅速、更剧烈的头面部肿胀与广泛湿疹化。",
+              "new_status": "复发高危",
+              "new_summary": "轻信营销概念易再致敏"
+            },
+            {
+              "text": "趁目前仍在口服泼尼松期间做斑贴试验确认过敏原，结果阴性即可证明已对染发剂脱敏",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "系统使用糖皮质激素会抑制迟发型超敏反应导致斑贴试验假阴性，据此误判“已脱敏”极易引发再次严重过敏。",
+              "new_status": "检测假阴",
+              "new_summary": "激素干扰斑贴试验结果"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "染发剂对苯二胺（PPD）所致急性过敏性接触性皮炎",
+        "tagline": "染发两天眼皮肿，核对成分避 PPD",
+        "myth_buster": "“纯植物”深色永久染发剂常仍含对苯二胺或其交叉致敏物，且过敏性接触性皮炎常延迟 48–72 小时发作，易与肾性水肿混淆。",
+        "call_120_script": "46 岁女性接触染发剂后突发头面部及眼睑重度肿胀水疱，若出现声音嘶哑、咽喉紧缩或呼吸困难请按急性喉头水肿优先接诊。",
+        "guideline_ref": "Allergic contact dermatitis caused by cosmetic products (Actas Dermosifiliogr 2014; PMID: 24656778); Advancing the understanding of allergic contact dermatitis (Front Med 2023; PMID: 37283623)"
+      }
+    },
+    {
+      "id": "osp02_gpp_steroid_rebound",
+      "slot_label": "S02",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "09:10",
+      "scene": "皮肤科门诊 · 急诊加号",
+      "person": "52岁 · 男性 · 货车司机",
+      "opening_quote": "“上个月打了几针退疹针皮疹全消了，停针一周后全身发红发烫，密密麻麻起满黄白色小脓疱。”",
+      "soup_surface": "患者畏寒高热，躯干及四肢大片鲜红斑基础上布满针尖至粟粒大小浅表脓疱，部分融合成脓湖，伴明显皮肤触痛与乏力。",
+      "background_story": "有 12 年寻常型银屑病史，平时仅间断外用药膏。1 个月前在外院小诊所因皮疹加重连续肌注复方倍他米松并口服地塞米松，皮损迅速消退后自行突然停药，近 5 天全身泛发红斑脓疱伴持续高热。",
+      "initial_vitals": "T 39.2℃ | BP 102/64 mmHg | HR 116次/分 | WBC 19.4×10⁹/L（中性粒细胞 88%）| 白蛋白 28 g/L（参考 40–55）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "停针后全身红斑脓疱高热",
+      "initial_summary": "白细胞飙升 · 低蛋白血症",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查脓液涂片革兰染色与血电解质",
+              "detail": "完整脓疱穿刺涂片见大量中性粒细胞，**未见细菌**；血钙 **1.88 mmol/L**（参考 2.11–2.52），CRP 142 mg/L（参考 <10），ALT 正常。",
+              "score_delta": -16,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "结合停用系统激素史与无菌脓疱表现，当前最稳妥的紧急处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "收入院补液纠低钙与白蛋白支持，启动阿维 A、环孢素或 IL-36R 抑制剂等规范系统治疗",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "寻常型银屑病滥用系统糖皮质激素后骤停，极易诱发危及生命的泛发性脓疱型银屑病（GPP）。脓疱本质为无菌性中性粒细胞浸润，需住院支持电解质与循环，并选用阿维 A、环孢素或靶向 IL-36R 抑制剂等规范方案。",
+              "new_status": "住院靶向控炎",
+              "new_summary": "维持内环境与规范抗炎"
+            },
+            {
+              "text": "再次肌注复方倍他米松并予大剂量静脉地塞米松冲击，争取两日内快速压平全身脓疱后停药",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "大剂量系统糖皮质激素短程冲击后极易引发更猛烈的反跳风暴，同时重度抑制免疫、加重低蛋白与皮肤屏障溃破，患者在激素反跳与继发金葡菌败血症休克中抢救无效死亡。",
+              "new_status": "反跳脓毒休克",
+              "new_summary": "重复激素冲击致致命恶化"
+            },
+            {
+              "text": "按全身广泛皮肤化脓性蜂窝织炎处理，仅予门诊静滴万古霉素抗感染并嘱回家继续观察",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "GPP 的初始脓疱为无菌性炎症，单纯静滴广谱抗菌药无法阻断 IL-36 通路驱动的全身炎症风暴，门诊放归极易进展为高排量心衰、电解质紊乱与脓毒症。",
+              "new_status": "漏诊危象",
+              "new_summary": "仅抗感染无法阻断炎症风暴"
+            }
+          ]
+        },
+        {
+          "evolution_text": "住院补液、纠正低钙低白蛋白并启动规范系统抗炎治疗 6 天后，患者体温降至 37.1℃，全身脓湖干涸脱屑，心率回落至 82 次/分，白细胞与炎症指标明显下降。",
+          "vitals": "T 37.1℃ | BP 118/74 mmHg | HR 82次/分 | WBC 9.6×10⁹/L | 血钙 2.18 mmol/L",
+          "clues": [
+            {
+              "label": "核对出院后的长期复诊与用药清单",
+              "detail": "患者感叹“以前打那几针退得太快了”，询问今后皮疹再复发能否低剂量自行吃激素片控制。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "针对银屑病长期管理与防范再次急性加重，哪项出院指导最准确？",
+          "choices": [
+            {
+              "text": "告知银屑病常规不予系统糖皮质激素治疗，须遵医嘱规律慢病随访并监测肝肾血脂指标",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "系统糖皮质激素停药反跳是诱发 GPP 的经典医源性诱因。长期规范使用外用药、光疗、传统系统药或生物制剂并定期监测安全性，才能避免致命反跳。",
+              "new_status": "平稳脱险",
+              "new_summary": "建立长期规范慢病随访"
+            },
+            {
+              "text": "今后只要把口服地塞米松减半剂量并隔日服用，即可安全替代其他慢病药物长期控制皮疹",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "即便减半或隔日口服系统糖皮质激素，依然无法消除银屑病反跳诱发脓疱型或红皮病型转化的风险，还会带来代谢与感染并发症。",
+              "new_status": "反跳隐患",
+              "new_summary": "仍依赖系统激素隐患巨大"
+            },
+            {
+              "text": "全身脓疱干涸结痂后即代表病根已彻底清除，可自行停用全部皮肤科药物且无需再复诊",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "GPP 具有反复急性发作特征，脓疱消退后擅自骤停维持治疗易导致病情再次复燃，需要专科医师评估后逐步调整方案。",
+              "new_status": "擅自停药",
+              "new_summary": "缺乏维持期随访易复发"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "系统糖皮质激素骤停诱发泛发性脓疱型银屑病（GPP）",
+        "tagline": "银屑病莫打激素针，停药反跳起脓湖",
+        "myth_buster": "银屑病患者打“特效退疹针”（长效系统激素）虽短期消退极快，却常在停药后诱发高热、低钙与全身无菌脓疱风暴，甚至危及生命。",
+        "call_120_script": "52 岁男性银屑病史，停用系统激素后突发高热 39.2℃、全身红斑脓湖伴低血压及低钙，请急诊皮肤与内科联合抢救。",
+        "guideline_ref": "Asia-Pacific consensus recommendations on the management of generalized pustular psoriasis (J Dermatol 2024; PMID: 39390737)"
+      }
+    },
+    {
+      "id": "osp03_bullous_pemphigoid_dpp4",
+      "slot_label": "S03",
+      "zone": "opd_derm",
+      "zone_key": "opd_derm",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "09:45",
+      "scene": "皮肤科门诊 · 老年复诊",
+      "person": "74岁 · 男性 · 2型糖尿病",
+      "opening_quote": "“浑身痒了快两个月，这周大腿内侧和胳膊屈侧冒出好多鼓鼓囊囊的大水疱，皮厚得挑都挑不破。”",
+      "soup_surface": "躯干屈侧及大腿内侧可见多发直径 1–3 cm 的半球形张力性水疱，疱壁厚而饱满，疱液清亮，口腔黏膜未见糜烂，无发热。",
+      "background_story": "2 型糖尿病病史 10 年，半年前因血糖控制不佳，内分泌科在二甲双胍基础上加用维格列汀（DPP-4 抑制剂）。近 2 个月先出现顽固性全身瘙痒与荨麻疹样红斑，外涂抗过敏膏无效，近 1 周陆续出现张力性大疱。",
+      "initial_vitals": "T 36.7℃ | BP 134/78 mmHg | HR 78次/分 | 外周血嗜酸性粒细胞 1.4×10⁹/L（参考 0.02–0.52）",
+      "initial_severity_key": "moderate",
+      "initial_title": "老年剧痒伴张力性大水疱",
+      "initial_summary": "疱壁厚饱满 · 嗜酸粒细胞升高",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查体尼氏征并核对近半年新增口服药",
+              "detail": "轻推水疱周边皮肤未见表皮剥脱（**尼氏征阴性**）；皮损区组织活检及直接免疫荧光拟排自身免疫大疱病，血清抗 **BP180** 抗体回报明显升高。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合高龄、张力性大疱、BP180 阳性与用药史，核心处理原则是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "完成皮肤活检与直接免疫荧光确诊，启用超强效外用激素或低中剂量口服激素并评估换掉维格列汀",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "高龄患者顽固瘙痒后出现尼氏征阴性的张力性大疱、嗜酸性粒细胞及抗 BP180 升高，高度符合大疱性类天疱疮，且 DPP-4 抑制剂（尤其维格列汀）是经典诱发药物。首选规范外用超强效激素（如氯倍他索）或个体化系统治疗，并与内分泌科协作更换降糖药。",
+              "new_status": "精准确诊换药",
+              "new_summary": "控制自身免疫并停诱因药"
+            },
+            {
+              "text": "按播散性带状疱疹处理，立即静脉滴注大剂量阿昔洛韦并刺破全部水疱湿敷高锰酸钾溶液",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "皮损双侧对称、非沿皮节分布且伴数月前驱瘙痒，并非带状疱疹。大剂量静脉阿昔洛韦对高龄糖尿病患者易致急性结晶性肾损伤，且盲目剥破疱壁增加继发感染风险。",
+              "new_status": "误诊伤肾",
+              "new_summary": "抗病毒无效且增肾损风险"
+            },
+            {
+              "text": "先按老年湿疹继续单纯口服西替利嗪并保留原降糖方案，待水疱自然破溃结痂后三个月再复诊",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "大疱性类天疱疮在持续暴露诱发药物且未抗炎的情况下会不断新发大疱、广泛糜烂，导致严重低蛋白血症与继发皮肤感染，老年人病死率显著升高。",
+              "new_status": "延误扩溃",
+              "new_summary": "诱因未除致皮损持续加重"
+            }
+          ]
+        },
+        {
+          "evolution_text": "直接免疫荧光证实基底膜带 IgG 与 C3 线状沉积。内分泌科已将维格列汀替换为其他类别降糖药，联合规范外用丙酸氯倍他索乳膏 2 周后，新发水疱完全停止，瘙痒显著缓解。",
+          "vitals": "T 36.6℃ | BP 130/76 mmHg | HR 74次/分 | 空腹血糖 6.8 mmol/L | 无新发水疱",
+          "clues": [
+            {
+              "label": "核对老年大疱护理与长期随访要点",
+              "detail": "家属询问完整大水疱是否需要剪掉整个疱皮，以及血糖稳定后能否继续长期用大剂量激素冲击。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于大疱局部护理与老年患者激素治疗策略，哪项最符合指南建议？",
+          "choices": [
+            {
+              "text": "较大张力性水疱可在无菌下低位抽液保留疱顶作生物敷料，优先外用超强效激素以减少全身副作用",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "EADV S2K 指南指出，完整疱顶是天然保护屏障，无菌穿刺引流后保留疱壁可减少疼痛与感染；对老年患者优先大面积外用超强效激素或较低剂量系统方案，可显著降低感染与血糖波动风险。",
+              "new_status": "平稳脱险",
+              "new_summary": "规范护疱与降低全身毒性"
+            },
+            {
+              "text": "为防止疱液吸收中毒，应将所有大疱顶部皮肤彻底剪除暴露创面，并长期大剂量静脉激素冲击",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "剪除疱顶会人为制造大片开放糜烂面并显著增加疼痛与细菌感染；高龄糖尿病患者大剂量激素冲击极易诱发重症肺炎、脓毒症和酮症酸中毒。",
+              "new_status": "护理失当",
+              "new_summary": "创面感染与激素风险大增"
+            },
+            {
+              "text": "水疱干涸后即可一次性彻底停用全部外用与口服抗炎药物，今后无需再复查抗体或随访皮肤",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "大疱性类天疱疮病程迁延，骤然停药极易复发，需要在医生指导下缓慢减量并定期随访皮损及血糖、骨密度等安全指标。",
+              "new_status": "易致复发",
+              "new_summary": "骤停维持治疗易反复发作"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "DPP-4 抑制剂（维格列汀）相关性大疱性类天疱疮",
+        "tagline": "老人剧痒张力疱，核对列汀早活检",
+        "myth_buster": "大疱性类天疱疮早期常仅表现为顽固瘙痒与湿疹样红斑，易漏诊；老年糖尿病患者新发张力性大疱务必核对是否正在服用维格列汀等 DPP-4 抑制剂。",
+        "call_120_script": "74 岁男性大疱性类天疱疮，若出现广泛表皮剥脱、高热寒战或创面化脓渗液，请急诊皮肤与内科联合抗感染及支持治疗。",
+        "guideline_ref": "Updated S2K guidelines for the management of bullous pemphigoid initiated by EADV (J Eur Acad Dermatol Venereol 2022; PMID: 35766904)"
+      }
+    },
+    {
+      "id": "osp04_abpa_asthma_plugs",
+      "slot_label": "S04",
+      "zone": "opd_resp",
+      "zone_key": "opd_resp",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "10:10",
+      "scene": "呼吸内科门诊 · 难治喘息复诊",
+      "person": "44岁 · 男性 · 仓储管理员",
+      "opening_quote": "“哮喘吸入药每天都按时吸，但这半年还是反复低烧喘憋，偶尔能咳出棕褐色、像橡皮筋一样的硬痰条。”",
+      "soup_surface": "患者呼吸稍促，双肺散在呼气相哮鸣音，随身带着过去 4 个月在社区开具的阿莫西林克拉维酸、左氧氟沙星与阿奇霉素病历，均诉“吃药后胸片阴影换个地方又长出来”。",
+      "background_story": "支气管哮喘病史 8 年，近半年常在老旧潮湿仓库盘点货物，喘息明显加重，虽升级至中高剂量吸入激素联合长效支气管扩张剂仍反复发作，伴夜间咳嗽与咳出棕褐色粘稠痰栓。",
+      "initial_vitals": "T 37.6℃ | BP 122/76 mmHg | HR 92次/分 | SpO2 96% | 外周血嗜酸性粒细胞 1.35×10⁹/L（参考 0.02–0.52）",
+      "initial_severity_key": "moderate",
+      "initial_title": "哮喘失控伴棕褐色硬痰栓",
+      "initial_summary": "游走阴影 · 嗜酸粒细胞飙升",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查血清总 IgE、烟曲霉特异性 IgE 及高分辨胸部 CT",
+              "detail": "血清总 IgE **2480 IU/mL**（参考 <100），烟曲霉特异性 IgE 强阳性（>18 kUA/L）；胸部 HRCT 见双肺上叶**中心性支气管扩张**伴高密度黏液嵌塞（指套征）。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合哮喘史、总 IgE 飙升与中心性支扩黏液嵌塞，最恰当的治疗方案是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "启动规范口服糖皮质激素或伊曲康唑单药疗程控制气道变态反应，并定期复查总 IgE 与肺功能",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "2024 修订版 ISHAM-ABPA 指南明确：哮喘患者出现烟曲霉致敏、总 IgE ≥500 IU/mL、嗜酸粒细胞升高及中心性支扩高密度黏液栓，即可确诊过敏性支气管肺曲霉病（ABPA）。一线首选口服泼尼松龙或伊曲康唑规范疗程，以阻断进行性支气管扩张与肺纤维化。",
+              "new_status": "靶向抗炎抑菌",
+              "new_summary": "阻断曲霉变态反应与支扩"
+            },
+            {
+              "text": "按耐药细菌性社区获得性肺炎处理，升级为静脉美罗培南联合莫西沙星连续抗细菌治疗两周",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "ABPA 的游走性阴影源于曲霉激发的强烈 Th2 变态反应与黏液栓阻塞，而非普通细菌感染。反复升级广谱抗菌药不仅无效，还会破坏菌群、延误肺结构保护窗。",
+              "new_status": "抗感染无效",
+              "new_summary": "误当细菌肺炎延误诊治"
+            },
+            {
+              "text": "继续维持现有吸入药物无需加用系统治疗，仅嘱患者多饮温水配合氨溴索化痰半年后再复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "曲霉变态反应与黏液嵌塞长期失控，进展为广泛不可逆支气管扩张与肺纤维化。",
+              "feedback": "单靠吸入激素无法控制急性期 ABPA 的气道免疫炎症与高密度黏液栓阻塞，拖延半年会导致支气管壁不可逆破坏、广泛支扩及不可逆肺功能丧失。",
+              "new_status": "结构不可逆损",
+              "new_summary": "失控进展为广泛支扩纤维化",
+              "target_severity_key": "critical"
+            }
+          ]
+        },
+        {
+          "evolution_text": "经过 8 周规范口服泼尼松龙联合环境除湿干预后，患者咳棕褐色痰栓消失，喘息基本平息，复查血清总 IgE 降至 1120 IU/mL（较基线下降超过 50%），HRCT 示黏液栓明显吸收。",
+          "vitals": "T 36.7℃ | BP 120/74 mmHg | HR 76次/分 | SpO2 98% | 血清总 IgE 1120 IU/mL",
+          "clues": [
+            {
+              "label": "核对后续随访监测指标与减药标准",
+              "detail": "患者见总 IgE 仍高于正常参考上限 100 IU/mL，非常焦虑，问是否要把激素加量吃到总 IgE 完全降回正常为止。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于 ABPA 治疗缓解后的随访与监测目标，哪项说法最符合临床指南？",
+          "choices": [
+            {
+              "text": "以症状改善、影像吸收及总 IgE 较基线下降 20% 以上为缓解标志，无需强求降至正常参考上限以下",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "ISHAM-ABPA 指南指出，治疗应答核心看临床症状、影像好转以及总 IgE 下降 ≥20%–35%，建立个体化基线总 IgE；总 IgE 极少降至完全正常，盲目加大激素剂量只会徒增副作用。",
+              "new_status": "平稳脱险",
+              "new_summary": "掌握个体化 IgE 随访标准"
+            },
+            {
+              "text": "只要血清总 IgE 仍高于 100 IU/mL 就说明曲霉尚未肃清，应将口服激素加倍并持续服用一年",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "强求将总 IgE 压至正常上限以下会导致严重库欣综合征、骨质疏松、糖尿病与机会性感染，违背 ABPA 阶梯减量原则。",
+              "new_status": "过度激素风险",
+              "new_summary": "强压指标引发严重药源毒性"
+            },
+            {
+              "text": "黏液栓吸收后即可立即停用哮喘基础吸入药与随访，今后不必再复查总 IgE 或关注工作环境霉菌",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "ABPA 停药后仍有较高复发率，需维持规范哮喘基础控制、减少潮湿霉菌暴露，并定期复查总 IgE 监测有无较缓解基线升高 ≥50% 的复发信号。",
+              "new_status": "复发漏监",
+              "new_summary": "停基药且无随访易再复燃"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "过敏性支气管肺曲霉病（ABPA）",
+        "tagline": "哮喘咳褐栓加支扩，查总 IgE 排曲霉",
+        "myth_buster": "难治性哮喘伴游走性肺阴影和棕褐色痰栓并非普通耐药细菌肺炎，反复升级抗菌药无效；需筛查烟曲霉特异性 IgE 与血清总 IgE。",
+        "call_120_script": "44 岁男性哮喘合并 ABPA，若突发大咯血、重度喘憋或血氧低于 90%，请急诊呼吸科按重症哮喘及气道阻塞优先处置。",
+        "guideline_ref": "Revised ISHAM-ABPA working group clinical practice guidelines (Eur Respir J 2024; PMID: 38423624)"
+      }
+    },
+    {
+      "id": "osp05_cryptogenic_organizing_pneumonia",
+      "slot_label": "S05",
+      "zone": "opd_resp",
+      "zone_key": "opd_resp",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "10:40",
+      "scene": "呼吸内科专家门诊 · 疑难会诊",
+      "person": "59岁 · 女性 · 退休教师",
+      "opening_quote": "“感冒发烧后咳嗽气短拖了快两个月，前后换了头孢、莫西沙星和阿奇霉素，复查 CT 肺里斑片影反而跑到另一侧了。”",
+      "soup_surface": "患者轻度活动后气短，无脓痰咯血，双肺底可闻及细湿啰音。携带来院前 3 份胸部 CT：最初右肺下叶胸膜下实变影部分消退，但左肺舌叶与上叶新发大片实变及反晕征。",
+      "background_story": "既往无吸烟史，无关节痛、皮疹、口干眼干，无养鸟或发霉环境暴露，未服用胺碘酮、呋喃妥因或免疫检查点抑制剂。近 7 周低热、干咳、乏力，经三轮规范抗社区获得性肺炎治疗无效且体重下降 3 kg。",
+      "initial_vitals": "T 37.5℃ | BP 124/76 mmHg | HR 88次/分 | SpO2 94%（静息）| 降钙素原 0.04 ng/mL（参考 <0.05）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "抗感染无效的游走性肺实变",
+      "initial_summary": "反晕征 · 降钙素原正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行支气管镜灌洗排感染并评估病理活检与自身抗体",
+              "detail": "支气管肺泡灌洗液（BALF）呈混合细胞型（淋巴细胞 32%、中性粒细胞 12%、嗜酸细胞 4%），细菌/真菌/结核及 mNGS 均阴性，自身抗体谱阴性；经支气管肺活检见肺泡管内疏松结缔组织栓（**Masson 小体**）。",
+              "score_delta": -14
+            }
+          ],
+          "prompt": "结合游走性胸膜下实变、排感染及典型病理回报，下一步核心治疗是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "停用无效抗菌药物，启动口服泼尼松龙系统糖皮质激素治疗并制订 6 个月以上缓慢减量计划",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "亚急性咳嗽气短、游走性胸膜下实变伴反晕征、规范抗感染无效且活检见肺泡管内 Masson 小体、排除继发感染/结缔组织病/药物因素后，诊断为隐源性机化性肺炎（COP）。口服糖皮质激素通常起效迅速，但需持续 6–12 个月缓慢减量以防复发。",
+              "new_status": "激素规范治疗",
+              "new_summary": "对症控制机化性肺泡炎"
+            },
+            {
+              "text": "按院内多重耐药革兰阴性菌感染处理，联用静脉头孢他啶阿维巴坦与伏立康唑抗感染四周",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "支气管镜灌洗液病原学全面阴性且活检已证实无菌性机化性肺炎，继续盲目升级顶级抗菌与抗真菌药不仅毫无疗效，还会带来显著肝肾毒性并延误低氧改善。",
+              "new_status": "盲目升抗",
+              "new_summary": "无菌炎症升级抗生素无效"
+            },
+            {
+              "text": "高度考虑双肺多发原发性浸润性腺癌，立即转胸外科行双侧肺叶楔形切除并启动经验性化疗",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "病理活检未见肿瘤细胞而呈典型机化性肺炎改变，且实变影在数周内自发游走消长符合 COP 特征，未经肿瘤病理证实便贸然切肺或化疗将造成严重医源性创伤。",
+              "new_status": "过度创伤",
+              "new_summary": "误把良性游走影当肺癌"
+            }
+          ]
+        },
+        {
+          "evolution_text": "启动口服泼尼松龙（0.5–0.75 mg/kg/d）3 周后，患者低热与干咳完全消失，静息血氧回升至 98%，复查胸部 CT 双肺实变影吸收超过七成。",
+          "vitals": "T 36.6℃ | BP 126/78 mmHg | HR 74次/分 | SpO2 98% | 肺部实变明显吸收",
+          "clues": [
+            {
+              "label": "核对激素疗程规划与复发预警沟通",
+              "detail": "患者见 CT 阴影大半吸收，嫌吃激素脸发圆，提出下周直接停药不再复查。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "COP 患者症状与影像迅速好转后，关于减药与长期管理哪项最恰当？",
+          "choices": [
+            {
+              "text": "遵医嘱分阶段缓慢减停激素并完成 6–12 个月疗程，同时兼顾护胃补钙及警惕减量期复发",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "NEJM 综述强调 COP 对激素敏感但停药过快复发率高达 30%–58%；规范 6–12 个月缓慢阶梯减量、同步预防骨质疏松与监测血糖血压，才能稳固疗效。",
+              "new_status": "平稳脱险",
+              "new_summary": "规律慢减预防病情复发"
+            },
+            {
+              "text": "既然症状已完全缓解且实变影吸收大半，可在两周内快速撤停激素以避免一切代谢不良反应",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "在疗程不足 1 个月时骤然撤停激素，不仅极易触发 COP 原位或异位复发，还可能因下丘脑-垂体-肾上腺轴抑制引起肾上腺皮质功能不全。",
+              "new_status": "骤停易复发",
+              "new_summary": "疗程不足易致病情反扑"
+            },
+            {
+              "text": "为彻底杜绝未来复发，今后终生维持每日大剂量口服泼尼松龙不再减量，无需调整方案",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "COP 绝大多数预后良好，无需终生大剂量激素维持；长期大剂量暴露会带来严重感染、股骨头坏死、消化道出血与糖尿病等并发症。",
+              "new_status": "过量暴露",
+              "new_summary": "无休止大剂量激素伤身"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "隐源性机化性肺炎（COP）",
+        "tagline": "肺炎游走抗炎无效，排感染活检看机化",
+        "myth_buster": "“肺炎”未必都是细菌引起；反复换用广谱抗菌药无效且胸膜下实变影游走消长时，需警惕机化性肺炎并先经支气管镜排除感染与继发诱因。",
+        "call_120_script": "59 岁女性隐源性机化性肺炎，若出现静息血氧骤降、重度呼吸困难或大咯血，请急诊呼吸科按急性呼吸衰竭优先处置。",
+        "guideline_ref": "Cryptogenic Organizing Pneumonia (N Engl J Med 2022; PMID: 35294814)"
+      }
+    },
+    {
+      "id": "osp06_hbv_reactivation_rituximab",
+      "slot_label": "S06",
+      "zone": "opd_infection",
+      "zone_key": "opd_infection",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "11:05",
+      "scene": "感染科门诊 · 跨科会诊",
+      "person": "56岁 · 男性 · 淋巴瘤化疗期",
+      "opening_quote": "“血液科刚给我做完第四个周期含利妥昔单抗的方案，这两周突然浑身没劲、眼睛发黄，小便像浓茶一样。”",
+      "soup_surface": "患者皮肤及巩膜轻中度黄染，食欲明显减退伴恶心，无右上腹绞痛或寒战高热，肝脏肋下轻度触痛。",
+      "background_story": "4 个月前确诊弥漫大 B 细胞淋巴瘤，接受 R-CHOP（含利妥昔单抗与泼尼松）免疫化疗。化疗前体检仅查了肝功正常，未筛查乙肝两对半，患者模糊记得 20 年前体检曾说“有乙肝抗体不用管”。",
+      "initial_vitals": "T 36.9℃ | BP 118/72 mmHg | HR 84次/分 | ALT 842 U/L（参考 <40）| 总胆红素 116 μmol/L（参考 <21）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "免疫化疗后突发黄疸转氨酶飙升",
+      "initial_summary": "ALT 破八百 · 巩膜黄染",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查乙肝五项、HBV DNA 定量与凝血功能",
+              "detail": "HBsAg 转为阳性，抗-HBc 阳性，**HBV DNA 3.8×10⁷ IU/mL**；凝血酶原时间活动度（PTA）**46%**（参考 70%–130%），INR 1.62，腹部超声未见胆道梗阻。",
+              "score_delta": -20,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "结合利妥昔单抗用药史、高载量 HBV DNA 与凝血异常，首要决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即启动恩替卡韦或替诺福韦强效低耐药抗病毒治疗，暂缓下周期免疫化疗并住院护肝监护凝血",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "利妥昔单抗（抗 CD20 单抗）属于极高危诱发乙肝再激活药物，即使既往 HBsAg 阴性而抗-HBc 阳性也可发生逆向血清转换与暴发性肝衰竭。确诊后须立即启动高耐药屏障核苷（酸）类似物（恩替卡韦/TDF/TAF），暂停免疫抑制并严密监测凝血防肝衰竭。",
+              "new_status": "强效抗病毒",
+              "new_summary": "拦截暴发性肝衰竭进展"
+            },
+            {
+              "text": "按化疗药物性肝损伤单用保肝降酶输液，如期完成第五周期利妥昔单抗化疗以免影响肿瘤控制",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "面对高载量 HBV DNA 与 INR 1.62 的急性肝衰竭前兆，不启动抗病毒却继续输注利妥昔单抗与激素，导致免疫重建期肝细胞大块坏死、重度肝性脑病及凝血崩溃死亡。",
+              "new_status": "暴发肝衰死亡",
+              "new_summary": "未抗病毒续化疗致肝衰竭"
+            },
+            {
+              "text": "先口服拉米夫定观察两周看转氨酶是否自行回落，同时门诊随访暂不监测凝血与胆红素趋势",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "患者 PTA 已跌至 46%、INR 1.62，处于急性肝衰竭高危边缘，门诊松散观察极易漏掉肝性脑病与出血；且拉米夫定耐药屏障低，不如恩替卡韦或替诺福韦安全可靠。",
+              "new_status": "高危漏监",
+              "new_summary": "低屏障用药且缺乏住院监护"
+            }
+          ]
+        },
+        {
+          "evolution_text": "住院启动恩替卡韦联合护肝支持治疗 3 周后，患者 HBV DNA 下降 3 个对数级，ALT 回落至 96 U/L，总胆红素降至 34 μmol/L，INR 恢复至 1.12，血液科拟择期重启淋巴瘤治疗。",
+          "vitals": "T 36.7℃ | BP 122/76 mmHg | HR 76次/分 | ALT 96 U/L | INR 1.12",
+          "clues": [
+            {
+              "label": "沟通未来抗病毒停药时机与预防复发规则",
+              "detail": "患者询问等全部淋巴瘤化疗结束后，是不是立刻就能把恩替卡韦停掉。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "接受利妥昔单抗等 B 细胞耗竭治疗的患者，抗乙肝病毒疗程应如何把握？",
+          "choices": [
+            {
+              "text": "全程持续服药直至末次利妥昔单抗停药后至少 12 至 18 个月，经专科复查评估后再决定停药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "APASL 指南指出，利妥昔单抗所致 B 细胞耗竭恢复缓慢，迟发性 HBV 再激活可在停化疗后 1 年以上发生，因此预防/治疗性抗病毒须延续至末次抗 CD20 治疗后至少 12–18 个月并持续监测。",
+              "new_status": "平稳脱险",
+              "new_summary": "守住迟发再激活安全窗口"
+            },
+            {
+              "text": "只要末次化疗结束当天肝功能转氨酶在参考范围内，次日即可直接停用全部口服抗病毒药",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "化疗刚结束时免疫系统正处于重建阶段，过早停用抗病毒药极易在数月内诱发猛烈的迟发性肝炎复燃。",
+              "new_status": "迟发复燃风险",
+              "new_summary": "过早停药面临再激活危象"
+            },
+            {
+              "text": "后续仅在每次化疗前三天临时服用恩替卡韦，化疗间歇期自行停药以减轻肝脏代谢负担",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "间断服药无法持续抑制病毒复制，反而易诱发病毒反跳与耐药突变；恩替卡韦与替诺福韦安全性高，规范连续服用才是保护肝脏的关键。",
+              "new_status": "间断反跳",
+              "new_summary": "不规律服药诱发病毒反扑"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "利妥昔单抗免疫化疗诱发乙型肝炎病毒（HBV）再激活",
+        "tagline": "免疫抑制先筛乙肝，高危全程抗病毒",
+        "myth_buster": "即便既往 HBsAg 阴性、仅抗-HBc 阳性（隐匿/既往感染），使用利妥昔单抗等强效免疫抑制剂前也必须筛查乙肝两对半并规范预防抗病毒。",
+        "call_120_script": "56 岁男性利妥昔单抗治疗后 HBV 再激活伴重度黄疸、凝血异常（INR 1.62），请感染科与急诊按急性肝衰竭高危优先收治。",
+        "guideline_ref": "APASL clinical practice guideline on hepatitis B reactivation related to the use of immunosuppressive therapy (Hepatol Int 2021; PMID: 34427860)"
+      }
+    },
+    {
+      "id": "osp07_ltbi_tnf_disseminated_tb",
+      "slot_label": "S07",
+      "zone": "opd_infection",
+      "zone_key": "opd_infection",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "11:30",
+      "scene": "感染科门诊 · 发热待查",
+      "person": "38岁 · 女性 · 平面设计师",
+      "opening_quote": "“打阿达木单抗治关节炎四个月了，最近六周天天午后低烧、半夜盗汗湿透睡衣，风湿科担心是关节炎复发还打算加频次。”",
+      "soup_surface": "患者消瘦倦怠，锁骨上可触及两枚质韧无痛肿大淋巴结，双肺听诊未闻及明显干湿啰音，近期无明显关节红肿加剧。",
+      "background_story": "中轴型脊柱关节炎病史 5 年，4 个月前在外院启动阿达木单抗（TNF-α 抑制剂）皮下注射，启动前仅做过普通血常规与肝肾功，未行胸部影像、PPD 皮试或 γ-干扰素释放试验（IGRA）。自幼与曾患肺结核的外公同住数年。",
+      "initial_vitals": "T 38.4℃ | BP 108/68 mmHg | HR 104次/分 | SpO2 95% | ESR 78 mm/h（参考 <20）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "打生物制剂后持续低热盗汗",
+      "initial_summary": "淋巴结肿大 · 未筛查直接启药",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查胸部高分辨 CT、IGRA（T-SPOT）及痰/淋巴结病原学",
+              "detail": "胸部 HRCT 见双肺弥漫均匀分布 1–3 mm **粟粒样微结节**伴纵隔淋巴结肿大坏死；T-SPOT 强阳性，颈部淋巴结穿刺抗酸染色及 GeneXpert 检出**结核分枝杆菌**（利福平敏感）。",
+              "score_delta": -18,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            }
+          ],
+          "prompt": "结合 TNF-α 抑制剂暴露史与弥漫粟粒结节病原学结果，首要医疗决策是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即停用阿达木单抗，启动规范四联抗结核治疗并排查颅内及肺外受累，同步做好隔离防护",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "TNF-α 对维持结核肉芽肿完整至关重要，未筛查潜伏结核即使用阿达木单抗极易诱发肺外或血行播散性粟粒结核。确诊活动性结核后必须立刻停用 TNF-α 抑制剂，规范启动异烟肼、利福平、吡嗪酰胺、乙胺丁醇四联抗结核，并警惕结核性脑膜炎等播散并发症。",
+              "new_status": "停生物剂抗痨",
+              "new_summary": "规范四联阻断播散结核"
+            },
+            {
+              "text": "认为发热盗汗源于原发脊柱关节炎活动，缩短阿达木单抗注射间隔并加用口服甲泼尼龙控热",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在活动性血行播散性结核基础上继续强化 TNF-α 阻断并叠加糖皮质激素，会彻底摧毁细胞免疫防线，导致急性呼吸窘迫综合征与重症结核性脑膜炎脑疝死亡。",
+              "new_status": "播散重症死亡",
+              "new_summary": "继续强免疫抑制致结核暴发"
+            },
+            {
+              "text": "先保留阿达木单抗维持关节稳定，同时单用异烟肼口服预防性治疗待三个月后复查胸部 CT",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "单药异烟肼仅适用于无活动病灶的潜伏结核（LTBI）预防；已出现粟粒结节与病原阳性的活动性播散结核必须停用生物制剂并足量四联抗结核，单药治疗必然失败且迅速诱发耐药。",
+              "new_status": "方案严重不足",
+              "new_summary": "活动结核单药致播散耐药"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用阿达木单抗并住院启动规范四联抗结核治疗 4 周后，患者午后发热与盗汗消退，头颅 MRI 排除了中枢神经系统受累，肝功能监测平稳，转为门诊规律抗结核随访。",
+          "vitals": "T 36.8℃ | BP 114/72 mmHg | HR 78次/分 | SpO2 98% | ALT 28 U/L",
+          "clues": [
+            {
+              "label": "核对生物制剂用药前的结核筛查与重启原则",
+              "detail": "患者询问今后风湿科病友准备打 TNF-α 抑制剂前应做哪些检查，以及自己何时才能考虑重启生物制剂。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于生物制剂启动前的潜伏结核筛查与管理，哪项原则最准确？",
+          "choices": [
+            {
+              "text": "启用 TNF-α 抑制剂前须常规筛查胸片与 IGRA 或皮试，潜伏感染者先预防抗痨再按规范启药",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "权威共识明确：启动 TNF-α 抑制剂前必须结合病史、胸片及 IGRA/TST 排查活动与潜伏结核；潜伏感染者通常先行至少 1 个月预防性抗结核后再启动生物制剂，而已发活动性结核者需经感染与风湿多学科评估足疗程控制后再慎议。",
+              "new_status": "平稳脱险",
+              "new_summary": "掌握生物制剂前筛查铁律"
+            },
+            {
+              "text": "只要患者目前没有咳嗽咳痰且血常规白细胞正常，即可直接跳过胸片与 IGRA 筛查启动生物制剂",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "潜伏结核感染者本身无任何呼吸道症状，血常规也完全正常，跳过影像与免疫学筛查正是诱发生物制剂相关播散结核的常见根源。",
+              "new_status": "漏筛隐患",
+              "new_summary": "无症状不能排除潜伏结核"
+            },
+            {
+              "text": "四联抗结核满两周退烧后即可同步恢复阿达木单抗注射，同时停用吡嗪酰胺与乙胺丁醇减负",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "活动性播散结核强化期至少需满 2 个月四联用药且总疗程规范完成，退热 2 周即减药并恢复 TNF-α 阻断极易导致结核复燃与耐药。",
+              "new_status": "过早减药重启",
+              "new_summary": "疗程不足易致结核复燃"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "TNF-α 抑制剂（阿达木单抗）诱发潜伏结核再激活伴血行播散性结核",
+        "tagline": "打生物制剂先排结核，低热盗汗速停药",
+        "myth_buster": "潜伏结核毫无症状，但 TNF-α 抑制剂会瓦解体内封锁结核菌的肉芽肿，用药前必须常规筛查胸片与 IGRA/皮试。",
+        "call_120_script": "38 岁女性使用 TNF-α 抑制剂后并发血行播散性结核，若出现剧烈头痛、呕吐、意识模糊或呼吸窘迫请急诊排查结核性脑膜炎与呼吸衰竭。",
+        "guideline_ref": "Guidance for the management of patients with latent tuberculosis infection requiring biologic therapy (Autoimmun Rev 2015; PMID: 25617816; update 2025; PMID: 39870187)"
+      }
+    },
+    {
+      "id": "osp08_incidental_pggn_fleischner",
+      "slot_label": "S08",
+      "zone": "opd_imaging",
+      "zone_key": "opd_imaging",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "13:15",
+      "scene": "影像与肺结节咨询门诊 · 体检复核",
+      "person": "41岁 · 女性 · 互联网产品经理",
+      "opening_quote": "“体检低剂量胸部 CT 查出右上肺 7 毫米纯磨玻璃结节，我一夜没睡，请您帮我安排这周就把这块肺切了吧。”",
+      "soup_surface": "患者情绪高度紧绷，手握打印版体检报告单，无咳嗽、咯血、胸痛或体重减轻，呼吸平稳。",
+      "background_story": "从不吸烟，无肺癌家族史，无职业石棉或粉尘接触史，近期无上呼吸道感染。本次为入职常规低剂量螺旋 CT 体检偶然发现肺部结节，此前从未做过胸部 CT 无法对比。",
+      "initial_vitals": "T 36.5℃ | BP 118/72 mmHg | HR 82次/分 | SpO2 99% | 右上肺孤立纯磨玻璃结节 7 mm",
+      "initial_severity_key": "benign",
+      "initial_title": "体检偶见 7 mm 纯磨玻璃结节",
+      "initial_summary": "无实性成分 · 患者急求手术",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "调阅薄层 CT 原始影像核实密度与边界",
+              "detail": "1 mm 薄层 CT 确认右肺上叶尖段孤立性**纯磨玻璃结节（pGGN）**，长径 **7 mm**，内部未见任何实性成分、毛刺或胸膜牵拉，纵隔无肿大淋巴结。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "依据肺结节管理指南，面对这枚首次发现的 7 mm 纯磨玻璃结节，最合理的安排是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "充分安抚并按指南安排 6 至 12 个月后复查薄层低剂量胸部 CT，确认结节是否持续存在或变化",
+              "grade": "best",
+              "score_delta": 18,
+              "feedback": "2017 Fleischner 学会指南明确：首次发现 ≥6 mm 的孤立性纯磨玻璃结节，应先在 6–12 个月复查薄层 CT 确认是否持续存在（相当比例炎性结节会自行吸收），即便为惰性早期病变也生长极慢，切忌盲目草率手术。",
+              "new_status": "规范随访",
+              "new_summary": "避免过度手术与盲目用药"
+            },
+            {
+              "text": "为免日后恶变后悔，当周即刻安排胸腔镜右上肺叶切除术并同步行全身 PET-CT 分期扫描",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "7 mm 纯磨玻璃结节代谢极低，PET-CT 敏感性差且徒增高额辐射与费用；首次发现未经随访直接切肺极易把一过性炎性灶或极惰性灶过度切除，造成永久肺功能损失。",
+              "new_status": "过度切除风险",
+              "new_summary": "首次发现盲目手术损肺"
+            },
+            {
+              "text": "先常规口服左氧氟沙星两周消炎，随后每满四周复查一次增强胸部 CT 连续追踪半年",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "无任何感染症状时常规经验性用抗菌药缺乏获益且易致不良反应；短间隔高频增强 CT 不仅无法提供额外判断价值，还会造成显著累积电离辐射与碘对比剂暴露。",
+              "new_status": "过度辐射用药",
+              "new_summary": "高频增强扫描徒增负担"
+            }
+          ]
+        },
+        {
+          "evolution_text": "8 个月后患者回院复查同一标准 1 mm 薄层低剂量胸部 CT，影像科对比原片发现该 7 mm 纯磨玻璃结节形态、大小与密度完全稳定，未见新增实性成分。",
+          "vitals": "T 36.6℃ | BP 116/70 mmHg | HR 74次/分 | 结节大小 7 mm（无变化，无实性成分）",
+          "clues": [
+            {
+              "label": "核对稳定纯磨玻璃结节的后续随访周期",
+              "detail": "患者情绪明显放松，询问既然 8 个月都没长，是不是以后再也不用复查，或者还要每半年拍一次片。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于 6–12 个月复查稳定的 ≥6 mm 孤立纯磨玻璃结节，后续随访计划应为？",
+          "choices": [
+            {
+              "text": "此后每 2 年复查一次薄层低剂量胸部 CT 至少随访满 5 年，若出现实性成分或增大再评估干预",
+              "grade": "best",
+              "score_delta": 20,
+              "feedback": "Fleischner 2017 指南推荐：≥6 mm 孤立纯磨玻璃结节在 6–12 个月确认持续存在且稳定后，改为每 2 年复查直至满 5 年，既避免过度辐射又能及时捕捉罕见的实性进展。",
+              "new_status": "平稳脱险",
+              "new_summary": "建立 5 年低频精准随访"
+            },
+            {
+              "text": "首次复查稳定即代表百分百为良性瘢痕，今后无需再做任何胸部 CT 随访可直接彻底结案",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "部分持续存在的纯磨玻璃结节为倍增时间极长的惰性腺癌前驱病变，单次 8 个月稳定不足以彻底排除远期缓慢进展，仍需按 5 年周期低频随访。",
+              "new_status": "过早脱访",
+              "new_summary": "忽略惰性结节长周期特点"
+            },
+            {
+              "text": "既然结节 8 个月未自行吸收，必须立即经皮肺穿刺活检并安排胸外科微创切除以绝后患",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "7 mm 纯磨玻璃结节穿刺阳性率低且气胸出血风险高；稳定且无实性成分的纯磨玻璃结节在 5 年随访窗内高度安全，无需在无进展迹象时仓促有创干预。",
+              "new_status": "过度干预",
+              "new_summary": "对稳定惰性灶盲目有创检查"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "孤立性纯磨玻璃肺结节（7 mm pGGN，规范影像随访管理）",
+        "tagline": "纯磨玻璃莫慌切，薄层按期看实变",
+        "myth_buster": "体检首见 7 mm 纯磨玻璃结节既不该立刻切肺，也不该吃消炎药或月月拍增强 CT；按 Fleischner 指南先 6–12 个月薄层复查，稳定后每 2 年随访满 5 年最安全。",
+        "call_120_script": "孤立性稳定肺结节属常规门诊随访事项，无需呼叫 120；仅当出现突发胸痛、大咯血或呼吸困难时急诊就诊。",
+        "guideline_ref": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology 2017; PMID: 28240562)"
+      }
+    },
+    {
+      "id": "osp09_iodine_contrast_thyrotoxicosis",
+      "slot_label": "S09",
+      "zone": "opd_imaging",
+      "zone_key": "opd_imaging",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "13:50",
+      "scene": "影像与心内联合复诊 · 检查后不适",
+      "person": "67岁 · 女性 · 退休工人",
+      "opening_quote": "“三周前在你们这儿做完冠脉增强 CT 说血管挺好，可最近十天心慌手抖、晚上热得睡不着，体重掉了六斤。”",
+      "soup_surface": "患者面色潮红、皮肤湿热、双手细颤，听诊心律绝对不齐、心室率偏快，颈前触诊甲状腺可及多个质韧结节，无突眼与胫前水肿。",
+      "background_story": "高血压病史 10 年，多年前体检曾提示“多发甲状腺结节，甲功正常未服药”。3 周前因偶发胸闷行冠脉 CTA 检查，静脉注射含碘对比剂 80 mL，检查结果仅见轻度斑块，近 10 天突发持续心悸与阵发气短。",
+      "initial_vitals": "T 37.3℃ | BP 148/72 mmHg | HR 128次/分（房颤律）| SpO2 97% | 肌钙蛋白阴性",
+      "initial_severity_key": "high_risk",
+      "initial_title": "增强 CT 三周后突发快速房颤",
+      "initial_summary": "手抖消瘦 · 甲状腺多发结节",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查甲状腺功能、TRAb 及甲状腺超声",
+              "detail": "TSH **<0.005 mIU/L**（参考 0.27–4.2），FT4 **56.4 pmol/L**（参考 12–22），FT3 18.2 pmol/L；TRAb 阴性；超声示甲状腺多发结节伴局部血流增多。",
+              "score_delta": -16,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            }
+          ],
+          "prompt": "结合含碘对比剂暴露史、多发甲状腺结节与快速房颤，首要处置方案是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "予 β 受体阻滞剂控心率并评估房颤抗凝，同时启动甲巯咪唑抗甲状腺治疗且避免再次接触高碘",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "多结节性甲状腺肿患者存在自主功能结节，单次冠脉 CTA 含碘对比剂可提供数万微克游离碘，诱发碘致甲状腺毒症（Jod-Basedow 现象）及快速房颤。应及时用 β 受体阻滞剂控制交感症状与心室率、评估卒中抗凝，并用甲巯咪唑抑制过多激素合成。",
+              "new_status": "控率抑甲亢",
+              "new_summary": "针对碘致甲亢与房颤处置"
+            },
+            {
+              "text": "为迅速转复新发房颤，立即静脉负荷胺碘酮并加服复方碘溶液以压制甲状腺激素快速释放",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "胺碘酮每片含高达 37% 的碘，复方碘溶液亦为极高负荷碘剂；在自主结节引发的碘致甲状腺毒症中继续大量补碘等于火上浇油，迅速诱发难治性甲状腺危象与恶性心律失常死亡。",
+              "new_status": "碘负荷危象",
+              "new_summary": "高碘抗心律失常药加重甲亢"
+            },
+            {
+              "text": "按增强 CT 迟发性碘对比剂过敏反应处理，静滴地塞米松联合氯苯那敏并嘱居家观察心率",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "TSH 完全抑制伴 FT4 显著飙升明确为甲状腺毒症合并快速房颤，绝非对比剂过敏；放任快速房颤居家观察极易并发急性心力衰竭或心源性脑栓塞。",
+              "new_status": "误当过敏",
+              "new_summary": "漏诊甲亢与房颤血栓风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "经过普萘洛尔控制心室率、规范抗凝及口服甲巯咪唑治疗 5 周后，患者心率稳定在 76 次/分并恢复窦性心律，FT4 降至 21.4 pmol/L，手抖与心悸症状明显缓解。",
+          "vitals": "T 36.6℃ | BP 128/74 mmHg | HR 76次/分（窦律）| FT4 21.4 pmol/L | 肝功血常规正常",
+          "clues": [
+            {
+              "label": "核对后续影像检查与甲状腺结节管理建议",
+              "detail": "患者询问今后如果还需要做增强 CT 或心脏造影，以及日常饮食需要注意什么。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于存在多发甲状腺结节并曾发生碘致甲亢的患者，今后就医预防要点是？",
+          "choices": [
+            {
+              "text": "今后拟行含碘对比剂检查前须先查甲功并告知内分泌史，病情稳定后评估结节是否行根治性处理",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "既往发生过 Jod-Basedow 现象的结节性甲状腺肿患者再遇高碘仍易复发，拟行增强检查前应由影像与内分泌科共同评估甲功、权衡替代影像（如 MRI）或预防性干预。",
+              "new_status": "平稳脱险",
+              "new_summary": "建立检查前甲功核查防线"
+            },
+            {
+              "text": "只需在下次做增强 CT 前多吃海带紫菜让甲状腺提前适应高碘，即可完全预防甲亢再次发作",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "高碘饮食不但不能诱导“适应”，反而会直接为自主功能结节提供更多合成原料，诱发或加重甲状腺毒症。",
+              "new_status": "反向升碘",
+              "new_summary": "高碘饮食反而诱发甲亢复发"
+            },
+            {
+              "text": "本次甲亢完全由造影剂引起且已好转，今后无论何种情况都可继续常规做增强 CT 无需再查甲功",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "只要甲状腺内自主高功能结节仍然存在，再次大剂量含碘对比剂暴露依然会诱发快速房颤与甲状腺毒症，必须在检查前做好风险评估。",
+              "new_status": "忽视复发源",
+              "new_summary": "自主结节未评估仍有高危"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "含碘对比剂诱发碘致甲状腺毒症（Jod-Basedow 现象）合并快速房颤",
+        "tagline": "结节老人做增强，心慌手抖查甲功",
+        "myth_buster": "单次增强 CT 或造影的含碘对比剂碘负荷极高，多结节性甲状腺肿患者检查后数周突发心悸房颤，务必查甲功并警惕禁用胺碘酮火上浇油。",
+        "call_120_script": "67 岁女性增强 CT 后突发快速房颤、高热或大汗伴 FT4 显著升高，疑似碘致甲状腺毒症或危象，请急诊心内与内分泌联合抢救。",
+        "guideline_ref": "Iodine-induced thyroid dysfunction (Curr Opin Endocrinol Diabetes Obes 2012; PMID: 22820214)"
+      }
+    },
+    {
+      "id": "osp10_eosinophilic_esophagitis_impaction",
+      "slot_label": "S10",
+      "zone": "opd_internal",
+      "zone_key": "opd_internal",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:20",
+      "scene": "普通内科门诊 · 吞咽不适初诊",
+      "person": "31岁 · 男性 · 软件工程师",
+      "opening_quote": "“最近一年吃牛肉或干米饭老觉得卡在胸口中间，必须喝一大杯水才能顺下去，吃抑酸药两三个月也没彻底好。”",
+      "soup_surface": "患者体型匀称，无反酸烧心、呕血黑便或体重下降，自述每次进餐都要把肉切得很碎且比同事多花一倍时间，上周末吃牛排时差点卡住去急诊。",
+      "background_story": "自幼有季节性过敏性鼻炎与轻度湿疹史。半年前曾在外院做过普通胃镜，报告写“食管黏膜大致正常，浅表性胃炎”，当时未取食管活检，按胃食管反流病口服雷贝拉唑 12 周症状仅轻度波动。",
+      "initial_vitals": "T 36.6℃ | BP 118/74 mmHg | HR 74次/分 | 血红蛋白 148 g/L | 外周血嗜酸性粒细胞 0.62×10⁹/L（参考 0.02–0.52）",
+      "initial_severity_key": "low_risk",
+      "initial_title": "青年进食肉类反复胸口梗阻",
+      "initial_summary": "过敏体质 · 普通胃镜未见肿物",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "安排复查高清胃镜并行食管近端与远端多点活检",
+              "detail": "高清胃镜见食管纵行沟槽、环状皱襞（气管样改变）及白色渗出斑；近端及远端食管黏膜多点活检病理均见 **嗜酸性粒细胞 38 个/高倍视野**（参考 <15/HPF），未见异型增生。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合青年过敏体质、食物嵌顿史与食管活检病理，最合适的长期治疗方向是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "启动局部吞咽糖皮质激素或规范饮食排除方案，并定期胃镜活检评估食管黏膜组织学缓解",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "年轻特应性体质患者反复固体食物吞咽困难或嵌顿、食管多点活检嗜酸性粒细胞 ≥15/HPF 且排除其他病因，即确诊嗜酸性食管炎（EoE）。一线方案包括 PPI、局部吞咽激素（如布地奈德混悬液/口崩片）或经验性饮食排除，需兼顾症状与组织学缓解以防食管狭窄。",
+              "new_status": "靶向抗炎护管",
+              "new_summary": "控制嗜酸炎症防纤维狭窄"
+            },
+            {
+              "text": "认为食管无肿瘤即属功能性吞咽焦虑，停用全部药物仅予心理疏导并嘱进食时大口吞水冲下",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "嗜酸性炎症失控致食管壁广泛纤维化狭窄，反复食团嵌顿并遗留吞咽障碍。",
+              "feedback": "EoE 是慢性进行性免疫炎症，放任不治会逐步引发食管重塑与纤维化狭窄，反复发生急性食物嵌顿甚至医源性穿孔风险，绝非单纯心理焦虑。",
+              "new_status": "狭窄重塑风险",
+              "new_summary": "漏诊免疫炎症致食管狭窄",
+              "target_severity_key": "critical"
+            },
+            {
+              "text": "按难治性胃食管反流病直接转普外科行腹腔镜胃底折叠抗反流手术，以彻底根治吞咽梗阻",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "患者并非胃酸反流所致，对嗜酸性食管炎患者贸然行胃底折叠术不仅无法缓解免疫炎症，还会人为增加食管下段出口阻力，使吞咽困难与食物嵌顿急剧恶化。",
+              "new_status": "误行抗反流术",
+              "new_summary": "手术加重食管梗阻症状"
+            }
+          ]
+        },
+        {
+          "evolution_text": "规范使用局部吞咽布地奈德制剂 8 周后，患者进食固体食物明显顺畅，复查胃镜食管纵行沟槽减轻，多点活检嗜酸性粒细胞降至 4 个/HPF，达到组织学缓解。",
+          "vitals": "T 36.6℃ | BP 116/72 mmHg | HR 72次/分 | 复查食管活检嗜酸性粒细胞 4/HPF",
+          "clues": [
+            {
+              "label": "核对局部吞咽激素的用药细节与维持管理",
+              "detail": "患者询问含服或吞咽局部激素后是否要马上喝水漱口，以及症状好了能不能完全停药。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于局部吞咽糖皮质激素的正确用法与后续管理，哪项指导最规范？",
+          "choices": [
+            {
+              "text": "吞咽后 30 分钟内禁食水以延长黏膜接触时间，同时注意口腔护理防念珠菌并遵医嘱维持随访",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "局部吞咽激素依赖药物充分涂布于食管黏膜发挥抗炎作用，用药后 30 分钟内避免进食饮水可保证疗效，漱口吐掉（勿咽下大量水）可降低口腔食管念珠菌感染；EoE 停药易复发，需制定个体化维持策略。",
+              "new_status": "平稳脱险",
+              "new_summary": "规范用药与维持组织学缓解"
+            },
+            {
+              "text": "每次吞咽药液后应立即连喝两大杯温水冲刷食管，以免药物残留在食管壁引发黏膜溃疡出血",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "吞药后立刻大量喝水会把本应附着在食管黏膜的局部激素直接冲入胃内，导致食管局部抗炎浓度骤降、疗效大打折扣。",
+              "new_status": "冲走药效",
+              "new_summary": "立即饮水削弱局部抗炎作用"
+            },
+            {
+              "text": "只要自觉咽干饭不卡即可自行停药，今后遇到食物卡喉时靠反复喝碳酸饮料强冲就能解决",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "EoE 症状常因患者无意识细嚼慢咽而被掩盖，停药后组织学炎症易悄然复发；急性食团嵌顿伴不能咽口水时须急诊内镜取出，盲目灌水或碳酸饮料有误吸与穿孔风险。",
+              "new_status": "隐匿复发",
+              "new_summary": "缺乏维持易再发急性嵌顿"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "成人嗜酸性食管炎（EoE）",
+        "tagline": "过敏青年老噎肉，胃镜多点取活检",
+        "myth_buster": "嗜酸性食管炎在普通胃镜下肉眼可近似正常，极易被误诊为反流性食管炎或功能性焦虑；必须在食管不同节段多点活检计数嗜酸性粒细胞确诊。",
+        "call_120_script": "31 岁男性嗜酸性食管炎，若突发完全食物嵌顿、无法吞咽唾液或剧烈胸痛，请急诊消化科安排急诊内镜取出。",
+        "guideline_ref": "Updated International Consensus Diagnostic Criteria for Eosinophilic Esophagitis: Proceedings of the AGREE Conference (Gastroenterology 2018; PMID: 30009819)"
+      }
+    },
+    {
+      "id": "osp11_minocycline_drug_induced_lupus",
+      "slot_label": "S11",
+      "zone": "opd_internal",
+      "zone_key": "opd_internal",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "14:55",
+      "scene": "普通内科门诊 · 关节痛查因",
+      "person": "25岁 · 女性 · 研究生",
+      "opening_quote": "“近两个月手腕和膝盖对称着又肿又痛，还老是午后低烧，抽血查出抗核抗体阳性，我是不是得了终身红斑狼疮？”",
+      "soup_surface": "患者神清，双侧腕关节及近端指间关节轻度压痛肿胀，左侧胸底部呼吸音稍弱，面部无蝶形红斑，无口腔溃疡与脱发。",
+      "background_story": "既往体健，无自身免疫病家族史。因中重度寻常痤疮在皮肤科外院门诊连续口服米诺环素（每日 100 mg）已达 14 个月，近期除关节肿痛低热外，偶感深吸气时左侧胸痛。",
+      "initial_vitals": "T 37.8℃ | BP 114/70 mmHg | HR 88次/分 | ANA 1:320（均质型）| 尿常规蛋白(-)、红细胞(-)",
+      "initial_severity_key": "moderate",
+      "initial_title": "长期祛痘服药后关节痛低热",
+      "initial_summary": "ANA 阳性 · 尿检肾功正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对完整自身抗体谱、补体及胸部影像",
+              "detail": "抗双链 DNA（抗 dsDNA）抗体阴性，补体 C3、C4 正常，**抗组蛋白抗体强阳性**，p-ANCA 阳性；胸片示左侧少量胸腔积液，血常规及血肌酐正常。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合长期口服米诺环素史与抗组蛋白抗体强阳性、补体正常，首要处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即停用米诺环素，予非甾体抗炎药或短期小剂量激素对症缓解关节浆膜炎并随访指标回落",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "连续服用米诺环素数月至数年后出现对称性关节炎、浆膜炎、ANA 与抗组蛋白抗体阳性而抗 dsDNA 阴性、补体正常且无肾脏受累，是典型的药物性狼疮（DILE）。核心处置是立即停用诱因药米诺环素，轻中度症状短期对症后多在数周至数月完全缓解。",
+              "new_status": "停诱因药对症",
+              "new_summary": "阻断米诺环素免疫触发"
+            },
+            {
+              "text": "按重症原发性系统性红斑狼疮启动大剂量静脉甲泼尼龙冲击联合环磷酰胺免疫抑制，保留祛痘药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "未识别药物诱因且在无肾脏、中枢等重要脏器受累时贸然上大剂量激素冲击与细胞毒药物，不仅造成严重感染与生殖毒性，不停米诺环素还会令炎症迁延不愈。",
+              "new_status": "过度免疫抑制",
+              "new_summary": "未停诱因药反遭重药毒性"
+            },
+            {
+              "text": "因抗双链 DNA 阴性故可完全排除风湿免疫问题，继续口服米诺环素并单纯理疗观察半年",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "药物性狼疮的典型特征恰恰是抗 dsDNA 阴性而抗组蛋白抗体阳性；继续长期服用米诺环素会导致胸膜炎、关节炎甚至药物性自身免疫性肝炎持续进展。",
+              "new_status": "持续暴露",
+              "new_summary": "漏识药源诱因致症状迁延"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用米诺环素并短期对症抗炎 6 周后，患者低热与胸痛完全消失，手腕与膝关节肿痛基本缓解，复查左侧胸腔积液吸收，肝肾功能持续正常。",
+          "vitals": "T 36.6℃ | BP 112/68 mmHg | HR 72次/分 | 胸水吸收 | ALT 22 U/L",
+          "clues": [
+            {
+              "label": "沟通后续抗体转阴规律与痤疮替代方案",
+              "detail": "患者复查发现 ANA 滴度仍为 1:160，十分担心病没断根，同时询问以后还能不能再吃米诺环素祛痘。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "药物性狼疮停药缓解后的长期管理与用药警示，哪项最符合临床规律？",
+          "choices": [
+            {
+              "text": "说明抗体转阴常滞后于症状数月至一年，须终身避免再次使用米诺环素并请皮肤科换用其他方案",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "药物性狼疮停药后临床症状通常数周消退，但血清 ANA 与抗组蛋白抗体可能需要数月甚至 1 年以上才逐渐转阴，无需针对单纯阳性滴度加药；再次暴露米诺环素会迅速复发，应永久记录药物不良反应史。",
+              "new_status": "平稳脱险",
+              "new_summary": "永久避用诱因药平稳随访"
+            },
+            {
+              "text": "只要 ANA 仍未完全转阴就说明已转化为原发狼疮，必须长期口服免疫抑制剂直到滴度彻底清零",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "抗体血清学转阴天然滞后于临床康复，针对无症状的残余 ANA 滴度长期使用免疫抑制剂纯属过度治疗，显著增加感染与代谢风险。",
+              "new_status": "追滴度过度治",
+              "new_summary": "忽视抗体滞后转阴规律"
+            },
+            {
+              "text": "本次已顺利好转，半年后若痤疮复发可减半剂量重新口服米诺环素，通常不会再次触发关节炎",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "对米诺环素诱发过药物性狼疮的患者，再次激发（rechallenge）即使低剂量也可能在更短潜伏期内诱发更剧烈的关节炎、浆膜炎或肝损。",
+              "new_status": "再激发风险",
+              "new_summary": "再次服药易致更剧烈复发"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "米诺环素相关性药物性狼疮（DILE）",
+        "tagline": "久服米诺环素关节痛，查抗组蛋白早停药",
+        "myth_buster": "并非所有 ANA 阳性加关节痛都是终身性系统性红斑狼疮；长期服米诺环素、肼屈嗪等药出现关节浆膜炎且抗 dsDNA 阴性、补体正常时，应排查药物性狼疮。",
+        "call_120_script": "25 岁女性药物性狼疮，若出现大量胸腔或心包积液致呼吸困难、低血压，请急诊内科优先评估引流与支持治疗。",
+        "guideline_ref": "Drug-induced lupus erythematosus: an update on drugs and mechanisms (Curr Opin Rheumatol 2018; PMID: 29870500)"
+      }
+    },
+    {
+      "id": "osp12_herpes_zoster_ophthalmicus",
+      "slot_label": "S12",
+      "zone": "opd_eye",
+      "zone_key": "opd_eye",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "15:20",
+      "scene": "眼科门诊 · 眼红急诊加号",
+      "person": "63岁 · 男性 · 退休工程师",
+      "opening_quote": "“右边额头刺痛了三天，今早右眼发红怕光，鼻梁和鼻尖还冒出两颗小水疱，我以为上火滴了氧氟沙星眼药水。”",
+      "soup_surface": "患者右侧额部及上眼睑红斑上可见簇集透明小水疱，严格不超过面部中线，右眼结膜充血畏光流泪，裸眼视力较平日轻度下降。",
+      "background_story": "既往高血压控制良好，无糖尿病及眼外伤史。3 天前开始右侧额颞部针刺样疼痛，1 天前出现右额与上睑水疱，今晨照镜子发现右侧鼻尖亦出现两颗孤立水疱并伴右眼异物感与畏光。",
+      "initial_vitals": "T 37.1℃ | BP 136/80 mmHg | HR 78次/分 | 右眼裸眼视力 0.5（既往 1.0）| 左眼视力 1.0",
+      "initial_severity_key": "high_risk",
+      "initial_title": "单侧额部水疱伴右眼红畏光",
+      "initial_summary": "鼻尖见水疱 · 右眼视力下降",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行裂隙灯荧光素染色及眼压检查",
+              "detail": "右侧鼻尖可见簇集水疱（**Hutchinson 征阳性**）；裂隙灯下荧光素染色见右眼角膜周边**假树枝状上皮缺损**，前房闪辉（+），右眼眼压 24 mmHg（参考 10–21）。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合单侧额睑水疱、鼻尖受累与角膜前房炎症，当前首要处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即启动足量口服伐昔洛韦或阿昔洛韦全身抗病毒，并行眼科规范裂隙灯随访与角膜前房联合处理",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "三叉神经眼支受累合并鼻尖水疱（Hutchinson 征）提示鼻睫神经受累，眼内并发角膜炎、葡萄膜炎与继发青光眼风险极高。发疹 72 小时内启动全身足量抗病毒（伐昔洛韦/阿昔洛韦/泛昔洛韦）联合眼科针对性角膜前房管理，是保住视力的关键。",
+              "new_status": "全身抗病毒护眼",
+              "new_summary": "黄金窗拦截角膜葡萄膜炎"
+            },
+            {
+              "text": "按急性细菌性结膜炎继续单纯滴用氧氟沙星眼药水并热敷额头，两周后待水疱结痂再查眼底",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误抗病毒与眼科干预，进展为坏死性角膜溃疡、青光眼及永久视力受损。",
+              "feedback": "抗菌滴眼液对水痘-带状疱疹病毒完全无效；错过 72 小时抗病毒黄金窗且放任角膜上皮缺损与前房炎症进展，可造成角膜瘢痕浑浊、虹膜后粘连、继发青光眼与不可逆视力丧失。",
+              "new_status": "角膜毁损风险",
+              "new_summary": "错失黄金窗致永久视力受损",
+              "target_severity_key": "critical"
+            },
+            {
+              "text": "为了迅速消除结膜充血与畏光，不加抗病毒药而单用地塞米松滴眼液每小时高频点眼消炎",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "在活动性病毒性角膜上皮复制期单用高频局部激素滴眼液而不覆盖全身抗病毒治疗，会显著加速病毒复制与角膜基质溶解穿孔，并进一步推高眼压。",
+              "new_status": "病毒扩散恶化",
+              "new_summary": "单用激素滴眼加重角膜溃疡"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即口服伐昔洛韦满 7 天并配合眼科局部抗炎护角膜及降眼压随访后，右眼角膜上皮愈合、前房闪辉转阴，眼压回落至 15 mmHg，视力恢复至 0.9。",
+          "vitals": "T 36.6℃ | BP 132/76 mmHg | HR 74次/分 | 右眼眼压 15 mmHg | 右眼视力 0.9",
+          "clues": [
+            {
+              "label": "核对恢复期随访与未来预防复发建议",
+              "detail": "患者听说眼睛水疱结痂后就彻底没事了，询问是否还要定期复查角膜知觉、眼压及今后能否接种带状疱疹疫苗。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "眼部带状疱疹急性期好转后，哪项后续随访与预防安排最稳妥？",
+          "choices": [
+            {
+              "text": "按眼科医嘱定期复查眼压与角膜知觉警惕迟发基质炎，康复稳定后可按指南接种重组带状疱疹疫苗",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "眼部带状疱疹可在皮疹愈合数周至数月后出现迟发性基质角膜炎、葡萄膜炎或神经营养性角膜病变，须规律眼科随访；病情完全稳定后接种重组疫苗（RZV）有助于降低复发与神经痛风险。",
+              "new_status": "平稳脱险",
+              "new_summary": "防范迟发眼病与规范接种"
+            },
+            {
+              "text": "皮肤水疱完全结痂脱落即标志眼部病毒已彻底绝迹，今后即使出现眼红模糊也无需再看眼科",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "迟发性免疫介导的角膜基质炎和前葡萄膜炎常在皮疹痊愈后才悄然发生，忽视复诊极易导致角膜混浊与眼压失控。",
+              "new_status": "迟发漏诊风险",
+              "new_summary": "忽略皮疹愈合后迟发眼病"
+            },
+            {
+              "text": "趁眼部急性炎症尚未完全消退时立即接种减毒活带状疱疹疫苗，以快速中和残留病毒防神经痛",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "疫苗属于预防制剂而非急性期治疗药，急性眼炎期不应接种疫苗，且 50 岁以上指南优先推荐重组灭活疫苗而非减毒活疫苗。",
+              "new_status": "接种时机错误",
+              "new_summary": "急性期误用疫苗徒增风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "眼部带状疱疹（HZO，伴 Hutchinson 征、角膜炎与前葡萄膜炎）",
+        "tagline": "额头水疱上鼻尖，七十二小时抢视力",
+        "myth_buster": "单侧额部水疱累及鼻尖（Hutchinson 征）高度提示眼内受累，绝非普通结膜炎或上火；必须在 72 小时内全身抗病毒并尽快裂隙灯排查角膜与眼压。",
+        "call_120_script": "63 岁男性眼部带状疱疹合并角膜病变与眼压升高，若突发剧烈眼胀头痛、视力骤降或意识障碍，请急诊眼科与神经科联合处置。",
+        "guideline_ref": "Herpes Zoster Ophthalmicus: Presentation, Complications, Treatment, and Prevention (Infect Dis Ther 2024; PMID: 38834857)"
+      }
+    },
+    {
+      "id": "osp13_ethambutol_optic_neuropathy",
+      "slot_label": "S13",
+      "zone": "opd_eye",
+      "zone_key": "opd_eye",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "15:50",
+      "scene": "眼科门诊 · 视力模糊初诊",
+      "person": "61岁 · 男性 · 退休技工",
+      "opening_quote": "“最近两周看东西像隔了层薄雾，红绿灯颜色也没以前鲜亮，老花镜换了副新度数还是看不清字。”",
+      "soup_surface": "患者双侧眼表洁白无充血、无眼痛，双侧瞳孔等大等圆，直接与间接对光反射对称存在，眼前节裂隙灯检查未见明显白内障加重。",
+      "background_story": "慢性肾脏病 3 期（eGFR 42 mL/min）病史 4 年。3 个月前因肺结核启动四联抗结核方案（含异烟肼、利福平、吡嗪酰胺及乙胺丁醇每日 1.0 g），一直按固定剂量服药未根据肾功能调整，近 2 周自觉双眼无痛性视力同步下降。",
+      "initial_vitals": "T 36.6℃ | BP 134/78 mmHg | HR 76次/分 | 矫正视力：右眼 0.3、左眼 0.3（3月前双眼 1.0）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "抗结核三月后双眼无痛视力骤降",
+      "initial_summary": "辨色力减退 · 合并肾功能减退",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行色觉检查、视野检查及眼底 OCT 评估",
+              "detail": "色觉检查提示明显**红绿色觉障碍**；自动视野计见双侧对称性**中心及旁中心暗点**；眼底视盘目前大致正常，OCT 尚未见明显视神经纤维层萎缩。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合慢性肾病、长期固定剂量抗结核用药与双眼红绿色觉/中心视野缺损，首要决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即停用乙胺丁醇并联系感染或结核专科调整抗结核方案，同时完善视觉诱发电位与眼科随访",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "乙胺丁醇经肾脏排泄，慢性肾病患者蓄积毒性极高，常在用药数月后引发双眼对称、无痛性视力下降、红绿色觉障碍及中心暗点（早期眼底可完全正常）。一旦高度怀疑乙胺丁醇相关性视神经病变，唯一能逆转或止损的核心措施是立即停用乙胺丁醇并由结核科替换方案。",
+              "new_status": "果断停药保视",
+              "new_summary": "在不可逆萎缩前阻断毒性"
+            },
+            {
+              "text": "因眼底视盘目前形态正常，暂不停用乙胺丁醇，先予配镜矫正并口服甲钴胺待完成全疗程再复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "继续暴露乙胺丁醇致视神经节细胞线粒体不可逆损伤与视神经萎缩，遗留永久双眼盲。",
+              "feedback": "乙胺丁醇视神经毒性早期眼底往往完全正常，等到视盘苍白萎缩时损害已不可逆。继续服完抗结核疗程将导致永久性中心视力丧失甚至失明。",
+              "new_status": "视神经萎缩",
+              "new_summary": "延迟停药致不可逆永久失明",
+              "target_severity_key": "critical"
+            },
+            {
+              "text": "自行将全部四种抗结核药物一次性永久停光，单靠维生素 B 族营养神经且不再去结核科复诊",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "必须立即停用的是致毒的乙胺丁醇，而非擅自永久中断整个抗结核治疗；不经结核专科衔接替代方案会导致肺结核复燃、播散甚至耐药结核产生。",
+              "new_status": "断药结核复燃",
+              "new_summary": "未衔接替代方案致结核失控"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用乙胺丁醇并由结核专科顺利调整为无乙胺丁醇的肾功能适配方案 3 个月后，患者红绿色觉明显改善，双侧中心暗点缩小，双眼矫正视力逐步回升至 0.7。",
+          "vitals": "T 36.6℃ | BP 130/76 mmHg | HR 74次/分 | 矫正视力：右眼 0.7、左眼 0.7",
+          "clues": [
+            {
+              "label": "核对乙胺丁醇用药期间的眼科监测规范",
+              "detail": "患者庆幸停药及时，询问使用乙胺丁醇的病友平时该如何及早发现这种隐蔽的视神经损伤。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于乙胺丁醇相关性视神经病变的早期筛查与预防，哪项做法最规范？",
+          "choices": [
+            {
+              "text": "用药前留存视力色觉基线并按肾功能个体化给药，服药满月起定期监测视力与红绿色觉变化",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "乙胺丁醇毒性与剂量、疗程及肾功能密切相关；基线评估、肾损减频/减量以及每月监测视力与色觉，是在眼底苍白前抢救视力的最有效防线。",
+              "new_status": "平稳脱险",
+              "new_summary": "掌握肾功适配与月度色觉筛查"
+            },
+            {
+              "text": "只有出现明显眼红胀痛或眼底检查发现视盘苍白时才需停药，单纯看颜色变淡属于正常疲劳",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "乙胺丁醇视神经病变全程通常无眼红眼痛，红绿色觉减退往往早于视力大幅下跌和视盘苍白出现，等到眼底异常才停药为时已晚。",
+              "new_status": "错失早筛信号",
+              "new_summary": "忽视红绿色觉早期预警"
+            },
+            {
+              "text": "只要每日同步口服大剂量叶黄素与锌片，慢性肾病患者即可长期足量服用乙胺丁醇且无需减量",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "目前没有任何膳食补充剂能抵消肾功能不全导致的乙胺丁醇蓄积毒性，必须严格按肌酐清除率调整给药间隔或改换方案。",
+              "new_status": "盲信护眼补剂",
+              "new_summary": "忽视肾排泄蓄积核心机制"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "乙胺丁醇相关性视神经病变（合并慢性肾脏病药物蓄积）",
+        "tagline": "吃抗痨药变色盲，早停乙胺丁醇保光明",
+        "myth_buster": "乙胺丁醇伤视神经早期眼底可完全正常，表现为无痛性双眼视力下降与红绿色觉障碍；合并慢性肾病时蓄积风险极高，早停药可逆，拖延致永久失明。",
+        "call_120_script": "61 岁男性抗结核治疗期间突发进行性双眼视力骤降伴中心暗点，请眼科与感染结核科尽快联合评估停换乙胺丁醇。",
+        "guideline_ref": "Ethambutol optic neuropathy (Curr Opin Ophthalmol 2017; PMID: 28759559)"
+      }
+    },
+    {
+      "id": "osp14_lithium_nephrogenic_di",
+      "slot_label": "S14",
+      "zone": "opd_renal",
+      "zone_key": "opd_renal",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "16:15",
+      "scene": "肾内科门诊 · 多尿查因",
+      "person": "49岁 · 女性 · 图书管理员",
+      "opening_quote": "“近半年每天喝水超过六升，夜里起夜五六次，尿清得像白开水，查了好几次血糖都正常，我是不是心理焦虑喝太多了？”",
+      "soup_surface": "患者口唇略干燥，精神尚可，自述只要稍微忍着不喝水就极度口渴烦躁；近 3 天因胃肠不适进食饮水减少，出现明显头晕乏力。",
+      "background_story": "双相情感障碍病史 11 年，长期规律口服碳酸锂缓释片（每日 900 mg）情绪稳定，近 2 年未测血锂浓度与肾小管功能。无糖尿病、脑外伤及垂体手术史，无高钙血症。",
+      "initial_vitals": "T 36.8℃ | BP 108/68 mmHg | HR 96次/分 | 24h 尿量 6.4 L | 血钠 151 mmol/L（参考 137–147）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "服锂多年多饮多尿伴高钠",
+      "initial_summary": "尿量 6.4 升 · 血钠 151 mmol/L",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对尿渗透压、血锂浓度及去氨加压素试验",
+              "detail": "血渗透压 **312 mOsm/kg**（参考 275–295），同期尿渗透压仅 **118 mOsm/kg**（尿比重 1.003）；血锂浓度 1.38 mmol/L（维持参考 0.6–1.0）；给予去氨加压素（DDAVP）后尿渗透压几乎无上升。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合长期碳酸锂用药、高钠低渗尿及对去氨加压素无反应，首要处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "保障自由饮水并缓速低渗补液纠正高钠，联合精神科调整碳酸锂方案并评估加用阿米洛利保护肾小管",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "长期服锂可经上皮钠通道（ENaC）进入集合管主细胞，下调水通道蛋白 AQP2 表达，导致肾性尿崩症（NDI），表现为高钠、极低尿渗透压且对去氨加压素无应答。急性期必须保证自由水摄入、温和纠钠，同时与精神科协作减量/换药，必要时以阿米洛利阻断锂进入集合管。",
+              "new_status": "补水护管调锂",
+              "new_summary": "纠正高钠并阻断锂肾毒性"
+            },
+            {
+              "text": "按原发性精神性烦渴处理，严格限制每日饮水量在 1.5 升以内并暂停补液以训练膀胱浓缩能力",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "患者血钠已高达 151 mmol/L 仍持续排出低渗尿，绝非心理性多饮。强行限水会使失水迅速恶化，血钠短时间内飙升超 165 mmol/L，引发严重脑细胞脱水、颅内出血与高钠脑病死亡。",
+              "new_status": "高钠脑病死亡",
+              "new_summary": "盲目限水诱发致命脱水"
+            },
+            {
+              "text": "按中枢性尿崩症长期加大口服去氨加压素剂量，同时自行即刻彻底停用碳酸锂无需精神科会诊",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肾性尿崩症的本质是肾集合管对血管加压素抵抗，单纯加大去氨加压素基本无效；而对服锂 11 年的双相障碍患者不经精神科评估骤然停锂，极易触发重度躁狂或自杀复发。",
+              "new_status": "药不对症骤停",
+              "new_summary": "去氨加压素无效且增复发险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "经温和静脉及口服补水后血钠平稳降至 142 mmol/L；肾内科与精神科联合评估后下调碳酸锂剂量并加用阿米洛利，2 周后患者 24 小时尿量降至 2.8 L，夜尿减少，情绪保持平稳。",
+          "vitals": "T 36.6℃ | BP 118/74 mmHg | HR 76次/分 | 血钠 142 mmol/L | 24h 尿量 2.8 L",
+          "clues": [
+            {
+              "label": "核对肾性尿崩症患者的日常脱水应急提醒",
+              "detail": "患者询问今后若遇到肠胃炎吐泻、发烧或需要术前禁食禁水时，自己最该提前跟医生说明什么。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于确诊锂盐相关性肾性尿崩症的患者，日常与就医安全红线是？",
+          "choices": [
+            {
+              "text": "任何吐泻发热或术前禁饮时均须提前告知病史并静脉补给自由水，同时定期监测血锂与血钠肾功",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "肾性尿崩症患者在无法自主喝水（吐泻、昏迷、术前禁饮）时极易在数小时内发生危及生命的高钠脱水，且脱水还会反过来引起血锂蓄积中毒，必须提前静脉补水并严密监测电解质与血锂。",
+              "new_status": "平稳脱险",
+              "new_summary": "守住禁饮补水与血锂防线"
+            },
+            {
+              "text": "今后遇到发热吐泻时只需靠多喝浓盐水补充血容量，即可同时替代自由水防止血钠继续升高",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肾性尿崩症丢失的主要是无溶质自由水，大量饮用浓盐水或高渗液会额外增加钠负荷，令血钠更快飙升。",
+              "new_status": "高渗加重高钠",
+              "new_summary": "误补浓盐水恶化高钠血症"
+            },
+            {
+              "text": "只要当前血钠已恢复正常，今后手术前按常规禁食禁水 12 小时无需补液也不会有明显风险",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肾浓缩功能障碍者禁饮 12 小时不予低渗静脉补液即可迅速发生严重高钠血症与急性锂中毒，围手术期必须个体化静脉补水。",
+              "new_status": "围术期高危",
+              "new_summary": "忽视禁饮诱发高钠危象"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "长期碳酸锂治疗所致肾性尿崩症（NDI）合并高钠血症",
+        "tagline": "服锂多尿查尿渗，切忌限水防高钠",
+        "myth_buster": "服锂患者每日多饮多尿并非心理烦渴；若血钠升高而尿液极稀且去氨加压素无效，即提示锂致肾性尿崩症，盲目限水会诱发致命高钠脑病。",
+        "call_120_script": "49 岁女性碳酸锂致肾性尿崩症合并血钠 151 mmol/L 及脱水乏力，若出现嗜睡、抽搐或意识障碍请急诊内科立即静脉温和纠钠并查血锂。",
+        "guideline_ref": "Lithium-induced nephrogenic diabetes insipidus: new clinical and experimental findings (J Nephrol 2010; PMID: 21170888)"
+      }
+    },
+    {
+      "id": "osp15_acquired_cholesteatoma_labyrinth",
+      "slot_label": "S15",
+      "zone": "opd_ent",
+      "zone_key": "opd_ent",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "16:40",
+      "scene": "耳鼻喉科门诊 · 慢性耳流脓复诊",
+      "person": "47岁 · 男性 · 装修木工",
+      "opening_quote": "“左耳断断续续流臭脓七八年了，平时滴氧氟沙星滴耳液能顶一阵，可这两天一按左耳屏就天旋地转，左边嘴角也有点歪。”",
+      "soup_surface": "患者左侧外耳道深部可见少量灰白色豆渣样奇臭分泌物，按压左侧耳屏瞬间诱发明显旋转性眩晕与眼震，左侧额纹略浅、闭眼欠紧。",
+      "background_story": "左耳反复流脓伴进行性听力下降 8 年，从未做过颞骨 CT，长期自行在药店买氧氟沙星滴耳液间断滴耳。近 1 周耳痛加重，近 2 天出现按压耳廓即头晕及轻度左侧周围性面瘫。",
+      "initial_vitals": "T 37.6℃ | BP 128/78 mmHg | HR 86次/分 | 左侧轻度面瘫（HB II 级）| 瘘管试验阳性",
+      "initial_severity_key": "high_risk",
+      "initial_title": "多年臭味耳漏突发眩晕面歪",
+      "initial_summary": "豆渣样分泌物 · 瘘管试验阳性",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行耳内镜清理观察与急诊颞骨高分辨 CT",
+              "detail": "耳内镜见左鼓膜松弛部穿孔伴灰白色角化鳞屑团块；颞骨 HRCT 示左上鼓室及乳突腔软组织影，伴**听小骨破坏、外半规管骨质缺损及面神经水平段骨管侵蚀**。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            }
+          ],
+          "prompt": "结合骨质侵蚀影像、迷路瘘管征象与进行性面瘫，首要医疗安排是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "尽快收住耳鼻喉科静脉抗感染并安排急诊或限期乳突根治清灶手术，同时排查颅内并发症",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "多年臭味耳漏、鼓膜松弛部穿孔见灰白角化团块，且出现迷路瘘管（按耳屏诱发眩晕）和面神经麻痹，提示获得性中耳胆脂瘤已破坏周围骨质。胆脂瘤药物无法消除，出现面瘫或迷路并发症须尽快住院手术彻底清除病灶，并警惕脑膜炎、脑脓肿等致命颅内并发症。",
+              "new_status": "急诊收治手术",
+              "new_summary": "清灶保面神经防颅内播散"
+            },
+            {
+              "text": "升级为更强效的氧氟沙星联合地塞米松滴耳液居家冲洗耳道，待满一个月面歪好转后再复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "胆脂瘤持续侵蚀半规管与面神经，遗留永久重度面瘫与患耳全聋风险。",
+              "feedback": "滴耳液既无法溶解侵蚀骨质的角化鳞屑团块，在半规管骨质缺损状态下盲目冲洗还会把细菌压入内耳引发化脓性迷路炎，拖延手术将导致不可逆永久面瘫与全聋。",
+              "new_status": "面瘫全聋风险",
+              "new_summary": "保守滴耳放任骨质侵蚀",
+              "target_severity_key": "critical"
+            },
+            {
+              "text": "按特发性贝尔面瘫合并耳石症处理，仅予口服泼尼松联合手法复位而不针对中耳病灶干预",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "合并多年臭味耳漏与骨质破坏的周围性面瘫绝非单纯贝尔面瘫，按压耳屏诱发的眩晕也不是耳石症而是半规管瘘管征；单用激素会掩盖感染并加速颅内播散。",
+              "new_status": "误诊漏灶",
+              "new_summary": "忽视耳源骨质侵蚀原发病"
+            }
+          ]
+        },
+        {
+          "evolution_text": "住院排除颅内脓肿后，耳科团队及时行显微镜下乳突根治及胆脂瘤彻底清除、面神经减压与半规管瘘管修补术。术后 2 周眩晕消失，左侧额纹与闭眼功能明显恢复。",
+          "vitals": "T 36.6℃ | BP 122/74 mmHg | HR 74次/分 | 眩晕消失 | 面瘫明显好转",
+          "clues": [
+            {
+              "label": "核对胆脂瘤术后长期随访与日常护耳要点",
+              "detail": "患者以为切完就彻底一劳永逸，询问以后能不能去游泳以及还需不需要复查。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "中耳胆脂瘤手术康复后，关于长期管理与防复发哪项建议最准确？",
+          "choices": [
+            {
+              "text": "定期返院行耳内镜清理术腔并按需复查扩散加权磁共振监测残余复发，同时避免耳道进脏水",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "中耳胆脂瘤具有较高残留和复发风险，术后需长期定期耳内镜清理干耳痂皮，必要时以非回波平面 DWI-MRI 无创排查隐匿复发，并注意防污水入耳感染。",
+              "new_status": "平稳脱险",
+              "new_summary": "长期内镜随访严防复发"
+            },
+            {
+              "text": "术后只要耳道不再流脓即代表永久根治，今后无需再做耳内镜清理且可放心潜水游泳",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "开放或闭合术腔均有复发可能，且乳突术腔进冷水易刺激暴露半规管诱发剧烈眩晕及继发感染，不可忽视长期复查与防水保护。",
+              "new_status": "复发失访风险",
+              "new_summary": "术后失访与进水易致感染"
+            },
+            {
+              "text": "为防止胆脂瘤再次生长，出院后每日自行用棉签蘸酒精深入耳道深部擦洗并长期口服抗生素",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "自行用棉签和酒精深入擦洗极易擦伤术腔移植皮片、损伤听骨链或诱发剧烈眩晕，长期口服抗菌药也无法预防胆脂瘤复发。",
+              "new_status": "损伤术腔",
+              "new_summary": "自行掏擦破坏修复结构"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "获得性中耳胆脂瘤并发外半规管迷路瘘管及耳源性周围性面瘫",
+        "tagline": "臭耳流脓配眩晕面歪，警惕胆脂瘤蚀骨",
+        "myth_buster": "胆脂瘤虽非恶性肿瘤，却会像“蛀虫”一样持续侵蚀听小骨、面神经管、半规管乃至颅底骨板；多年臭味耳漏不能只靠滴耳液拖延，一旦出现眩晕面瘫需尽快手术。",
+        "call_120_script": "47 岁男性中耳胆脂瘤伴面瘫与眩晕，若突发高热、剧烈头痛、喷射呕吐或颈项强直，请急诊耳鼻喉与神经科排查耳源性脑膜炎或脑脓肿。",
+        "guideline_ref": "Cholesteatoma Pearls: Practical Points and Update (Head Neck Pathol 2018; PMID: 30069838)"
+      }
+    },
+    {
+      "id": "osp16_gallbladder_polyp_surveillance",
+      "slot_label": "S16",
+      "zone": "opd_checkup",
+      "zone_key": "opd_checkup",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "17:00",
+      "scene": "体检与报告解读中心 · 超声咨询",
+      "person": "36岁 · 男性 · 银行职员",
+      "opening_quote": "“体检 B 超写着胆囊息肉 6 毫米，网上说胆囊息肉会变成胆囊癌，我想这周就把胆囊切掉免得夜长梦多。”",
+      "soup_surface": "患者饮食睡眠正常，无右上腹绞痛、发热、黄疸或油腻餐后腹胀，体检腹部查体墨菲征阴性，肝功能指标全部正常。",
+      "background_story": "既往体健，无原发性硬化性胆管炎（PSC）病史，无胆囊结石。本次为公司年度体检腹部超声首次发现胆囊息肉样病变，此前体检报告未见记录。",
+      "initial_vitals": "T 36.6℃ | BP 118/74 mmHg | HR 72次/分 | 胆囊壁厚 2 mm（正常）| ALT/胆红素均正常",
+      "initial_severity_key": "benign",
+      "initial_title": "体检偶见 6 mm 胆囊息肉",
+      "initial_summary": "无症状无危险因素 · 急求切胆",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对超声报告的形态描述与高危因素清单",
+              "detail": "超声示胆囊壁光滑无增厚，体部见两枚带蒂强回声小结节，较大者 **6 mm**，无局部胆囊壁增厚（<4 mm），无胆囊结石；患者 36 岁，无 PSC 病史。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "依据 2022 欧洲多学会胆囊息肉更新指南，面对该 6 mm 带蒂息肉，最合理的方案是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "告知绝大多数为良性胆固醇性息肉，无需手术，按指南在 6 个月、1 年及 2 年定期超声随访",
+              "grade": "best",
+              "score_delta": 18,
+              "feedback": "2022 更新版 ESGAR/EAES/EFISDS/ESGE 联合指南指出：6–9 mm 且无危险因素（如年龄 >60 岁、PSC、广基/无蒂、局灶壁厚 >4 mm）的胆囊息肉恶性风险极低，绝大多数为良性胆固醇假性息肉，推荐 6 个月、1 年、2 年超声随访而非预防性切胆。",
+              "new_status": "规范超声随访",
+              "new_summary": "避免无指征切除正常胆囊"
+            },
+            {
+              "text": "为彻底杜绝未来恶变可能，当周安排腹腔镜胆囊切除术并同步切除部分胆囊床肝组织",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "胆囊切除虽为微创，但仍存在胆道损伤、术后胆汁反流与腹泻综合征等风险；对无危险因素的 6 mm 良性倾向息肉预防性切胆及切肝属于明显过度医疗。",
+              "new_status": "过度手术风险",
+              "new_summary": "无指征切胆承担不必要风险"
+            },
+            {
+              "text": "无需复查超声，自行购买民间排石利胆中草药连续服用半年即可将带蒂息肉彻底消融排出",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "目前尚无任何药物或草药偏方能可靠消融胆囊息肉，盲目服偏方不仅可能诱发药物性肝损伤，脱离超声随访还会错过极少数真性腺瘤增大的预警信号。",
+              "new_status": "盲服偏方脱访",
+              "new_summary": "偏方无效且存肝损隐患"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者接受了规范随访建议。6 个月与 1 年复查腹部超声均显示胆囊息肉稳定在 6 mm、形态带蒂且胆囊壁光滑，患者焦虑彻底缓解。",
+          "vitals": "T 36.5℃ | BP 116/72 mmHg | HR 70次/分 | 复查超声胆囊息肉 6 mm（稳定）",
+          "clues": [
+            {
+              "label": "明确胆囊息肉需要转外科评估手术的红线标准",
+              "detail": "患者问将来复查超声如果出现什么具体变化，才真正需要考虑外科手术切除胆囊。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在后续超声随访中，哪种情况明确达到外科评估胆囊切除的指征？",
+          "choices": [
+            {
+              "text": "息肉长径增至 10 mm 及以上，或在 2 年随访期内增长达到 2 mm 及以上，或出现明显胆绞痛",
+              "grade": "best",
+              "score_delta": 20,
+              "feedback": "2022 欧洲多学会指南明确：胆囊息肉 ≥10 mm、或随访中短期增大 ≥2 mm、或合并明确胆囊源性症状/高危特征时，才建议行胆囊切除术；连续 2 年稳定无增长者可考虑终止随访。",
+              "new_status": "平稳脱险",
+              "new_summary": "清晰掌握手术与停访阈值"
+            },
+            {
+              "text": "只要超声报告上胆囊息肉数量从两枚变成三枚，即便每枚仍只有 4 毫米也必须尽快手术切除",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "多发性小结节反而更倾向良性胆固醇结晶沉积，手术指征核心取决于最大单枚直径、增长速度与高危形态，而非单纯个数增加。",
+              "new_status": "误解手术指征",
+              "new_summary": "多发小息肉反而多为良性"
+            },
+            {
+              "text": "今后无论息肉长到多大，只要没有发生右上腹剧痛或黄疸，就可以一直保守观察绝不做手术",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "早期胆囊腺瘤恶变往往毫无痛感与黄疸，等到出现黄疸和腹痛时多已进展至中晚期胆囊癌，因此一旦突破 10 mm 或显著增长须及时手术。",
+              "new_status": "忽视增长红线",
+              "new_summary": "等出症状再治将错失早治窗"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "无症状良性倾向胆囊息肉（6 mm，规范超声随访）",
+        "tagline": "六毫米息肉莫慌切，十毫米或快长再开刀",
+        "myth_buster": "体检发现 6–9 mm 无高危因素的胆囊息肉绝大多数是胆固醇结晶假性息肉，按 2022 指南定期超声监测即可，无需恐慌切胆，也切忌轻信偏方消融。",
+        "call_120_script": "无症状小胆囊息肉属门诊随访项目；若突发剧烈右上腹绞痛伴寒战高热或黄疸，请急诊外科排查急性胆囊炎或胆管炎。",
+        "guideline_ref": "Management and follow-up of gallbladder polyps: updated joint guidelines between ESGAR, EAES, EFISDS and ESGE (Eur Radiol 2022; PMID: 34918177)"
+      }
+    },
+    {
+      "id": "osp17_ca125_benign_menses_endometriosis",
+      "slot_label": "S17",
+      "zone": "opd_checkup",
+      "zone_key": "opd_checkup",
+      "scene_key": "outpatient",
+      "difficulty": "easy",
+      "time_str": "17:20",
+      "scene": "体检与报告解读中心 · 肿瘤标志物咨询",
+      "person": "33岁 · 女性 · 市场专员",
+      "opening_quote": "“体检加测的糖类抗原 CA125 是 62 U/mL，比参考值高了快一倍，我是不是得了早期卵巢癌，要不要立刻做穿刺？”",
+      "soup_surface": "患者面色焦急，平素一般情况良好，无腹胀、早饱、腹水或消瘦，食欲及大小便均正常。",
+      "background_story": "未婚，既往有轻度进行性痛经史 3 年，无卵巢癌或乳腺癌家族史。自述体检抽血当天正好是月经第 2 天，经量偏多、小腹隐痛，体检套餐自带了 CA125 单项筛查。",
+      "initial_vitals": "T 36.6℃ | BP 114/70 mmHg | HR 78次/分 | 血清 CA125 62 U/mL（参考 <35）",
+      "initial_severity_key": "benign",
+      "initial_title": "经期体检 CA125 轻度升高",
+      "initial_summary": "伴痛经史 · 无腹胀消瘦",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对盆腔超声影像及经期采血干扰因素",
+              "detail": "经阴/经腹盆腔超声示子宫轻度腺肌症改变，左侧卵巢见 2.4 cm 均匀细密点状低回声囊肿（符合典型良性子宫内膜异位囊肿），**无乳头状实性突起、无血流异常、无盆腔积液**。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "结合经期采血、痛经史与良性超声特征，最稳妥的临床建议是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "解释经期与内异症均可致 CA125 良性升高，安排非经期复查 CA125 并由妇科评估痛经与囊肿随访",
+              "grade": "best",
+              "score_delta": 18,
+              "feedback": "CA125 在育龄期女性特异性较低，月经期、子宫内膜异位症、子宫腺肌症、肌瘤及盆腔炎均可引起轻中度良性升高。面对无恶性影像征象的 62 U/mL，应先安抚并避开经期复查，同时针对内异症进行妇科规范随访。",
+              "new_status": "规范复查分流",
+              "new_summary": "排除经期假阳性与妇科随访"
+            },
+            {
+              "text": "因 CA125 高于参考上限即高度倾向恶性肿瘤，当周行经皮卵巢囊肿穿刺活检并安排预防性卵巢切除",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "育龄期女性单凭轻度升高的 CA125 绝不能诊断卵巢癌；而且临床上严禁对疑似卵巢包块盲目穿刺活检以免引起囊液播散或感染，更不可对典型良性小巧囊贸然切除卵巢。",
+              "new_status": "过度有创风险",
+              "new_summary": "误把良性升高当癌过度干预"
+            },
+            {
+              "text": "直接按盆腔隐匿恶性肿瘤启动两周期预防性化疗，待 CA125 降至参考范围后再做超声核实",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "在毫无病理和恶性影像依据的情况下对良性妇科情况施以细胞毒化疗，会造成严重骨髓抑制、卵巢早衰与不孕，违背基本肿瘤诊疗规范。",
+              "new_status": "严重误治",
+              "new_summary": "无病理依据盲目化疗伤身"
+            }
+          ]
+        },
+        {
+          "evolution_text": "月经干净后第 7 天患者返院复查，血清 CA125 回落至 29 U/mL（参考 <35）；妇科门诊结合痛经史为其制订了子宫内膜异位症的个体化随访与管理方案。",
+          "vitals": "T 36.5℃ | BP 112/68 mmHg | HR 72次/分 | 非经期 CA125 29 U/mL",
+          "clues": [
+            {
+              "label": "沟通普通女性体检加测肿瘤标志物的正确认知",
+              "detail": "患者松了一口气，问今后体检是不是每年都应该把 CA125 等全套肿瘤标志物全都加上求个安心。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于普通低危育龄女性使用 CA125 做常规卵巢癌筛查，哪项科普最准确？",
+          "choices": [
+            {
+              "text": "CA125 不推荐作为普通无症状人群的常规筛查，应结合妇科症状、影像检查与规范体检项目综合评估",
+              "grade": "best",
+              "score_delta": 20,
+              "feedback": "大规模临床试验证实，对普通无症状女性常规筛查 CA125 并不能降低卵巢癌死亡率，反而因大量良性假阳性引发焦虑与不必要手术；其核心价值在于有盆腔包块或高危家族史人群的辅助评估与术后随访。",
+              "new_status": "平稳脱险",
+              "new_summary": "理性看待肿瘤标志物意义"
+            },
+            {
+              "text": "只要每年坚持在月经期抽血查一次 CA125，就能精准拦截全部早期卵巢癌且不会出现假阳性",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "经期采血恰恰最容易造成 CA125 生理性假阳性，而且约半数早期卵巢癌患者 CA125 反而可以正常，既会误报也会漏诊。",
+              "new_status": "认知误区",
+              "new_summary": "高估单一指标筛查价值"
+            },
+            {
+              "text": "本次非经期 CA125 恢复正常后，左侧 2.4 cm 卵巢内异症囊肿已自动痊愈，今后永远无需再做盆腔超声",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "CA125 回落仅消除了经期波动干扰，卵巢内膜异位囊肿仍客观存在，需要按妇科建议定期超声随访其大小与痛经进展。",
+              "new_status": "忽视良性随访",
+              "new_summary": "停查超声易漏囊肿长大"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "经期采血及子宫内膜异位症所致血清 CA125 良性升高",
+        "tagline": "CA125 轻升先排经期内异，别拿单值当癌症",
+        "myth_buster": "CA125 并非卵巢癌专属指标，月经期、子宫内膜异位症、腺肌症与盆腔炎均可使其升高；无恶性影像征象时切忌恐慌穿刺或盲目手术，应避开经期复查。",
+        "call_120_script": "良性 CA125 升高无需急诊；若伴卵巢囊肿患者突发剧烈下腹撕裂痛或晕厥，请急诊妇科排查囊肿破裂或蒂扭转。",
+        "guideline_ref": "CA 125 in benign gynecological conditions (Int J Biol Markers 1998; PMID: 10228907)"
+      }
+    },
+    {
+      "id": "osp18_cppd_pseudogout_knee",
+      "slot_label": "S18",
+      "zone": "opd_rheum",
+      "zone_key": "opd_rheum",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "17:35",
+      "scene": "风湿免疫门诊 · 急性膝痛初诊",
+      "person": "72岁 · 女性 · 退休会计",
+      "opening_quote": "“昨晚右膝盖突然肿得像馒头，又热又痛走不了路，儿子说这就是痛风，已经帮我买了非布司他准备今晚开吃。”",
+      "soup_surface": "患者右膝关节明显肿胀、皮温升高、浮髌试验阳性，屈伸受限，双侧第一跖趾关节及耳廓未见红肿或痛风石，低热 37.7℃。",
+      "background_story": "既往膝骨关节炎病史 8 年，轻度高血压，平素清淡饮食不饮酒，无痛风发作史，3 天前因泌尿系感染在外院口服抗菌药已好转。体检历年血尿酸均在 260–290 μmol/L 之间。",
+      "initial_vitals": "T 37.7℃ | BP 136/78 mmHg | HR 86次/分 | 血尿酸 278 μmol/L（参考 155–357）| CRP 68 mg/L",
+      "initial_severity_key": "moderate",
+      "initial_title": "老年右膝突发红肿热痛",
+      "initial_summary": "血尿酸正常 · 家属拟加降尿酸药",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行右膝关节腔穿刺液偏振光检查、细菌培养及膝关节 X 线",
+              "detail": "关节液革兰染色与培养阴性，偏振光显微镜见细胞内**菱形弱正双折射焦磷酸钙结晶**；膝关节 X 线见半月板与关节软骨典型线状**软骨钙化影**。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合关节液菱形结晶、软骨钙化影与排除化脓性感染，最合理的急性期治疗是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "停用家属自购的非布司他，予冷敷制动配合关节腔抽液注射糖皮质激素，或小剂量秋水仙碱抗炎",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "高龄患者膝关节急性单关节炎、X 线见软骨钙化且关节液检出菱形弱正双折射焦磷酸钙结晶（并排除化脓性关节炎），确诊为急性焦磷酸钙沉积病（CPPD，又称假性痛风）。降尿酸药对焦磷酸钙完全无效；排除感染后首选关节腔抽液+局注激素，或权衡肾功后用低剂量秋水仙碱/短期口服激素/NSAIDs。",
+              "new_status": "精准抗炎止痛",
+              "new_summary": "针对假性痛风避开无效药"
+            },
+            {
+              "text": "立即按急性痛风启动大剂量非布司他联合苯溴马隆强化降尿酸，以尽快溶解膝关节内沉积结晶",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "本病沉积的是焦磷酸钙而非尿酸钠结晶，患者历年血尿酸正常，服用非布司他与苯溴马隆既不能溶解焦磷酸钙结晶，还会给高龄患者增加肝肾负担与心血管风险。",
+              "new_status": "药不对因",
+              "new_summary": "降尿酸药无法溶解钙结晶"
+            },
+            {
+              "text": "在排除细菌感染前先直接向关节腔注射大剂量曲安奈德，同时放弃关节液涂片培养以减少创伤",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "急性红肿热痛单关节炎伴低热必须先经关节穿刺涂片/培养排除化脓性关节炎（有时甚至可与结晶性关节炎并存），未排感染即腔内打激素会引爆毁灭性化脓性关节破坏。",
+              "new_status": "漏排感染风险",
+              "new_summary": "未排化脓即打激素风险极高"
+            }
+          ]
+        },
+        {
+          "evolution_text": "排除了化脓性感染并予关节腔抽液联合局部糖皮质激素抗炎治疗 4 天后，患者右膝肿痛与皮温升高明显消退，已能扶拐平稳下地行走。",
+          "vitals": "T 36.6℃ | BP 130/74 mmHg | HR 74次/分 | 右膝肿胀消退 | CRP 14 mg/L",
+          "clues": [
+            {
+              "label": "评估假性痛风背后的常见代谢诱因排查",
+              "detail": "家属询问除了本次对症消炎，后续是否需要查一查血钙、甲状旁腺激素、血镁或铁代谢，以及要不要严格终身戒海鲜豆制品。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于焦磷酸钙沉积病（CPPD）的后续病因排查与生活管理，哪项最符合指南？",
+          "choices": [
+            {
+              "text": "适当筛查血钙、甲状旁腺激素与血镁等代谢诱因，告知无需按高尿酸痛风执行严苛低嘌呤饮食",
+              "grade": "best",
+              "score_delta": 22,
+              "feedback": "EULAR 指南指出，CPPD 患者（尤其较年轻或反复发作者）应酌情排查甲状旁腺功能亢进、低镁血症、血色病等代谢病；其发病与嘌呤无关，无需盲目严格戒豆制品或肉类而造成老年人营养不良。",
+              "new_status": "平稳脱险",
+              "new_summary": "排查代谢诱因且免盲目忌口"
+            },
+            {
+              "text": "必须终生执行最严苛的无嘌呤纯素饮食并长期服用别嘌醇，把血尿酸压低至 180 μmol/L 以下",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "降尿酸饮食与别嘌醇对焦磷酸钙沉积毫无预防价值，老年人过度忌口易致肌少症与低蛋白血症，盲用别嘌醇还伴严重药疹风险。",
+              "new_status": "过度忌口用药",
+              "new_summary": "误按痛风管理伤营养增药险"
+            },
+            {
+              "text": "为防止钙盐继续在软骨沉积，今后应彻底戒除奶制品和所有含钙食物，即使重度骨质疏松也不补钙",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "关节软骨焦磷酸钙沉积源于局部焦磷酸盐代谢异常而非膳食补钙过多，老年人盲目戒钙会加剧骨质疏松与脆性骨折风险。",
+              "new_status": "盲目戒钙伤骨",
+              "new_summary": "误解钙代谢增老年骨折风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性焦磷酸钙沉积病（CPPD / 假性痛风，右膝关节）",
+        "tagline": "老人膝肿尿酸常，穿刺见菱非痛风",
+        "myth_buster": "老年膝关节突发红肿热痛未必都是痛风，血尿酸正常且 X 线见软骨钙化时应排查假性痛风（CPPD），降尿酸药与低嘌呤忌口对其均无效。",
+        "call_120_script": "72 岁女性急性单膝关节红肿热痛，若突发寒战高热超过 38.5℃ 或血压下降，请急诊优先排除化脓性关节炎合并脓毒症。",
+        "guideline_ref": "The 2023 ACR/EULAR Classification Criteria for Calcium Pyrophosphate Deposition Disease (Arthritis Rheumatol 2023; PMID: 37494275); EULAR recommendations for CPPD management (Ann Rheum Dis 2011; PMID: 21257614)"
+      }
+    },
+    {
+      "id": "osp19_post_splenectomy_opsi_fever",
+      "slot_label": "S19",
+      "zone": "opd_preventive",
+      "zone_key": "opd_preventive",
+      "scene_key": "outpatient",
+      "difficulty": "medium",
+      "time_str": "17:45",
+      "scene": "预防接种与用药咨询门诊 · 发热顺诊",
+      "person": "39岁 · 男性 · 物流调度员",
+      "opening_quote": "“大夫，我本来想来问问以前切了脾要补打什么疫苗，可从两小时前开始突然发冷打寒战、浑身酸痛，是不是着凉感冒了？”",
+      "soup_surface": "患者面色略苍白，四肢末梢微凉，阵发性寒战，无明显流涕咽痛或咳嗽咳痰，自述准备顺便开盒感冒药回家捂汗睡觉。",
+      "background_story": "3 年前因车祸脾破裂行全脾切除术，术后一直未补种肺炎球菌、脑膜炎球菌或 b 型流感嗜血杆菌（Hib）疫苗，家中也未常备应急抗菌药。今晨上班尚正常，2 小时前突发寒战高热。",
+      "initial_vitals": "T 39.1℃ | BP 98/62 mmHg | HR 118次/分 | RR 22次/分 | SpO2 97%",
+      "initial_severity_key": "high_risk",
+      "initial_title": "切脾者突发寒战高热伴低血压",
+      "initial_summary": "无感冒症状 · 血压偏低心率快",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查指尖乳酸、血常规与外周血涂片",
+              "detail": "指尖血乳酸 **3.6 mmol/L**（参考 <2.0），WBC 21.8×10⁹/L，PLT 92×10⁹/L；外周血涂片见红细胞内 **Howell-Jolly 小体**（提示无脾功能）及中毒颗粒。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock"
+              ]
+            }
+          ],
+          "prompt": "面对全脾切除后突发寒战高热、心率快与乳酸升高患者，首要急救决策是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即按无脾凶险性感染转急诊抢救，迅速留取血培养并即刻静脉推注头孢曲松等广谱抗菌药加补液",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "脾脏是清除肺炎链球菌、脑膜炎奈瑟菌、流感嗜血杆菌等有荚膜细菌的核心防线。脾切除者突发无明确上感灶的寒战高热，必须高度警惕脾切除术后凶险性感染（OPSI），病情可在数小时内急转为暴发性脓毒症休克与 DIC，须立即急诊抢救、1 小时内静脉予覆盖有荚膜菌的广谱抗菌药（如头孢曲松±万古霉素）与液体复苏。",
+              "new_status": "急诊抗脓毒症",
+              "new_summary": "争分夺秒阻断 OPSI 休克"
+            },
+            {
+              "text": "按普通受凉感冒处理，开具对乙酰氨基酚联合板蓝根嘱患者回家多喝热水盖被捂汗明早再看",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "OPSI 早期极似普通流感或受凉，但有荚膜细菌在无脾者血中呈指数级暴增，回家捂汗短短数小时即进展为不可逆感染性休克、双侧肾上腺出血与 DIC，病死率高达 50% 以上导致院外死亡。",
+              "new_status": "暴发休克死亡",
+              "new_summary": "延误抗菌致 OPSI 迅猛致命"
+            },
+            {
+              "text": "先在预防接种门诊当场为其补种 23 价肺炎球菌与脑膜炎球菌疫苗，待次日血培养回报后再定用药",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "feedback": "疫苗产生保护性抗体需数周时间，绝不能用于正在发作的急性脓毒症抢救；且在乳酸升高、休克前兆时干等血培养结果会错失保命的黄金 1 小时静脉抗菌窗口。",
+              "new_status": "错失抢救窗",
+              "new_summary": "急性期种疫苗等结果极危"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊团队在接诊 25 分钟内完成血培养采样并静滴头孢曲松联合液体复苏，次日血培养回报肺炎链球菌阳性（头孢曲松敏感）。经 10 天住院规范抗感染，患者脱离休克并顺利康复出院。",
+          "vitals": "T 36.7℃ | BP 118/74 mmHg | HR 74次/分 | 血乳酸 1.1 mmol/L | PLT 245×10⁹/L",
+          "clues": [
+            {
+              "label": "制订无脾人群康复后的长期疫苗与应急预案",
+              "detail": "患者心有余悸，回到预防咨询门诊正式落实今后的免疫接种、发热应急预案与随身医疗警示卡。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "脾切除患者彻底康复后，长期预防凶险性感染（OPSI）的核心措施是？",
+          "choices": [
+            {
+              "text": "规范补种肺炎球菌、脑膜炎球菌、Hib 及年度流感疫苗，佩戴无脾警示卡并掌握发热即刻就医原则",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "全脾切除后终生存在 OPSI 风险，必须规范完成有荚膜菌系列疫苗（肺炎球菌结合/多糖疫苗、脑膜炎球菌疫苗、Hib 疫苗）及年度流感疫苗接种，随身携带无脾警示卡，并在医生指导下备妥应急抗菌药与任何突发发热即刻急诊的行动预案。",
+              "new_status": "平稳脱险",
+              "new_summary": "建全疫苗与终身发热预警"
+            },
+            {
+              "text": "既然本次已经历过一次肺炎链球菌感染并顺利康复，体内已产生终身免疫力，今后不再需要打疫苗",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肺炎链球菌有近百种血清型，且 OPSI 还可由脑膜炎球菌、流感嗜血杆菌及犬咬二氧化碳嗜纤维菌等引发，单次感染康复绝不能替代规范多价疫苗接种。",
+              "new_status": "免疫覆盖残缺",
+              "new_summary": "漏种疫苗仍留致命缺口"
+            },
+            {
+              "text": "脾切除已满三年说明风险期早已过去，今后出现发热寒战只需先居家吃退烧药观察两天再就诊",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "虽然 OPSI 术后前 2–3 年发病率最高，但终生均有发病报道，任何时候突发寒战高热都严禁居家硬扛两天，必须第一时间急诊评估。",
+              "new_status": "误判终身风险",
+              "new_summary": "低估远期 OPSI 致命速度"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "脾切除术后凶险性感染（OPSI，肺炎链球菌败血症早期）",
+        "tagline": "切脾发烧别当感冒，速打广谱抗荚膜菌",
+        "myth_buster": "无脾者清除有荚膜细菌能力严重缺损，突发寒战高热绝不能回家吃感冒药硬扛；需第一时间急诊静滴广谱抗菌药，康复后规范补齐系列疫苗并佩戴无脾警示卡。",
+        "call_120_script": "39 岁男性全脾切除史，突发寒战高热 39.1℃、血压 98/62 mmHg、乳酸 3.6 mmol/L，高度警惕 OPSI 脓毒症，请急诊抢救室优先启动 1 小时静脉抗感染。",
+        "guideline_ref": "Overwhelming post splenectomy infection syndrome - review study (Int J Surg 2014; PMID: 25463041)"
+      }
+    },
+    {
+      "id": "osp20_zinc_induced_copper_myelopathy",
+      "slot_label": "S20",
+      "zone": "opd_nutrition",
+      "zone_key": "opd_nutrition",
+      "scene_key": "outpatient",
+      "difficulty": "hard",
+      "time_str": "17:55",
+      "scene": "营养与内科联合门诊 · 贫血步态不稳复诊",
+      "person": "64岁 · 男性 · 退休司机",
+      "opening_quote": "“这半年脚底像踩棉花一样走路打晃，查出贫血和白细胞低，打了两个月维生素 B12 针不仅没好，腿麻还爬到大腿了。”",
+      "soup_surface": "患者扶拐步入诊室，闭目难立征（Romberg 征）阳性，双下肢音叉震动觉与位置觉显著减退，步态呈宽基共济失调，下肢肌张力略增高。",
+      "background_story": "6 年前因胃溃疡行胃大部切除术；近 3 年因全口假牙松动，每天大量涂抹进口强效假牙粘合剂（每周消耗 2 支以上），同时听信养生直播每日额外口服 50 mg 葡萄糖酸锌片“增强免疫”。近 2 个月在外院按亚急性联合变性肌注维生素 B12 治疗无效。",
+      "initial_vitals": "T 36.6℃ | BP 126/76 mmHg | HR 78次/分 | Hb 88 g/L（MCV 98 fL）| 中性粒细胞 0.9×10⁹/L（参考 1.8–6.3）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "补 B12 无效的步态不稳伴贫血",
+      "initial_summary": "深感觉障碍 · 长期超量摄锌",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核查血清维生素 B12、血清铜、铜蓝蛋白、血锌及胸髓 MRI",
+              "detail": "血清维生素 B12 1180 pg/mL（偏高），叶酸正常；**血清铜 18 μg/dL**（参考 70–140），**铜蓝蛋白 6 mg/dL**（参考 20–60），**血锌 198 μg/dL**（参考 60–120）；胸髓 MRI 见脊髓后索长节段 T2 高信号。",
+              "score_delta": -16
+            }
+          ],
+          "prompt": "结合胃切除史、过量含锌产品暴露、重度低铜血症与脊髓后索病变，首要处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即停用含锌假牙粘合剂与补锌剂，启动规范静脉或口服铜剂补充并定期监测血铜、血常规与锌水平",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "过量摄入锌会诱导肠上皮细胞高表达金属硫蛋白，金属硫蛋白对铜的亲和力远高于锌，从而把铜死死锁在肠黏膜随脱落排出，叠加胃大部切除吸收不良，引发典型的获得性铜缺乏性脊髓神经病变与贫血/粒细胞减少。必须立刻断锌并规范补铜以阻止脊髓进一步损毁。",
+              "new_status": "断锌规范补铜",
+              "new_summary": "阻断脊髓后索继续变性"
+            },
+            {
+              "text": "认为维生素 B12 剂量尚不足以修复脊髓，将肌注甲钴胺加量至每日两次并继续服用补锌片增强体质",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "过量摄锌耗竭铜储备，致脊髓后索不可逆脱髓鞘变性，遗留永久步态残疾。",
+              "feedback": "血清 B12 已明显高于正常，继续盲目加量补 B12 而不停锌补铜，会让脊髓后索脱髓鞘持续加重，即使日后确诊也常遗留永久性步态障碍甚至终身坐轮椅。",
+              "new_status": "永久瘫痪风险",
+              "new_summary": "持续高锌耗铜致脊髓毁损",
+              "target_severity_key": "critical"
+            },
+            {
+              "text": "因贫血伴中性粒细胞减少高度怀疑骨髓增生异常综合征，立即启动去甲基化药物化疗并忽略微量元素",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "feedback": "铜缺乏可完美伪装成骨髓增生异常综合征（MDS，甚至骨髓涂片可见环状铁粒幼细胞与空泡化），不纠铜而贸然上血液肿瘤化疗将造成严重骨髓抑制与医源性伤害。",
+              "new_status": "误当 MDS 化疗",
+              "new_summary": "忽略可逆微量元素缺乏"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即更换无锌假牙粘合剂、停服补锌剂并予规范补铜治疗 6 周后，患者血红蛋白升至 122 g/L，中性粒细胞恢复至 3.4×10⁹/L，下肢麻木停止继续向上蔓延，在康复训练下步态稳定性较前改善。",
+          "vitals": "T 36.6℃ | BP 122/74 mmHg | HR 74次/分 | Hb 122 g/L | 中性粒细胞 3.4×10⁹/L | 血清铜 84 μg/dL",
+          "clues": [
+            {
+              "label": "沟通预后预期与长期微量元素平衡原则",
+              "detail": "患者见血象完全恢复正常，询问双腿发麻和走路不稳多久能彻底恢复如初，以及今后假牙和胃术后营养该如何管理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "针对铜缺乏性脊髓神经病变康复期的预后沟通与长期预防，哪项最符合临床事实？",
+          "choices": [
+            {
+              "text": "说明血象常可完全逆转而神经损伤重在止损与康复，须更换无锌贴合假牙并定期随访铜、B12 及铁指标",
+              "grade": "best",
+              "score_delta": 24,
+              "feedback": "铜缺乏所致贫血和粒细胞减少在补铜数周内多可完全恢复，但脊髓后索神经损伤往往只能阻止进展或部分改善，早期识别至关重要；胃切除术后患者应选用无锌假牙粘合剂、避免盲目高剂量补锌并定期监测关键微量营养素。",
+              "new_status": "平稳脱险",
+              "new_summary": "建立胃术后微量元素随访"
+            },
+            {
+              "text": "血铜一旦回到参考范围即可彻底停查微量元素，今后只要把每日补锌量减半就能安全继续长期服用",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "胃切除术后本身铜吸收储备偏低，无缺锌证据时长期额外服锌仍会干扰铜吸收，且需在口腔科重新修整义齿而非依赖过量粘合剂。",
+              "new_status": "复发缺铜隐患",
+              "new_summary": "未根除高锌源易再次缺铜"
+            },
+            {
+              "text": "为让双腿神经更快彻底恢复，今后应自行长期超剂量静脉大补铜剂，把血清铜维持在参考上限三倍以上",
+              "grade": "suboptimal",
+              "score_delta": -12,
+              "feedback": "超生理剂量长期过量补铜不仅不能加速神经再生，反而会引起急性或慢性铜中毒、溶血与严重肝肾损伤，必须在血清铜监测下生理量维持。",
+              "new_status": "补铜过量毒性",
+              "new_summary": "超量补铜易致肝肾铜中毒"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "过量摄锌（含锌假牙粘合剂/补锌剂）叠加胃切除术后诱发铜缺乏性脊髓神经病变",
+        "tagline": "补 B12 无效脚踩棉，查铜断锌护脊髓",
+        "myth_buster": "走路踩棉花伴贫血白细胞低未必都是维生素 B12 缺乏或 MDS；长期超量使用含锌假牙膏或补锌剂会耗竭体内铜储备，拖延诊治将致不可逆脊髓后索损伤。",
+        "call_120_script": "64 岁男性铜缺乏性脊髓神经病变伴步态共济失调，若突发跌倒头部外伤或截瘫加重，请急诊神经内科与外科联合评估。",
+        "guideline_ref": "Copper deficiency myelopathy (J Neurol 2010; PMID: 20232210)"
+      }
+    }
+  ]
+}
