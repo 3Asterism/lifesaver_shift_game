@@ -47,7 +47,10 @@ from .widgets import (
     SpectrumBarWidget,
     StyledComboBox,
     WikiPopover,
+    UI_FONT_FAMILY,
     WikiTextLabel,
+    mono_font,
+    ui_font,
 )
 
 
@@ -105,7 +108,7 @@ class MainWindow(QMainWindow):
         self._completed_ids: set = set()
 
         self.setWindowTitle("假如你今天在普通人救命值班 · 日常急救海龟汤")
-        self.resize(1360, 880)
+        self.resize(1400, 900)
         self.setMinimumSize(1160, 760)
 
         self._build_ui()
@@ -145,7 +148,7 @@ class MainWindow(QMainWindow):
             QWidget#RootBg { background: #E0F6FA; }
             QLabel { color: #0F172A; }
             QPushButton {
-                font-family: "Microsoft YaHei UI";
+                font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
                 border-radius: 8px;
                 padding: 8px 14px;
             }
@@ -156,8 +159,8 @@ class MainWindow(QMainWindow):
                 border: 1px solid #334155;
                 border-radius: 6px;
                 padding: 6px 10px;
-                font-family: "Microsoft YaHei UI";
-                font-size: 9pt;
+                font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+                font-size: 12px;
             }
             QScrollBar:vertical {
                 background: transparent;
@@ -224,10 +227,10 @@ class MainWindow(QMainWindow):
         title_box = QVBoxLayout()
         title_box.setSpacing(0)
         self.lbl_pretitle = QLabel("假如你今天在")
-        self.lbl_pretitle.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.DemiBold))
+        self.lbl_pretitle.setFont(ui_font(15, QFont.Weight.DemiBold))
         self.lbl_pretitle.setStyleSheet("color: #334155;")
         self.lbl_main_title = QLabel("普通人救命值班")
-        self.lbl_main_title.setFont(QFont("Microsoft YaHei UI", 24, QFont.Weight.Black))
+        self.lbl_main_title.setFont(ui_font(28, QFont.Weight.Black))
         self.lbl_main_title.setStyleSheet("color: #0F172A;")
         title_box.addWidget(self.lbl_pretitle)
         title_box.addWidget(self.lbl_main_title)
@@ -246,7 +249,7 @@ class MainWindow(QMainWindow):
         pill_lay.setContentsMargins(12, 6, 12, 6)
         self.lbl_call_pill = QLabel("☎ 值班就绪 · 等待来电")
         self.lbl_call_pill.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        self.lbl_call_pill.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_call_pill.setFont(ui_font(14, QFont.Weight.Bold))
         self.lbl_call_pill.setStyleSheet("color: #92400E; background: transparent; border: none;")
         pill_lay.addWidget(self.lbl_call_pill)
         header.addSpacing(4)
@@ -261,8 +264,8 @@ class MainWindow(QMainWindow):
         ctrl_top.setSpacing(6)
 
         self.cmb_pack = StyledComboBox(min_width=165, max_width=245)
-        self.cmb_pack.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
-        self.cmb_pack.setFixedHeight(32)
+        self.cmb_pack.setFont(ui_font(13, QFont.Weight.DemiBold))
+        self.cmb_pack.setFixedHeight(36)
         for p in self.packs:
             if p.difficulty == "mixed":
                 label = f"{p.title}（{len(p.cases)}题）"
@@ -273,8 +276,8 @@ class MainWindow(QMainWindow):
         self.cmb_pack.currentIndexChanged.connect(self._on_pack_changed)
 
         self.cmb_difficulty = StyledComboBox(min_width=110, max_width=142)
-        self.cmb_difficulty.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.DemiBold))
-        self.cmb_difficulty.setFixedHeight(32)
+        self.cmb_difficulty.setFont(ui_font(13, QFont.Weight.DemiBold))
+        self.cmb_difficulty.setFixedHeight(36)
         self.cmb_difficulty.addItem("🟢 简单", "easy")
         self.cmb_difficulty.addItem("🟡 中等", "medium")
         self.cmb_difficulty.addItem("🔴 困难", "hard")
@@ -287,8 +290,8 @@ class MainWindow(QMainWindow):
 
         self.btn_mute = QPushButton("🔊 声音开")
         self.btn_mute.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_mute.setFixedHeight(32)
-        self.btn_mute.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        self.btn_mute.setFixedHeight(36)
+        self.btn_mute.setFont(ui_font(13, QFont.Weight.Bold))
         self.btn_mute.setStyleSheet(
             """
             QPushButton {
@@ -353,8 +356,8 @@ class MainWindow(QMainWindow):
 
         self.btn_restart = QPushButton("🎲 随机换班")
         self.btn_restart.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_restart.setFixedHeight(32)
-        self.btn_restart.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        self.btn_restart.setFixedHeight(36)
+        self.btn_restart.setFont(ui_font(13, QFont.Weight.Bold))
         self.btn_restart.setStyleSheet(
             """
             QPushButton {
@@ -387,10 +390,10 @@ class MainWindow(QMainWindow):
         clock_row = QHBoxLayout()
         clock_row.addStretch(1)
         self.lbl_shift_range = QLabel("08:00 — 次日 08:00")
-        self.lbl_shift_range.setFont(QFont("Microsoft YaHei UI", 9))
+        self.lbl_shift_range.setFont(ui_font(13))
         self.lbl_shift_range.setStyleSheet("color: #475569;")
         self.lbl_clock = QLabel("08:00")
-        self.lbl_clock.setFont(QFont("Consolas", 22, QFont.Weight.Black))
+        self.lbl_clock.setFont(mono_font(26, QFont.Weight.Black))
         self.lbl_clock.setStyleSheet("color: #0F172A;")
         clock_row.addWidget(self.lbl_shift_range, alignment=Qt.AlignmentFlag.AlignBottom)
         clock_row.addSpacing(10)
@@ -441,15 +444,15 @@ class MainWindow(QMainWindow):
         # 3. 底部危险等级标题 + 32 级表情光谱条 + 免责声明
         bottom_meta = QHBoxLayout()
         self.lbl_progress = QLabel("值班进度：0 / 12")
-        self.lbl_progress.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_progress.setFont(ui_font(14, QFont.Weight.Bold))
         self.lbl_progress.setStyleSheet("color: #334155;")
 
         self.lbl_tier_banner = QLabel("平稳可控")
-        self.lbl_tier_banner.setFont(QFont("Microsoft YaHei UI", 13, QFont.Weight.Black))
+        self.lbl_tier_banner.setFont(ui_font(17, QFont.Weight.Black))
         self.lbl_tier_banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.lbl_score_summary = QLabel("安全化解：0  |  次优脱险：0  |  致命踩坑：0")
-        self.lbl_score_summary.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_score_summary.setFont(ui_font(14, QFont.Weight.Bold))
         self.lbl_score_summary.setStyleSheet("color: #334155;")
 
         bottom_meta.addWidget(self.lbl_progress)
@@ -464,10 +467,10 @@ class MainWindow(QMainWindow):
 
         footer = QHBoxLayout()
         lbl_disc = QLabel("虚构教学案例 · 面向普通人的日常急救科普，紧急情况请第一时间拨打 120，不替代专业医疗诊断")
-        lbl_disc.setFont(QFont("Microsoft YaHei UI", 8))
+        lbl_disc.setFont(ui_font(12))
         lbl_disc.setStyleSheet("color: #64748B;")
         self.lbl_guideline = QLabel("依据 AHA 2025 / 红十字会 / 中国临床急救科普指南")
-        self.lbl_guideline.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_guideline.setFont(ui_font(12))
         self.lbl_guideline.setStyleSheet("color: #64748B;")
         footer.addWidget(lbl_disc)
         footer.addStretch(1)
@@ -608,7 +611,7 @@ class MainWindow(QMainWindow):
 
             header_lbl = QLabel(zone.name)
             header_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            header_lbl.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+            header_lbl.setFont(ui_font(15, QFont.Weight.Bold))
             header_lbl.setStyleSheet(
                 "background: #7FA5B5; color: #0F172A; padding: 5px; border: none; border-bottom: 2px solid #0F172A;"
             )
@@ -906,20 +909,20 @@ class MainWindow(QMainWindow):
             case.difficulty, ("⚪ 自定义", "#64748B", "#F1F5F9", "#334155")
         )
         lbl_diff = QLabel(d_text)
-        lbl_diff.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_diff.setFont(ui_font(13, QFont.Weight.Bold))
         lbl_diff.setStyleSheet(
             f"background: {d_bg}; color: {d_fg}; border: 1px solid {d_bd}; padding: 2px 8px; border-radius: 5px;"
         )
         lbl_loc = QLabel(f"{case.slot_label} · {case.scene} · {case.person}")
         lbl_loc.setWordWrap(True)
-        lbl_loc.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_loc.setFont(ui_font(13, QFont.Weight.Bold))
         lbl_loc.setStyleSheet("color: #334155;")
 
         score_disp = snap.score_display if snap.outcome is not None else str(st.score)
         pill_bg = snap.outcome.badge_bg if snap.outcome else tier.badge_bg
         pill_fg = snap.outcome.badge_fg if snap.outcome else tier.badge_fg
         lbl_score = QLabel(f"{st.title}：{score_disp}")
-        lbl_score.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        lbl_score.setFont(ui_font(13, QFont.Weight.Bold))
         lbl_score.setStyleSheet(
             f"background: {pill_bg}; color: {pill_fg}; padding: 3px 8px; border-radius: 6px;"
         )
@@ -936,7 +939,7 @@ class MainWindow(QMainWindow):
             for rf_key in dict.fromkeys(st.active_red_flags):
                 rf_info = self.severity.red_flag_floors.get(rf_key, {})
                 rf_lbl = QLabel(f"🚩 红旗预警：{rf_info.get('label', rf_key)}")
-                rf_lbl.setFont(QFont("Microsoft YaHei UI", 8, QFont.Weight.Bold))
+                rf_lbl.setFont(ui_font(12, QFont.Weight.Bold))
                 rf_lbl.setStyleSheet(
                     "background: #7F1D1D; color: #FEE2E2; padding: 2px 8px; border-radius: 4px;"
                 )
@@ -956,11 +959,11 @@ class MainWindow(QMainWindow):
 
         lbl_quote = QLabel(case.opening_quote)
         lbl_quote.setWordWrap(True)
-        lbl_quote.setFont(QFont("Microsoft YaHei UI", 15, QFont.Weight.Black))
+        lbl_quote.setFont(ui_font(19, QFont.Weight.Black))
         lbl_quote.setStyleSheet("color: #0F172A; background: transparent;")
 
         lbl_surf = self._make_wiki_label(case.soup_surface)
-        lbl_surf.setFont(QFont("Microsoft YaHei UI", 10))
+        lbl_surf.setFont(ui_font(14))
         lbl_surf.setStyleSheet("color: #334155; background: transparent;")
 
         q_lay.addWidget(lbl_quote)
@@ -968,7 +971,7 @@ class MainWindow(QMainWindow):
 
         if case.background_story:
             lbl_bg = self._make_wiki_label(case.background_story)
-            lbl_bg.setFont(QFont("Microsoft YaHei UI", 9))
+            lbl_bg.setFont(ui_font(13))
             lbl_bg.setStyleSheet(
                 "color: #1E293B; background: #F8FAFC; border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 2px;"
             )
@@ -976,7 +979,7 @@ class MainWindow(QMainWindow):
 
         if case.initial_vitals:
             lbl_v0 = self._make_wiki_label(f"📊 初始体征 / 现场数据：{case.initial_vitals}")
-            lbl_v0.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
+            lbl_v0.setFont(mono_font(13, QFont.Weight.Bold))
             lbl_v0.setStyleSheet(
                 "color: #0F172A; background: #E0F2FE; border-radius: 4px; padding: 5px 8px; margin-top: 2px;"
             )
@@ -984,7 +987,7 @@ class MainWindow(QMainWindow):
 
         lbl_wiki_hint = QLabel("📖 提示：点击带下划线的药物与医学名词（含选项内）可随时弹出词条释义")
         lbl_wiki_hint.setWordWrap(True)
-        lbl_wiki_hint.setFont(QFont("Microsoft YaHei UI", 8))
+        lbl_wiki_hint.setFont(ui_font(12))
         lbl_wiki_hint.setStyleSheet("color: #0369A1; background: transparent; margin-top: 2px;")
         q_lay.addWidget(lbl_wiki_hint)
 
@@ -1016,7 +1019,7 @@ class MainWindow(QMainWindow):
                 el.setContentsMargins(12, 9, 12, 9)
                 el.setSpacing(4)
                 eh = QLabel(f"⏱ {evo_time} · 病情演进与最新回报（第 {s_idx + 1} 阶段）")
-                eh.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Black))
+                eh.setFont(ui_font(13, QFont.Weight.Black))
                 eh.setStyleSheet("color: #0369A1; background: transparent;")
                 el.addWidget(eh)
                 previous_nonbest = (
@@ -1038,17 +1041,17 @@ class MainWindow(QMainWindow):
                     evo_note_color = "#64748B"
                 evo_note = QLabel(evo_note_text)
                 evo_note.setWordWrap(True)
-                evo_note.setFont(QFont("Microsoft YaHei UI", 8))
+                evo_note.setFont(ui_font(12))
                 evo_note.setStyleSheet(f"color: {evo_note_color}; background: transparent;")
                 el.addWidget(evo_note)
                 if stage_obj.evolution_text:
                     et = self._make_wiki_label(stage_obj.evolution_text)
-                    et.setFont(QFont("Microsoft YaHei UI", 9))
+                    et.setFont(ui_font(13))
                     et.setStyleSheet("color: #0F172A; background: transparent;")
                     el.addWidget(et)
                 if stage_obj.vitals:
                     ev = self._make_wiki_label(f"📈 最新体征 / 化验：{stage_obj.vitals}")
-                    ev.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
+                    ev.setFont(mono_font(13, QFont.Weight.Bold))
                     ev.setStyleSheet(
                         "color: #991B1B; background: #FEE2E2; border-radius: 4px; padding: 4px 8px;"
                     )
@@ -1065,7 +1068,7 @@ class MainWindow(QMainWindow):
                 else:
                     clue_title = QLabel(f"📋 第 {s_idx + 1} 阶段已查体征")
                 clue_title.setWordWrap(True)
-                clue_title.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                clue_title.setFont(ui_font(13, QFont.Weight.Bold))
                 clue_title.setStyleSheet("color: #0369A1; margin-top: 4px;")
                 self.left_layout.addWidget(clue_title)
 
@@ -1081,10 +1084,10 @@ class MainWindow(QMainWindow):
                         cl.setSpacing(3)
                         t_lbl = QLabel(f"✓ {clue.label}  (危险度 {clue.score_delta:+d})")
                         t_lbl.setWordWrap(True)
-                        t_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        t_lbl.setFont(ui_font(13, QFont.Weight.Bold))
                         t_lbl.setStyleSheet("color: #9A3412; background: transparent;")
                         d_lbl = self._make_wiki_label(clue.detail)
-                        d_lbl.setFont(QFont("Microsoft YaHei UI", 9))
+                        d_lbl.setFont(ui_font(13))
                         d_lbl.setStyleSheet("color: #1E293B; background: transparent;")
                         cl.addWidget(t_lbl)
                         cl.addWidget(d_lbl)
@@ -1092,7 +1095,7 @@ class MainWindow(QMainWindow):
                     elif is_current_stage:
                         btn = QPushButton(f"🔍 {clue.label}")
                         btn.setCursor(Qt.CursorShape.PointingHandCursor)
-                        btn.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        btn.setFont(ui_font(13, QFont.Weight.Bold))
                         btn.setStyleSheet(
                             """
                             QPushButton {
@@ -1139,11 +1142,11 @@ class MainWindow(QMainWindow):
 
                 hl = QLabel(f"{tag}（危险度 {h['score_delta']:+d}）· 你的选择：{h['choice_text']}")
                 hl.setWordWrap(True)
-                hl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                hl.setFont(ui_font(13, QFont.Weight.Bold))
                 hl.setStyleSheet(f"color: {fg}; background: transparent;")
 
                 bl = self._make_wiki_label(h["feedback"])
-                bl.setFont(QFont("Microsoft YaHei UI", 9))
+                bl.setFont(ui_font(13))
                 bl.setStyleSheet("color: #1E293B; background: transparent;")
 
                 fl.addWidget(hl)
@@ -1157,7 +1160,7 @@ class MainWindow(QMainWindow):
                     if best_texts:
                         best_lbl = QLabel("✅ 本步正确选项：" + "；".join(best_texts))
                         best_lbl.setWordWrap(True)
-                        best_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                        best_lbl.setFont(ui_font(13, QFont.Weight.Bold))
                         best_lbl.setStyleSheet("color: #047857; background: transparent;")
                         fl.addWidget(best_lbl)
                 self.left_layout.addWidget(f_box)
@@ -1167,7 +1170,7 @@ class MainWindow(QMainWindow):
             stage = case.stages[st.stage_index]
             prompt_lbl = QLabel(f"⚡ 第 {st.stage_index + 1}/{len(case.stages)} 步抉择：{stage.prompt}")
             prompt_lbl.setWordWrap(True)
-            prompt_lbl.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+            prompt_lbl.setFont(ui_font(15, QFont.Weight.Bold))
             prompt_lbl.setStyleSheet("color: #B91C1C; margin-top: 6px;")
             self.left_layout.addWidget(prompt_lbl)
 
@@ -1215,61 +1218,61 @@ class MainWindow(QMainWindow):
             if st.deceased:
                 d_dead = QLabel(f"☠ 抢救无效 · 临床死亡（死亡时间：{st.death_time or case.time_str}）")
                 d_dead.setWordWrap(True)
-                d_dead.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+                d_dead.setFont(ui_font(16, QFont.Weight.Black))
                 d_dead.setStyleSheet("color: #F87171; background: transparent;")
                 dl.addWidget(d_dead)
 
                 d_cause = self._make_wiki_label(f"💔 直接致死原因：{st.death_reason}", dark_bg=True)
-                d_cause.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_cause.setFont(ui_font(13, QFont.Weight.Bold))
                 d_cause.setStyleSheet("color: #FECACA; background: transparent;")
                 dl.addWidget(d_cause)
 
                 if st.death_avoid_action:
                     d_avoid = QLabel(f"🛡 本可如何避免（本步正确处置）：{st.death_avoid_action}")
                     d_avoid.setWordWrap(True)
-                    d_avoid.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                    d_avoid.setFont(ui_font(13, QFont.Weight.Bold))
                     d_avoid.setStyleSheet("color: #6EE7B7; background: transparent;")
                     dl.addWidget(d_avoid)
             elif st.poor_prognosis:
                 d_pp = QLabel(f"🟣 预后不良 · 不可逆损害（转归节点：{st.prognosis_time or case.time_str} · 危险度 ?）")
                 d_pp.setWordWrap(True)
-                d_pp.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+                d_pp.setFont(ui_font(16, QFont.Weight.Black))
                 d_pp.setStyleSheet("color: #C4B5FD; background: transparent;")
                 dl.addWidget(d_pp)
 
                 if st.prognosis_summary:
                     d_ps = QLabel(f"📉 不可逆转归：{st.prognosis_summary}")
                     d_ps.setWordWrap(True)
-                    d_ps.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+                    d_ps.setFont(ui_font(14, QFont.Weight.Bold))
                     d_ps.setStyleSheet("color: #FDE68A; background: transparent;")
                     dl.addWidget(d_ps)
 
                 d_pr = self._make_wiki_label(f"⚠ 延误 / 误治原因：{st.prognosis_reason}", dark_bg=True)
-                d_pr.setFont(QFont("Microsoft YaHei UI", 9))
+                d_pr.setFont(ui_font(13))
                 d_pr.setStyleSheet("color: #E2E8F0; background: transparent;")
                 dl.addWidget(d_pr)
 
                 if st.prognosis_avoid_action:
                     d_pa = QLabel(f"🛡 本可如何避免（本步正确处置）：{st.prognosis_avoid_action}")
                     d_pa.setWordWrap(True)
-                    d_pa.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                    d_pa.setFont(ui_font(13, QFont.Weight.Bold))
                     d_pa.setStyleSheet("color: #6EE7B7; background: transparent;")
                     dl.addWidget(d_pa)
 
             d_head = QLabel(f"🩺 真实诊断：{deb.diagnosis}")
-            d_head.setFont(QFont("Microsoft YaHei UI", 11 if st.deceased else 12, QFont.Weight.Black))
+            d_head.setFont(ui_font(15 if st.deceased else 16, QFont.Weight.Black))
             d_head.setStyleSheet("color: #00D2D3; background: transparent;")
 
             d_tag = self._make_wiki_label(f"💡 保命口诀：{deb.tagline}", dark_bg=True)
-            d_tag.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+            d_tag.setFont(ui_font(14, QFont.Weight.Bold))
             d_tag.setStyleSheet("color: #F8FAFC; background: transparent;")
 
             d_myth = self._make_wiki_label(f"🚫 避坑红线：{deb.myth_buster}", dark_bg=True)
-            d_myth.setFont(QFont("Microsoft YaHei UI", 9))
+            d_myth.setFont(ui_font(13))
             d_myth.setStyleSheet("color: #FCA5A5; background: transparent;")
 
             d_120 = self._make_wiki_label(f"📞 120 / 急诊沟通话术：{deb.call_120_script}", dark_bg=True)
-            d_120.setFont(QFont("Microsoft YaHei UI", 9))
+            d_120.setFont(ui_font(13))
             d_120.setStyleSheet("color: #A7F3D0; background: transparent;")
 
             dl.addWidget(d_head)
@@ -1283,7 +1286,7 @@ class MainWindow(QMainWindow):
                 out_color = "#047857"
                 d_out = QLabel(out_text)
                 d_out.setWordWrap(True)
-                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setFont(ui_font(13, QFont.Weight.Bold))
                 d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
                 self.left_layout.addWidget(d_out)
             elif outcome_kind == "suboptimal":
@@ -1291,7 +1294,7 @@ class MainWindow(QMainWindow):
                 out_color = "#B45309"
                 d_out = QLabel(out_text)
                 d_out.setWordWrap(True)
-                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setFont(ui_font(13, QFont.Weight.Bold))
                 d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
                 self.left_layout.addWidget(d_out)
             elif outcome_kind == "fatal_mistake":
@@ -1299,19 +1302,19 @@ class MainWindow(QMainWindow):
                 out_color = "#B91C1C"
                 d_out = QLabel(out_text)
                 d_out.setWordWrap(True)
-                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setFont(ui_font(13, QFont.Weight.Bold))
                 d_out.setStyleSheet(f"color: {out_color}; background: transparent;")
                 self.left_layout.addWidget(d_out)
             elif outcome_kind == "poor_prognosis":
                 d_out = QLabel("🟣 预后不良 · 患者已遗留不可逆损害；卡片保留在看板警示，点击下方按钮接听下一床后清走并补位")
                 d_out.setWordWrap(True)
-                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setFont(ui_font(13, QFont.Weight.Bold))
                 d_out.setStyleSheet("color: #6D28D9; background: transparent;")
                 self.left_layout.addWidget(d_out)
             elif outcome_kind == "deceased":
                 d_out = QLabel("☠ 抢救无效 · 死亡卡片保留在看板以示警示，点击下方按钮接听下一床后清走并补位")
                 d_out.setWordWrap(True)
-                d_out.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+                d_out.setFont(ui_font(13, QFont.Weight.Bold))
                 d_out.setStyleSheet("color: #B91C1C; background: transparent;")
                 self.left_layout.addWidget(d_out)
 
@@ -1325,7 +1328,7 @@ class MainWindow(QMainWindow):
                     next_label = "☎ 接听下一床来电：候诊患者 →"
                 btn_next = QPushButton(next_label)
                 btn_next.setCursor(Qt.CursorShape.PointingHandCursor)
-                btn_next.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+                btn_next.setFont(ui_font(15, QFont.Weight.Bold))
                 btn_next.setStyleSheet(
                     """
                     QPushButton {
@@ -1344,7 +1347,7 @@ class MainWindow(QMainWindow):
             else:
                 btn_summary = QPushButton("🏆 08:00 交班完成 · 查看本班救命战报与复盘笔记")
                 btn_summary.setCursor(Qt.CursorShape.PointingHandCursor)
-                btn_summary.setFont(QFont("Microsoft YaHei UI", 11, QFont.Weight.Bold))
+                btn_summary.setFont(ui_font(15, QFont.Weight.Bold))
                 btn_summary.setStyleSheet(
                     """
                     QPushButton {
@@ -1728,7 +1731,7 @@ class MainWindow(QMainWindow):
 
         browser = QTextBrowser()
         browser.setMarkdown(md)
-        browser.setFont(QFont("Microsoft YaHei UI", 10))
+        browser.setFont(ui_font(14))
         lay.addWidget(browser)
 
         btns = QHBoxLayout()

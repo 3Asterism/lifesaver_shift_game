@@ -1,6 +1,7 @@
 """自定义 UI 组件：事件卡片（CaseCardWidget）、可换行选项按钮（ChoiceButton）、美化下拉框（StyledComboBox）与 32 级表情光谱条（SpectrumBarWidget）。"""
 from __future__ import annotations
 
+import sys
 from typing import Dict, Optional
 
 from PySide6.QtCore import QPoint, QPointF, Qt, Signal
@@ -14,6 +15,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QListView,
     QPushButton,
+    QScrollArea,
     QSizePolicy,
     QVBoxLayout,
     QWidget,
@@ -21,6 +23,33 @@ from PySide6.QtWidgets import (
 
 from .glossary import CATEGORY_STYLE, GlossaryEntry, MedicalGlossary
 from .models import CaseData, CaseRuntimeState, SeverityEngine
+
+
+
+UI_FONT_FAMILY = (
+    "PingFang SC"
+    if sys.platform == "darwin"
+    else ("Microsoft YaHei UI" if sys.platform == "win32" else "Noto Sans CJK SC")
+)
+MONO_FONT_FAMILY = (
+    "Menlo"
+    if sys.platform == "darwin"
+    else ("Consolas" if sys.platform == "win32" else "Monospace")
+)
+
+
+def ui_font(size_px: int, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
+    f = QFont(UI_FONT_FAMILY)
+    f.setPixelSize(size_px)
+    f.setWeight(weight)
+    return f
+
+
+def mono_font(size_px: int, weight: QFont.Weight = QFont.Weight.Normal) -> QFont:
+    f = QFont(MONO_FONT_FAMILY)
+    f.setPixelSize(size_px)
+    f.setWeight(weight)
+    return f
 
 
 def _scene_subtitle(scene: str) -> str:
@@ -264,8 +293,8 @@ class WikiPopover(QFrame):
     def __init__(self, parent: QWidget):
         super().__init__(parent)
         self.setObjectName("WikiPopover")
-        self.setFixedWidth(386)
-        self.setMaximumHeight(440)
+        self.setFixedWidth(452)
+        self.setMaximumHeight(540)
         self.setStyleSheet(
             """
             QFrame#WikiPopover {
@@ -291,18 +320,18 @@ class WikiPopover(QFrame):
         header.setSpacing(8)
 
         self.lbl_cat = QLabel("💊 药物")
-        self.lbl_cat.setFont(QFont("Microsoft YaHei UI", 8, QFont.Weight.Bold))
+        self.lbl_cat.setFont(ui_font(12, QFont.Weight.Bold))
         self.lbl_cat.setStyleSheet(
             "padding: 2px 8px; border-radius: 6px; background: #E0F2FE; color: #0369A1; border: 1px solid #38BDF8;"
         )
 
         self.lbl_title = QLabel("词条")
-        self.lbl_title.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+        self.lbl_title.setFont(ui_font(17, QFont.Weight.Black))
         self.lbl_title.setStyleSheet("color: #0F172A; background: transparent; border: none;")
         self.lbl_title.setWordWrap(True)
 
         self.btn_close = QPushButton("✕")
-        self.btn_close.setFixedSize(26, 26)
+        self.btn_close.setFixedSize(28, 28)
         self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_close.setToolTip("关闭词条卡片（Esc）")
         self.btn_close.setStyleSheet(
@@ -311,8 +340,8 @@ class WikiPopover(QFrame):
                 background: #F1F5F9;
                 color: #475569;
                 border: none;
-                border-radius: 13px;
-                font-size: 12px;
+                border-radius: 14px;
+                font-size: 13px;
                 font-weight: bold;
                 padding: 0px;
             }
@@ -329,7 +358,7 @@ class WikiPopover(QFrame):
         # 别名行（可选）
         self.lbl_alias = QLabel("")
         self.lbl_alias.setWordWrap(True)
-        self.lbl_alias.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_alias.setFont(ui_font(12))
         self.lbl_alias.setStyleSheet("color: #64748B; background: transparent; border: none;")
         root.addWidget(self.lbl_alias)
 
@@ -339,19 +368,31 @@ class WikiPopover(QFrame):
         line.setStyleSheet("background: #E2E8F0; max-height: 1px; border: none;")
         root.addWidget(line)
 
+        # 可滚动正文区（兼容详尽的科普释义，防止长词条被截断）
+        self.body_scroll = QScrollArea()
+        self.body_scroll.setWidgetResizable(True)
+        self.body_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.body_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.body_scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+        body_widget = QWidget()
+        body_widget.setStyleSheet("background: transparent;")
+        body_lay = QVBoxLayout(body_widget)
+        body_lay.setContentsMargins(0, 0, 4, 0)
+        body_lay.setSpacing(9)
+
         # 一句话释义
         self.lbl_summary = QLabel("")
         self.lbl_summary.setWordWrap(True)
-        self.lbl_summary.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_summary.setFont(ui_font(14, QFont.Weight.Bold))
         self.lbl_summary.setStyleSheet("color: #0F172A; background: transparent; border: none;")
-        root.addWidget(self.lbl_summary)
+        body_lay.addWidget(self.lbl_summary)
 
         # 作用与机制
         self.lbl_mech = QLabel("")
         self.lbl_mech.setWordWrap(True)
-        self.lbl_mech.setFont(QFont("Microsoft YaHei UI", 9))
+        self.lbl_mech.setFont(ui_font(13))
         self.lbl_mech.setStyleSheet("color: #334155; background: transparent; border: none;")
-        root.addWidget(self.lbl_mech)
+        body_lay.addWidget(self.lbl_mech)
 
         # 注意事项高亮卡
         self.caution_box = QFrame()
@@ -359,17 +400,20 @@ class WikiPopover(QFrame):
             "QFrame { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 3.5px solid #F59E0B; border-radius: 6px; }"
         )
         cl = QVBoxLayout(self.caution_box)
-        cl.setContentsMargins(10, 7, 10, 7)
+        cl.setContentsMargins(11, 8, 11, 8)
         self.lbl_caution = QLabel("")
         self.lbl_caution.setWordWrap(True)
-        self.lbl_caution.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_caution.setFont(ui_font(13))
         self.lbl_caution.setStyleSheet("color: #92400E; background: transparent; border: none;")
         cl.addWidget(self.lbl_caution)
-        root.addWidget(self.caution_box)
+        body_lay.addWidget(self.caution_box)
+
+        self.body_scroll.setWidget(body_widget)
+        root.addWidget(self.body_scroll, stretch=1)
 
         # 底部操作提示
         footer = QLabel("点击其他高亮词条可切换 · 按 Esc 或点右上角 ✕ 关闭")
-        footer.setFont(QFont("Microsoft YaHei UI", 8))
+        footer.setFont(ui_font(12))
         footer.setStyleSheet("color: #94A3B8; background: transparent; border: none;")
         root.addWidget(footer)
 
@@ -441,17 +485,17 @@ class ChoiceButton(QFrame):
         lay.setSpacing(11)
 
         self.lbl_prefix = QLabel(prefix)
-        self.lbl_prefix.setFixedSize(26, 26)
+        self.lbl_prefix.setFixedSize(28, 28)
         self.lbl_prefix.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lbl_prefix.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Black))
+        self.lbl_prefix.setFont(ui_font(14, QFont.Weight.Black))
         self.lbl_prefix.setStyleSheet(
-            "background: #0F172A; color: #FFFFFF; border-radius: 13px; border: none;"
+            "background: #0F172A; color: #FFFFFF; border-radius: 14px; border: none;"
         )
 
         import html as _html
         raw_html = _html.escape(text, quote=False).replace("\n", "<br>")
         self.lbl_text = WikiTextLabel(raw_html, glossary=glossary, link_color="#0369A1")
-        self.lbl_text.setFont(QFont("Microsoft YaHei UI", 10))
+        self.lbl_text.setFont(ui_font(14))
         self.lbl_text.setStyleSheet("color: #0F172A; background: transparent; border: none;")
         self.lbl_text.termClicked.connect(self.termClicked.emit)
 
@@ -467,7 +511,7 @@ class ChoiceButton(QFrame):
                 self.lbl_text.setStyleSheet("color: #F8FAFC; background: transparent; border: none;")
                 self.lbl_text.set_link_color("#38BDF8")
                 self.lbl_prefix.setStyleSheet(
-                    "background: #06B6D4; color: #020617; border-radius: 13px; border: none;"
+                    "background: #06B6D4; color: #020617; border-radius: 14px; border: none;"
                 )
         elif self._hovered:
             self.setStyleSheet(
@@ -477,7 +521,7 @@ class ChoiceButton(QFrame):
                 self.lbl_text.setStyleSheet("color: #FFFFFF; background: transparent; border: none;")
                 self.lbl_text.set_link_color("#38BDF8")
                 self.lbl_prefix.setStyleSheet(
-                    "background: #00D2D3; color: #0F172A; border-radius: 13px; border: none;"
+                    "background: #00D2D3; color: #0F172A; border-radius: 14px; border: none;"
                 )
         else:
             self.setStyleSheet(
@@ -487,7 +531,7 @@ class ChoiceButton(QFrame):
                 self.lbl_text.setStyleSheet("color: #0F172A; background: transparent; border: none;")
                 self.lbl_text.set_link_color("#0369A1")
                 self.lbl_prefix.setStyleSheet(
-                    "background: #0F172A; color: #FFFFFF; border-radius: 13px; border: none;"
+                    "background: #0F172A; color: #FFFFFF; border-radius: 14px; border: none;"
                 )
 
     def enterEvent(self, event):
@@ -530,7 +574,7 @@ class CaseCardWidget(QFrame):
 
         self.setObjectName("CaseCard")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setMinimumSize(156, 148)
+        self.setMinimumSize(160, 156)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
         layout = QVBoxLayout(self)
@@ -541,11 +585,11 @@ class CaseCardWidget(QFrame):
         top = QHBoxLayout()
         top.setSpacing(4)
         self.lbl_slot = QLabel(case.slot_label)
-        self.lbl_slot.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
+        self.lbl_slot.setFont(ui_font(13, QFont.Weight.Bold))
         self.lbl_slot.setStyleSheet("border: none; background: transparent;")
 
         self.lbl_badge = QLabel("待来电")
-        self.lbl_badge.setFont(QFont("Microsoft YaHei UI", 8, QFont.Weight.Bold))
+        self.lbl_badge.setFont(ui_font(12, QFont.Weight.Bold))
         self.lbl_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         top.addWidget(self.lbl_slot)
@@ -557,12 +601,12 @@ class CaseCardWidget(QFrame):
         self.lbl_title = QLabel("?")
         self.lbl_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lbl_title.setWordWrap(True)
-        self.lbl_title.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_title.setFont(ui_font(14, QFont.Weight.Bold))
 
         self.lbl_sub = QLabel(_scene_subtitle(case.scene))
         self.lbl_sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lbl_sub.setWordWrap(True)
-        self.lbl_sub.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_sub.setFont(ui_font(12))
 
         layout.addWidget(self.lbl_title)
         layout.addWidget(self.lbl_sub)
@@ -610,13 +654,13 @@ class CaseCardWidget(QFrame):
                 "padding: 1px 6px; border-radius: 4px; background: #E2E8F0; color: #64748B; border: none;"
             )
             self.lbl_title.setText("?")
-            self.lbl_title.setFont(QFont("Microsoft YaHei UI", 22, QFont.Weight.Bold))
+            self.lbl_title.setFont(ui_font(24, QFont.Weight.Bold))
             self.lbl_title.setStyleSheet("color: #64748B; background: transparent; border: none;")
             self.lbl_sub.setText(self.case.scene.split("·")[0].strip())
             self.lbl_sub.setStyleSheet("color: #64748B; background: transparent; border: none;")
             self.lbl_icon.clear()
             self.lbl_icon.setText("— ☎ —")
-            self.lbl_icon.setStyleSheet("color: #CBD5E1; font-size: 13px; background: transparent; border: none;")
+            self.lbl_icon.setStyleSheet("color: #CBD5E1; font-size: 14px; background: transparent; border: none;")
             return
 
         snap = self.engine.evaluate(
@@ -639,7 +683,7 @@ class CaseCardWidget(QFrame):
             f"QFrame#CaseCard {{ background: {card_bg}; border: {border_width} solid {border_color}; border-radius: 6px; }}"
         )
         self.lbl_slot.setStyleSheet(f"color: {card_fg}; background: transparent; border: none;")
-        self.lbl_title.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_title.setFont(ui_font(14, QFont.Weight.Bold))
         self.lbl_title.setText(state.title or self.case.initial_title)
         self.lbl_title.setStyleSheet(f"color: {card_fg}; background: transparent; border: none;")
 
