@@ -9,7 +9,7 @@ import random
 import re
 from typing import Dict, List, Optional, Tuple
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtGui import QFont, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 )
 
 from .audio_engine import AudioEngine
+from .glossary import MedicalGlossary
 from .models import (
     DIFFICULTY_META,
     CaseData,
@@ -40,7 +41,14 @@ from .models import (
     SeverityEngine,
     discover_packs,
 )
-from .widgets import CaseCardWidget, ChoiceButton, SpectrumBarWidget, StyledComboBox
+from .widgets import (
+    CaseCardWidget,
+    ChoiceButton,
+    SpectrumBarWidget,
+    StyledComboBox,
+    WikiPopover,
+    WikiTextLabel,
+)
 
 
 def _md_to_html(text: str) -> str:
@@ -74,6 +82,7 @@ class MainWindow(QMainWindow):
 
         self.severity = SeverityEngine(self.assets_dir)
         self.audio = AudioEngine(self.assets_dir)
+        self.glossary = MedicalGlossary(self.assets_dir)
         self.packs: List[PackData] = discover_packs(self.packs_dir)
         if not self.packs:
             raise RuntimeError(f"未在 {self.packs_dir} 中找到任何可用题库 JSON！")
@@ -100,8 +109,32 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1160, 760)
 
         self._build_ui()
+        self.wiki_popover = WikiPopover(self)
         self._sync_difficulty_combo()
         self._load_filtered_scene(auto_start=True)
+
+    def _make_wiki_label(self, text: str, dark_bg: bool = False) -> WikiTextLabel:
+        link_color = "#38BDF8" if dark_bg else "#0369A1"
+        lbl = WikiTextLabel(_md_to_html(text), glossary=self.glossary, link_color=link_color)
+        lbl.termClicked.connect(self._on_wiki_term_clicked)
+        return lbl
+
+    def _on_wiki_term_clicked(self, term_id: str, global_pos: QPoint) -> None:
+        entry = self.glossary.get(term_id)
+        if entry is not None:
+            self.wiki_popover.show_entry(entry, global_pos)
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key.Key_Escape and hasattr(self, "wiki_popover") and self.wiki_popover.isVisible():
+            self.wiki_popover.hide()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def resizeEvent(self, event):
+        if hasattr(self, "wiki_popover") and self.wiki_popover.isVisible():
+            self.wiki_popover.hide()
+        super().resizeEvent(event)
 
     # ------------------------------------------------------------------ UI 骨架
     def _build_ui(self):
@@ -719,6 +752,8 @@ class MainWindow(QMainWindow):
         raise KeyError(case_id)
 
     def _activate_case(self, case_id: str, play_ring: bool = False):
+        if hasattr(self, "wiki_popover"):
+            self.wiki_popover.hide()
         case = self._get_case(case_id)
         st = self.case_states[case_id]
         was_locked = not st.unlocked
@@ -924,7 +959,7 @@ class MainWindow(QMainWindow):
         lbl_quote.setFont(QFont("Microsoft YaHei UI", 15, QFont.Weight.Black))
         lbl_quote.setStyleSheet("color: #0F172A; background: transparent;")
 
-        lbl_surf = _make_md_label(case.soup_surface)
+        lbl_surf = self._make_wiki_label(case.soup_surface)
         lbl_surf.setFont(QFont("Microsoft YaHei UI", 10))
         lbl_surf.setStyleSheet("color: #334155; background: transparent;")
 
@@ -932,7 +967,7 @@ class MainWindow(QMainWindow):
         q_lay.addWidget(lbl_surf)
 
         if case.background_story:
-            lbl_bg = _make_md_label(case.background_story)
+            lbl_bg = self._make_wiki_label(case.background_story)
             lbl_bg.setFont(QFont("Microsoft YaHei UI", 9))
             lbl_bg.setStyleSheet(
                 "color: #1E293B; background: #F8FAFC; border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 2px;"
@@ -940,13 +975,18 @@ class MainWindow(QMainWindow):
             q_lay.addWidget(lbl_bg)
 
         if case.initial_vitals:
-            lbl_v0 = QLabel(f"📊 初始体征 / 现场数据：{case.initial_vitals}")
-            lbl_v0.setWordWrap(True)
+            lbl_v0 = self._make_wiki_label(f"📊 初始体征 / 现场数据：{case.initial_vitals}")
             lbl_v0.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
             lbl_v0.setStyleSheet(
                 "color: #0F172A; background: #E0F2FE; border-radius: 4px; padding: 5px 8px; margin-top: 2px;"
             )
             q_lay.addWidget(lbl_v0)
+
+        lbl_wiki_hint = QLabel("📖 提示：点击带下划线的药物与医学名词（含选项内）可随时弹出词条释义")
+        lbl_wiki_hint.setWordWrap(True)
+        lbl_wiki_hint.setFont(QFont("Microsoft YaHei UI", 8))
+        lbl_wiki_hint.setStyleSheet("color: #0369A1; background: transparent; margin-top: 2px;")
+        q_lay.addWidget(lbl_wiki_hint)
 
         if case.illustration:
             self._append_illustration(q_lay, case.illustration)
@@ -1002,13 +1042,12 @@ class MainWindow(QMainWindow):
                 evo_note.setStyleSheet(f"color: {evo_note_color}; background: transparent;")
                 el.addWidget(evo_note)
                 if stage_obj.evolution_text:
-                    et = _make_md_label(stage_obj.evolution_text)
+                    et = self._make_wiki_label(stage_obj.evolution_text)
                     et.setFont(QFont("Microsoft YaHei UI", 9))
                     et.setStyleSheet("color: #0F172A; background: transparent;")
                     el.addWidget(et)
                 if stage_obj.vitals:
-                    ev = QLabel(f"📈 最新体征 / 化验：{stage_obj.vitals}")
-                    ev.setWordWrap(True)
+                    ev = self._make_wiki_label(f"📈 最新体征 / 化验：{stage_obj.vitals}")
                     ev.setFont(QFont("Consolas", 9, QFont.Weight.Bold))
                     ev.setStyleSheet(
                         "color: #991B1B; background: #FEE2E2; border-radius: 4px; padding: 4px 8px;"
@@ -1044,7 +1083,7 @@ class MainWindow(QMainWindow):
                         t_lbl.setWordWrap(True)
                         t_lbl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                         t_lbl.setStyleSheet("color: #9A3412; background: transparent;")
-                        d_lbl = _make_md_label(clue.detail)
+                        d_lbl = self._make_wiki_label(clue.detail)
                         d_lbl.setFont(QFont("Microsoft YaHei UI", 9))
                         d_lbl.setStyleSheet("color: #1E293B; background: transparent;")
                         cl.addWidget(t_lbl)
@@ -1103,7 +1142,7 @@ class MainWindow(QMainWindow):
                 hl.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 hl.setStyleSheet(f"color: {fg}; background: transparent;")
 
-                bl = _make_md_label(h["feedback"])
+                bl = self._make_wiki_label(h["feedback"])
                 bl.setFont(QFont("Microsoft YaHei UI", 9))
                 bl.setStyleSheet("color: #1E293B; background: transparent;")
 
@@ -1139,8 +1178,9 @@ class MainWindow(QMainWindow):
             )
             for disp_i, orig_ci in enumerate(order):
                 ch = stage.choices[orig_ci]
-                btn = ChoiceButton(chr(65 + disp_i), ch.text)
+                btn = ChoiceButton(chr(65 + disp_i), ch.text, glossary=self.glossary)
                 btn.clicked.connect(lambda choice_idx=orig_ci: self._on_choose(choice_idx))
+                btn.termClicked.connect(self._on_wiki_term_clicked)
                 self.left_layout.addWidget(btn)
         else:
             # 终极救命复盘卡（若患者因致命误操作死亡，展示专属“抢救无效 · 死因与避免方式”总结卡）
@@ -1179,7 +1219,7 @@ class MainWindow(QMainWindow):
                 d_dead.setStyleSheet("color: #F87171; background: transparent;")
                 dl.addWidget(d_dead)
 
-                d_cause = _make_md_label(f"💔 直接致死原因：{st.death_reason}")
+                d_cause = self._make_wiki_label(f"💔 直接致死原因：{st.death_reason}", dark_bg=True)
                 d_cause.setFont(QFont("Microsoft YaHei UI", 9, QFont.Weight.Bold))
                 d_cause.setStyleSheet("color: #FECACA; background: transparent;")
                 dl.addWidget(d_cause)
@@ -1204,7 +1244,7 @@ class MainWindow(QMainWindow):
                     d_ps.setStyleSheet("color: #FDE68A; background: transparent;")
                     dl.addWidget(d_ps)
 
-                d_pr = _make_md_label(f"⚠ 延误 / 误治原因：{st.prognosis_reason}")
+                d_pr = self._make_wiki_label(f"⚠ 延误 / 误治原因：{st.prognosis_reason}", dark_bg=True)
                 d_pr.setFont(QFont("Microsoft YaHei UI", 9))
                 d_pr.setStyleSheet("color: #E2E8F0; background: transparent;")
                 dl.addWidget(d_pr)
@@ -1220,15 +1260,15 @@ class MainWindow(QMainWindow):
             d_head.setFont(QFont("Microsoft YaHei UI", 11 if st.deceased else 12, QFont.Weight.Black))
             d_head.setStyleSheet("color: #00D2D3; background: transparent;")
 
-            d_tag = _make_md_label(f"💡 保命口诀：{deb.tagline}")
+            d_tag = self._make_wiki_label(f"💡 保命口诀：{deb.tagline}", dark_bg=True)
             d_tag.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
             d_tag.setStyleSheet("color: #F8FAFC; background: transparent;")
 
-            d_myth = _make_md_label(f"🚫 避坑红线：{deb.myth_buster}")
+            d_myth = self._make_wiki_label(f"🚫 避坑红线：{deb.myth_buster}", dark_bg=True)
             d_myth.setFont(QFont("Microsoft YaHei UI", 9))
             d_myth.setStyleSheet("color: #FCA5A5; background: transparent;")
 
-            d_120 = _make_md_label(f"📞 120 / 急诊沟通话术：{deb.call_120_script}")
+            d_120 = self._make_wiki_label(f"📞 120 / 急诊沟通话术：{deb.call_120_script}", dark_bg=True)
             d_120.setFont(QFont("Microsoft YaHei UI", 9))
             d_120.setStyleSheet("color: #A7F3D0; background: transparent;")
 

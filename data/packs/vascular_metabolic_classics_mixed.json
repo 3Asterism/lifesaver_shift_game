@@ -1,0 +1,4214 @@
+{
+  "pack_id": "vascular_metabolic_classics_mixed",
+  "title": "三高血栓与经典误诊名例 · 急症住院现场混合篇",
+  "subtitle": "面向大学生及以上 · 36 道三高联合危象、上班族脑梗血栓与临床误诊误用药名例",
+  "difficulty": "medium",
+  "shift_label": "08:00 — 次日 08:00",
+  "zones": [
+    {
+      "id": "er_internal",
+      "name": "急诊内科诊室"
+    },
+    {
+      "id": "er_stroke",
+      "name": "卒中中心 / 神经急诊"
+    },
+    {
+      "id": "er_triage",
+      "name": "急诊分诊 / 预检"
+    },
+    {
+      "id": "er_resus",
+      "name": "急诊抢救室"
+    },
+    {
+      "id": "er_ent_eye",
+      "name": "急诊眼科 / 耳鼻喉"
+    },
+    {
+      "id": "er_surgery",
+      "name": "急诊外科 / 创伤诊室"
+    },
+    {
+      "id": "ward_oncology_heme",
+      "name": "肿瘤 / 血液病房"
+    },
+    {
+      "id": "ward_or",
+      "name": "手术室 / 麻醉恢复室"
+    },
+    {
+      "id": "ward_internal",
+      "name": "内科综合病房"
+    },
+    {
+      "id": "ward_icu",
+      "name": "重症监护室（ICU）"
+    },
+    {
+      "id": "ward_neuro_surgery",
+      "name": "神经 / 外科病房"
+    },
+    {
+      "id": "field_public",
+      "name": "校园 / 职场 / 公共场所"
+    },
+    {
+      "id": "field_home",
+      "name": "居家 / 宿舍"
+    },
+    {
+      "id": "field_outdoor",
+      "name": "户外 / 运动现场"
+    },
+    {
+      "id": "field_transport",
+      "name": "交通 / 旅行途中"
+    },
+    {
+      "id": "ward_cardio",
+      "name": "心内科病房"
+    },
+    {
+      "id": "er_toxicology",
+      "name": "中毒抢救室"
+    }
+  ],
+  "cases": [
+    {
+      "id": "cv_er_mvt_subacute_abdomen",
+      "slot_label": "V01",
+      "zone": "er_internal",
+      "zone_key": "er_internal",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "20:15",
+      "scene": "综合医院急诊内科 · 夜间就诊",
+      "person": "36岁 · 女性 · 互联网产品经理",
+      "opening_quote": "“这三天肚子一直闷闷地胀痛，今晚上越来越重还吐了两次，按肠胃炎吃了药一点没缓过来。”",
+      "soup_surface": "患者连续加班两周后出现中上腹持续性钝痛 3 天，伴恶心呕吐与低热；查体腹部仅轻度深压痛，无明显肌紧张与反跳痛，外院按胃肠炎输注抑酸与解痉药后症状反加重。",
+      "background_story": "既往高甘油三酯血症 2 年（未规律服药），BMI 29.4 kg/m²；近 18 个月规律口服复方炔雌醇去氧孕烯短效避孕药，平日久坐少动、每日饮水不足 800 mL。无消化性溃疡、胆石症及腹部手术史，昨日解暗红色糊状便 1 次。",
+      "initial_vitals": "T 37.9°C | BP 112/70 mmHg | HR 108次/分 | SpO2 98% | 血乳酸 3.4 mmol/L（参考 0.5–2.0）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "腹痛三天体征轻却乳酸升高",
+      "initial_summary": "止痛无效 · 暗红便与心率偏快",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看急查血常规、凝血及腹部床旁超声",
+              "detail": "WBC 15.6×10⁹/L（参考 3.5–9.5），D-二聚体 6.8 mg/L FEU（参考 <0.5）；腹部超声提示腹腔少量游离积液、部分小肠壁增厚水肿，胆囊与胰腺未见明显异常。",
+              "score_delta": -18,
+              "red_flags": [
+                "shock"
+              ]
+            },
+            {
+              "label": "追问近两周用药与家族血栓史",
+              "detail": "患者补充其姐姐 32 岁产后曾发下肢深静脉血栓；本次腹痛呈持续性逐渐加重，餐后胀痛更明显，解痉针后 2 小时仍无法平卧安睡。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合症状与体征分离的特点及初步急查结果，下一步最稳妥的临床安排是？",
+          "time_advance_min": 35,
+          "choices": [
+            {
+              "text": "急行全腹增强 CT 含门静脉期血管成像，同步禁食补液并请血管外科与普外科联合评估",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "症状重而腹部压痛相对轻，叠加口服含雌激素避孕药、肥胖、高脂血症、血栓家族史及 D-二聚体与乳酸显著升高，符合急性肠系膜静脉血栓形成的高危特征。含门静脉期的增强 CT 是明确诊断的关键。",
+              "new_status": "锁定血管病灶",
+              "new_summary": "急查门静脉期 CT 明确范围"
+            },
+            {
+              "text": "按急性感染性胃肠炎加用广谱抗菌药与强效解痉镇痛药，留院输液观察至次日晨起复查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "单纯抗感染与镇痛会掩盖肠壁缺血进展，延误抗凝时机，易在数小时内发展为肠壁透壁坏死与腹膜炎，显著增加急诊肠切除风险。",
+              "new_status": "缺血进展",
+              "new_summary": "未排查门脉系统血栓"
+            },
+            {
+              "text": "既然腹部柔软无腹膜刺激征，先预约门诊无痛胃镜排查溃疡，开具口服抑酸药离院随访",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误抗凝致大段空回肠静脉淤血坏死，急诊广泛小肠切除后遗留短肠综合征。",
+              "feedback": "肠系膜静脉血栓早期腹部体征常与剧烈腹痛不成比例，放离院等待胃镜会错失抗凝保肠窗，导致广泛小肠坏死切除与不可逆短肠综合征。",
+              "new_status": "广泛肠坏死",
+              "new_summary": "错失保肠窗致短肠综合征"
+            }
+          ]
+        },
+        {
+          "evolution_text": "全腹增强 CT 门静脉期显示**肠系膜上静脉主干及门静脉汇合处广泛充盈缺损**，空肠段肠壁增厚但尚有强化，腹腔少量积液，未见肠壁积气与穿孔征象。",
+          "vitals": "T 37.8°C | BP 116/72 mmHg | HR 96次/分 | 血乳酸 2.9 mmol/L（参考 0.5–2.0）",
+          "clues": [
+            {
+              "label": "核对普外科会诊腹膜征与抗凝禁忌排查",
+              "detail": "外科复查腹部仍无弥漫板状腹，血红蛋白 132 g/L（参考 115–150）稳定，血小板 264×10⁹/L（参考 125–350），肝肾功能基本正常。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "确诊后在尚无肠坏死穿孔指征的情况下，当前最核心的规范治疗策略是？",
+          "choices": [
+            {
+              "text": "启动全身肝素抗凝联合禁食胃肠减压补液，严密监测腹膜征并停用含雌激素避孕药",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "无透壁肠坏死或穿孔时，尽早启动全身抗凝（普通肝素或低分子肝素）可阻断血栓蔓延并促进侧支再通，多数患者可避免开腹切肠，同时须停用雌激素并完善易栓症筛查。",
+              "new_status": "抗凝保肠",
+              "new_summary": "阻断血栓蔓延密切监护"
+            },
+            {
+              "text": "因昨日曾有暗红色大便存在消化道出血顾虑，暂缓一切抗凝药物而先予止血药物保守观察",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "肠系膜静脉血栓所致暗红便源于肠黏膜淤血渗血，并非抗凝绝对禁忌。停用抗凝反用止血药会加速门脉系统完全闭塞、广泛肠坏死与脓毒性休克，最终抢救无效死亡。",
+              "new_status": "门脉闭塞休克",
+              "new_summary": "误用止血药致广泛肠坏死"
+            },
+            {
+              "text": "跳过抗凝直接安排急诊开腹探查切除增厚肠段，术后再根据病理结果决定是否长期抗凝",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肠壁尚有强化且无腹膜炎时贸然开腹切肠创伤大，且未先抗凝易导致吻合口静脉血栓复发；应先系统抗凝并动态评估手术指征。",
+              "new_status": "过度手术",
+              "new_summary": "未先抗凝增加血栓复发风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性肠系膜静脉血栓形成（Acute mesenteric venous thrombosis，MVT）",
+        "tagline": "腹痛重体征轻查乳酸，门脉期增强 CT 定乾坤",
+        "myth_buster": "急性肠系膜静脉血栓所致暗红便源于肠壁淤血渗血，并非抗凝禁忌；早期系统抗凝是避免肠坏死切除的核心措施。",
+        "call_120_script": "36 岁女性持续腹痛 3 天伴暗红便与乳酸升高，口服避孕药且 D-二聚体显著增高，需急诊排查肠系膜血管血栓。",
+        "guideline_ref": "Singal AK, Kamath PS, Tefferi A. Mesenteric venous thrombosis. J Vasc Surg Venous Lymphat Disord 2016（PMID: 27639007）"
+      }
+    },
+    {
+      "id": "cv_er_top_of_basilar",
+      "slot_label": "V02",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "14:40",
+      "scene": "三甲医院急诊分诊与神经急诊",
+      "person": "56岁 · 男性 · 建筑公司项目经理",
+      "opening_quote": "“他刚吃完午饭突然说看见墙上有小人晃动，接着迷迷糊糊打瞌睡，可手脚都能抬起来。”",
+      "soup_surface": "患者 1 小时前突发嗜睡、言语答非所问，诉眼前有彩色漂浮人影；四肢肌力粗测对称正常，无口角歪斜，家属起初怀疑吃错药或突发精神异常。",
+      "background_story": "高血压 10 年、高脂血症 6 年，2 年前体检发现阵发性心房颤动，因担心出血自行停用抗凝药 1 年；每日抽烟 15 支。今晨曾感短暂头晕 5 分钟未在意，无精神病史、无饮酒及镇静药服用史。",
+      "initial_vitals": "BP 168/98 mmHg | HR 104次/分（律不齐）| SpO2 97% | 指尖血糖 6.9 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "突发嗜睡视幻觉但四肢有力",
+      "initial_summary": "心律不齐 · 意识波动待查",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查双眼瞳孔、眼球运动与视野",
+              "detail": "患者唤醒后双眼向上凝视完全受限、轻度聚敛，双侧瞳孔不等大（左 2.5 mm，右 4.0 mm）且对光反射迟钝，左侧同向偏盲，四肢肌力 V 级。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "复核床旁心电图与急诊头颅平扫 CT",
+              "detail": "心电图提示心房颤动伴心室率 106 次/分；头颅平扫 CT 未见颅内出血，但中脑前方基底动脉末端似见点状高密度影。",
+              "score_delta": -10
+            }
+          ],
+          "prompt": "结合神经系统查体与初步影像结果，当前最恰当的急诊处置流程是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "启动卒中绿色通道急行头颈部 CTA 评估后循环大血管，准备静脉溶栓与血管内取栓",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "意识波动、垂直凝视麻痹、瞳孔异常与中脑脚性幻觉高度指向基底动脉尖端栓塞；四肢肌力正常极易麻痹临床判断，须急行 CTA 确认大血管闭塞并评估溶栓及取栓。",
+              "new_status": "启动后循环通道",
+              "new_summary": "急行 CTA 锁定基底动脉尖"
+            },
+            {
+              "text": "鉴于四肢肌力完好且平扫 CT 未见出血与梗死灶，先请精神科会诊并予小剂量镇静观察",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "将基底动脉尖闭塞所致脚性幻觉与嗜睡误判为精神异常并予镇静，会彻底掩盖脑干缺血恶化并错失再通窗，数小时内进展为脑干广泛梗死、呼吸中枢衰竭死亡。",
+              "new_status": "脑干梗死衰竭",
+              "new_summary": "误当精神异常错失取栓窗"
+            },
+            {
+              "text": "考虑血压偏高所致脑供血波动，先静滴降压药将收缩压降至 130 mmHg 以下并留观复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "在后循环主干濒临完全闭塞时急剧降压会迅速瓦解侧支循环灌注，导致脑干与双侧丘脑缺血面积扩大，加重昏迷风险。",
+              "new_status": "低灌注加重",
+              "new_summary": "过早降压恶化后循环缺血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "头颈部 CTA 证实**基底动脉尖端急性栓塞闭塞**，左侧大脑后动脉显影中断。神经介入团队迅速启动静脉溶栓桥接机械取栓，成功取出一枚暗红色心源性血栓，术后患者意识转清、垂直眼球运动逐步改善。",
+          "vitals": "BP 136/82 mmHg | HR 86次/分（房颤律）| SpO2 98% | 意识清晰",
+          "clues": [
+            {
+              "label": "核对出院前复查头颅 MRI 与心内科随访计划",
+              "detail": "复查 MRI 仅见左侧枕叶及丘脑小灶梗死、无出血转化；心内科评估 CHA2DS2-VASc 评分 4 分，无活动性出血征象。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "患者病情稳定进入二级预防阶段，关于后续抗栓管理最符合指南的做法是？",
+          "choices": [
+            {
+              "text": "结合梗死灶体积与出血风险择期重启新型口服抗凝药，并同步严格控制血压与血脂",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "阵发性房颤所致心源性栓塞复发率极高，小灶梗死无出血转化时应在神经科与心内科评估后按时窗重启规范口服抗凝药，同时控制三高基础病。",
+              "new_status": "规范二级预防",
+              "new_summary": "按时窗重启抗凝防再栓塞"
+            },
+            {
+              "text": "既然患者担心抗凝出血，改用单药阿司匹林联合银杏叶制剂长期替代抗凝治疗即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "抗血小板药物预防房颤心源性脑栓塞的效果远不如抗凝药，擅自用阿司匹林替代抗凝会导致极高的致死性大血管再栓塞风险。",
+              "new_status": "抗栓不足",
+              "new_summary": "替代方案难防房颤再栓塞"
+            },
+            {
+              "text": "房颤仅属阵发性发作且本次血栓已取出，只需在感到心慌时临时服用几天抗凝药即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "阵发性房颤与持续性房颤具有同等的卒中风险，且大量发作无症状，临时按需服药无法维持稳定抗凝保护。",
+              "new_status": "间断用药误区",
+              "new_summary": "阵发房颤仍需持续抗凝"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "基底动脉尖综合征（Top of the basilar syndrome，心源性栓塞）",
+        "tagline": "嗜睡幻觉加眼动障碍，四肢有力也防脑干大梗",
+        "myth_buster": "脑卒中并非都有口歪眼斜或偏瘫；基底动脉尖闭塞常以意识障碍、垂直眼球运动受限和视幻觉起病，极易被误当精神异常而漏诊。",
+        "call_120_script": "56 岁房颤停抗凝男性突发嗜睡、视幻觉及双眼上视受限、瞳孔不等大 1 小时，高度怀疑后循环基底动脉闭塞，需直奔高级卒中中心。",
+        "guideline_ref": "Mattle HP, Arnold M, Lindsberg PJ, et al. Basilar Artery Occlusion: Diagnosis and Acute Treatment. Curr Treat Options Neurol 2019（PMID: 31555896）"
+      }
+    },
+    {
+      "id": "cv_er_wakeup_stroke_mismatch",
+      "slot_label": "V03",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "07:25",
+      "scene": "区域卒中中心急诊室 · 清晨来诊",
+      "person": "49岁 · 男性 · 跨境电商运营总监",
+      "opening_quote": "“昨晚十一点半他还正常回微信睡觉，今早六点半一醒来右边身子就动不了、说话大舌头。”",
+      "soup_surface": "患者晨起被发现右侧肢体无力伴言语含糊，距最后确认正常时间已近 8 小时；家属听说静脉溶栓只限 4.5 小时内，情绪低落认为已彻底错过溶栓机会。",
+      "background_story": "高血压 6 年（血压常在 156/96 mmHg 未调药）、2 型糖尿病 4 年、LDL-C 4.3 mmol/L（参考 <3.4）；近半年频繁熬夜盯海外大促。无既往脑出血、近期手术及抗凝药物使用史。",
+      "initial_vitals": "BP 166/94 mmHg | HR 82次/分 | SpO2 98% | 指尖血糖 8.4 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "晨起偏瘫已距睡前八小时",
+      "initial_summary": "发病时刻不明 · 神经缺损明显",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "完成急诊神经功能评分与头颅平扫 CT",
+              "detail": "NIHSS 评分 9 分（右上肢肌力 II 级、右下肢 III 级、中度构音障碍）；头颅平扫 CT 排除脑出血，大脑中动脉区未见明确低密度软化灶。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "查看本院多模态急诊影像检查条件",
+              "detail": "急诊科 24 小时配备多模态头颅 MRI（含 DWI 与 FLAIR 序列）及一站式 CT 灌注成像，预计 15 分钟内可完成扫描出片。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "面对发病时间不明的晨起卒中患者，下一步最符合循证证据的急诊决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "急行头颅多模态 MRI 核查 DWI 与 FLAIR 序列是否不匹配，评估是否仍具静脉溶栓指征",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "WAKE-UP 等大型随机试验证实，发病时间不明的醒后卒中不能仅靠睡前时间一刀切放弃溶栓；若 DWI 出现急性高信号而 FLAIR 尚未显影，提示实际发病多在 4.5 小时内，静脉溶栓可显著改善预后。",
+              "new_status": "组织窗评估",
+              "new_summary": "多模态影像筛选溶栓时机"
+            },
+            {
+              "text": "既然距最后正常时间已超过 4.5 小时，直接放弃再灌注评估并转普通病房口服抗板药物",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未行多模态影像评估错失溶栓组织窗，左侧内囊放射冠完全梗死遗留永久右侧偏瘫。",
+              "feedback": "机械套用“睡前时间 >4.5 小时”而放弃多模态影像筛选，会使仍处于可挽救组织窗的醒后卒中患者错失溶栓机会，遗留永久重度肢体残疾。",
+              "new_status": "错失再通窗",
+              "new_summary": "未查组织窗遗留永久偏瘫"
+            },
+            {
+              "text": "无需等待多模态影像检查，立即按标准剂量静脉推注阿替普酶以抢回已流逝的夜间时间",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "发病时间不明且未获 DWI-FLAIR 不匹配或灌注影像证实前盲目静脉溶栓，若实际梗死已超过 6–8 小时血脑屏障破坏，可诱发灾难性大面积脑出血转化与脑疝死亡。",
+              "new_status": "盲溶致脑出血",
+              "new_summary": "未经组织窗筛选盲目溶栓"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊头颅 MRI 显示左侧放射冠区 **DWI 明显高信号，对应 FLAIR 序列无高信号改变**（典型不匹配），MRA 未见大血管闭塞。团队在 12 分钟内启动阿替普酶静脉溶栓，2 小时后右上肢肌力恢复至 IV+ 级。",
+          "vitals": "BP 148/86 mmHg | HR 78次/分 | SpO2 99% | NIHSS 降至 2 分",
+          "clues": [
+            {
+              "label": "查看溶栓后 24 小时内护理与血压监测单",
+              "detail": "溶栓结束刚满 1 小时，患者感觉右臂有力、口渴想喝水，血压波动在 152/88 mmHg，无头痛恶心。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "静脉溶栓结束后的 24 小时监护期内，下列哪项处理最符合卒中病房规范？",
+          "choices": [
+            {
+              "text": "血压稳控在 180/105 mmHg 内，24 小时复查 CT 无出血后再启抗血小板",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "静脉溶栓后 24 小时内是出血转化最高危期，须按高频次监测血压并维持 <180/105 mmHg，且在 24 小时复查影像排除颅内出血前暂不加用阿司匹林或抗凝药。",
+              "new_status": "溶栓后平稳",
+              "new_summary": "严控血压待复查后再抗板"
+            },
+            {
+              "text": "为巩固血管再通效果，溶栓结束后立即加服负荷剂量阿司匹林联合氯吡格雷双联抗板",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "溶栓后 24 小时内过早叠加抗血小板药物会显著升高症状性颅内出血风险，须待 24 小时影像复查确认无出血后再启药。",
+              "new_status": "出血风险飙升",
+              "new_summary": "24 小时内过早叠加双抗"
+            },
+            {
+              "text": "既然症状已基本恢复，立即安排常规进食饮水并停用心电与血压高频监护以便患者休息",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "卒中患者未通过正式吞咽功能筛查前经口进水有误吸风险，且溶栓后 24 小时内仍存在迟发出血转化风险，不可过早撤除监护。",
+              "new_status": "监护松懈",
+              "new_summary": "未筛吞咽且过早撤除监测"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "醒后缺血性脑卒中（Wake-up stroke，DWI-FLAIR 不匹配组织窗溶栓）",
+        "tagline": "醒后卒中莫轻言超时，多模态影像能找回溶栓窗",
+        "myth_buster": "清晨醒来发现偏瘫并不自动等于失去溶栓资格；急诊多模态 MRI（DWI-FLAIR 不匹配）或灌注成像可精准识别仍在可挽救组织窗内的患者。",
+        "call_120_script": "49 岁三高男性晨起发现右侧偏瘫伴言语不清，昨晚 23:30 仍正常，需立即送往具备多模态 MRI 急诊卒中中心评估醒后卒中溶栓。",
+        "guideline_ref": "Thomalla G, Simonsen CZ, Boutitie F, et al. MRI-Guided Thrombolysis for Stroke with Unknown Time of Onset (WAKE-UP). N Engl J Med 2018（PMID: 29766770）"
+      }
+    },
+    {
+      "id": "cv_er_limb_shaking_tia",
+      "slot_label": "V04",
+      "zone": "er_triage",
+      "zone_key": "er_triage",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "13:15",
+      "scene": "综合医院急诊分诊台 · 午后就诊",
+      "person": "58岁 · 男性 · 物流车队调度主管",
+      "opening_quote": "“我每次吃完午饭一起身，左手和左腿就止不住地抖两分钟，坐下躺一会儿又完全好了。”",
+      "soup_surface": "患者近一周反复在起立行走或饱餐后突发左上肢不自主节律性抖动，持续 1–2 分钟，平卧后自行消失，全程意识清楚；门诊初步按“局灶性癫痫”开了抗癫痫药，但发作愈发频繁。",
+      "background_story": "高血压 14 年（昨日因测血压 162/96 mmHg 自行加服了一片短效硝苯地平）、2 型糖尿病 8 年、高脂血症 10 年，吸烟 30 年（20 支/日）。无癫痫病史及头部外伤史。",
+      "initial_vitals": "卧位 BP 154/88 mmHg | 立位 1 分钟 BP 126/74 mmHg | HR 78次/分 | SpO2 98% | 血糖 7.6 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "起立后左侧肢体反复节律抖动",
+      "initial_summary": "平卧即缓 · 抗癫痫治疗无效",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "颈部听诊与急诊床旁颈动脉超声筛查",
+              "detail": "右侧颈动脉分叉处可闻及粗糙收缩期血管杂音；床旁超声提示右侧颈内动脉起始段重度狭窄（狭窄率 >90%），远端血流速度明显减低。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "核对视频脑电图与发作特征细节",
+              "detail": "发作时不伴面部抽动、无意识丧失、无发作后嗜睡；患者称昨天加服降压药后站起来抖得比前几天更剧烈。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合体位诱发特征与颈部检查结果，当前最恰当的急诊干预措施是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "嘱患者平卧并暂缓强化降压，补充等渗液体维持脑灌注，急查头颈部 CTA 与脑灌注评估",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "体位或餐后血压轻降即诱发对侧肢体抖动、平卧迅速缓解且合并同侧颈内动脉极重度狭窄，是典型的血流动力学性肢体抖动短暂性脑缺血发作，核心救治是维持脑灌注而非降压或加量抗癫痫药。",
+              "new_status": "稳住脑灌注",
+              "new_summary": "平卧补液并急评颈动脉血管"
+            },
+            {
+              "text": "考虑局灶性癫痫频繁发作，静推地西泮控制抽动并静滴降压药将卧位血压压至 130/80 以下",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "降压叠加镇静致右侧大脑分水岭区大面积低灌注脑梗死，遗留永久左侧偏瘫。",
+              "feedback": "本病本质是颈内动脉极重度狭窄下的低灌注缺血，强行降压与镇静会瞬间压垮脆弱的侧支代偿，直接诱发大面积分水岭脑梗死与永久偏瘫。",
+              "new_status": "诱发大面积脑梗",
+              "new_summary": "过度降压致分水岭区梗死"
+            },
+            {
+              "text": "加倍口服抗癫痫药物剂量并嘱患者起立后多做左臂伸展活动，观察一周后再复查脑电图",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "抗癫痫药对低灌注缺血性肢体抖动无效，继续延误颈动脉血运重建评估将导致近期极高概率进展为完全性脑梗死。",
+              "new_status": "高危卒中预警",
+              "new_summary": "漏诊重度狭窄持续逼近脑梗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "平卧补液并停用加量短效降压药后，患者未再发作肢体抖动。头颈部 CTA 证实**右侧颈内动脉起始部 95% 极重度钙化斑块狭窄**，头颅 DWI 未见急性梗死灶，但灌注成像提示右大脑半球低灌注。",
+          "vitals": "卧位 BP 148/84 mmHg | HR 76次/分 | SpO2 99% | 神经系统查体正常",
+          "clues": [
+            {
+              "label": "请血管外科与神经介入联合评估根治方案",
+              "detail": "多学科团队评估患者心肺耐受良好，适合早期行右侧颈动脉内膜剥脱术（CEA）或支架置入术（CAS），同时需强化药物管理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "为彻底解除反复缺血并预防大面积脑梗死，后续最合理的综合治疗策略是？",
+          "choices": [
+            {
+              "text": "联合抗血小板、高强度他汀与戒烟管理，尽快择期行颈动脉血运重建并避免体位性低血压",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "症状性重度颈内动脉狭窄（>70%）伴血流动力学衰竭是血运重建的强指征，须在最佳药物治疗基础上尽早行 CEA 或 CAS，术后逐步平稳调整降压目标。",
+              "new_status": "解除狭窄隐患",
+              "new_summary": "规范药物并推进血运重建"
+            },
+            {
+              "text": "既然平卧后已不再抖动，仅靠终生卧床减少活动与活血化瘀输液即可，无需血管重建",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "95% 症状性颈内动脉狭窄单靠保守卧床无法解除机械性低灌注与斑块脱落风险，且长期卧床会显著增加下肢深静脉血栓与肺栓塞风险。",
+              "new_status": "梗死风险仍高",
+              "new_summary": "未解除极重度狭窄根源"
+            },
+            {
+              "text": "继续维持双联抗癫痫药联合强效短效降压药，将立位收缩压严格控制在 115 mmHg 以内",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "在未解除颈内动脉重度狭窄前把立位血压压得过低会反复触发脑低灌注，且本病并非癫痫，继续服用抗癫痫药徒增药物不良反应。",
+              "new_status": "低灌注复发",
+              "new_summary": "错误控压加剧脑缺血风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "颈内动脉重度狭窄致肢体抖动性短暂性脑缺血发作（Limb-shaking TIA）",
+        "tagline": "起立手抖躺下好，别当癫痫乱降压",
+        "myth_buster": "并非所有单侧肢体节律抖动都是癫痫；起立或餐后诱发、平卧迅速缓解的抖动常是颈内动脉重度狭窄的脑低灌注警报，急剧降压会瞬间诱发大面积脑梗死。",
+        "call_120_script": "58 岁三高男性起立后反复左上肢节律抖动、平卧缓解，查体右侧颈动脉杂音，需急诊神经血管评估排除重度颈动脉狭窄。",
+        "guideline_ref": "Baquis GD, Pessin MS, Scott RM. Limb shaking--a carotid TIA. Stroke 1985（PMID: 4002258）; BMJ Case Rep 2022（PMID: 36442907）"
+      }
+    },
+    {
+      "id": "cv_er_pontine_hemorrhage",
+      "slot_label": "V05",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "21:50",
+      "scene": "综合医院急诊抢救室 · 120 送入",
+      "person": "52岁 · 男性 · 汽修厂老板",
+      "opening_quote": "“他晚饭后在店里突然喊头炸裂一样痛，不到十分钟就叫不醒了，眼珠黑仁缩得跟针尖一样小。”",
+      "soup_surface": "患者 30 分钟前突发剧烈头痛伴喷射性呕吐，随即迅速陷入深昏迷，伴呼吸节律不整、双侧瞳孔极度缩小；送诊工友提起店里存放清洗剂与止痛药，初诊一度怀疑中毒。",
+      "background_story": "原发性高血压 12 年，最高血压 200/120 mmHg，近 3 个月听信偏方停服氨氯地平与厄贝沙坦；平时常熬夜应酬、血脂偏高。工友确认患者晚饭未接触有机磷农药，亦无阿片类药物处方。",
+      "initial_vitals": "T 39.2°C | BP 218/124 mmHg | HR 64次/分 | RR 10次/分（节律不整）| SpO2 89%",
+      "initial_severity_key": "near_death",
+      "initial_title": "突发深昏迷伴针尖瞳孔与高热",
+      "initial_summary": "血压极高 · 呼吸抑制濒危",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查瞳孔对光反射、角膜反射与肢体疼痛刺激反应",
+              "detail": "双侧瞳孔直径约 1.0 mm、对光反射极微弱，双眼固定于正中位；压眶刺激呈四肢伸直内旋强直，皮肤干燥无大汗流涎，双肺未闻及大量湿啰音。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness",
+                "airway_compromise"
+              ]
+            },
+            {
+              "label": "复核指尖血糖与急诊毒理筛查线索",
+              "detail": "指尖血糖 9.1 mmol/L（参考 3.9–6.1），血胆碱酯酶活性正常（参考 5000–12000 U/L），呼气无大蒜味，无针眼与阿片接触史。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "面对深昏迷、针尖瞳孔、呼吸节律紊乱与极高体温血压，抢救室第一步最关键的操作是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即气管插管机械通气保护气道，启动静脉可控降压，稳定后急行头颅平扫 CT 明确颅内病变",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "突发深昏迷、双侧针尖样瞳孔、中枢性高热、四肢伸直强直叠加极重度高血压且无毒蕈碱样表现，高度提示脑干急性出血；首要任务是气管插管保气道、稳步静脉降压并急查头颅 CT。",
+              "new_status": "气道保护与影像",
+              "new_summary": "插管稳压后急查头颅 CT"
+            },
+            {
+              "text": "按疑似有机磷或阿片中毒立即反复静推大剂量阿托品并安排洗胃，待清醒后再行头颅影像",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "深昏迷无气道保护下盲目洗胃极易致致命误吸窒息与颅内压骤升，大剂量阿托品则会诱发心动过速、血压剧烈波动与脑出血急剧扩大，患者迅速发生中枢性呼吸循环衰竭死亡。",
+              "new_status": "洗胃诱发脑疝",
+              "new_summary": "误当毒物洗胃致呼吸骤停"
+            },
+            {
+              "text": "先舌下含服短效硝苯地平迅速把血压降到 110/70 mmHg，同时冰毯物理降温观察意识变化",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "深昏迷伴 SpO2 89%、呼吸 10 次/分时未保护气道，且舌下短效硝苯地平会造成不可控血压骤降，叠加缺氧高碳酸血症迅速恶化脑干水肿与脑灌注不足致死。",
+              "new_status": "缺氧骤停",
+              "new_summary": "未保气道且血压骤降致死"
+            }
+          ]
+        },
+        {
+          "evolution_text": "气管插管呼吸机支持后 SpO2 升至 98%，急诊头颅 CT 显示**脑桥中央高密度出血灶（约 4.5 mL）**，第四脑室轻度受压但尚未完全梗阻。神经重症团队接入 ICU 持续有创血压监测。",
+          "vitals": "T 38.6°C | BP 156/90 mmHg（尼卡地平泵入中）| HR 88次/分 | SpO2 98%（机控）",
+          "clues": [
+            {
+              "label": "核对 2022 AHA/ASA 自发性脑出血血压管理目标",
+              "detail": "收缩压已从 218 mmHg 平稳降至 156 mmHg，神经外科评估目前出血量未达开颅清除指征，拟行神经重症监护与防血肿扩大管理。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在脑桥出血进入神经重症监护室后的急性期管理中，哪项血压与并发症控制策略最规范？",
+          "choices": [
+            {
+              "text": "静脉泵入降压药平稳将收缩压维持在 130–150 mmHg 区间，避免大幅波动并积极控温控糖",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "2022 AHA/ASA 脑出血指南强调急性期收缩压应平稳、持续控制在约 140 mmHg（避免降至 <130 mmHg 或剧烈波动），同时控制中枢性高热与血糖以降低继发脑干损伤。",
+              "new_status": "神经重症稳控",
+              "new_summary": "平稳控压控温防血肿扩大"
+            },
+            {
+              "text": "为彻底止血尽快把收缩压压低至 100 mmHg 以下，并预防性输注血小板与止血芳酸",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "急性脑出血将收缩压过度压至 <130 mmHg 会显著增加急性肾损伤与缺血风险，且非抗板相关脑出血预防性输血小板并无获益反而有害。",
+              "new_status": "过度降压伤脏器",
+              "new_summary": "低血压诱发肾损与继发缺血"
+            },
+            {
+              "text": "脑干出血部位深在易受水肿影响，常规予大剂量地塞米松静滴以迅速消除血肿周围水肿",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "糖皮质激素对自发性脑出血并不改善神经预后，反而显著升高重症感染、应激性溃疡出血与高血糖风险，指南明确不推荐常规使用。",
+              "new_status": "激素增加感染",
+              "new_summary": "无获益反升血糖与感染风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高血压性急性脑桥出血（Primary pontine hemorrhage）",
+        "tagline": "深昏迷配针尖瞳孔与高热，莫只盯中毒先护气道查 CT",
+        "myth_buster": "针尖样瞳孔并非有机磷或阿片中毒专属；高血压患者突发深昏迷、针尖瞳孔、中枢高热与呼吸不整时，须第一时间警惕急性脑桥出血。",
+        "call_120_script": "52 岁长期停药高血压男性突发头痛后迅速深昏迷，双侧针尖样瞳孔、高热、呼吸慢且血压 218/124 mmHg，需立即急救插管送卒中中心。",
+        "guideline_ref": "Greenberg SM, Ziai WC, Cordonnier C, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke 2022（PMID: 35579034）"
+      }
+    },
+    {
+      "id": "cv_er_rhinocerebral_mucormycosis",
+      "slot_label": "V06",
+      "zone": "er_ent_eye",
+      "zone_key": "er_ent_eye",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "16:20",
+      "scene": "综合医院急诊耳鼻喉科诊室",
+      "person": "54岁 · 男性 · 餐馆个体经营者",
+      "opening_quote": "“右边鼻塞脸肿疼了四天，按鼻窦炎挂了三天头孢不仅没消，今天右眼看东西都重影了。”",
+      "soup_surface": "患者右颊肿痛、流暗褐色脓涕 4 天，社区医院按急性细菌性鼻窦炎静脉滴注头孢曲松无效；今晨出现右眼睑下垂、轻度眼球突出与复视，伴低热与明显乏力。",
+      "background_story": "2 型糖尿病 11 年，长期饮食不节且停用胰岛素半年，近 1 周口渴多饮消瘦；既往高血压 5 年、高血脂 5 年。无外伤史，无近期拔牙史。",
+      "initial_vitals": "T 38.3°C | BP 146/88 mmHg | HR 106次/分 | 随机血糖 26.8 mmol/L（参考 3.9–7.8）| 血酮 3.2 mmol/L（参考 <0.6）",
+      "initial_severity_key": "very_high",
+      "initial_title": "抗炎无效的脸肿复视伴高血糖",
+      "initial_summary": "头孢无效 · 眼球运动受限",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行前鼻镜与鼻内镜检查并查看硬腭黏膜",
+              "detail": "右侧中鼻甲及鼻中隔黏膜苍白发黑，可见片状**黑色焦痂样坏死物**且触之不出血，右侧硬腭黏膜亦见暗紫色坏死斑；右眼外展与上视明显受限。",
+              "score_delta": -22,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "查看急查血气分析与 HbA1c",
+              "detail": "动脉血 pH 7.26（参考 7.35–7.45），HCO3⁻ 14.2 mmol/L（参考 22–27），HbA1c 11.4%（参考 4.0–6.0%），WBC 16.4×10⁹/L（参考 3.5–9.5）。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "结合糖尿病酮症酸中毒背景与鼻腔局部检查所见，急诊当下最紧迫的处理组合是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "急诊取坏死黏膜镜检病理，立即启动脂质体两性霉素 B 抗真菌、纠酮控糖并筹备外科清创",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "失控糖尿病合并酮症酸中毒、鼻腔黑色无痛性坏死焦痂伴眶周及颅神经受累，高度提示侵袭性鼻脑型毛霉菌病；须争分夺秒启动两性霉素 B、紧急外科清创并纠正酸中毒与高血糖。",
+              "new_status": "抗毛霉与清创",
+              "new_summary": "启动两性霉素 B 并急诊清创"
+            },
+            {
+              "text": "判断为耐药金黄色葡萄球菌所致眶周蜂窝织炎，升级万古霉素联合伏立康唑静滴观察三天",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "毛霉菌对伏立康唑与普通抗菌药天然耐药。延误有效抗毛霉药物与清创三天后，菌丝沿血管迅速侵入海绵窦与颈内动脉，引发脑梗死与颅内真菌感染致死。",
+              "new_status": "颅内血管侵袭",
+              "new_summary": "伏立康唑无效致海绵窦坏死"
+            },
+            {
+              "text": "先收入内分泌科专心用胰岛素泵纠正高血糖与酮症，待一周后血糖平稳再安排鼻窦 CT 与手术",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "鼻脑型毛霉菌病以小时计沿血管壁侵袭眼眶与颅底，推迟一周抗真菌与外科清创会导致病死率急剧飙升，患者在等待期间即因海绵窦血栓与脑疝死亡。",
+              "new_status": "延误清创致死",
+              "new_summary": "拖延抗真菌与清创错失生机"
+            }
+          ]
+        },
+        {
+          "evolution_text": "鼻内镜活检快速镜检见**宽大无隔、直角分支菌丝**。患者在急诊纠酮控糖同时接受静脉脂质体两性霉素 B 与首次内镜下广泛坏死组织清创，术后 48 小时发热消退、眼球突出未再加重。",
+          "vitals": "T 37.4°C | BP 132/80 mmHg | HR 84次/分 | 血糖 9.6 mmol/L | 血酮 0.4 mmol/L（参考 <0.6）",
+          "clues": [
+            {
+              "label": "核对头颅及鼻窦增强 MRI 与肾功能监测",
+              "detail": "MRI 提示右侧筛窦、上颌窦及眶内侧壁受累，海绵窦尚通畅；血肌酐 98 μmol/L（参考 57–111），血钾 3.7 mmol/L（参考 3.5–5.5）。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "首次清创并启动静脉抗真菌治疗后，后续住院与随访管理中最核心的要点是？",
+          "choices": [
+            {
+              "text": "持续足疗程抗毛霉治疗并动态复查鼻窦影像与肾功电解质，必要时二次清创并长期严控血糖",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "侵袭性毛霉菌病需多学科长期协作：静脉脂质体两性霉素 B 诱导后可序贯泊沙康唑或艾沙康唑，监测肾功能与血钾，反复评估残留坏死灶并终身严格控糖。",
+              "new_status": "多学科控病",
+              "new_summary": "足疗程抗真菌并严控血糖"
+            },
+            {
+              "text": "体温正常后即停用静脉两性霉素 B 改口服氟康唑两周，防止两性霉素带来肾小管损伤",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "氟康唑对毛霉菌完全无效，体温暂退绝不代表深部血管内菌丝已清除，过早换用无效药物会导致迅速复发与致命颅内扩散。",
+              "new_status": "无效序贯复发",
+              "new_summary": "氟康唑对毛霉菌完全耐药"
+            },
+            {
+              "text": "为减轻眶周炎性水肿，加用大剂量静脉甲泼尼龙冲击三天以加速复视与眼睑下垂恢复",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "大剂量糖皮质激素会急剧推高血糖并抑制中性粒细胞吞噬功能，直接助长毛霉菌暴发性播散，在活动性毛霉菌病中属于严重治疗失误。",
+              "new_status": "激素助长播散",
+              "new_summary": "免疫抑制致真菌加速侵袭"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "糖尿病合并鼻脑型毛霉菌病（Rhinocerebral mucormycosis）",
+        "tagline": "失控糖友鼻黑痂配复视，抢用两性霉素与清创",
+        "myth_buster": "糖尿病酮症酸中毒患者出现抗生素无效的鼻窦痛、鼻腔黑色坏死痂和复视，绝非普通细菌性鼻窦炎，且毛霉菌对伏立康唑与氟康唑天然耐药。",
+        "call_120_script": "54 岁失控糖尿病酮症患者右颊肿痛伴鼻腔黑色焦痂及眼球运动受限 4 天，疑似侵袭性鼻脑型毛霉菌病，需急诊抗真菌与耳鼻喉清创。",
+        "guideline_ref": "Cornely OA, Alastruey-Izquierdo A, Arenz D, et al. Global guideline for the diagnosis and management of mucormycosis. Lancet Infect Dis 2019（PMID: 31699664）"
+      }
+    },
+    {
+      "id": "cv_er_pcoma_aneurysm_cn3",
+      "slot_label": "V07",
+      "zone": "er_triage",
+      "zone_key": "er_triage",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "18:30",
+      "scene": "综合医院急诊神经科诊室",
+      "person": "47岁 · 女性 · 会计师事务所合伙人",
+      "opening_quote": "“下午开始右眼眶后面像针扎一样疼，刚才照镜子发现右眼皮彻底耷拉下来，看东西重影。”",
+      "soup_surface": "患者 5 小时前突发右侧眶周剧烈胀痛，随后右上睑完全下垂，掰开眼睑可见右眼外斜、看近模糊；患者联想到自己有糖尿病和高血压，以为是“糖网或神经缺血”来开营养神经药。",
+      "background_story": "原发性高血压 8 年（服药不规律）、2 型糖尿病 3 年（HbA1c 7.1%）、吸烟史 15 年；其母亲 60 岁时曾因突发脑血管破裂去世。无外伤史，无发热。",
+      "initial_vitals": "BP 168/102 mmHg | HR 90次/分 | SpO2 99% | 指尖血糖 7.4 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "眶周剧痛伴右眼睑下垂复视",
+      "initial_summary": "起病急骤 · 合并高血压家族史",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "重点检查双侧瞳孔大小、对光反射与眼球各方向运动",
+              "detail": "右侧上睑完全下垂，右眼球处于外下斜位，内收、上视与下视均严重受限；**右侧瞳孔明显散大（5.5 mm）且直接、间接对光反射消失**，左侧瞳孔 3.0 mm 正常。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "评估颈项强直与一般神经体征",
+              "detail": "目前神志清楚，轻度畏光恶心，颈项略感发紧，四肢肌力与病理征阴性。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合动眼神经受累伴瞳孔改变的查体特征，急诊当下最优先的检查与处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "急行头颅平扫 CT 联合头颈部血管 CTA，平稳控制血压并请神经外科急会诊评估动脉瘤",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "动眼神经副交感缩瞳纤维走行于神经最表层，最易受外源性占位压迫；急性痛性上睑下垂合并瞳孔散大是后交通动脉瘤急速扩张濒临破裂的典型红旗，须急诊 CTA 明确并由神外干预。",
+              "new_status": "急查脑血管 CTA",
+              "new_summary": "锁定动脉瘤濒临破裂预警"
+            },
+            {
+              "text": "考虑 2 型糖尿病微血管神经病变，开具甲钴胺与镇痛药离院并嘱控制血糖两周后复诊",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "糖尿病微血管性动眼神经麻痹典型表现为“瞳孔不受累”。将瞳孔散大的动脉瘤压迫当成糖尿病神经病变放回家，数小时至次日动脉瘤破裂引发灾难性蛛网膜下腔出血致死。",
+              "new_status": "动脉瘤破裂致死",
+              "new_summary": "漏诊瞳孔红旗致致命出血"
+            },
+            {
+              "text": "先预约下周门诊常规头颅平扫 MRI 与肌电图排查重症肌无力，期间口服降压药观察",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "重症肌无力从不累及瞳孔且无剧烈眶周痛；延迟一周安排普通平扫 MRI 既无法清晰评估血管瘤颈，又让患者暴露在随时破裂的高危期。",
+              "new_status": "高危破裂隐患",
+              "new_summary": "延误血管造影随时可能破裂"
+            }
+          ]
+        },
+        {
+          "evolution_text": "头颅平扫 CT 尚未见蛛网膜下腔出血，但 CTA 明确显示**右侧颈内动脉-后交通动脉分叉处一枚 8.5 mm 不规则带子囊未破裂动脉瘤**，瘤顶紧压右侧动眼神经。神经介入团队当夜完成血管内弹簧圈栓塞术。",
+          "vitals": "BP 128/78 mmHg | HR 74次/分 | SpO2 99% | 神志清，头痛明显减轻",
+          "clues": [
+            {
+              "label": "了解术后随访计划与危险因素干预重点",
+              "detail": "术后造影示动脉瘤完全闭塞，载瘤动脉通畅；医生告知眼睑下垂与复视多在数周至数月内逐步恢复。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "动脉瘤成功栓塞出院前，为降低再通及新发动脉瘤破裂风险，哪项长期管理最关键？",
+          "choices": [
+            {
+              "text": "严格戒烟并规律控制血压血脂，按期复查脑血管影像，建议一级亲属酌情筛查颅内动脉瘤",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "吸烟与未控制的高血压是颅内动脉瘤生长与破裂最强的可干预危险因素；同时须定期复查 MRA/DSA 监测瘤颈复发，并关注家族史筛查。",
+              "new_status": "长程防复发",
+              "new_summary": "戒烟控压并定期影像随访"
+            },
+            {
+              "text": "既然动脉瘤已被弹簧圈填满，术后无需再监测血压或戒烟，仅等眼睑恢复即可结束随访",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "继续吸烟与高血压会导致栓塞灶压实复发或在其他分叉处新发动脉瘤，绝不可因单次手术成功而放弃危险因素控制与影像复查。",
+              "new_status": "忽视复发风险",
+              "new_summary": "未控吸烟高血压易致再发"
+            },
+            {
+              "text": "为加速动眼神经功能恢复，出院后每日进行颈部剧烈拉伸按摩与大重量憋气力量训练",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "屏气用力与剧烈血压飙升增加颅内血管壁剪切力，对脑血管术后恢复不利，应循序渐进进行温和有氧运动。",
+              "new_status": "血压骤升隐患",
+              "new_summary": "屏气用力增加血管壁负荷"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "后交通动脉瘤压迫致痛性动眼神经麻痹（PComA aneurysm，瞳孔散大）",
+        "tagline": "眼皮耷拉伴瞳孔散大，先查 CTA 排动脉瘤",
+        "myth_buster": "糖尿病性动眼神经麻痹通常不累及瞳孔；一旦出现剧烈眶周痛、眼睑下垂合并同侧瞳孔散大，高度提示后交通动脉瘤濒临破裂，须按急症处理。",
+        "call_120_script": "47 岁高血压吸烟女性突发右眶周剧痛、右上睑下垂伴右侧瞳孔散大 5 小时，需急诊行头颈部 CTA 排除后交通动脉瘤破裂先兆。",
+        "guideline_ref": "Signorelli F, Pop R, Ganau M, et al. Recovery of posterior communicating artery aneurysm induced oculomotor nerve palsy. BMC Neurol 2020（PMID: 32948136）"
+      }
+    },
+    {
+      "id": "cv_er_splenic_aneurysm_rupture",
+      "slot_label": "V08",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "11:10",
+      "scene": "综合医院急诊外科留观室",
+      "person": "55岁 · 女性 · 超市财务主管",
+      "opening_quote": "“刚才在家突然左上腹刀割一样疼还眼前发黑晕了半分钟，现在输了点盐水反而没那么疼了。”",
+      "soup_surface": "患者 2 小时前无诱因突发左上腹剧痛伴左肩部放射痛及短暂晕厥，救护车送入急诊后经补液休息，腹痛竟然明显减轻、血压回升至正常范围，家属请求开点胃药回家休息。",
+      "background_story": "原发性高血压 10 年、高脂血症 7 年，既往经产 3 胎（均有顺产史）；2 年前体检腹部平片曾提及“左上腹环形钙化影”未进一步检查。无胃溃疡、外伤及抗凝药史。",
+      "initial_vitals": "BP 118/74 mmHg（院前曾测 86/52 mmHg）| HR 102次/分 | SpO2 98% | Hb 104 g/L（参考 115–150）",
+      "initial_severity_key": "very_high",
+      "initial_title": "剧痛晕厥后血压回升的假缓解",
+      "initial_summary": "左上腹痛放射左肩 · 血红蛋白偏低",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行急诊床旁腹部超声（FAST）与复查血红蛋白",
+              "detail": "床旁超声见**脾肾隐窝及小网膜囊区混杂回声积液**；30 分钟复查 Hb 由 104 g/L 降至 93 g/L，患者心率维持在 106 次/分，左上腹深压痛仍存在。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock",
+                "aortic_catastrophe"
+              ]
+            },
+            {
+              "label": "翻阅两年前外院体检影像报告文字",
+              "detail": "报告记录“左上腹近脾门区见直径约 2.6 cm 蛋壳样环形钙化影，建议增强 CT 随访”，患者当时因无症状未复查。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "面对症状暂时缓解但伴随隐匿失血线索的患者，急诊当下最稳妥的决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即建立双通道交叉配血备血，在监护下急行腹部增强 CTA 并同步通知血管介入与外科待命",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "脾动脉瘤常呈经典的“双相破裂”：初次破入小网膜囊后因血肿暂时压迫止血而出现症状与血压假缓解，一旦破入游离腹腔即瞬间失血性休克；须趁血流动力学尚可立即备血、急查 CTA 并准备介入栓塞或手术。",
+              "new_status": "抢占介入窗口",
+              "new_summary": "备血急查 CTA 截断二次破裂"
+            },
+            {
+              "text": "既然血压已恢复正常且腹痛减轻，开具抑酸止痛药让家属带回休息，预约次日门诊胃镜",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "轻信小网膜囊填塞期制造的“假缓解”放患者离院，数小时后血肿突破网膜孔涌入游离腹腔，患者在家突发失血性休克与心跳骤停，抢救无效死亡。",
+              "new_status": "二次破裂猝死",
+              "new_summary": "假缓解离院致大出血休克"
+            },
+            {
+              "text": "按急性胰腺炎收入普通内科病房禁食补液并输注抑酸抑酶药，待明日晨起再复查血常规",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "未行增强 CTA 明确血管破裂即收入普通病房保守等待，夜间发生二次破入游离腹腔大出血，因缺乏即刻手术与介入条件失血性休克死亡。",
+              "new_status": "病房突发休克",
+              "new_summary": "误当胰腺炎延误血管止血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊腹部 CTA 明确显示**脾动脉中远段 2.8 cm 动脉瘤破裂，小网膜囊内大量血肿积聚**。血管介入团队经股动脉紧急行脾动脉瘤弹簧圈孤立栓塞术，成功封堵破口，复查血压与血红蛋白稳定。",
+          "vitals": "BP 124/76 mmHg | HR 80次/分 | SpO2 99% | Hb 98 g/L（输血 2U 后稳定）",
+          "clues": [
+            {
+              "label": "核对介入术后监护重点与脾脏侧支血供评估",
+              "detail": "术后造影示动脉瘤不再显影，经胃短动脉保留部分脾脏侧支灌注；腹部柔软，无腹膜炎表现。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "脾动脉瘤介入栓塞术后进入住院恢复期，下列哪项观察与随访安排最合理？",
+          "choices": [
+            {
+              "text": "严密监测血常规、腹痛与体温防范再出血或脾梗死感染，同时长期规范控制高血压与血脂",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "介入栓塞后需监测再出血、栓塞后综合征及局灶脾梗死继发脓肿可能，并积极控制高血压与动脉硬化危险因素，定期复查影像确认瘤体闭塞。",
+              "new_status": "栓塞后稳控",
+              "new_summary": "防再出血与感染并严控血压"
+            },
+            {
+              "text": "为预防介入术后脾静脉血栓形成，术后次日即给予足量治疗剂量华法林与阿司匹林联合抗栓",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "动脉瘤破裂出血刚止血后盲目给予强化抗凝联合抗板会显著升高再出血风险，须在严密评估出血风险后再权衡个体化预防措施。",
+              "new_status": "再出血高危",
+              "new_summary": "出血急性期盲目强化抗栓"
+            },
+            {
+              "text": "既然破口已用弹簧圈封堵，术后 24 小时即可办理出院回家恢复日常搬运重物工作",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "破裂动脉瘤栓塞后早期仍需留院监测血红蛋白动态、腹腔血肿吸收及栓塞后并发症，过早出院并负重用力存在极高安全风险。",
+              "new_status": "过早离院隐患",
+              "new_summary": "缺乏术后关键观察期"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "脾动脉瘤双相破裂出血（Splenic artery aneurysm rupture，double-rupture phenomenon）",
+        "tagline": "剧痛晕厥后暂缓莫松懈，双相破裂最爱杀回马枪",
+        "myth_buster": "腹腔内脏动脉瘤初次破入小网膜囊时可被暂时填塞而出现血压回升与腹痛减轻的“假缓解”，一旦二次破入游离腹腔会瞬间致死。",
+        "call_120_script": "55 岁高血压女性突发左上腹剧痛放射左肩伴一过性低血压晕厥，超声见腹腔积液且血红蛋白下降，需急诊备血行腹部 CTA 排除内脏动脉瘤破裂。",
+        "guideline_ref": "Kim JH, Chung HS, Kim JH, et al. Splenic artery aneurysm with the double-rupture phenomenon. Clin Exp Emerg Med 2017（PMID: 28717782）"
+      }
+    },
+    {
+      "id": "cv_ward_picc_uedvt",
+      "slot_label": "V09",
+      "zone": "ward_oncology_heme",
+      "zone_key": "ward_oncology_heme",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "09:40",
+      "scene": "肿瘤内科住院病房 · 晨间查房",
+      "person": "61岁 · 男性 · 结肠癌术后辅助化疗住院患者",
+      "opening_quote": "“大夫，我插管这只右胳膊昨天开始又胀又沉，今天肿得比左手粗了一圈，热敷一下能消吗？”",
+      "soup_surface": "患者经右上肢贵要静脉置入 PICC 导管第 14 天，突发右上肢弥漫性肿胀、酸胀沉重感，皮肤略呈暗红且浅表静脉显露；陪护家属正准备用热毛巾搓揉敷贴促进“渗液吸收”。",
+      "background_story": "合并 2 型糖尿病 9 年、高血压 7 年、血脂异常 5 年；本次因结肠癌根治术后接受第 2 周期化疗住院。导管穿刺口干燥无渗液、回抽通畅，无发热寒战，无胸痛咯血。",
+      "initial_vitals": "T 36.8°C | BP 136/82 mmHg | HR 86次/分 | SpO2 98% | 右上臂周径较左侧增粗 3.8 cm",
+      "initial_severity_key": "moderate",
+      "initial_title": "置管侧上肢突发肿胀暗红",
+      "initial_summary": "双臂周径差明显 · 导管回抽尚通",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查右上肢血管彩超与凝血指标",
+              "detail": "彩超提示**右侧腋静脉至锁骨下静脉内低回声血栓形成**，管腔不可压瘪；D-二聚体 4.2 mg/L FEU（参考 <0.5），血小板 198×10⁹/L（参考 125–350）。",
+              "score_delta": -18,
+              "red_flags": [
+                "shock"
+              ]
+            },
+            {
+              "label": "核对 PICC 尖端位置与导管功能状态",
+              "detail": "置管后胸片确认导管尖端位于上腔静脉下段，目前冲管通畅、无导管相关血流感染征象，后续仍需完成 4 周期化疗。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "结合查体与血管超声回报，病房当下最规范的应急与初步处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即制止热敷按摩并制动患肢，启动足量抗凝治疗，经评估导管位置正常通畅可暂保留观察",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "导管相关性上肢深静脉血栓严禁热敷按摩，以防血栓脱落致肺栓塞；在无出血禁忌时应立即启动治疗剂量抗凝（如低分子肝素或 DOAC），若导管功能良好、尖端位置正确且仍需使用，无需盲目立即拔管。",
+              "new_status": "抗凝制动稳控",
+              "new_summary": "规范抗凝且避免盲目拔管"
+            },
+            {
+              "text": "在未抗凝前立即现场拔除 PICC 导管以去除血栓诱因，随后予硫酸镁湿热敷并轻揉消肿",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "尚未抗凝稳定血栓即贸然拔除深静脉导管叠加局部揉搓热敷，导致锁骨下静脉内新鲜漂浮血栓整块脱落冲入肺动脉主干，引发大面积急性肺栓塞与循环骤停死亡。",
+              "new_status": "血栓脱落肺栓塞",
+              "new_summary": "未抗凝盲目拔管揉搓致死"
+            },
+            {
+              "text": "先按化疗药物轻度外渗给予局部冷敷与抬高，待本周期化疗结束后一周再复查血管超声",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "延误抗凝会使血栓继续向头臂静脉与上腔静脉蔓延，显著增加上腔静脉梗阻、肺栓塞与上肢血栓后综合征风险。",
+              "new_status": "血栓向上蔓延",
+              "new_summary": "漏治深静脉血栓隐患大增"
+            }
+          ]
+        },
+        {
+          "evolution_text": "启动治疗剂量低分子肝素抗凝并患肢制动抬高 5 天后，右上臂周径缩小 2.2 cm，胀痛明显减轻，全程无胸闷低氧。患者即将完成本周期化疗准备出院。",
+          "vitals": "T 36.6°C | BP 130/78 mmHg | HR 76次/分 | SpO2 99% | 右上臂肿胀明显消退",
+          "clues": [
+            {
+              "label": "核对出院抗凝疗程与拔管时机评估",
+              "detail": "患者肝肾功能正常、血小板 186×10⁹/L，后续仍需使用 PICC 完成剩余化疗，拟序贯抗凝方案。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于导管相关性上肢深静脉血栓的后续抗凝疗程与安全管理，哪项最符合指南？",
+          "choices": [
+            {
+              "text": "抗凝至少维持 3 个月且覆盖导管留置全程，日后若需拔管须在充分抗凝后择期规范操作",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "导管相关上肢 DVT 推荐规范抗凝至少 3 个月；只要导管仍留置体内或肿瘤处于活动期，均需持续抗凝，若后续拔管应在抗凝稳定后进行以降低脱落风险。",
+              "new_status": "全程规范抗凝",
+              "new_summary": "足疗程抗凝防复发与栓塞"
+            },
+            {
+              "text": "既然手臂肿胀已明显消退，出院后即可停用抗凝药，仅在下次化疗前三天临时打几针肝素",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "症状减轻不等于血栓已完全机化清除，在导管留置与恶性肿瘤高凝状态下过早停药极易引发血栓复发和肺栓塞。",
+              "new_status": "过早停药复发",
+              "new_summary": "高凝期停抗凝极易再栓塞"
+            },
+            {
+              "text": "出院后每天用热水泡洗并大力搓揉右臂以促进侧支循环建立，同时多做哑铃屈臂锻炼",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "血栓急性与亚急性期大力搓揉、高温热敷及负重剧烈活动仍可诱发血栓松动脱落或加重静脉回流淤滞。",
+              "new_status": "不当护理隐患",
+              "new_summary": "局部大力按摩增加脱落风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "中心静脉导管（PICC）相关性上肢深静脉血栓（Catheter-related UEDVT）",
+        "tagline": "置管手臂肿胀别热敷，先查彩超抗凝莫乱拔",
+        "myth_buster": "发现 PICC 侧手臂肿胀发紫时，切忌当输液外渗揉搓热敷，也不要在未抗凝前盲目拔管；导管通畅且位置正常时可保留导管并足量抗凝。",
+        "call_120_script": "61 岁肿瘤化疗患者 PICC 置管侧上肢突发肿胀增粗伴浅静脉怒张，若出现胸痛气短或咯血需立即按急性肺栓塞急救。",
+        "guideline_ref": "Citla Sridhar D, Abou-Ismail MY, Ahuja SP. A Comprehensive Review of Catheter-Related Thrombosis. J Clin Med 2024（PMID: 39768741）"
+      }
+    },
+    {
+      "id": "cv_ward_glp1_aspiration",
+      "slot_label": "V10",
+      "zone": "ward_or",
+      "zone_key": "ward_or",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "08:30",
+      "scene": "外科住院病房与麻醉准备间 · 术前核查",
+      "person": "44岁 · 男性 · 金融风控分析师",
+      "opening_quote": "“我从昨晚八点就滴水未进了，已经空腹十二个多小时，怎么还是觉得胃里堵堵的打饱嗝？”",
+      "soup_surface": "患者拟行全麻下腹腔镜胆囊切除术，已严格遵守术前禁食固体 12 小时、禁饮 8 小时规定；但在术前准备间仍诉轻微上腹饱胀与反酸，外周生命体征平稳。",
+      "background_story": "2 型糖尿病 4 年、高脂血症 5 年、肥胖（BMI 31.2 kg/m²）；近 4 个月每周皮下注射司美格鲁肽 1.0 mg 控糖减重，3 天前刚完成最近一次注射，术前未停药。无消化道梗阻手术史。",
+      "initial_vitals": "BP 132/80 mmHg | HR 76次/分 | SpO2 99% | 指尖血糖 7.2 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "moderate",
+      "initial_title": "空腹十二小时仍觉上腹饱胀",
+      "initial_summary": "近期注射周制剂 · 拟行全麻手术",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "行麻醉前床旁胃窦超声（POCUS）评估",
+              "detail": "仰卧及右侧卧位胃窦超声均清晰显示**胃窦明显扩张，腔内充满高回声固体食物残渣**，提示显著延迟胃排空与“饱胃”状态。",
+              "score_delta": -18,
+              "red_flags": [
+                "airway_compromise"
+              ]
+            },
+            {
+              "label": "追问近一周消化道症状与停药情况",
+              "detail": "患者近 2 周刚将司美格鲁肽从 0.5 mg 加量至 1.0 mg，自述餐后饱胀感较前明显，3 天前仍正常按计划皮下注射，且本次属于择期非急诊手术。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对床旁胃部评估已提示明显胃内固体潴留的择期手术患者，麻醉与外科团队最稳妥的决策是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "按“饱胃”高危处理，鉴于系择期手术建议延期并规划停药与流质准备，若必行则行快速顺序诱导",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "GLP-1 受体激动剂可显著延缓胃排空，即使空腹超过 12 小时仍可能存在大量固体胃残余；择期手术见明显饱胃与胃肠道症状时应延期，无法延期时须按饱胃标准行快速顺序插管保护气道。",
+              "new_status": "规避误吸风险",
+              "new_summary": "识别饱胃并调整择期方案"
+            },
+            {
+              "text": "既然患者已严格禁食 12 小时远超常规 8 小时标准，直接按常规面罩正压通气全麻诱导即可",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在胃内充满固体食物残渣的情况下行常规面罩加压通气诱导，极易引发大量酸性胃内容物反流误吸，导致重度化学性吸入性肺炎、顽固性低氧血症与呼吸衰竭死亡。",
+              "new_status": "全麻反流误吸",
+              "new_summary": "常规诱导致重度吸入性肺炎"
+            },
+            {
+              "text": "让患者先口服一杯促胃动力药并快走十分钟，随后改行深镇静不插管喉罩通气完成手术",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "促胃动力药无法在几分钟内清空大量固体残渣，且喉罩无法像带囊气管导管那样密封隔离气道，术中腹腔充气增压瞬间引发致命反流误吸窒息。",
+              "new_status": "喉罩误吸窒息",
+              "new_summary": "未隔离气道致术中反流"
+            }
+          ]
+        },
+        {
+          "evolution_text": "团队与患者充分沟通后决定暂缓今日择期手术。2 周后患者按多学科围术期方案调整用药并在术前 24 小时改为清流质饮食，复查床旁胃窦超声显示胃腔完全排空，顺利完成腹腔镜手术。",
+          "vitals": "BP 126/76 mmHg | HR 72次/分 | SpO2 99% | 胃窦超声：空胃",
+          "clues": [
+            {
+              "label": "核对出院前关于后续无痛胃肠镜或手术的用药告知",
+              "detail": "患者计划半年后复查无痛胃肠镜，询问今后遇到需要镇静或全麻的检查该如何准备。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于正在使用周制剂 GLP-1 受体激动剂的成人患者，今后拟行无痛内镜或择期手术前最稳妥的宣教是？",
+          "choices": [
+            {
+              "text": "术前评估时主动告知用药与剂量变化，按麻醉医生个体化方案落实术前清流质饮食或暂停用药",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "使用 GLP-1 受体激动剂的患者绝不可隐瞒“减重针/降糖针”病史，应提前向麻醉与内镜医师报备，结合症状与最新围术期共识调整饮食及用药，必要时行胃窦超声把关。",
+              "new_status": "掌握围术期安全",
+              "new_summary": "主动报备降糖减重针病史"
+            },
+            {
+              "text": "这类药物属于内分泌降糖针与麻醉完全无关，只要术前严格空腹满 8 小时就无需向麻醉科提及",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "隐瞒 GLP-1 受体激动剂用药史是近年来无痛内镜与全麻反流误吸的重要诱因，常规 8 小时禁食并不能保证胃排空。",
+              "new_status": "隐瞒用药风险",
+              "new_summary": "未报备增加再次误吸隐患"
+            },
+            {
+              "text": "为保证安全，每次手术前一律自行停用所有降糖药两周且不做血糖监测，等出院后再恢复用药",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "盲目一刀切停用全部降糖药两周且不监测血糖，极易在围术期诱发严重高血糖、伤口感染甚至酮症酸中毒，应由医生制定替代桥接方案。",
+              "new_status": "血糖失控隐患",
+              "new_summary": "擅停全部降糖药易致高糖"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "GLP-1 受体激动剂（司美格鲁肽）相关围术期胃潴留与反流误吸风险",
+        "tagline": "打降糖减重针做全麻，空腹十小时也防饱胃",
+        "myth_buster": "使用司美格鲁肽等 GLP-1 受体激动剂会明显延缓胃排空，即使空腹超过 10 小时胃内仍可能存留大量固体食物，术前及无痛胃肠镜前必须主动告知医生。",
+        "call_120_script": "44 岁使用司美格鲁肽患者拟行全麻或无痛内镜检查，出现腹胀反酸及胃超声示大量固体残余，需按饱胃高危规范处理防误吸。",
+        "guideline_ref": "Sen S, Potnuru PP, Hernandez N, et al. Glucagon-Like Peptide-1 Receptor Agonist Use and Residual Gastric Content Before Anesthesia. JAMA Surg 2024（PMID: 38446466）"
+      }
+    },
+    {
+      "id": "cv_ward_vanc_zosyn_aki",
+      "slot_label": "V11",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "10:20",
+      "scene": "内科综合病房 · 住院第 4 天查房",
+      "person": "63岁 · 男性 · 退休工厂技术员",
+      "opening_quote": "“退烧倒挺快的，就是这两天总觉得小便少了一半，昨天一整天加起来还不到一矿泉水瓶。”",
+      "soup_surface": "患者因医院获得性肺炎住院，经验性联合静脉抗感染第 4 天体温已降至正常、咳嗽好转，但 24 小时尿量骤减至 420 mL，伴轻度双踝浮肿与食欲减退。",
+      "background_story": "高血压 15 年、2 型糖尿病 12 年伴慢性肾病 3 期（入院基线血肌酐 128 μmol/L，参考 57–111），平时服氯沙坦与阿托伐他汀。入院后持续静脉滴注万古霉素联合哌拉西林-他唑巴坦，血流动力学一直平稳。",
+      "initial_vitals": "T 36.9°C | BP 138/82 mmHg | HR 78次/分 | SpO2 97% | 24h 尿量 420 mL（参考 1000–2000）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "感染好转却尿量骤减一半",
+      "initial_summary": "体温已退 · 慢肾基线叠加联合用药",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核今日急查肾功能、电解质与血药谷浓度",
+              "detail": "血肌酐由入院 128 μmol/L 飙升至 **276 μmol/L**（参考 57–111），血钾 5.6 mmol/L（参考 3.5–5.5），万古霉素谷浓度 **26.4 μg/mL**（常规目标 10–20），尿常规未见显著红细胞管型。",
+              "score_delta": -18,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "查阅痰培养药敏与泌尿系床旁超声",
+              "detail": "痰培养回报肺炎克雷伯菌（对头孢吡肟、美罗培南敏感），未检出耐甲氧西林金黄色葡萄球菌（MRSA）；超声排除双肾积水与尿路梗阻。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "结合肾功能急剧恶化与微生物回报，病房当下最恰当的药物调整策略是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即停用万古霉素并将 β-内酰胺方案换为敏感的头孢吡肟，同时停肾损诱因并监测血钾尿量",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "万古霉素联用哌拉西林-他唑巴坦具有明确的协同急性肾损伤风险，在糖尿病合并慢肾基础上更易爆发；既然已排除 MRSA 且有明确敏感革兰阴性菌，应立即停万古霉素并更换非协同肾毒方案。",
+              "new_status": "及时撤除肾毒",
+              "new_summary": "精准降阶梯并严密护肾"
+            },
+            {
+              "text": "既然感染尚未满七天疗程，继续维持原联用方案并加大呋塞米利尿冲刷以尝试增加尿量",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续协同肾毒性叠加利尿脱水致重度肾小管坏死，慢肾基线恶化步入长期透析。",
+              "feedback": "在万古霉素谷浓度已超标且肾功能骤降时继续原联用方案并大剂量利尿，会加速急性肾小管坏死，令原本 3 期慢性肾病不可逆进展至终末期肾衰。",
+              "new_status": "肾衰不可逆恶化",
+              "new_summary": "继续联用致肾小管严重坏死"
+            },
+            {
+              "text": "保留哌拉西林-他唑巴坦并将万古霉素加量冲过耐药阈值，同时加用布洛芬改善双踝胀痛",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "万古霉素血药谷浓度已严重蓄积，加量联用再叠加非甾体抗炎药会雪上加霜，极易诱发无尿型急性肾衰竭与致死性高钾血症。",
+              "new_status": "三重肾毒叠加",
+              "new_summary": "加量与 NSAIDs 加速肾衰竭"
+            }
+          ]
+        },
+        {
+          "evolution_text": "停用万古霉素并换用肾功能调整剂量的头孢吡肟、暂停氯沙坦及纠正轻度高钾后，第 3 天尿量回升至 1350 mL/日，血肌酐回落至 172 μmol/L，血钾 4.5 mmol/L，肺炎完全吸收。",
+          "vitals": "T 36.6°C | BP 132/80 mmHg | HR 74次/分 | 血肌酐 172 μmol/L | 血钾 4.5 mmol/L",
+          "clues": [
+            {
+              "label": "核对出院前慢肾患者抗感染与用药安全清单",
+              "detail": "肾内科会诊建议出院后 2 周复查肾功能与尿蛋白，待肌酐稳定接近基线后再评估重启肾素-血管紧张素系统抑制剂。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于合并糖尿病与慢性肾病的住院或门诊患者，今后预防药物性急性肾损伤的关键原则是？",
+          "choices": [
+            {
+              "text": "避免万古霉素联用哌拉西林-他唑巴坦等高肾毒组合，感染用药及时依药敏降阶梯并监测肌酐",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "在慢性肾病患者中，尽早依据培养结果停用不必要的广谱覆盖（尤其避免万古霉素+哌拉西林-他唑巴坦长期联用）并动态监测血药浓度与肌酐，是保护残余肾功能的核心。",
+              "new_status": "护肾防再损",
+              "new_summary": "精准抗感染并定期复查肾功"
+            },
+            {
+              "text": "今后一旦发热感染应尽量拒绝所有静脉抗菌药物，改用中草药偏方与多喝浓茶自行退烧",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "因噎废食拒绝规范抗感染会延误重症肺炎或尿路感染救治，且成分不明草药同样存在马兜铃酸等严重肾毒性风险。",
+              "new_status": "抗感染误区",
+              "new_summary": "偏方既误感染又存肾毒风险"
+            },
+            {
+              "text": "只要体温退净且没有腰痛血尿，住院期间使用任何抗生素组合都无需复查血肌酐与血钾",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "药物性急性肾小管损伤早期常无腰痛或血尿，仅表现为肌酐上升与尿量减少，必须依赖规范实验室监测及时发现。",
+              "new_status": "监测盲区",
+              "new_summary": "无痛无血尿不代表肾脏安全"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "万古霉素联合哌拉西林-他唑巴坦协同肾毒性致急性肾损伤（AKI）",
+        "tagline": "万古配哌他最伤肾，慢肾查尿量早降阶梯",
+        "myth_buster": "退烧好转不代表用药安全；万古霉素与哌拉西林-他唑巴坦联用会成倍放大急性肾损伤风险，合并糖尿病慢肾患者必须严密监测尿量、肌酐与血药谷浓度。",
+        "call_120_script": "63 岁糖尿病慢肾住院患者联用万古霉素与哌拉西林-他唑巴坦第 4 天少尿、肌酐翻倍伴血钾升高，需立即调整抗感染方案并护肾。",
+        "guideline_ref": "Bellos I, Daskalakis G, Pergialiotis V. Vancomycin combined with piperacillin/tazobactam increases the risk of acute kidney injury. J Antimicrob Chemother 2025（PMID: 39533846）"
+      }
+    },
+    {
+      "id": "cv_ward_statin_imnm",
+      "slot_label": "V12",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "11:05",
+      "scene": "内科综合病房 · 疑难肌无力收治",
+      "person": "59岁 · 男性 · 银行支行副行长",
+      "opening_quote": "“降脂药早就停了一个半月，可我腿反而越来越软，现在连从马桶站起来和抬胳膊梳头都费劲。”",
+      "soup_surface": "患者因双大腿酸软、肌酸激酶升高在门诊停用阿托伐他汀 6 周，本期待肌痛逐渐自愈；然而停药后四肢近端无力不降反升，近 1 周甚至出现饮水轻度呛咳与抬头困难。",
+      "background_story": "高脂血症与冠心病 5 年，规律服用阿托伐他汀 20 mg 每晚共 3 年；合并高血压 8 年。无甲状腺功能减退、无剧烈运动史、无皮疹及关节肿痛。",
+      "initial_vitals": "T 36.7°C | BP 134/80 mmHg | HR 82次/分 | SpO2 98% | 血肌酸激酶（CK）9420 U/L（参考 50–310）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "停用他汀六周肌酶反飙近万",
+      "initial_summary": "近端肌无力加重 · 吞咽受累预警",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查肌电图、大腿肌肉 MRI 及肌炎特异抗体谱",
+              "detail": "肌电图提示肌源性损害伴大量自发电位；双侧股四头肌 MRI 见弥漫水肿；肌炎抗体回报 **抗 HMGCR 抗体强阳性**，抗 Jo-1 及抗 SRP 阴性，ALT 245 U/L（参考 9–50）。",
+              "score_delta": -18,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "复核肌肉活检与呼吸吞咽肌评估",
+              "detail": "活检示广泛肌纤维坏死与再生、炎性细胞浸润稀少；目前用力肺活量略下降，进食干食偶有滞留感。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合停药后持续恶化的病程与特异检验回报，病房最核心的治疗方向是？",
+          "time_advance_min": 40,
+          "choices": [
+            {
+              "text": "立即启动系统免疫抑制治疗（糖皮质激素联合免疫抑制剂或丙种球蛋白），永久停用他汀",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "普通他汀相关性肌病停药后多在数周内自愈；停药后 CK 仍持续数千至上万且无力加重、抗 HMGCR 抗体阳性，是免疫介导坏死性肌病，单靠停药无法自愈，须尽早启动激素联合甲氨蝶呤/利妥昔单抗或 IVIG。",
+              "new_status": "启动免疫治疗",
+              "new_summary": "尽早阻断肌纤维持续坏死"
+            },
+            {
+              "text": "认为他汀体内残留尚未排尽，继续单靠多喝水、补辅酶 Q10 并观察等待三个月自然恢复",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误免疫抑制治疗致广泛近端肌纤维脂肪替代萎缩，遗留永久步行困难与吞咽障碍。",
+              "feedback": "本病由自身抗体持续攻击肌纤维所致，绝不会因等待而自愈；拖延数月会导致不可逆肌肉萎缩与脂肪替代，丧失独立行走能力甚至发生呼吸肌受累。",
+              "new_status": "肌萎缩不可逆",
+              "new_summary": "等待自愈致广泛肌纤维坏死"
+            },
+            {
+              "text": "考虑冠心病不能停降脂，改换瑞舒伐他汀小剂量重启治疗并加用保肝药物处理转氨酶升高",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "所有他汀均会上调 HMGCR 抗原表达从而猛烈触发免疫复燃；且本次 ALT 升高主要源于肌肉坏死释放而非单纯肝损伤，重启他汀会令病情急剧恶化。",
+              "new_status": "免疫风暴复燃",
+              "new_summary": "换用他汀再次激活坏死反应"
+            }
+          ]
+        },
+        {
+          "evolution_text": "启动静脉免疫球蛋白联合糖皮质激素及甲氨蝶呤治疗 3 周后，患者抬头与起立明显改善，饮水呛咳消失，血 CK 从 9420 U/L 稳步降至 1680 U/L。",
+          "vitals": "BP 128/78 mmHg | HR 76次/分 | SpO2 99% | 血 CK 1680 U/L（参考 50–310）",
+          "clues": [
+            {
+              "label": "请心内科与风湿免疫科共商冠心病长期降脂替代方案",
+              "detail": "患者冠心病二级预防目标 LDL-C <1.8 mmol/L，目前停他汀后 LDL-C 回升至 4.1 mmol/L（参考 <3.4）。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在永久禁用他汀的前提下，兼顾冠心病降脂与肌病防复发的最佳方案是？",
+          "choices": [
+            {
+              "text": "免疫维持下改用依折麦布或 PCSK9 抑制剂降脂，并定期复查肌酶肌力",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "抗 HMGCR 阳性免疫介导坏死性肌病患者应终身避免再次暴露于他汀及含洛伐他汀成分的红曲制剂；冠心病降脂可安全选用依折麦布或 PCSK9 抑制剂。",
+              "new_status": "安全替代降脂",
+              "new_summary": "非他汀达标并防肌病复发"
+            },
+            {
+              "text": "既然合成他汀容易伤肌，改服天然保健品“红曲胶囊”来温和替代降脂即可",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "红曲发酵产物中的主要活性成分莫纳可林 K 化学结构与洛伐他汀完全一致，服用后同样会诱发抗 HMGCR 肌病剧烈复发。",
+              "new_status": "隐形他汀复燃",
+              "new_summary": "红曲含洛伐他汀可致复发"
+            },
+            {
+              "text": "为充分保护肌肉，今后彻底停用一切降脂药物，只靠清淡饮食管理冠心病血脂",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "冠心病患者 LDL-C 高达 4.1 mmol/L 若完全放弃降脂治疗，会大幅升高再发急性心肌梗死风险；非他汀药物可在不诱发肌病的前提下安全达标。",
+              "new_status": "冠脉再梗隐患",
+              "new_summary": "放弃降脂增加心梗复发率"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "他汀相关性免疫介导坏死性肌病（Statin-associated IMNM，抗 HMGCR 抗体阳性）",
+        "tagline": "停他汀后肌酶反飙升，别等自愈快查肌炎抗体",
+        "myth_buster": "并非所有他汀肌无力停药就能自愈；停药后肌酸激酶仍高达数千且无力加重时，需警惕自身免疫性坏死性肌病，且康复后连红曲保健品也需严格避开。",
+        "call_120_script": "59 岁高脂血症患者停用他汀 6 周后近端肌无力加重伴饮水呛咳、CK 近万，需尽快风湿免疫与神经科住院启动免疫抑制治疗。",
+        "guideline_ref": "Allenbach Y, Mammen AL, Benveniste O, et al. Management of immune-mediated necrotizing myopathy. Muscle Nerve 2024（PMID: 38801022）"
+      }
+    },
+    {
+      "id": "cv_ward_budd_chiari_acute",
+      "slot_label": "V13",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "15:10",
+      "scene": "消化与综合内科病房 · 腹水查因",
+      "person": "39岁 · 女性 · 广告公司客户总监",
+      "opening_quote": "“短短两周腰围暴涨了十厘米，右上腹胀得喘不过气，我从来不喝酒也没肝炎，怎么突然腹水了？”",
+      "soup_surface": "患者 2 周内迅速出现进行性腹胀、右上腹隐痛与双下肢轻度水肿；外院按“不明原因肝硬化腹水”予限盐与利尿治疗 5 天腹水反而增多，且转氨酶持续攀升。",
+      "background_story": "肥胖（BMI 28.6 kg/m²）、高甘油三酯血症 3 年；近 2 年长期口服复方短效避孕药，平日频繁熬夜久坐。乙肝、丙肝抗体均阴性，无饮酒史，半年内体检血红蛋白偏高（168 g/L，参考 115–150）未深究。",
+      "initial_vitals": "T 37.1°C | BP 118/74 mmHg | HR 96次/分 | SpO2 97% | 腹围明显膨隆、移动性浊音阳性",
+      "initial_severity_key": "high_risk",
+      "initial_title": "两周暴发大量腹水伴肝大",
+      "initial_summary": "无肝炎酒史 · 利尿反应极差",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看腹部血管彩超及肝脏增强 CT",
+              "detail": "增强 CT 提示肝脏显著淤血肿大呈“斑驳地图样”强化、尾状叶代偿肥大，**肝右及肝中静脉管腔内充盈缺损、血流信号消失**，下腔静脉肝后段受压变窄，大量腹水。",
+              "score_delta": -18,
+              "red_flags": [
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "复核肝功能、凝血及骨髓增殖筛查线索",
+              "detail": "ALT 386 U/L（参考 7–40），总胆红素 52 μmol/L（参考 3.4–20.5），INR 1.35（参考 0.8–1.2），红细胞压积 51%（参考 35–45%），腹水血清腹水白蛋白梯度（SAAG）16 g/L（>11 提示门脉高压）。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合肝脏流出道影像与高凝线索，病房下一步最核心的阶梯治疗方案是？",
+          "time_advance_min": 35,
+          "choices": [
+            {
+              "text": "立即停用含雌激素避孕药并启动全身抗凝，排查潜在骨髓增殖性肿瘤，同步评估血管再通或 TIPS",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "无慢性肝病背景却在短期内突发腹痛、肝大与大量高 SAAG 腹水，增强 CT 证实肝静脉血栓形成，即急性布加综合征；应立即抗凝、停用雌激素、筛查 JAK2 等高凝病因并按阶梯评估介入开通或 TIPS。",
+              "new_status": "抗凝联合介入",
+              "new_summary": "阻断肝静脉血栓并评估再通"
+            },
+            {
+              "text": "按失代偿期肝硬化常规加大呋塞米与螺内酯利尿剂量，同时因 INR 1.35 暂禁一切抗凝药物",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "未抗凝致肝静脉完全闭塞与重度肝小叶淤血坏死，进展为不可逆肝硬化失代偿。",
+              "feedback": "轻度 INR 升高反映肝淤血合成下降，绝非抗凝禁忌；单靠利尿不抗凝放任肝静脉完全闭塞，会迅速进展为肝小叶中心坏死、急性肝衰竭或不可逆淤血性肝硬化。",
+              "new_status": "淤血性肝坏死",
+              "new_summary": "拒用抗凝致流出道完全闭塞"
+            },
+            {
+              "text": "为迅速缓解腹胀一次性放腹水 6000 mL 且不补充白蛋白，随后预约两周后门诊再查病因",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "大量放腹水不补白蛋白会诱发严重有效血容量不足、急性肾损伤与血流进一步瘀滞，加重肝静脉血栓蔓延。",
+              "new_status": "血容量骤降",
+              "new_summary": "盲目大量放水加重血栓与肾损"
+            }
+          ]
+        },
+        {
+          "evolution_text": "启动低分子肝素抗凝并完善检查后，外周血 **JAK2 V617F 基因突变阳性**（提示隐匿真性红细胞增多症）。介入科行经颈静脉肝内门体分流术（TIPS）联合抗凝治疗，2 周后腹水消退、转氨酶降至正常。",
+          "vitals": "BP 122/76 mmHg | HR 78次/分 | SpO2 99% | ALT 38 U/L | 总胆红素 19 μmol/L",
+          "clues": [
+            {
+              "label": "核对血液科与消化科联合长期随访意见",
+              "detail": "血液科启动规范降细胞治疗，消化介入科提示需长期维护支架通畅与抗凝达标。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "确诊合并潜伏骨髓增殖性肿瘤的肝静脉血栓患者，出院后长期管理最关键的是？",
+          "choices": [
+            {
+              "text": "长期坚持规范抗凝并针对血液原发病同步治疗，永久禁用含雌激素避孕药，定期超声随访支架",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "布加综合征常由多重血栓危险因素叠加诱发（如 JAK2 突变叠加口服避孕药），必须长期抗凝、规范控制原发血液病并定期复查血管及支架通畅性。",
+              "new_status": "双轨长期管理",
+              "new_summary": "抗凝与血液原发病同步控制"
+            },
+            {
+              "text": "腹水完全消退且支架通畅后，服用三个月抗凝药即可停药并可重新启用短效避孕药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "存在骨髓增殖性肿瘤等持续高凝病因时，过早停用抗凝药或重启雌激素避孕药会导致支架闭塞与灾难性血栓复发。",
+              "new_status": "支架闭塞风险",
+              "new_summary": "停抗凝易致高凝复发堵塞"
+            },
+            {
+              "text": "既然已完成 TIPS 分流，无需再治疗血红蛋白偏高问题，定期自行放血即可替代血液科随访",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "血液高黏滞是血栓根源，须在血液科规范监测红细胞压积与血小板并接受系统治疗，不可私自放血替代专科管理。",
+              "new_status": "原发病失控",
+              "new_summary": "高黏滞未治埋下再栓隐患"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性布加综合征（Budd-Chiari syndrome，肝静脉血栓形成叠加真性红细胞增多症）",
+        "tagline": "无肝炎突发肝大腹水，速查肝静脉找高凝元凶",
+        "myth_buster": "无肝炎饮酒史的中青年短期内突发肝大、腹痛与难治性腹水，切勿笼统归为肝硬化；应尽快行增强 CT 或血管彩超排查肝静脉血栓，并深挖避孕药与骨髓增殖等高凝诱因。",
+        "call_120_script": "39 岁女性短期内突发大量腹水、肝大伴转氨酶升高及肝静脉血栓，需消化与介入多学科急诊抗凝及流出道开通评估。",
+        "guideline_ref": "Northup PG, Garcia-Pagan JC, Garcia-Tsao G, et al. Budd-Chiari Syndrome: Presentation, Management, and Prognosis. Am J Gastroenterol 2026（PMID: 41384820）"
+      }
+    },
+    {
+      "id": "cv_ward_dka_htg_pancreatitis",
+      "slot_label": "V14",
+      "zone": "ward_icu",
+      "zone_key": "ward_icu",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "23:10",
+      "scene": "重症监护室（ICU）· 夜间收治",
+      "person": "41岁 · 男性 · 电商直播运营",
+      "opening_quote": "“本来以为只是血糖高了拉肚子，挂了几个小时胰岛素，怎么上肚子反而越绞越痛直冒冷汗？”",
+      "soup_surface": "患者因恶心呕吐、口干深大呼吸、血糖 29.4 mmol/L 按典型酮症酸中毒收入 ICU；经补液与小剂量胰岛素泵入 6 小时后，血酮开始下降，但持续中上腹剧痛向腰背部放射并伴明显腹胀。",
+      "background_story": "2 型糖尿病 6 年、高甘油三酯血症 5 年（既往最高甘油三酯 14 mmol/L，参考 <1.7），BMI 32.5 kg/m²；近 3 个月熬夜宵夜且自行停用降糖药与非诺贝特。无胆石症及大量饮酒史。",
+      "initial_vitals": "T 38.2°C | BP 104/66 mmHg | HR 122次/分 | RR 26次/分 | SpO2 94% | 动脉 pH 7.18（参考 7.35–7.45）",
+      "initial_severity_key": "very_high",
+      "initial_title": "纠酮六小时腹痛反而剧烈加剧",
+      "initial_summary": "心率增快伴低氧 · 血标本呈乳白色",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看检验科危急值电话与复查血脂、胰酶及电解质",
+              "detail": "检验科报标本静置呈厚层**牛奶状乳糜血清**：甘油三酯 **34.6 mmol/L**（参考 <1.7），血清脂肪酶 **1180 U/L**（参考 13–60），血钙 1.82 mmol/L（参考 2.11–2.52），血钾 4.1 mmol/L（参考 3.5–5.5）。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock",
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "复查腹部增强 CT 评估胰腺与腹腔渗出",
+              "detail": "CT 示胰腺弥漫肿大、胰周大量炎性渗出与积液，未见胆总管结石及消化道穿孔。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "面对酮症酸中毒、极重度高甘油三酯与急性胰腺炎并存的危重局面，ICU 最核心的联合治疗是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "积极目标导向液体复苏与镇痛，持续静脉胰岛素滴注同步纠酮并强力降甘油三酯，必要时评估血浆置换",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "三者互为因果形成恶性循环：胰岛素缺乏既诱发酮症酸中毒，又抑制脂蛋白脂肪酶导致甘油三酯飙升引爆胰腺炎；持续静脉胰岛素滴注（血糖降至阈值后配合葡萄糖维持）与充分补液是同步破局核心。",
+              "new_status": "双效破局治疗",
+              "new_summary": "补液与持续胰岛素同步降脂纠酮"
+            },
+            {
+              "text": "因担心胰腺炎加重，立即停用静脉胰岛素并暂停补液，改口服非诺贝特加胃肠减压保守观察",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "停用胰岛素与液体复苏会瞬间让酮症酸中毒与高乳糜微粒血症全面失控，游离脂肪酸持续灼伤胰腺并诱发重度休克与急性呼吸窘迫综合征，最终多器官衰竭死亡。",
+              "new_status": "休克与多脏衰",
+              "new_summary": "停胰岛素致酮症胰腺炎失控"
+            },
+            {
+              "text": "按重症胰腺炎合并感染直接急诊开腹行胰腺坏死组织清除术，术前暂不处理高甘油三酯",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在严重酸中毒、休克前期且无感染性坏死指征时盲目急诊开腹，手术打击叠加微循环衰竭会急剧放大死亡率，患者在围术期即发生难治性休克死亡。",
+              "new_status": "盲目开腹致死",
+              "new_summary": "酸中毒期急诊手术雪上加霜"
+            }
+          ]
+        },
+        {
+          "illustration": "illustrations/chylomicron_pancreatitis.png",
+          "evolution_text": "经过目标导向晶体液复苏、持续静脉胰岛素滴注（血糖降至 11 mmol/L 后配伍含糖液防低血糖）及积极补钾补钙，48 小时后血 pH 恢复至 7.38，甘油三酯降至 **4.8 mmol/L**，腹痛明显缓解。",
+          "vitals": "T 37.3°C | BP 122/76 mmHg | HR 88次/分 | SpO2 97% | TG 4.8 mmol/L | 血钙 2.15 mmol/L",
+          "clues": [
+            {
+              "label": "核对转出 ICU 前的血糖血脂长期预防计划",
+              "detail": "患者已逐步过渡至低脂清流质饮食与皮下基础-餐时胰岛素方案，复查腹部超声胰周渗出较前吸收。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于经历过这一“代谢危象三联征”的上班族患者，出院后预防再次爆发最关键的是？",
+          "choices": [
+            {
+              "text": "严格低脂限糖戒酒，规律联合降糖与贝特类降脂治疗，将空腹甘油三酯长期控在 5.6 mmol/L 以下",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "血糖失控与高甘油三酯互为推手，出院后必须规范降糖、规律服用贝特类等降甘油三酯药物并严格戒酒低脂饮食，把甘油三酯稳定控制在安全阈值以下。",
+              "new_status": "代谢双控防复发",
+              "new_summary": "严控血糖甘油三酯守住底线"
+            },
+            {
+              "text": "只要血糖恢复正常后即可自行停用贝特类降脂药，平时靠单吃他汀即可彻底防止甘油三酯飙升",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "他汀主要降低低密度脂蛋白胆固醇，对极重度高甘油三酯血症降幅有限；擅停贝特类及饮食放纵极易再次诱发重症胰腺炎。",
+              "new_status": "降脂选药偏差",
+              "new_summary": "单用他汀难控重度高甘油三酯"
+            },
+            {
+              "text": "既然本次已经顺利脱险，今后只要避免吃肥肉就能照常熬夜喝啤酒并按心情偶尔漏打胰岛素",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "酒精与漏用胰岛素均可极快推高甘油三酯与血酮，随时可能再次引爆致命的酮症酸中毒合并急性胰腺炎。",
+              "new_status": "复发高危习惯",
+              "new_summary": "饮酒漏药易再引爆代谢危象"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "糖尿病酮症酸中毒合并重度高甘油三酯血症性急性胰腺炎三联征",
+        "tagline": "纠酮腹痛不减看乳糜血，补液胰岛素同步降脂",
+        "myth_buster": "酮症酸中毒患者若纠酸后腹痛持续加重、血清呈乳白色，切勿只当单纯酮症胃肠症状；必须急查血脂与脂肪酶，持续静脉胰岛素与充分补液可同步化解三重危象。",
+        "call_120_script": "41 岁糖尿病高血脂男性酮症酸中毒伴剧烈上腹痛及乳糜血，甘油三酯 34.6 mmol/L、脂肪酶飙升，需 ICU 补液与胰岛素泵联合抢救。",
+        "guideline_ref": "de Pretis N, Amodio A, Frulloni L. Enigmatic Triad: Concomitant Hypertriglyceridemia, Diabetic Ketoacidosis, and Acute Pancreatitis. Pancreas 2022（PMID: 35195605）"
+      }
+    },
+    {
+      "id": "cv_ward_anterior_spinal_infarct",
+      "slot_label": "V15",
+      "zone": "ward_neuro_surgery",
+      "zone_key": "ward_neuro_surgery",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "06:45",
+      "scene": "血管与神经外科病房 · 术后第 1 天清晨",
+      "person": "62岁 · 男性 · 退休货运调度员",
+      "opening_quote": "“大夫，我醒来两条腿完全抬不起来了，小便也憋得发胀尿不出，但你碰我脚趾我能清楚感觉位置。”",
+      "soup_surface": "患者因胸降主动脉粥样硬化性溃疡行腔内覆膜支架修复术后 18 小时，清晨突发双下肢弛缓性无力与急性尿潴留；值班人员见其夜间血压偏低，一度怀疑术后低钾或麻醉残余。",
+      "background_story": "高血压 18 年、高脂血症 12 年、吸烟 35 年；术中支架覆盖了部分胸下段肋间动脉分支，术后为防支架渗漏一直将血压控制得偏低（夜间平均动脉压一度降至 62 mmHg）。",
+      "initial_vitals": "T 36.8°C | BP 96/58 mmHg（MAP 71 mmHg）| HR 84次/分 | SpO2 98% | 血钾 4.2 mmol/L（参考 3.5–5.5）",
+      "initial_severity_key": "very_high",
+      "initial_title": "主动脉术后突发双下肢截瘫",
+      "initial_summary": "血钾正常 · 术后血压偏低",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "精细检查双下肢肌力、痛温觉与深感觉分离现象",
+              "detail": "双下肢肌力 I 级、腱反射减弱；**T8 平面以下针刺痛觉与温度觉明显丧失，但双足音叉震动觉与关节位置觉完全保留**，肛门括约肌张力下降。",
+              "score_delta": -20,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "核对术前血管解剖与术后血红蛋白",
+              "detail": "血红蛋白 92 g/L（参考 130–175），较术前下降 28 g/L；胸主动脉支架覆盖至 T10 水平，未行预防性脑脊液引流。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对典型痛温觉丧失而深感觉保留的术后截瘫，病房当下最紧迫的挽救方案是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "扩容升压维持平均动脉压 90–100 mmHg，紧急置入脑脊液引流并纠贫血，急查脊髓 MRI",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "双下肢弛缓截瘫、膀胱直肠障碍伴痛温觉丧失而深感觉保留，是脊髓前动脉缺血（脊髓前 2/3 受累、后索保留）的典型表现；黄金挽救窗内须立即提高平均动脉压、降低脑脊液压力以恢复脊髓灌注压。",
+              "new_status": "抢救脊髓灌注",
+              "new_summary": "升压联合脑脊液引流保神经"
+            },
+            {
+              "text": "为防主动脉支架端漏维持血压 100/60 mmHg 以下，先予静脉补钾与营养神经观察 24 小时",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "持续低血压错失脊髓再灌注黄金窗，胸段脊髓前角不可逆坏死遗留终身截瘫。",
+              "feedback": "血钾完全正常，持续低血压会彻底阻断脊髓侧支灌注，24 小时观察期足以让可逆性脊髓缺血演变为永久性截瘫与神经源性膀胱。",
+              "new_status": "永久性截瘫",
+              "new_summary": "低血压延误致脊髓不可逆坏死"
+            },
+            {
+              "text": "怀疑术后急性腰椎间盘压迫，先安排腰椎平片并嘱家属按摩双下肢，待次日再请骨科会诊评估",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误判腰椎病变拖延胸段脊髓灌注抢救，导致 T8 以下永久性截瘫及大小便失禁。",
+              "feedback": "T8 平面感觉分离完全定位在胸段脊髓前动脉供血区而非腰椎间盘，延误升压与脑脊液引流将造成不可逆脊髓梗死。",
+              "new_status": "漏诊胸髓缺血",
+              "new_summary": "定位错误错失挽救时间窗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即去甲肾上腺素升压维持 MAP 95 mmHg、输注悬浮红细胞将血红蛋白提升至 108 g/L 并置入腰大池引流（维持脑脊液压力 ≤10 mmHg）后，6 小时内双下肢肌力恢复至 III+ 级，胸髓 MRI 示 T8–T10 前角轻度缺血水肿。",
+          "vitals": "BP 138/76 mmHg（MAP 97 mmHg）| HR 78次/分 | Hb 108 g/L | 双下肢肌力 III+ 级",
+          "clues": [
+            {
+              "label": "核对后续 48–72 小时脑脊液引流与康复衔接要求",
+              "detail": "脑脊液清亮无血性，每小时引流量控制在 10–15 mL 以内，下肢肌力持续改善。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在脊髓灌注恢复并开始出现肌力回升后的急性期内，哪项管理原则最为关键？",
+          "choices": [
+            {
+              "text": "维持较高灌注压 48–72 小时后缓慢阶梯撤药拔管，防过度引流颅内出血，同步防 DVT 并早期康复",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "脊髓侧支循环建立需要 48–72 小时窗口，不可过早停升压药或急剧放液（防硬膜下血肿），同时需积极预防卧床下肢深静脉血栓与泌尿系感染。",
+              "new_status": "脊髓功能恢复",
+              "new_summary": "稳步维持灌注并衔接康复"
+            },
+            {
+              "text": "既然肌力已回升至 III+ 级，立即停用升压药并加快脑脊液引流速度至每小时 40 mL 彻底减压",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "过早停升压可致脊髓缺血反跳，而脑脊液引流过快（>15–20 mL/h）极易撕裂桥静脉诱发致命颅内硬膜下血肿。",
+              "new_status": "反跳与颅血隐患",
+              "new_summary": "停压过早且引流过快风险极高"
+            },
+            {
+              "text": "因担心硬膜外血肿，整个住院期间禁止使用任何机械或药物血栓预防措施，待能下床再评估",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "截瘫卧床期是深静脉血栓与肺栓塞极高危期，至少应立即使用间歇充气加压装置等机械预防，并在拔管安全窗内合理衔接药物预防。",
+              "new_status": "血栓预防缺位",
+              "new_summary": "截瘫卧床极易并发肺栓塞"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性脊髓前动脉综合征（Anterior spinal artery infarction，主动脉术后脊髓缺血）",
+        "tagline": "痛温丧失深感全在，快升压引流抢脊髓灌注",
+        "myth_buster": "胸主动脉术后突发双下肢瘫痪伴痛温觉丧失、位置觉保留，绝非低钾或腰椎间盘问题；提高平均动脉压与腰大池脑脊液引流是逆转永久截瘫的黄金手段。",
+        "call_120_script": "62 岁高血压高血脂男性主动脉支架术后突发双下肢截瘫、尿潴留及痛温觉与深感觉分离，需立即升压并置入脑脊液引流抢救脊髓缺血。",
+        "guideline_ref": "Pearl NA, Dubensky L. Anterior Spinal Artery Syndrome. StatPearls 2024（PMID: 32809566）"
+      }
+    },
+    {
+      "id": "cv_field_afib_cardioembolic_stroke",
+      "slot_label": "V16",
+      "zone": "field_public",
+      "zone_key": "field_public",
+      "scene_key": "field",
+      "difficulty": "easy",
+      "time_str": "15:20",
+      "scene": "科技园写字楼会议室 · 下午茶歇",
+      "person": "46岁 · 男性 · 软件架构师",
+      "opening_quote": "“他刚才汇报 PPT 说到一半，突然说不出整句，右半边身子滑下椅子，眼睛一直死盯着左前方。”",
+      "soup_surface": "患者在会议室突发完全性言语不能、右侧口角歪斜与右侧上下肢完全不能抬起；同事见状一片慌乱，有人拿出抽屉里的阿司匹林和速效救心丸准备掰开喂服。",
+      "background_story": "高血压 6 年、高脂血症 5 年，常年熬夜加班、每日饮用 3 杯高浓度美式咖啡；近半年多次感到胸口“扑通乱跳”伴短暂胸闷，体检未做长程心电图。发病距今刚好 10 分钟。",
+      "initial_vitals": "意识尚清醒但不能言语 | 右侧肢体肌力 0 级 | 脉搏强弱不等约 116次/分 | 呼吸平稳",
+      "initial_severity_key": "very_high",
+      "initial_title": "会议室突发右侧全瘫与失语",
+      "initial_summary": "发病仅十分钟 · 脉搏强弱不等",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对发病精确时刻与口腔气道安全状态",
+              "detail": "同事确认 15:10 仍在流畅发言、15:12 突发右侧无力失语；患者右侧嘴角流涎，吞咽动作迟缓，右侧眼球不能越过中线向右看（双眼向左侧共同凝视）。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "向家属电话核实既往抗凝与手术禁忌史",
+              "detail": "家属证实患者无脑出血、近期外伤及抗凝药使用史，距离 15 分钟车程外即有一家国家认证高级卒中中心。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "面对写字楼内刚刚发病 10 分钟的典型重症卒中同事，现场最正确的急救处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "禁食禁水防误吸并记录确切发病时间，立即拨打 120 请求直送具备取栓能力的高级卒中中心",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "突发言语不能、右侧偏瘫伴双眼凝视提示大脑中动脉主干大血管闭塞；发病初期在未行头颅 CT 排除脑出血前绝不可喂服任何药物或水，须第一时间通过 120 直达能溶栓取栓的高级卒中中心。",
+              "new_status": "直通卒中中心",
+              "new_summary": "准确记时禁食禁水速呼 120"
+            },
+            {
+              "text": "先让同事喂服 300 mg 阿司匹林与温糖水抗栓提神，扶到休息室平躺半小时看能否自行缓解",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "吞咽障碍患者经口喂水喂药极易直接呛入气道窒息，且未经头颅 CT 排除脑出血即服负荷量阿司匹林若遇出血将致致命血肿扩大，拖延观察更会令大面积脑梗死并发脑疝。",
+              "new_status": "误吸并延误抢救",
+              "new_summary": "盲目喂药呛咳且错失再通窗"
+            },
+            {
+              "text": "由同事搀扶下楼打网约车送去步行五分钟的社区卫生站先挂营养神经点滴，晚些再转大医院",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "转诊延误错失大脑中动脉取栓黄金窗，大面积脑梗死遗留永久失语与右侧重度偏瘫。",
+              "feedback": "社区卫生站不具备头颅 CTA、静脉溶栓及机械取栓条件，二次转运耽误宝贵的“时间就是大脑”窗口，最终导致大面积不可逆脑坏死与终身失语偏瘫。",
+              "new_status": "错失取栓黄金窗",
+              "new_summary": "就近错转遗留永久失语偏瘫"
+            }
+          ]
+        },
+        {
+          "evolution_text": "120 提前预警绿色通道，患者入院 28 分钟内完成头颅 CT/CTA 证实**左侧大脑中动脉 M1 段急性栓塞**，心电图捕获**阵发性心房颤动**。团队实施静脉溶栓桥接机械取栓，术后次日右侧肌力恢复至 IV 级并能清晰对话。",
+          "vitals": "BP 134/80 mmHg | HR 82次/分（窦性/阵发房颤交替）| SpO2 99% | 言语清晰",
+          "clues": [
+            {
+              "label": "核对出院前卒中病因复盘与日常预警要点",
+              "detail": "食道超声排除心脏结构异常，证实本次系长期隐匿性阵发性房颤形成左心耳血栓脱落所致。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "这次死里逃生的经历给长期熬夜的三高上班族最核心的医学警示是？",
+          "choices": [
+            {
+              "text": "反复心悸乱跳应查动态心电图筛查房颤，确诊高危后规范长期抗凝并严控三高、避免过劳",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "上班族常把阵发心悸当成“喝咖啡或累着了”，隐匿性房颤一旦在左心耳形成大血栓脱落就会引发灾难性大血管脑栓塞；早筛查、规范抗凝与控三高是根本防线。",
+              "new_status": "识破隐匿房颤",
+              "new_summary": "早筛动态心电并规范抗凝"
+            },
+            {
+              "text": "只要平时体检普通心电图正常就肯定没有房颤，今后少喝咖啡即可无需规范抗凝随访",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "普通 10 秒静态心电图极易漏诊阵发性房颤，已发生心源性脑栓塞者必须遵医嘱长期抗凝并定期随访，不能靠减少咖啡替代。",
+              "new_status": "漏诊与停药误区",
+              "new_summary": "静态心电图无法排除阵发房颤"
+            },
+            {
+              "text": "在办公桌常备阿司匹林和安宫牛黄丸，今后一旦再出现手脚发麻就先自己吞服两粒再叫车",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "急性卒中发作时既不能区分出血还是缺血，又常伴吞咽反射受损，现场自服任何口服药丸都存在误吸窒息与加重出血风险。",
+              "new_status": "急救喂药误区",
+              "new_summary": "卒中现场严禁盲目口服药物"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "隐匿性阵发性房颤致心源性脑栓塞（左侧大脑中动脉 M1 段急性闭塞）",
+        "tagline": "言语不清偏瘫凝视快打 120，禁喂药直奔高级卒中中心",
+        "myth_buster": "脑卒中现场切忌喂服阿司匹林、糖水或丸药，也切忌先送无取栓能力的基层诊所耽误时间；上班族反复心悸应做长程心电图排查隐匿房颤。",
+        "call_120_script": "46 岁三高男性 15:12 突发右侧偏瘫、完全失语及双眼左凝视，脉搏不齐，高度怀疑大血管脑栓塞，请立即派车直送高级卒中中心。",
+        "guideline_ref": "Powers WJ, Rabinstein AA, Ackerson T, et al. 2019 Update to the 2018 Guidelines for the Early Management of Patients With Acute Ischemic Stroke. Stroke 2019（PMID: 31662037）"
+      }
+    },
+    {
+      "id": "cv_field_sulfonylurea_prolonged_hypo",
+      "slot_label": "V17",
+      "zone": "field_home",
+      "zone_key": "field_home",
+      "scene_key": "field",
+      "difficulty": "easy",
+      "time_str": "20:40",
+      "scene": "居民住宅客厅 · 晚间居家陪伴",
+      "person": "68岁 · 男性 · 退休中学教师",
+      "opening_quote": "“刚才浑身冷汗发抖差点说不清话，喝了两杯浓白糖水现在彻底清醒了，不用折腾去医院了吧？”",
+      "soup_surface": "老人晚饭吃得很少，1 小时前突发大汗、手抖、答非所问，家测指尖血糖 2.3 mmol/L；家属喂服两杯浓糖水后 15 分钟神志恢复正常，复测血糖升至 5.4 mmol/L，老人坚持在家睡觉即可。",
+      "background_story": "2 型糖尿病 16 年、高血压 14 年、慢性肾病 3b 期（近月复查估算肾小球滤过率 eGFR 38 mL/min）；长期口服长效磺脲类降糖药“格列本脲”每日 2 次，今日傍晚仍照常吞服了晚间剂量，且前天刚因感冒胃口差进食极少。",
+      "initial_vitals": "神志暂时清醒 | BP 142/84 mmHg | HR 88次/分 | 复测指尖血糖 5.4 mmol/L（15 分钟前 2.3 mmol/L）",
+      "initial_severity_key": "misleading_red_flag",
+      "initial_title": "喝糖水清醒但服了长效磺脲药",
+      "initial_summary": "合并慢肾减退 · 夜间复发隐患大",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对药盒成分与近期肾功能化验单",
+              "detail": "药盒明确为**格列本脲片**（活性代谢产物主要经肾脏排泄，肾功能减退时半衰期可显著延长至 24–48 小时以上）；老人刚吃完两块饼干但仍微有冷汗。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "评估夜间独睡与血糖反弹下降风险",
+              "detail": "老人习惯 22:00 入睡且与子女分房睡，夜间无人定时测血糖；今晚仅服下格列本脲约 2.5 小时，药物促泌高峰仍将持续整个深夜。",
+              "score_delta": -8
+            }
+          ],
+          "prompt": "面对喝糖水后暂时清醒的长效磺脲类药物相关性低血糖老人，家属最安全稳妥的做法是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即带齐药盒送往医院急诊留观至少 24 小时，静脉补糖并由医生监测血糖及评估奥曲肽拮抗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "格列本脲及其活性代谢产物在慢性肾病患者体内清除极慢，会持续刺激胰岛素分泌长达 24–48 小时；单次口服糖水仅能短暂升糖，甚至可能反向刺激更多胰岛素释放，必须送医持续监测并必要时予奥曲肽。",
+              "new_status": "急诊留观防复发",
+              "new_summary": "阻断深夜二次低血糖昏迷"
+            },
+            {
+              "text": "既然血糖已升到 5.4 mmol/L 且意识完全清楚，再吃一碗甜粥即可早点上床睡到明早再测",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "格列本脲在慢肾患者体内持续蓄积促泌，老人入睡后 3 小时血糖再次断崖跌破 1.5 mmol/L，在睡梦中陷入无声重度低血糖昏迷并发恶性心律失常，次晨发现时已无生命体征。",
+              "new_status": "夜间低血糖猝死",
+              "new_summary": "长效药蓄积致睡梦深昏迷"
+            },
+            {
+              "text": "在家每小时给老人灌服一杯高浓度葡萄糖水直至天亮，同时明天继续按原剂量服用格列本脲",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "反复单纯高糖刺激可反向诱发磺脲类作用下更猛烈的胰岛素分泌反跳，且居家缺乏静脉通道与危急监测，更不能继续原量服用高蓄积风险药物。",
+              "new_status": "反复低血糖反跳",
+              "new_summary": "居家硬扛仍存重度昏迷风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "老人送入急诊留观后第 4 小时血糖果真再次跌至 **2.6 mmol/L**，医生立即予静脉葡萄糖推注并皮下注射**奥曲肽**抑制胰岛素过度分泌，留观 24 小时后血糖彻底稳定。",
+          "vitals": "BP 134/80 mmHg | HR 74次/分 | 指尖血糖 7.2 mmol/L（停静脉补糖后平稳）",
+          "clues": [
+            {
+              "label": "请内分泌科重新评估合并慢肾老人的降糖方案",
+              "detail": "内分泌医师指出 eGFR <45 mL/min 的老年患者应避免使用格列本脲等长效强促泌剂。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "老人平安出院前，关于后续降糖用药与居家安全管理最合理的是？",
+          "choices": [
+            {
+              "text": "在医生指导下永久停用格列本脲，换用低血糖风险低且适配肾功能的方案并备好急救糖片",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "老年合并慢性肾病的 2 型糖尿病患者应彻底停用格列本脲，改用 DPP-4 抑制剂（按肾功能调量）等低血糖风险极低的方案，同时放宽老年个体化控糖目标。",
+              "new_status": "安全换药护航",
+              "new_summary": "停长效磺脲防反复低血糖"
+            },
+            {
+              "text": "把格列本脲掰成半片继续吃，只要每次出门兜里多装几颗水果糖就无需再找医生调方案",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "格列本脲活性代谢物在肾功能减退患者体内极易蓄积，即使减半仍存在夜间隐匿性致命低血糖风险。",
+              "new_status": "蓄积风险未除",
+              "new_summary": "半片格列本脲仍可致夜间低糖"
+            },
+            {
+              "text": "既然低血糖这么危险，今后彻底停掉所有降糖药物，血糖高到 20 mmol/L 以上也暂不干预",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "彻底停药放任严重高血糖会迅速诱发高渗性昏迷与感染风险，应在内分泌科指导下换用安全平稳的降糖方案。",
+              "new_status": "高渗危象隐患",
+              "new_summary": "完全弃治易致重度高血糖"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "格列本脲叠加慢性肾病致迁延性反复低血糖",
+        "tagline": "长效磺脲低血糖莫大意，喝糖清醒也要留院守一夜",
+        "myth_buster": "服用格列本脲等长效磺脲类降糖药（尤其合并肾功能减退）发生低血糖后，喝糖水清醒只是暂时的，药物持续促泌极易在深夜睡眠中引发二次致命低血糖昏迷。",
+        "call_120_script": "68 岁慢肾糖尿病老人服格列本脲后突发低血糖 2.3 mmol/L，口服糖水暂醒，需急诊留观 24 小时监测防迁延性复发。",
+        "guideline_ref": "Glatstein M, Scolnik D, Bentur Y. Octreotide's role in the management of sulfonylurea-induced hypoglycemia. J Med Toxicol 2010（PMID: 20352540）"
+      }
+    },
+    {
+      "id": "cv_field_buerger_limb_ischemia",
+      "slot_label": "V18",
+      "zone": "field_public",
+      "zone_key": "field_public",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "19:30",
+      "scene": "创业园区工位与社区夜间就诊",
+      "person": "37岁 · 男性 · 后端开发工程师",
+      "opening_quote": "“最近熬夜改代码右脚第二根脚趾总是冰凉发紫，晚上躺平疼得睡不着，拿滚烫热水泡泡能活血吗？”",
+      "soup_surface": "患者近 2 个月走三百米即感右足底酸胀，近 1 周夜间静息时右足第二趾剧痛发紫、垂在床沿略缓解；本人怀疑“冬天冻疮或脚气”，打算每晚用 50°C 热水泡脚并继续边抽烟边加班。",
+      "background_story": "重度吸烟史 17 年（每日 35–40 支，近月赶项目更是烟不离手），血脂边缘偏高，无糖尿病及房颤史；半年前左小腿内侧曾反复出现条索状红痛硬结、2 周后自行消退，未诊治。",
+      "initial_vitals": "BP 126/78 mmHg | HR 84次/分 | SpO2 99% | 右足第二趾皮温明显低于左侧，甲床暗紫",
+      "initial_severity_key": "moderate",
+      "initial_title": "年轻烟民足趾发紫伴夜间静息痛",
+      "initial_summary": "下垂略缓 · 曾有游走红痛条索",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "触诊双侧足背、胫后动脉并做肢体抬高试验",
+              "detail": "右侧足背动脉与胫后动脉搏动**完全消失**，右侧腘动脉搏动清晰；抬高右腿 45° 后足趾迅速苍白，垂下后转为暗红充血，第二趾端已见 3 mm 浅表发黑破溃。",
+              "score_delta": -18
+            },
+            {
+              "label": "核对血糖、风湿免疫与下肢血管超声筛查",
+              "detail": "空腹血糖 5.1 mmol/L（参考 3.9–6.1），血沉、抗核抗体正常；超声提示双股腘动脉通畅无明显斑块，但右胫前、胫后及足背远端中小动脉节段性闭塞伴侧支呈螺旋状弯曲。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对已出现足趾静息痛与远端动脉闭塞的年轻重度吸烟患者，当下最核心的保肢处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即完全彻底戒烟并严禁高温热水泡脚，尽快赴血管外科评估前列腺素扩管、抗栓与保趾护创",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "年轻重度吸烟男性出现游走性浅静脉炎史、远端中小动脉节段闭塞与足趾静息痛，是典型血栓闭塞性脉管炎；缺血足趾严禁高温泡脚（代谢耗氧骤增致坏疽），绝对彻底戒烟是唯一能阻断截趾的核心措施。",
+              "new_status": "保肢戒烟干预",
+              "new_summary": "彻底戒烟并规范血管外科治疗"
+            },
+            {
+              "text": "每晚用 50°C 热水加活血草药浸泡半小时扩张毛细血管，把每日抽烟量从两包减到五支观察",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "热水泡脚烫伤叠加继续吸烟致右足多趾干性坏疽感染，被迫行截趾术遗留终身残缺。",
+              "feedback": "高温泡脚会令缺血组织需氧剧增且易无痛烫伤破溃；本病对烟草抗原极其敏感，哪怕每天只抽 1–2 支或吸电子烟都会持续诱发血管痉挛闭塞，最终导致截趾甚至截肢。",
+              "new_status": "足趾坏疽截趾",
+              "new_summary": "热泡与未彻底戒烟致保肢失败"
+            },
+            {
+              "text": "按普通真菌性脚气与冻疮外涂含激素抗真菌软膏，同时口服强效止痛药继续熬夜加班观望",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误当冻疮拖延血管救治并持续吸烟，进展为前足广泛缺血坏死被迫截肢。",
+              "feedback": "足背动脉搏动消失与夜间静息痛已是肢体缺血红旗，单纯外用药膏与止痛掩盖病情会彻底错失保趾保肢窗。",
+              "new_status": "前足缺血坏死",
+              "new_summary": "漏诊脉管炎错失保肢时机"
+            }
+          ]
+        },
+        {
+          "evolution_text": "患者接受血管外科静脉前列地尔扩血管、规范创面护理并借助戒烟门诊行为干预实现完全戒烟 4 周后，右足静息痛基本消失，趾端浅表溃疡结痂愈合，成功保住全部足趾。",
+          "vitals": "BP 122/76 mmHg | HR 74次/分 | 右足趾皮温较前转暖，趾端破溃愈合",
+          "clues": [
+            {
+              "label": "核对出院前戒烟替代品与日常足部防护细节",
+              "detail": "患者询问工作压力大时能否改吸不含焦油的电子烟或咀嚼尼古丁口香糖顶替。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "关于血栓闭塞性脉管炎康复后的烟草管控与足部护理，哪项认知最准确？",
+          "choices": [
+            {
+              "text": "终身远离一切形式烟草（含电子烟、尼古丁替代品与二手烟），冬季温和保暖并穿宽松软鞋",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "不仅传统卷烟，电子烟、无烟烟草、尼古丁贴片及二手烟均可诱发脉管炎复燃与血管痉挛；彻底脱离一切烟草与尼古丁暴露才能长期守住肢体。",
+              "new_status": "彻底远离烟草",
+              "new_summary": "守住保肢成果防复发"
+            },
+            {
+              "text": "电子烟不含焦油且二手烟剂量微弱，只要不抽传统烤烟就可以偶尔吸几口缓解加班焦虑",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "电子烟中的尼古丁同样强烈收缩外周中小动脉并维持血管炎症反应，复吸极易导致血栓闭塞卷土重来。",
+              "new_status": "复发高危误区",
+              "new_summary": "电子烟同样诱发脉管炎复燃"
+            },
+            {
+              "text": "冬季为防止脚冷，睡觉时可直接把电热毯开到最高档并将热水袋紧贴右足脚趾持续烘烤",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "缺血足趾对热刺激耐受极差，直接烘烤或高温热水袋极易引发深部低温烫伤与难以愈合的坏疽溃疡。",
+              "new_status": "热伤坏疽风险",
+              "new_summary": "局部高温烘烤易致缺血破溃"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "血栓闭塞性脉管炎（Buerger 病）合并急性足趾缺血",
+        "tagline": "烟民脚趾紫痛别泡热水，彻底戒烟才能保住脚",
+        "myth_buster": "年轻重度吸烟者出现足趾发凉发紫与夜间静息痛切忌当冻疮用热水泡脚；血栓闭塞性脉管炎对任何形式的烟草（含电子烟）都极度敏感，唯有 100% 戒烟才能阻断截趾。",
+        "call_120_script": "37 岁重度吸烟男性右足趾青紫静息痛伴足背动脉搏动消失、趾端发黑破溃，需尽快血管外科评估保肢治疗。",
+        "guideline_ref": "Kacmaz M, Kaya A, et al. Recent Updates and Advances in Winiwarter-Buerger Disease (Thromboangiitis Obliterans). Diagnostics (Basel) 2021（PMID: 34679434）"
+      }
+    },
+    {
+      "id": "cv_field_myocardial_bridge_angina",
+      "slot_label": "V19",
+      "zone": "field_outdoor",
+      "zone_key": "field_outdoor",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "21:15",
+      "scene": "城市滨江夜跑绿道 · 运动现场",
+      "person": "35岁 · 男性 · 广告创意设计师",
+      "opening_quote": "“刚冲刺完最后八百米，胸口像压了块铁板直冒冷汗，跑友递来一颗硝酸甘油让我赶紧含下！”",
+      "soup_surface": "患者连续熬夜两天后强行夜跑冲刺 5 公里，终点前突发胸骨后压榨性胸痛伴心悸黑矇；好心跑友随身带着家人的硝酸甘油片，正催促其立刻舌下含服。",
+      "background_story": "轻度高血压 2 年（未规律服药），无糖尿病及高血脂；半年前因体检偶发胸闷行冠脉 CTA，报告记录“冠状动脉未见明显斑块狭窄，但左前降支中段埋入心肌内长约 22 mm、厚度 3.2 mm，收缩期管腔受压约 75%”。",
+      "initial_vitals": "大汗面色略白 | HR 132次/分（律齐）| 胸骨后压榨痛持续 | 呼吸急促",
+      "initial_severity_key": "high_risk",
+      "initial_title": "冲刺夜跑突发胸痛欲含硝甘",
+      "initial_summary": "心率飙升 · 既往冠脉结构特殊",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对患者手机里保存的半年前冠脉 CTA 报告",
+              "detail": "报告明确无冠脉动脉粥样硬化斑块，仅有**左前降支中段深埋型肌桥**；上次医生曾特别叮嘱过其剧烈心率飙升时的用药差异。",
+              "score_delta": -14,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            },
+            {
+              "label": "观察停跑静坐 3 分钟后的心率与疼痛变化",
+              "detail": "原地坐下深呼吸休息后心率仍高达 124 次/分，胸闷压榨感仍在，血压手环估算偏低趋势，暂未晕厥。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "结合既往冠脉解剖特征与当前高心率胸痛状态，现场最安全恰当的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即停止运动原地静坐休息，婉拒含服硝酸甘油并尽快呼救 120 送医查心电图与肌钙蛋白",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "深埋型心肌桥在心动过速时舒张期缩短、心肌收缩挤压加剧从而诱发心肌缺血；硝酸甘油既会反射性加快心率，又增加血管顺应性使收缩期挤压更重，反而可能加重缺血甚至诱发低血压晕厥，须停跑休息并送医评估。",
+              "new_status": "避开硝甘反噬",
+              "new_summary": "停跑静息并急诊排查心肌损伤"
+            },
+            {
+              "text": "既然是典型胸骨后压榨性心绞痛，立即舌下连含两片硝酸甘油扩张血管并继续慢走放松",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "硝酸甘油在有症状的心肌桥患者中属于经典治疗误区，其反射性心动过速与血管壁张力下降会显著加重壁冠状动脉收缩期压迫，导致胸痛剧烈恶化甚至诱发恶性心律失常与休克。",
+              "new_status": "挤压缺血恶化",
+              "new_summary": "含服硝甘加重心率与冠脉受压"
+            },
+            {
+              "text": "让跑友买一瓶冰镇高咖啡因功能饮料快速补充糖分和电解质，待喘匀气后再跑完剩下路程",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "高咖啡因饮料与继续运动会进一步推高交感兴奋与心率，极大缩短冠脉舒张期灌注时间，诱发严重心肌缺血乃至运动性室速。",
+              "new_status": "交感风暴风险",
+              "new_summary": "咖啡因与续跑加剧心肌缺血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "120 送入急诊后心率回落至 82 次/分，胸痛逐渐缓解；心电图一度见 V2–V4 导联 T 波低平，序列高敏肌钙蛋白阴性（<0.014 ng/mL），排除急性心肌梗死。",
+          "vitals": "BP 126/78 mmHg | HR 82次/分 | SpO2 99% | 序列肌钙蛋白正常",
+          "clues": [
+            {
+              "label": "听取心内科关于有症状心肌桥的一线长期药物建议",
+              "detail": "心内科评估其症状与心动过速、心肌收缩力增强密切相关，建议启动针对性负性变时、负性肌力药物治疗。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于反复出现劳力性胸痛的有症状深埋型心肌桥上班族，长期一线药物与运动管理最合理的是？",
+          "choices": [
+            {
+              "text": "在心内科指导下规律选用 β 受体阻滞剂（或非二氢吡啶类钙拮抗剂）控心率，避免熬夜后极限冲刺",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "β 受体阻滞剂（或地尔硫䓬/维拉帕米）可减慢心率、延长舒张期冠脉灌注并减弱心肌收缩挤压，是有症状心肌桥的一线药物；同时应避免熬夜脱水后剧烈冲刺。",
+              "new_status": "规范控率护心",
+              "new_summary": "一线负性变时药配合科学运动"
+            },
+            {
+              "text": "随身常备硝酸甘油片作为急救首选，今后每次跑前先预防性舌下含服一片以防胸闷发作",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "硝酸甘油会加重心肌桥收缩期挤压并诱发反射性心动过速，运动前预防性含服既无保护作用还极易诱发运动中晕厥与缺血加重。",
+              "new_status": "用药方向相反",
+              "new_summary": "硝甘可反常加重心肌桥缺血"
+            },
+            {
+              "text": "要求心内科立即在心肌桥段植入普通金属支架把血管撑开，一劳永逸恢复极限马拉松训练",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "心肌桥段长期承受反复心肌收缩挤压，常规植入冠脉支架具有极高的支架断裂、再狭窄及血栓风险，药物治疗有效时一般不推荐首选支架。",
+              "new_status": "支架断裂风险",
+              "new_summary": "肌桥段置入支架并发症率高"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "左前降支深埋型心肌桥（Myocardial bridge）叠加剧烈运动诱发急性心肌缺血",
+        "tagline": "心肌桥胸痛莫乱含硝甘，减慢心率延长舒张期",
+        "myth_buster": "并非所有心绞痛都能用硝酸甘油急救；深埋型心肌桥患者含服硝酸甘油反而会因反射性心率加快和血管顺应性改变加重挤压缺血，一线治疗是 β 受体阻滞剂等控心率药物。",
+        "call_120_script": "35 岁既往有左前降支深埋心肌桥男性夜跑冲刺后突发胸骨后压榨痛、心率 132 次/分伴黑矇，需急诊排查急性心肌缺血与心律失常。",
+        "guideline_ref": "Sternheim D, Power DA, Samtani R, et al. Myocardial Bridging: Diagnosis, Functional Assessment, and Management: JACC State-of-the-Art Review. J Am Coll Cardiol 2021（PMID: 34823663）"
+      }
+    },
+    {
+      "id": "cv_field_co_delayed_encephalopathy",
+      "slot_label": "V20",
+      "zone": "field_home",
+      "zone_key": "field_home",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "10:00",
+      "scene": "居民住宅卧室 · 冬季居家照护",
+      "person": "51岁 · 男性 · 物业工程主管",
+      "opening_quote": "“三周前煤气中毒出院时好好的，怎么这三天突然连家门密码都忘了，走路碎步僵硬还尿裤子？”",
+      "soup_surface": "患者近 3 天突发记忆力断崖下降、表情呆滞、步态小碎步僵硬且伴小便失禁；家属觉得他刚经历过意外受了惊吓，打算先在家静养或带去心理门诊开点抗抑郁药。",
+      "background_story": "高血压 8 年、高脂血症 5 年。24 天前冬季洗澡时因燃气热水器烟道堵塞晕倒在浴室，送急诊确诊急性一氧化碳中毒（当时碳氧血红蛋白 32%），经吸氧及 3 次高压氧后神志清晰、行动如常，家属见已“彻底痊愈”便提前出院未继续随访。",
+      "initial_vitals": "T 36.6°C | BP 138/84 mmHg | HR 76次/分 | SpO2 98% | 意识清晰但定向力严重受损",
+      "initial_severity_key": "high_risk",
+      "initial_title": "煤气中毒痊愈三周后突现痴呆",
+      "initial_summary": "记忆断崖下降 · 步态僵硬伴失禁",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对神经查体与急诊头颅 MRI 影像回报",
+              "detail": "查体见四肢肌张力呈铅管样增高、简易精神状态评分（MMSE）仅 11 分；头颅 MRI FLAIR 及 DWI 显示**双侧大脑半球深部白质及苍白球对称性广泛高信号**。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "核实近期居家燃气安全与血碳氧血红蛋白",
+              "detail": "家中热水器早已更换合规外排机型，目前血碳氧血红蛋白 1.2%（参考 <2%），排除再次急性吸入中毒。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "结合 3 周前中毒病史、假愈期表现与神经影像特征，家属与医生当下最恰当的处置是？",
+          "time_advance_min": 35,
+          "choices": [
+            {
+              "text": "立即收住神经内科或高压氧专科，尽快启动规范长程高压氧联合神经保护与早期康复治疗",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "一氧化碳中毒恢复后存在 2–60 天（多为 2–4 周）的“假愈期”，随后可突发脱髓鞘性迟发性脑病，表现为痴呆、帕金森样僵硬与失禁；尽早重启系统高压氧与综合神经康复可显著提高功能恢复率。",
+              "new_status": "抢抓康复窗口",
+              "new_summary": "尽快重启系统高压氧与神内治疗"
+            },
+            {
+              "text": "既然血碳氧血红蛋白已完全正常，说明与上次煤气中毒无关，先在家静养观察两个月看情绪变化",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "错失迟发性脑病早期高压氧与康复窗，广泛白质脱髓鞘遗留永久重度痴呆与卧床失能。",
+              "feedback": "迟发性脑病源于前期缺氧触发的延迟性脑白质脱髓鞘，复发时血碳氧血红蛋白必然正常；在家拖延数月会导致不可逆神经功能残障与长期卧床。",
+              "new_status": "重度痴呆失能",
+              "new_summary": "误认心理问题错失黄金干预窗"
+            },
+            {
+              "text": "按急性精神分裂或重度抑郁自行购买大剂量抗精神病镇静药服用，避免患者在家走动摔倒",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "强效抗精神病药会显著加重苍白球受累所致的锥体外系肌强直、吞咽困难与吸入性肺炎风险，且延误核心病因治疗。",
+              "new_status": "肌强直加重",
+              "new_summary": "镇静药恶化僵硬与误吸风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "神经内科联合高压氧科立即制定了系统高压氧疗程（结合改善脑微循环、控制血压血脂与吞咽步态康复）。治疗 4 周后患者定向力逐步恢复，能认出家人并独立缓慢行走。",
+          "vitals": "BP 128/78 mmHg | HR 72次/分 | SpO2 99% | MMSE 评分回升至 23 分",
+          "clues": [
+            {
+              "label": "了解今后预防与识别迟发性脑病的关键要点",
+              "detail": "主治医师指出，高龄、合并高血压动脉硬化及初期昏迷时间长者，发生迟发性脑病的风险更高。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "回顾本次“先好转、三周后突陷痴呆”的经历，对所有一氧化碳中毒康复者的关键提醒是？",
+          "choices": [
+            {
+              "text": "急性期后切忌因清醒就过早中止随访，须遵医嘱完成疗程并在两个月内严密观察认知与步态变化",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "一氧化碳中毒存在数周“假愈期”，中重度中毒或伴昏迷及高血压基础病者应遵医嘱完成足够评估与高压氧疗程，出院后 2 个月内一旦出现记忆减退、淡漠或步态僵硬须立即复诊。",
+              "new_status": "警惕假愈期",
+              "new_summary": "完成规范随访守住认知功能"
+            },
+            {
+              "text": "只要中毒当天急诊吸氧两小时清醒且心肺正常，今后就不会再出现任何神经系统后遗症",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "急性期清醒并不排除脑白质迟发脱髓鞘风险，轻视假愈期极易在数周后突发认知与运动功能滑坡时被误诊。",
+              "new_status": "忽视假愈期",
+              "new_summary": "早期清醒不等于彻底安全"
+            },
+            {
+              "text": "冬季室内使用炭火取暖或老式燃气热水器时，只要留一条极小的门缝就能彻底杜绝一氧化碳蓄积",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "一氧化碳无色无味，门缝通风极易受风向与气压影响失效；根本预防是使用强排合规设备、保持有效排烟并安装一氧化碳报警器。",
+              "new_status": "居家防护误区",
+              "new_summary": "留门缝无法可靠防一氧化碳"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "急性一氧化碳中毒迟发性脑病（DEACMP，假愈期后复发）",
+        "tagline": "煤气中毒清醒别放松，三周痴呆僵硬速回院",
+        "myth_buster": "一氧化碳中毒康复后存在 2–60 天“假愈期”；数周后突发记忆骤降、步态僵硬与大小便失禁并非情绪问题或老年痴呆，而是迟发性脑白质脱髓鞘，须立即重启高压氧与神经康复。",
+        "call_120_script": "51 岁男性 3 周前有急性一氧化碳中毒史，近 3 天突发记忆丧失、表情淡漠、肌强直及尿失禁，疑似一氧化碳中毒迟发性脑病，需尽快神经科与高压氧收治。",
+        "guideline_ref": "Zhang X, Bai X, et al. Predictors of delayed encephalopathy after acute carbon monoxide poisoning: a literature review. Front Med (Lausanne) 2025（PMID: 40206479）"
+      }
+    },
+    {
+      "id": "cv_field_thalamic_hemorrhage_toilet",
+      "slot_label": "V21",
+      "zone": "field_home",
+      "zone_key": "field_home",
+      "scene_key": "field",
+      "difficulty": "easy",
+      "time_str": "06:35",
+      "scene": "老旧小区四楼卫生间 · 冬晨居家",
+      "person": "64岁 · 男性 · 退休公交司机",
+      "opening_quote": "“老爷子大清早在厕所使劲排便，突然喊头疼得厉害，现在右边身子发麻抬不起来，人直犯迷糊。”",
+      "soup_surface": "寒潮清晨 6:30，老人起床未服降压药便去冰冷卫生间用力排便，突发剧烈头痛、右侧偏身麻木无力伴呕吐与嗜睡；家人急着要把老人搀起来走下四楼自己开车去医院，还想顺手喂两片降压药。",
+      "background_story": "原发性高血压 15 年、习惯性便秘 6 年；平时嫌早起吃药麻烦，经常等到上午十点才服药，近期家庭自测晨起血压多次超过 178/104 mmHg。无抗凝药使用史。",
+      "initial_vitals": "嗜睡但可唤醒 | 家测 BP 214/118 mmHg | HR 86次/分 | 右侧肢体肌力 II 级、痛觉明显减退",
+      "initial_severity_key": "very_high",
+      "initial_title": "冬晨如厕突发偏麻嗜睡与高压",
+      "initial_summary": "血压极度飙升 · 伴呕吐误吸隐患",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "检查呼吸、口腔分泌物与眼球位置",
+              "detail": "老人再次干呕出少量胃液，嘴角有食物残渣，双眼轻度向下内侧凝视，右侧上下肢麻木比无力更突出，平仰卧时喉间出现轻微鼾声。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness",
+                "airway_compromise"
+              ]
+            },
+            {
+              "label": "核实楼层搬运条件与 120 预计到达时间",
+              "detail": "住宅无电梯需下四层楼梯，120 急救车距离本小区仅 8 分钟车程且配备专业担架与车载监护。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "在等待专业急救力量到达前的居家现场，家属最安全正确的应急处置是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即拨打 120，将老人平稳侧卧防呕吐物误吸并解开衣领，禁喂水喂药，等待专业担架转运",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "冬晨血压晨峰叠加用力排便屏气极易诱发急性丘脑或基底节脑出血；患者已出现嗜睡、呕吐与鼾声，最紧迫的是稳定侧卧保持气道通畅、绝对禁食禁药并由 120 平稳担架转运。",
+              "new_status": "气道安全待援",
+              "new_summary": "稳定侧卧禁喂药等 120 担架"
+            },
+            {
+              "text": "立即掰开嘴喂服两片短效降压药并灌半杯温水顺下，随后两人架起腋下扶着一步步走下四楼",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "嗜睡伴呕吐患者经口喂水喂药极易直接呛入气管窒息，且在血压 214/118 mmHg 时强行直立行走颠簸会导致颅内血肿剧烈扩大破入脑室，诱发脑疝与窒息死亡。",
+              "new_status": "误吸加血肿扩大",
+              "new_summary": "喂药与扶行诱发窒息脑疝"
+            },
+            {
+              "text": "用湿毛巾敷额头并反复摇晃呼喊老人保持清醒，先留在家中休息观察两小时看血压是否自降",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "急性脑出血发病最初 3–6 小时是血肿扩大最高危期，剧烈摇晃头部与拖延送医会显著增加脑室破入及神经功能恶化风险。",
+              "new_status": "血肿持续扩大",
+              "new_summary": "拖延送医错失早期控压窗"
+            }
+          ]
+        },
+        {
+          "evolution_text": "120 平稳担架送入卒中中心，头颅 CT 证实**左侧丘脑急性出血（约 12 mL，未破入脑室）**。急诊静脉可控降压将收缩压平稳维持在 140 mmHg 左右，48 小时复查血肿未扩大，神志转清。",
+          "vitals": "BP 138/82 mmHg | HR 74次/分 | SpO2 98% | 意识清晰，右侧肢体肌力 III 级",
+          "clues": [
+            {
+              "label": "核对出院前针对高血压晨峰与便秘的防复发指导",
+              "detail": "医生指出本次诱因明确为“晨起漏服长效降压药 + 寒冷刺激 + 便秘用力屏气”，须系统纠正。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "老人康复出院后，为预防高血压脑出血再次发生，最关键的居家日常策略是？",
+          "choices": [
+            {
+              "text": "规范使用长效降压药控制晨起血压峰，冬季卫生间注意保暖，饮食与缓泻药保持排便通畅勿屏气",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "晨起血压骤升与排便屏气（Valsalva 动作）叠加寒冷血管收缩是老年人脑出血的经典导火索，规律长效控压、防寒与治便秘三管齐下能极大降低再出血风险。",
+              "new_status": "截断晨峰诱因",
+              "new_summary": "长效控压保暖并杜绝排便屏气"
+            },
+            {
+              "text": "今后只在白天感到头晕发胀时才临时吃一片降压药，早起没有不舒服就不必急着服药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "高血压绝大多数时候并无明显头晕症状，按感觉临时服药会导致血压大幅波动与失控晨峰，是再发脑出血的重要推手。",
+              "new_status": "波动控压隐患",
+              "new_summary": "凭感觉服药难控清晨血压峰"
+            },
+            {
+              "text": "每天清晨空腹先去室外零下环境快走半小时锻炼血管弹性，回来后再排便并吃早饭服药",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "寒冬清晨未服药即直接暴露于严寒环境剧烈活动，会诱发交感剧烈兴奋与血压飙升，脑出血既往史患者应先规律服药、待气温回升后再温和运动。",
+              "new_status": "寒冷刺激风险",
+              "new_summary": "严寒晨练极易再推高血压"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高血压晨峰叠加如厕屏气诱发急性丘脑出血",
+        "tagline": "冬晨如厕偏麻嗜睡莫扶行，侧卧禁喂药速呼 120",
+        "myth_buster": "脑出血高危老人居家突发头痛偏瘫与呕吐时，切忌喂服降压药或糖水，更切忌搀扶走楼梯；稳定侧卧护气道并由 120 平稳担架转运才能防误吸与血肿扩大。",
+        "call_120_script": "64 岁高血压男性冬晨如厕突发头痛、呕吐、嗜睡及右侧偏麻无力，家测血压 214/118 mmHg，高度怀疑急性脑出血，请派担架急救。",
+        "guideline_ref": "Greenberg SM, Ziai WC, Cordonnier C, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke 2022（PMID: 35579034）"
+      }
+    },
+    {
+      "id": "cv_field_congenital_long_qt_syncope",
+      "slot_label": "V22",
+      "zone": "field_transport",
+      "zone_key": "field_transport",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "08:25",
+      "scene": "早高峰地铁换乘站台 · 通勤途中",
+      "person": "32岁 · 女性 · 外企法务专员",
+      "opening_quote": "“刚听到进站广播急响一声，眼前突然一黑摔在地上抽了十几秒，现在完全清醒了，大概是节食低血糖吧？”",
+      "soup_surface": "患者早高峰赶地铁时突发短暂意识丧失倒地，目击者称其面色青紫、四肢短暂抽动约 20 秒后自行苏醒，无舌咬伤与尿失禁；患者自认连日节食加班致低血糖，打算喝罐甜饮直接去公司开会。",
+      "background_story": "既往体健，近 3 天因支原体咳嗽自行按药店推荐口服**克拉霉素**每日 2 次，同时近一周严格低碳节食并服用排湿利尿代茶饮；其亲妹妹 26 岁时曾在夜间闹钟惊醒后突发不明原因猝死。",
+      "initial_vitals": "意识完全清醒 | 站台血压 108/68 mmHg | HR 64次/分（偶发早搏）| 指尖血糖 5.1 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "站台突晕抽动自醒但血糖正常",
+      "initial_summary": "服大环内酯药 · 亲属年轻猝死史",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问既往心电图与本次晕厥触发细节",
+              "detail": "患者回忆两年前入职体检心电图曾备注“QT 间期临界偏长建议复查”，因无症状未管；本次晕厥前并无长时间站立闷热或恶心出冷汗先兆，而是在刺耳鸣笛响起瞬间突然失去意识。",
+              "score_delta": -20,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            },
+            {
+              "label": "核对药包清单与近三天饮食状况",
+              "detail": "随身药袋装有克拉霉素片及含番泻叶利尿成分的减肥茶，近两天频繁腹泻 4 次、进食极少，偶感心慌漏跳。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对血糖正常、合并年轻亲属猝死史及高危用药的站台晕厥白领，现场最稳妥的安排是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即停服克拉霉素与减肥茶，原地静坐勿独自乘车，由站务协助呼救 120 送急诊查心电图与血钾",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "无前驱症状的突发抽搐性晕厥、听觉惊吓诱发、亲属年轻猝死史叠加克拉霉素与腹泻低钾，高度提示隐匿性长 QT 综合征诱发短暂尖端扭转型室速；随时可能再次发作室颤猝死，须立即停药并就近监护急诊。",
+              "new_status": "拦截室颤风险",
+              "new_summary": "停致心律失常药并急查心电电解质"
+            },
+            {
+              "text": "既然已经完全清醒且血压平稳，先喝一瓶含糖功能饮料提神，独自搭地铁去公司并继续按疗程服药",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "克拉霉素叠加低钾已将心室复极推向悬崖边缘，继续服药并独自通勤途中再次触发持续尖端扭转型室速演变为心室颤动，因缺乏即时除颤抢救无效猝死。",
+              "new_status": "途中室颤猝死",
+              "new_summary": "续服克拉霉素诱发致命室颤"
+            },
+            {
+              "text": "判断为神经科原发性癫痫发作，回家卧床休息两天后再去门诊预约常规脑电图检查即可",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "心源性阿-斯综合征极易因脑缺氧伴发短暂抽搐而被误判为癫痫；未及时停药补钾及心电监护，患者回家后夜间再次发作恶性室性心律失常猝死。",
+              "new_status": "误当癫痫猝死",
+              "new_summary": "漏诊长 QT 夜间突发心跳骤停"
+            }
+          ]
+        },
+        {
+          "illustration": "illustrations/lqts_ecg_prolonged_qt.jpg",
+          "evolution_text": "120 送入急诊心电监护，12 导联心电图证实 **QTc 显著延长至 568 ms**（女性参考 <460 ms）伴深大倒置 T 波与 T 波电交替，血钾 **2.8 mmol/L**（参考 3.5–5.5）、血镁 0.62 mmol/L（参考 0.75–1.02）。急诊立即静脉补镁补钾并停用克拉霉素，转心内科电生理专科。",
+          "vitals": "BP 112/70 mmHg | HR 68次/分 | 血钾 4.2 mmol/L | 血镁 0.94 mmol/L | QTc 回落至 492 ms",
+          "clues": [
+            {
+              "label": "核对基因检测与电生理团队长期防猝死建议",
+              "detail": "心内科评估提示先天性长 QT 综合征（2 型可能，听觉刺激敏感），已送基因检测并启动纳多洛尔/普萘洛尔等 β 受体阻滞剂评估。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于明确存在隐匿性先天性长 QT 综合征的年轻上班族，今后终身最核心的安全防线是？",
+          "choices": [
+            {
+              "text": "规律服用专科推荐的 β 受体阻滞剂，严避所有延长 QT 间期的药物，防止低钾低镁并筛查直系亲属",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "先天性长 QT 综合征的核心防猝死策略包括：规律使用非选择性 β 受体阻滞剂、就诊开药前主动核对禁用药物清单（避开大环内酯类、喹诺酮类等）、严防腹泻利尿致低钾低镁及直系亲属心电/基因筛查。",
+              "new_status": "终身防猝死",
+              "new_summary": "规范护心并严避 QT 延长药物"
+            },
+            {
+              "text": "既然停用克拉霉素后未再晕厥，说明只是单纯药疹过敏，今后无需长期服药也不必提醒家人筛查",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "停药补钾后基线 QTc 仍高达 492 ms 且有年轻直系亲属猝死史，高度提示遗传性离子通道病，放弃专科护心治疗与家族筛查存在极高再发猝死风险。",
+              "new_status": "忽视遗传猝死",
+              "new_summary": "停药后基线仍长需长期干预"
+            },
+            {
+              "text": "今后发烧感冒一概避免使用任何抗生素，但继续喝排湿利尿减肥茶与熬夜喝浓咖啡不影响心脏",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "排湿利尿腹泻造成的低钾低镁与过量咖啡因交感兴奋均可直接诱发恶性室性心律失常；抗感染只需在医生指导下选用不延长 QT 的安全抗菌药即可。",
+              "new_status": "低钾诱发隐患",
+              "new_summary": "利尿低钾与浓咖啡均极危险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "隐匿性先天性长 QT 综合征（LQTS）叠加克拉霉素与低钾诱发心源性晕厥",
+        "tagline": "惊响突晕别只怪低血糖，查清 QT 避雷药物保命",
+        "myth_buster": "无前兆的突发晕厥抽动伴年轻亲属猝死史绝非普通低血糖或癫痫；大环内酯类抗生素叠加腹泻低钾可瞬间引爆隐匿性长 QT 综合征致室颤猝死。",
+        "call_120_script": "32 岁女性服克拉霉素及腹泻后在地铁站突发无前兆晕厥抽动 20 秒自醒，有亲属年轻猝死史，需急诊查 12 导联心电图与电解质防恶性心律失常。",
+        "guideline_ref": "Wilde AAM, Amin AS, Postema PG. Diagnosis, management and therapeutic strategies for congenital long QT syndrome. Heart 2022（PMID: 34039680）"
+      }
+    },
+    {
+      "id": "cv_er_percheron_artery_infarct",
+      "slot_label": "V23",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "11:35",
+      "scene": "综合医院急诊抢救区 · 中午转入",
+      "person": "53岁 · 男性 · 贸易公司总经理",
+      "opening_quote": "“他在办公室趴桌上怎么叫都哼两声又睡过去，眼睛上下转不动，刚才查头颅平扫 CT 说是正常的。”",
+      "soup_surface": "患者 2 小时前在办公桌前突发深度嗜睡、言语简短迷糊，强唤醒后反复问同一句话且记忆无法留存；四肢均可对称抬起，首次急诊头颅平扫 CT 未见明显异常，家属怀疑昨晚误服了安眠药。",
+      "background_story": "高血压 9 年、2 型糖尿病 5 年、高脂血症 7 年；1 年前曾查出偶发心房颤动未启动抗凝。无安眠药处方，办公室未发现异常药瓶，平时无酗酒及精神病史。",
+      "initial_vitals": "BP 162/94 mmHg | HR 92次/分（偶有不齐）| SpO2 97% | 指尖血糖 7.8 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "突发昏睡失忆但首次 CT 阴性",
+      "initial_summary": "上下眼动受限 · 四肢肌力对称",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核神经定位查体与毒理初筛",
+              "detail": "患者昏睡但可唤醒，双眼**垂直上下凝视明显受限**，水平眼球运动尚可，新近记忆严重丧失（1 分钟即忘）；尿毒理与血乙醇、血氨及动脉血气均正常。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "联系放射科加做急诊头颅多模态 MRI（含 DWI）",
+              "detail": "神经科医生指出，首次头颅平扫 CT 对早期脑干及深部丘脑小穿支急性缺血敏感度极低，急诊 MRI 可在 15 分钟内明确深部对称梗死。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对毒理代谢阴性、平扫 CT 正常却伴垂直眼动受限的突发昏睡，急诊最恰当的下一步是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即按急性卒中流程急行头颅 MRI（DWI）与 MRA，在时间窗内评估静脉溶栓并排查心源性栓塞",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "意识波动、垂直凝视麻痹与急性记忆丧失三联征是双侧旁正中丘脑对称梗死的经典临床画像；早期平扫 CT 常完全正常，急诊 DWI-MRI 才能及时确诊并抓住 4.5 小时溶栓窗。",
+              "new_status": "急诊 MRI 定案",
+              "new_summary": "捕捉深部丘脑急性缺血窗"
+            },
+            {
+              "text": "既然平扫 CT 正常且四肢有力，按疑似镇静药物过量静脉推注氟马西尼并留观待其自然睡醒",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "延误确诊错失溶栓窗，双侧丘脑完全梗死遗留永久重度记忆丧失与淡漠失能。",
+              "feedback": "将其误判为安眠药过量而盲目等待苏醒，不仅氟马西尼无效甚至可能诱发抽搐，更会彻底错失双侧丘脑再灌注时间窗，导致永久性丘脑性痴呆与淡漠。",
+              "new_status": "遗留永久失忆",
+              "new_summary": "误当服药错失双丘脑溶栓窗"
+            },
+            {
+              "text": "先收入精神心理科排查急性分离转换障碍，暂予心理疏导并预约下周门诊复查头颅平扫 CT",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "误转精神科延误血管救治，双侧旁正中丘脑不可逆坏死致终身记忆与觉醒障碍。",
+              "feedback": "双眼垂直凝视麻痹是明确的中脑-丘脑器质性神经体征，绝非心理因素；转科延误将造成不可逆双侧丘脑坏死。",
+              "new_status": "器质卒中漏诊",
+              "new_summary": "忽略眼动体征延误急性卒中"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊头颅 MRI-DWI 清晰显示**双侧旁正中丘脑对称性急性高信号梗死灶**（经典单干变异动脉闭塞形态），发病刚好 3 小时 10 分，团队立即给予静脉溶栓。次日患者觉醒明显改善，垂直眼动逐步恢复。",
+          "vitals": "BP 136/82 mmHg | HR 80次/分 | SpO2 98% | 可正常对答，记忆逐步改善",
+          "clues": [
+            {
+              "label": "核对住院期间病因溯源检查结果",
+              "detail": "72 小时动态心电图明确捕获多阵心房颤动，心脏超声未见黏液瘤，确诊心源性小动脉栓塞。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "明确病因并进入恢复期后，预防此类隐匿性双侧丘脑卒中再发最关键的措施是？",
+          "choices": [
+            {
+              "text": "按评估时窗启动长期规范口服抗凝治疗，同步强化控制血压、血糖与血脂并跟进认知康复",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "单干供血双侧丘脑的解剖变异使得单枚心源性小栓子即可造成双侧对称重创；规范抗凝与三高管理是防止再次大血管或脑干栓塞的根本。",
+              "new_status": "规范抗凝防再发",
+              "new_summary": "心源性卒中长期抗凝护航"
+            },
+            {
+              "text": "既然本次梗死灶体积较小，单靠每日服用小剂量阿司匹林即可无需再启用口服抗凝药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "房颤合并卒中病史者的年再发卒中风险极高，阿司匹林保护力度远不足以替代抗凝治疗。",
+              "new_status": "抗栓方案降级",
+              "new_summary": "单用阿司匹林难防房颤再栓"
+            },
+            {
+              "text": "出院后每晚服用强效苯二氮䓬类安眠药保证深度睡眠，以加速丘脑觉醒中枢自我修复",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "强效镇静催眠药会加重丘脑梗死后的嗜睡、认知迟钝与跌倒风险，应通过昼夜节律管理与认知康复促进恢复。",
+              "new_status": "镇静加重嗜睡",
+              "new_summary": "安眠药恶化认知与觉醒障碍"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Percheron 动脉闭塞致双侧旁正中丘脑梗死（Artery of Percheron infarction）",
+        "tagline": "昏睡失忆加眼上下不动，平扫 CT 正常速查 MRI",
+        "myth_buster": "经典神经科名例 Percheron 动脉闭塞由单根变异穿支供血双侧丘脑，起病常无偏瘫、早期 CT 常阴性，极易误当服药昏睡或精神异常；急诊 DWI-MRI 是破案关键。",
+        "call_120_script": "53 岁三高房颤男性突发昏睡、急性失忆与双眼垂直凝视受限 2 小时，平扫 CT 阴性但高度怀疑双侧丘脑急性卒中，需急诊 MRI 评估溶栓。",
+        "guideline_ref": "Kichloo A, Jamal SM, Zain EA, et al. Artery of Percheron Infarction: Clinical Presentation and Outcomes. Neurol Clin Pract 2024（PMID: 38585441）"
+      }
+    },
+    {
+      "id": "cv_er_aortoenteric_fistula_herald",
+      "slot_label": "V24",
+      "zone": "er_surgery",
+      "zone_key": "er_surgery",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "02:15",
+      "scene": "三甲医院急诊外科抢救室 · 凌晨就诊",
+      "person": "66岁 · 男性 · 退休机械厂厂长",
+      "opening_quote": "“半夜突然吐了一大口暗红血还拉了黑便，刚才出了一身冷汗，现在好像不吐了、人也缓过来了。”",
+      "soup_surface": "患者 1 小时前突发呕血约 300 mL 伴柏油样黑便及短暂头晕；经急诊快速补液后目前未再呕血，血压回升至 116/72 mmHg，急诊初步拟按“消化性溃疡出血”静滴抑酸药收消化科留观。",
+      "background_story": "高血压 16 年、高脂血症 10 年、冠心病 5 年；**3 年前因腹主动脉瘤接受了腹主动脉腔内覆膜支架修复术（EVAR）**，近 1 个月偶有不明原因低热与轻度腰背隐痛未就诊。长期服阿司匹林与阿托伐他汀。",
+      "initial_vitals": "T 37.9°C | BP 116/72 mmHg | HR 104次/分 | SpO2 98% | Hb 98 g/L（参考 130–175）",
+      "initial_severity_key": "very_high",
+      "initial_title": "腹主动脉支架术后呕血暂止",
+      "initial_summary": "低热伴腰背隐痛 · 休克前期预警",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对急查血常规、炎性指标及既往手术记录",
+              "detail": "WBC 13.8×10⁹/L（参考 3.5–9.5），CRP 76 mg/L（参考 <5），血红蛋白较半年前下降 34 g/L；既往腹主动脉支架近端紧邻十二指肠水平部。",
+              "score_delta": -20,
+              "red_flags": [
+                "aortic_catastrophe",
+                "shock"
+              ]
+            },
+            {
+              "label": "评估腹部查体与双下肢搏动",
+              "detail": "中腹部深压痛伴搏动性肿块感，无板状腹，双足背动脉搏动对称。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对有腹主动脉支架史且伴低热的上消化道出血患者，急诊当下最关键的排查与处理是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即双通道备血并急行全腹血管增强 CTA，同步通知血管外科急会诊并启动经验性广谱抗感染",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "凡有主动脉重建或腔内支架史者出现消化道出血，在排除前均须首要怀疑继发性主动脉-肠瘘；首次中等量出血后暂止常为致命的“哨兵出血”，须趁稳定期立即急查 CTA 并由血管外科紧急干预。",
+              "new_status": "锁定致命哨兵血",
+              "new_summary": "备血急查 CTA 联动血管外科"
+            },
+            {
+              "text": "按普通胃溃疡出血收入消化科静滴奥美拉唑保守观察，等明日白天再择期做普通胃镜检查",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "主动脉-肠瘘的“哨兵出血”只是血栓暂时堵住瘘口的假象，收入普通病房保守等待数小时后瘘口血栓脱落，高压主动脉血流瞬间灌满胃肠道，患者在病房突发失血性休克猝死。",
+              "new_status": "大出血休克致死",
+              "new_summary": "哨兵出血后爆发灾难性大出血"
+            },
+            {
+              "text": "趁出血暂止尽快安排普通胃镜进镜至十二指肠，若见附着血痂即钳取活检明确溃疡性质",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在未行 CTA 排除主动脉-肠瘘前贸然行胃镜充气或钳夹十二指肠水平部血痂，会直接扯掉暂时封堵主动脉破口的血栓，当场引发不可控喷射性大出血死亡。",
+              "new_status": "活检扯破主动脉",
+              "new_summary": "盲目胃镜扰动血栓致当场大出血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "全腹增强 CTA 明确显示**腹主动脉支架周围积气伴软组织增厚，十二指肠水平部与主动脉瘤壁界限消失、造影剂外渗入肠腔**。血管外科紧急实施腔内覆膜支架桥接止血控制大出血，并联合广谱静脉抗菌药控制感染。",
+          "vitals": "BP 122/74 mmHg | HR 84次/分 | SpO2 98% | Hb 102 g/L（输血后稳定）",
+          "clues": [
+            {
+              "label": "核对多学科后续确定性修补与抗感染计划",
+              "detail": "血管外科与普外科指出，急诊腔内封堵先挽救了生命，但因原支架存在肠道细菌污染，后续需足疗程针对性抗感染并评估确定性外科修补。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "急诊止血脱险进入病房后，针对这一移植物感染相关性瘘管，最规范的后续策略是？",
+          "choices": [
+            {
+              "text": "依据血培养规范长程静脉抗感染，联合血管与胃肠外科评估二期确定性修补及长期严密随访",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "腔内支架桥接虽能迅速救命，但受肠道污染的移植物极易导致持续败血症与再发瘘管出血，须多学科联合制定长程靶向抗感染及择期确定性手术方案。",
+              "new_status": "多学科根治规划",
+              "new_summary": "控感染并推进确定性修补"
+            },
+            {
+              "text": "既然呕血已经停止且体温退至正常，住院五天后即可停用所有抗菌药出院无需再复查影像",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "移植物表面生物膜感染极难在 5 天内清除，过早停药必然导致隐匿脓毒症复燃与灾难性再发消化道大出血。",
+              "new_status": "感染再瘘风险",
+              "new_summary": "过早停抗感染极易再次破裂"
+            },
+            {
+              "text": "为防止新置入支架内长血栓，术后立即给予双联抗血小板联合治疗剂量低分子肝素强效抗栓",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "活动性动脉-消化道瘘刚桥接止血后盲目叠加三联强抗栓会显著升高致命再出血风险，抗栓决策须由血管外科严密个体化把关。",
+              "new_status": "再出血隐患",
+              "new_summary": "过度抗栓增加瘘口再出血"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "继发性主动脉-肠瘘伴“哨兵出血”（Secondary aortoenteric fistula，EVAR 术后）",
+        "tagline": "主动脉支架后呕血暂止，先查 CTA 严防致命二波出血",
+        "myth_buster": "有腹主动脉手术或支架史者突发消化道出血，哪怕只吐一口便暂时止住，也极可能是“哨兵出血”；绝不可当普通胃溃疡留观或盲目钳夹血痂，须立即急查增强 CTA。",
+        "call_120_script": "66 岁腹主动脉支架术后男性突发呕血黑便伴低热与腰背隐痛，高度怀疑继发性主动脉-肠瘘哨兵出血，需急诊备血行腹部 CTA 并联动血管外科。",
+        "guideline_ref": "Antoniou GA, Koutsias S, Antoniou SA, et al. Secondary aortoenteric fistula after endovascular aortic interventions. J Vasc Interv Radiol 2008（PMID: 18341942）; Vasc Endovascular Surg 2024（PMID: 37608725）"
+      }
+    },
+    {
+      "id": "cv_er_pres_hypertensive_crisis",
+      "slot_label": "V25",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "17:45",
+      "scene": "综合医院急诊抢救室 · 傍晚送入",
+      "person": "43岁 · 男性 · 连锁餐饮区域督导",
+      "opening_quote": "“他下午先喊后脑勺炸痛、说眼前一片白雾看不见东西，刚到医院门口突然倒地浑身抽搐了。”",
+      "soup_surface": "患者连续一周出差熬夜后突发剧烈枕部头痛与双眼视物模糊（仅剩光感），送至急诊即发生全身强直-阵挛发作 1 分钟，现处于发作后意识模糊；初测血压极度飙升。",
+      "background_story": "原发性高血压 7 年，平时血压多在 160/100 mmHg，近 2 周出差忘带降压药完全停药；既往无癫痫史、无眼科疾病及外伤史，头颅平扫 CT 排除脑出血。",
+      "initial_vitals": "BP 224/126 mmHg | HR 112次/分 | SpO2 96% | 瞳孔等大对光反射灵敏 | 眼底无视网膜脱离",
+      "initial_severity_key": "critical",
+      "initial_title": "极度高血压伴失明与突发抽搐",
+      "initial_summary": "瞳孔对光正常 · 枕部剧痛发作",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核急诊头颅 MRI（FLAIR 与 DWI 序列）",
+              "detail": "FLAIR 序列清晰显示**双侧顶叶、枕叶皮层下白质对称性大片高信号水肿**，对应 DWI 未见弥散受限（ADC 值升高），提示典型血管源性水肿而非急性细胞毒性脑梗死。",
+              "score_delta": -16,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "检查急查肾功能、尿常规与血小板",
+              "detail": "血肌酐 118 μmol/L（参考 57–111），血小板 214×10⁹/L（参考 125–350），无溶血碎片红细胞，指尖血糖 6.4 mmol/L（参考 3.9–6.1）。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "结合极度高血压、皮质盲与双侧顶枕叶血管源性水肿影像，抢救室最核心的处置策略是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即静脉泵入可控降压药（首小时平稳下调 20%–25%），同步予抗癫痫药控制抽搐并严密监护",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "高血压急症突破脑血管自动调节上限诱发双侧顶枕叶血管源性水肿，表现为头痛、皮质盲（瞳孔对光正常）与抽搐；核心治疗是尽快静脉可控平稳降压并控制癫痫，切忌按脑梗死放任极高电压不降。",
+              "new_status": "平稳控压消肿",
+              "new_summary": "静脉降压联合抗痫逆转脑水肿"
+            },
+            {
+              "text": "担心是双侧后循环大面积脑梗死，按允许性高血压原则暂不降压，放任血压维持在 220 以上观察",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "DWI 无弥散受限已明确为血管源性水肿而非缺血性脑梗死；放任 224/126 mmHg 极度高血压持续冲击脑微循环，会迅速诱发广泛脑出血、难治性癫痫持续状态与脑疝死亡。",
+              "new_status": "继发脑出血脑疝",
+              "new_summary": "放任极高电压致水肿恶化出血"
+            },
+            {
+              "text": "立即静推大剂量短效降压药在 10 分钟内把血压快速压至 110/70 mmHg，以彻底消除脑水肿",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "长期高血压患者脑血流自动调节曲线右移，10 分钟内暴降血压超过 40% 会反过来诱发脑分水岭区低灌注缺血与急性肾损伤；降压必须静脉可控、循序渐进。",
+              "new_status": "骤降诱发脑缺血",
+              "new_summary": "降压过猛反伤脑灌注与肾脏"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉泵入尼卡地平平稳降压（首小时降至 172/98 mmHg，24 小时内渐降至 145/86 mmHg）联合左乙拉西坦控制发作后，次日患者未再抽搐，双眼视力完全恢复至 1.0，头痛消退。",
+          "vitals": "BP 142/84 mmHg | HR 78次/分 | SpO2 99% | 意识清晰，双目视力完全恢复",
+          "clues": [
+            {
+              "label": "核对出院前复查头颅 MRI 与降压方案",
+              "detail": "1 周后复查 FLAIR 双侧顶枕叶水肿基本完全吸收，确诊典型可逆性后部脑病综合征，无残留结构性癫痫灶。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "患者视力与脑水肿完全逆转准备出院，关于长期预防复发与用药管理最恰当的是？",
+          "choices": [
+            {
+              "text": "规律坚持长效降压药并筛查继发性高血压病因，出差常备药盒防漏服，抗癫痫药遵医嘱短期渐停",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "本病只要及时控压大多完全可逆，通常无需终身服用抗癫痫药；核心是排查肾性或内分泌性继发高血压并彻底杜绝擅自停降压药。",
+              "new_status": "完全逆转控压",
+              "new_summary": "杜绝停药反跳并排查继发病因"
+            },
+            {
+              "text": "既然复查脑水肿已完全消退且视力恢复，说明属于一过性眼疲劳，出院后血压略高也无需天天服药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "忽视血压长期达标极易再次触发高血压急症，复发时可能直接并发脑出血或不可逆脑梗死。",
+              "new_status": "复发危象隐患",
+              "new_summary": "未规律控压随时可再发急症"
+            },
+            {
+              "text": "本次曾发生抽搐必须终身服用三种联合抗癫痫药，而降压药只需在头痛发胀时临时吃即可",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "这是本末倒置：本病抽搐由急性高血压水肿诱发，水肿消退且无癫痫灶者多可短期停抗癫痫药，真正必须长期规律坚持的是降压治疗。",
+              "new_status": "主次颠倒误区",
+              "new_summary": "重抗痫轻降压无法防危象复发"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "高血压急症诱发可逆性后部脑病综合征（PRES）",
+        "tagline": "高压失明抽搐看顶枕水肿，平稳静脉降压可逆转",
+        "myth_buster": "高血压急症突发双眼失明（瞳孔对光正常）伴抽搐并非都是脑梗死；MRI 证实双侧顶枕叶血管源性水肿后应平稳可控静脉降压，切忌按脑梗放任 220 以上高压不降。",
+        "call_120_script": "43 岁停降压药男性血压 224/126 mmHg，突发枕部剧痛、双眼失明伴全身抽搐，高度怀疑高血压急症并发可逆性后部脑病，需立即抢救控压。",
+        "guideline_ref": "Fugate JE, Rabinstein AA. Posterior reversible encephalopathy syndrome: clinical and radiological manifestations, pathophysiology, and outstanding questions. Lancet Neurol 2015（PMID: 26184985）; Lancet Neurol 2025（PMID: 40818477）"
+      }
+    },
+    {
+      "id": "cv_ward_zieve_syndrome",
+      "slot_label": "V26",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "14:10",
+      "scene": "消化与综合内科病房 · 疑难黄疸溶血会诊",
+      "person": "48岁 · 男性 · 酒类渠道销售总监",
+      "opening_quote": "“大夫，我这几天眼珠发黄、右上腹胀痛、乏力得走不动路，查血说血红蛋白掉到 78，是不是溶血或胆管堵了？”",
+      "soup_surface": "患者连续半月商务宴请大量饮白酒后突发明显黄疸、乏力与右上腹隐痛；入院急查示重度高甘油三酯、贫血与胆红素升高，值班医生正犹豫要不要大剂量糖皮质激素治溶血或急诊 ERCP 取石。",
+      "background_story": "高甘油三酯血症 6 年、脂肪肝 8 年、高血压 5 年，每日饮高度白酒 250–400 mL 已逾 10 年；无胆结石史、无蚕豆病及自身免疫病史，近两周未服特殊抗生素或中药。",
+      "initial_vitals": "T 37.2°C | BP 134/82 mmHg | HR 96次/分 | SpO2 98% | 巩膜明显黄染，肝肋下 3 cm 轻触痛",
+      "initial_severity_key": "moderate",
+      "initial_title": "酗酒后黄疸贫血伴极高血脂",
+      "initial_summary": "腹痛乏力 · 胆红素血脂同飙升",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对溶血全套、血脂与肝胆超声影像",
+              "detail": "Hb 78 g/L（参考 130–175），网织红细胞 8.4%（参考 0.5–1.5%），**直接抗人球蛋白试验（Coombs）阴性**；总胆红素 146 μmol/L（参考 3.4–20.5），甘油三酯 **19.8 mmol/L**（参考 <1.7）；超声示重度脂肪肝，**肝内外胆管无扩张、无结石**。",
+              "score_delta": -14
+            },
+            {
+              "label": "复核外周血涂片与肝功能比值",
+              "detail": "血涂片见少量棘形红细胞与球形红细胞，无破碎红细胞；AST 192 U/L、ALT 74 U/L，血小板 168×10⁹/L（参考 125–350）。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "结合 Coombs 阴性溶血、重度高脂血症与无胆道梗阻的影像特征，病房最恰当的核心处理是？",
+          "time_advance_min": 35,
+          "choices": [
+            {
+              "text": "立即严格戒酒，予补液、营养保肝与必要时输血支持，监测胰酶并避免不必要的激素与 ERCP",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "长期酗酒诱发“黄疸+重度高脂血症+Coombs 阴性溶血性贫血”经典三联征，即 Zieve 综合征；戒酒与支持治疗后多在数周内自发缓解，切忌盲目大剂量激素或无指征 ERCP。",
+              "new_status": "精准识别免误治",
+              "new_summary": "戒酒支持治疗并避开激素陷阱"
+            },
+            {
+              "text": "按自身免疫性溶血性贫血叠加重症酒精性肝炎，立即大剂量静脉甲泼尼龙冲击治疗两周",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "本病 Coombs 阴性并非免疫介导，糖皮质激素不仅对溶血无效，反而会进一步推高甘油三酯、诱发急性重症胰腺炎、加重消化道出血与感染风险。",
+              "new_status": "激素诱发胰腺炎",
+              "new_summary": "盲用激素推高血脂与感染风险"
+            },
+            {
+              "text": "虽超声未见结石仍高度怀疑隐匿胆总管微结石梗阻，立即安排急诊 ERCP 切开取石减黄",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "肝内外胆管毫无扩张时行无指征 ERCP 既无法退黄，反而叠加高甘油三酯背景极易诱发重症 ERCP 术后急性胰腺炎与穿孔出血。",
+              "new_status": "医源性胰腺炎",
+              "new_summary": "无梗阻行 ERCP 徒增重度风险"
+            }
+          ]
+        },
+        {
+          "evolution_text": "严格戒酒、静脉补液及维生素 B1/叶酸支持治疗 2 周后，未用激素亦未行有创操作，患者巩膜黄染明显消退，血红蛋白回升至 106 g/L，甘油三酯自然回落至 3.6 mmol/L。",
+          "vitals": "BP 126/78 mmHg | HR 74次/分 | Hb 106 g/L | 总胆红素 34 μmol/L | TG 3.6 mmol/L",
+          "clues": [
+            {
+              "label": "核对出院前肝脂代谢与戒酒随访评估",
+              "detail": "复查肝脏弹性成像提示早期酒精性肝纤维化，医生强调若再次复饮极易重演溶血黄疸并诱发高脂血症胰腺炎。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "经历过这一经典酒精相关代谢溶血危象后，患者出院后最根本的长期管理策略是？",
+          "choices": [
+            {
+              "text": "终身严格戒酒并规范管理血脂血压，定期复查血常规、肝功能及肝脏弹性评估防肝硬化进展",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "彻底戒酒是阻断本综合征复发及逆转早期酒精性肝纤维化的唯一根本途径，同时需持续管理高脂血症与高血压等代谢基础病。",
+              "new_status": "戒酒稳控代谢",
+              "new_summary": "彻底戒酒防溶血与肝硬化"
+            },
+            {
+              "text": "今后应酬改喝低度红酒或啤酒替代高度白酒，只要喝前先吃两粒保肝药就能避免再次黄疸溶血",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "任何酒类的核心致病成分都是乙醇，所谓保肝药无法抵消酒精对肝细胞膜与红细胞脂质代谢的破坏，复饮必然导致复发与肝硬化。",
+              "new_status": "复饮复发风险",
+              "new_summary": "低度酒与保肝药均不能防复发"
+            },
+            {
+              "text": "既然这次不吃激素也能自愈，今后即便再出现眼黄乏力也无需住院，自己多吃补血保健品即可",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "再次发作时常伴发重度高甘油三酯血症性急性胰腺炎、重度贫血或急性肝衰竭，切不可掉以轻心自行居家硬扛。",
+              "new_status": "延误危象隐患",
+              "new_summary": "再发常合并重症胰腺炎风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Zieve 综合征（酗酒相关黄疸、重度高脂血症与 Coombs 阴性溶血性贫血三联征）",
+        "tagline": "酗酒黄疸溶血高血脂，先戒酒支持莫乱用激素",
+        "myth_buster": "经典内科名例 Zieve 综合征表现为酗酒后黄疸、高甘油三酯与 Coombs 阴性溶血；误当自免溶血用大剂量激素或误当梗阻做 ERCP 反而极易诱发重症胰腺炎。",
+        "call_120_script": "48 岁长期饮酒男性突发黄疸、重度贫血与极高甘油三酯，无胆管扩张，需消化内科住院戒酒支持并监测胰腺炎风险。",
+        "guideline_ref": "Atypical Presentation of Zieve Syndrome: A Case Report and Literature Review. Cureus 2025（PMID: 40520833）; Cureus 2026（PMID: 41982369）"
+      }
+    },
+    {
+      "id": "cv_ward_flutter_1to1_propafenone",
+      "slot_label": "V27",
+      "zone": "ward_cardio",
+      "zone_key": "ward_cardio",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "16:05",
+      "scene": "心内科住院病房 · 药物复律监护",
+      "person": "57岁 · 男性 · 物流公司副总",
+      "opening_quote": "“刚推完转复心律的药不到二十分钟，我胸口突然像打鼓一样快得喘不上气，眼前一阵发黑！”",
+      "soup_surface": "患者因新发典型心房扑动（原本 2:1 下传，心室率 148 次/分）入院拟行药物复律；值班医师未先给予房室结阻滞剂便直接静脉推注了普罗帕酮，20 分钟后患者突发极速宽 QRS 心动过速伴血压骤降、冷汗淋漓。",
+      "background_story": "高血压 11 年、高脂血症 7 年，心脏超声提示左室射血分数 60%、无陈旧心肌梗死及结构性心脏病；入院时心电图呈典型锯齿状扑动波（心房率约 296 次/分，2:1 下传）。",
+      "initial_vitals": "BP 76/48 mmHg | HR 228次/分（规整宽 QRS 波）| SpO2 93% | 面色苍白、四肢湿冷",
+      "initial_severity_key": "near_death",
+      "initial_title": "静推复律药后心率反飙至二百三",
+      "initial_summary": "宽波极速心动过速 · 血压崩溃休克",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "对比用药前后 12 导联心电图波形演变",
+              "detail": "静推普罗帕酮前心房扑动率 296 次/分（2:1 下传，室率 148）；用药后心房率减慢至 228 次/分，但经房室结变为 **1:1 全部下传**，且因普罗帕酮减慢室内传导使 QRS 增宽至 152 ms，酷似室性心动过速。",
+              "score_delta": -20,
+              "red_flags": [
+                "malignant_arrhythmia",
+                "shock"
+              ]
+            },
+            {
+              "label": "评估患者神志与末梢循环状态",
+              "detail": "患者意识模糊、大汗、血压持续 74/46 mmHg，处于明显血流动力学不稳定休克状态。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对心室率 228 次/分伴低血压休克的危急宽 QRS 心动过速，病房当下最首要的抢救操作是？",
+          "time_advance_min": 10,
+          "choices": [
+            {
+              "text": "立即在充分镇静支持下实施同步直流电复律，迅速终止极速心律并恢复有效血压灌注",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "无论宽 QRS 极速心动过速是室速还是 Ic 类抗心律失常药诱发的心房扑动 1:1 伴室内差传，只要合并低血压休克或意识障碍等血流动力学不稳定，唯一首选救命操作就是立即同步直流电复律。",
+              "new_status": "电复律救回",
+              "new_summary": "迅速终止 1:1 下传稳住循环"
+            },
+            {
+              "text": "考虑首次普罗帕酮剂量不够未能转复窦律，立即追加第二支普罗帕酮静脉推注再次尝试复律",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在 Ic 类药物已诱发 1:1 房室传导与严重钠通道阻滞休克时追加普罗帕酮，会进一步抑制心肌收缩力与室内传导，迅速诱发难治性心室颤动与电机械分离死亡。",
+              "new_status": "加药诱发室颤",
+              "new_summary": "追加 Ic 药致不可逆循环崩溃"
+            },
+            {
+              "text": "先静脉推注维拉帕米尝试阻断房室结，观察半小时看心率能否逐渐降回 120 次/分以下",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "患者血压已低至 74/46 mmHg 伴意识模糊，维拉帕米具有强负性肌力与扩血管作用，在休克状态下静推会瞬间致血压归零并心脏骤停，且无法安全鉴别宽 QRS 室速。",
+              "new_status": "休克推药骤停",
+              "new_summary": "低血压期用维拉帕米致循环衰竭"
+            }
+          ]
+        },
+        {
+          "evolution_text": "100 J 同步直流电复律一次成功恢复窦性心律，心率平稳降至 74 次/分，血压迅速回升至 124/78 mmHg，患者意识完全转清、胸闷消失。",
+          "vitals": "BP 124/78 mmHg | HR 74次/分（窦性心律）| SpO2 99% | QRS 时限 92 ms",
+          "clues": [
+            {
+              "label": "复盘本次药源性危象的机制与后续根治方案",
+              "detail": "电生理团队解释：典型峡部依赖性心房扑动行射频消融成功率超过 90%，同时须按评分评估抗凝。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "回顾本次惊险抢救，关于心房扑动使用 Ic 类药物（如普罗帕酮、氟卡尼）的铁律与长期管理是？",
+          "choices": [
+            {
+              "text": "使用 Ic 类药物前须先充分阻滞房室结防 1:1 下传，并可评估导管射频消融根治典型房扑",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "Ic 类抗心律失常药减慢心房扑动频率后极易让房室结从 2:1 变为 1:1 全部下传导致心室率反常暴增，因此严禁单独用于心房扑动；典型房扑首选评估导管消融并按 CHA2DS2-VASc 规范抗凝。",
+              "new_status": "掌握抗律铁律",
+              "new_summary": "严防 Ic 药 1:1 下传并评估消融"
+            },
+            {
+              "text": "既然电复律已经恢复窦性心律，今后在家若再心慌可直接口服大剂量普罗帕酮自行转复",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "居家单服大剂量普罗帕酮（未先充分阻滞房室结）在心房扑动复发时极易在院外重演 1:1 极速下传晕厥猝死，风险极高。",
+              "new_status": "院外复律隐患",
+              "new_summary": "单用普罗帕酮易再诱发 1:1 下传"
+            },
+            {
+              "text": "心房扑动规律整齐不像房颤那样乱跳，因此完全不会形成左心耳血栓，无需评估卒中抗凝",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "心房扑动同样存在显著的血栓栓塞风险，指南明确要求按与心房颤动完全相同的卒中风险评分进行规范抗凝评估。",
+              "new_status": "漏评抗凝风险",
+              "new_summary": "房扑同样具有高卒中栓塞风险"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "心房扑动单用普罗帕酮（Ic 类药）诱发 1:1 房室传导伴休克",
+        "tagline": "房扑单推普罗帕酮反飙车，休克宽波立刻电复律",
+        "myth_buster": "经典心内科药理名例：未先予 β 阻滞剂或钙拮抗剂阻滞房室结而直接用普罗帕酮/氟卡尼处理心房扑动，会减慢房率反致 1:1 下传引爆 220+ 次/分宽波休克。",
+        "call_120_script": "57 岁高血压房扑患者静推普罗帕酮后突发 228 次/分宽 QRS 心动过速伴血压 76/48 mmHg 休克，需立即同步直流电复律抢救。",
+        "guideline_ref": "Brugada J, Katritsis DG, Arbelo E, et al. The 2019 ESC Guidelines for the Management of Patients with Supraventricular Tachycardia. Eur Heart J 2019（PMID: 31837143）"
+      }
+    },
+    {
+      "id": "cv_ward_wunderlich_syndrome",
+      "slot_label": "V28",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "04:50",
+      "scene": "内科综合病房 · 凌晨急叫值班",
+      "person": "53岁 · 女性 · 冠心病住院调药患者",
+      "opening_quote": "“半夜起床上完厕所突然左腰撕裂一样疼，冷汗湿透了睡衣，摸着左肚子好像鼓起个硬包！”",
+      "soup_surface": "患者因高血压、冠心病住院调整药物第 2 天，无任何撞击外伤，凌晨突发左侧腰腹部剧烈绞痛伴恶心冷汗；值班护士初以为“肾结石绞痛”，正准备汇报开具强效解痉止痛针。",
+      "background_story": "高血压 10 年、高脂血症 6 年，规律口服阿司匹林 100 mg/日；3 年前单位体检腹部超声曾提及“左肾下极 4.5 cm 强回声良性结节”未复查。无肉眼血尿、无发热。",
+      "initial_vitals": "BP 88/54 mmHg（昨夜 138/84 mmHg）| HR 118次/分 | SpO2 97% | 左肋脊角饱满压痛，左腹可及压痛包块",
+      "initial_severity_key": "very_high",
+      "initial_title": "无外伤左腰剧痛伴包块与休克",
+      "initial_summary": "血压骤降冷汗 · 既往左肾大结节",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查床旁血红蛋白与泌尿系床旁超声",
+              "detail": "急查 Hb 由入院时 126 g/L 断崖跌至 **84 g/L**（参考 115–150）；床旁超声见**左肾包膜下及肾周巨大混杂回声血肿**，左肾下极似见富脂肪占位，无肾积水及结石。",
+              "score_delta": -20,
+              "red_flags": [
+                "shock"
+              ]
+            },
+            {
+              "label": "核对凝血功能与血型备血状态",
+              "detail": "INR 1.05（参考 0.8–1.2），血小板 218×10⁹/L（参考 125–350），患者持续冷汗、收缩压在补液前仍徘徊于 86 mmHg。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "结合突发腰腹剧痛、腹部包块与失血性休克三联征，病房当下最关键的抢救路径是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即停用阿司匹林、双通道补液输血抗休克，急行全腹增强 CTA 并紧急联系介入行选择性肾动脉栓塞",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "无外伤突发腰腹痛、腰腹包块与低血容量休克是自发性肾周大出血（Wunderlich 综合征）的经典三联征，最常见病因为 >4 cm 肾血管平滑肌脂肪瘤破裂；抗休克、停抗板并急诊超选择性肾动脉栓塞既能迅速止血又能最大程度保留正常肾实质。",
+              "new_status": "保肾介入止血",
+              "new_summary": "抗休克备血并行肾动脉栓塞"
+            },
+            {
+              "text": "按急性输尿管结石绞痛肌注双氯芬酸钠强效止痛并大量饮水跳跃排石，次日晨起再查泌尿系 CT",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在血压 88/54 mmHg、血红蛋白骤降 42 g/L 的活动性肾周大出血期给予抑制血小板功能的双氯芬酸钠并剧烈活动，会迅速撕裂肾包膜引发腹膜后大出血休克致死。",
+              "new_status": "腹膜后失血致死",
+              "new_summary": "误当肾结石止痛活动致休克亡"
+            },
+            {
+              "text": "为保证冠心病支架与斑块安全继续按时服用阿司匹林，仅予卧床观察待血肿自行压迫吸收",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "存在明确失血性休克与持续血红蛋白骤降时，继续服用抗血小板药且不做血管止血干预会导致肾周血肿失控扩大、难治性休克与心跳骤停。",
+              "new_status": "失血性休克致死",
+              "new_summary": "续服抗板且未止血致休克恶化"
+            }
+          ]
+        },
+        {
+          "evolution_text": "紧急输血抗休克并完成腹部 CTA，证实**左肾下极 5.2 cm 血管平滑肌脂肪瘤破裂伴巨大肾周血肿及造影剂外渗**。介入团队经超选择性微导管精准栓塞供血分支，成功止血且保留了约 80% 正常左肾功能。",
+          "vitals": "BP 124/76 mmHg | HR 80次/分 | Hb 104 g/L（稳定）| 血肌酐 78 μmol/L（参考 41–81）",
+          "clues": [
+            {
+              "label": "核对泌尿外科关于肾错构瘤术后随访与肿瘤排查建议",
+              "detail": "泌尿外科提示：出血血肿完全吸收后需复查增强 CT/MRI，既确认瘤体缩小情况，也彻底排除隐匿肾细胞癌。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "自发性肾周大出血经介入栓塞保肾成功后，出院后的关键复查与管理要点是？",
+          "choices": [
+            {
+              "text": "待血肿吸收后按期复查增强影像排除隐匿肾癌并监测瘤体，规范控压并由心内科评估安全重启抗板时机",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "自发性肾周出血除血管平滑肌脂肪瘤外，约三成源于隐匿肾细胞癌，血肿早期可能掩盖小肿瘤，因此必须在血肿吸收后复查增强影像并个体化平衡冠心病抗板重启窗口。",
+              "new_status": "随访排癌保肾",
+              "new_summary": "复查影像排肿瘤并稳妥控压"
+            },
+            {
+              "text": "既然介入已经栓塞止血且明确是良性错构瘤，今后终身无需再复查肾脏增强 CT 或超声",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "残余血管平滑肌脂肪瘤仍有再生长或再出血可能，且早期巨大血肿可能遮挡合并病灶，必须按期复查肾脏影像。",
+              "new_status": "漏查再出血风险",
+              "new_summary": "放弃影像随访易漏隐匿病灶"
+            },
+            {
+              "text": "今后遇到任何左侧腰背酸痛均可先自行服用布洛芬止痛观察，只要没有肉眼血尿就肯定不是出血",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "肾包膜下及肾周出血完全可以不伴肉眼血尿，且非甾体抗炎药会同时伤肾与增加出血倾向，出现突发剧烈腰痛伴头晕须立即就医。",
+              "new_status": "无血尿盲区",
+              "new_summary": "肾周大出血常无肉眼血尿"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "Wunderlich 综合征（左肾血管平滑肌脂肪瘤自发性破裂致肾周大出血）",
+        "tagline": "无外伤腰痛包块加休克，莫当结石速栓塞保肾",
+        "myth_buster": "经典急腹症名例 Wunderlich 综合征表现为腰腹剧痛、包块与低血容量休克三联征，且常无肉眼血尿；直径 >4 cm 的肾血管平滑肌脂肪瘤破裂风险高，急诊超选择性肾动脉栓塞是保命保肾首选。",
+        "call_120_script": "53 岁女性无外伤突发左腰剧痛、左腹包块、血压 88/54 mmHg 且血红蛋白骤降，超声见左肾周巨大血肿，需急诊抗休克并肾动脉栓塞。",
+        "guideline_ref": "Grubb SM, Stuart JI, Harper HM. Wunderlich Syndrome: Comprehensive Review of Diagnosis and Management. Radiographics 2023（PMID: 37227946）"
+      }
+    },
+    {
+      "id": "cv_field_arvc_exercise_syncope",
+      "slot_label": "V29",
+      "zone": "field_outdoor",
+      "zone_key": "field_outdoor",
+      "scene_key": "field",
+      "difficulty": "medium",
+      "time_str": "19:50",
+      "scene": "商圈高强度健身房 · 晚间团课现场",
+      "person": "34岁 · 男性 · 咨询公司高级经理",
+      "opening_quote": "“刚做完高强度间歇冲刺，胸口猛地乱跳几下就两眼发黑摔倒了，十秒后醒过来，是不是脱水低血糖？”",
+      "soup_surface": "患者在极限有氧冲刺课进行到第 25 分钟时，无明显恶心出冷汗先兆，突发心悸随即意识丧失倒地约 10 秒自行恢复；健身教练正准备递上电解质糖水让其休息五分钟后接着完成拉伸与冲刺。",
+      "background_story": "平时极度自律，每周跑半马或高强度间歇训练 5 次，无三高基础病；近半年在剧烈冲刺时已有 2 次短暂眼前发黑未重视，其堂哥 29 岁时曾在篮球赛中突发猝死。现场自测指尖血糖正常。",
+      "initial_vitals": "意识清醒 | BP 114/70 mmHg | HR 96次/分（频发早搏）| 指尖血糖 5.6 mmol/L（参考 3.9–6.1）",
+      "initial_severity_key": "high_risk",
+      "initial_title": "极限冲刺中突晕伴亲属猝死史",
+      "initial_summary": "运动高峰意识丧失 · 频发心律不齐",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "追问晕厥发生时机与既往体检心电图细节",
+              "detail": "晕厥明确发生在**剧烈运动峰值期**而非停跑后站立休息期；患者翻出去年体检心电图照片，右胸导联 V1–V3 可见明显 T 波深倒置及 QRS 终末部微小顿挫波。",
+              "score_delta": -20,
+              "red_flags": [
+                "malignant_arrhythmia"
+              ]
+            },
+            {
+              "label": "核对健身房急救设备与就近医院条件",
+              "detail": "前台配有自动体外除颤器（AED），距三甲医院急诊胸痛心律中心仅 10 分钟车程。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "面对在运动峰值突发意识丧失且合并异常右胸心电图与家族猝死史的上班族，现场最稳妥的决定是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即彻底终止本次及后续高强度运动，原地静息并呼救 120 送急诊行心电监护与心脏 MRI 评估",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "运动峰值晕厥（区别于停跑后良性体位性晕厥）、年轻亲属运动猝死史叠加 V1–V3 导联 T 波倒置与 QRS 终末切迹，高度指向遗传性致心律失常性右室心肌病；随时可再发致命室速室颤，必须立刻停训送医。",
+              "new_status": "叫停高危训练",
+              "new_summary": "识别运动猝死红旗速送急诊"
+            },
+            {
+              "text": "喝完一瓶含糖电解质饮料休息十分钟，只要不再头晕即可降速跑完最后三公里排酸收尾",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "高强度耐力运动会急剧增加右心室壁张力并加速纤维脂肪替代与儿茶酚胺释放，继续跑步瞬间诱发持续性多形性室性心动过速转为心室颤动，最终运动性猝死。",
+              "new_status": "续跑诱发室颤",
+              "new_summary": "高强度运动触发致命电风暴"
+            },
+            {
+              "text": "判断为高强度训练后的单纯过度换气与脱水，回家洗个热水澡早点睡，下月体检再顺便复查心电图",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "运动峰值晕厥与频发室早属于典型心源性晕厥红旗，未做及时心电监护与结构性心脏病排查即回家拖延一个月，存在极高院外猝死风险。",
+              "new_status": "高危猝死隐患",
+              "new_summary": "漏诊右室心肌病随时可猝死"
+            }
+          ]
+        },
+        {
+          "evolution_text": "急诊 12 导联心电图及心脏增强 MRI 确诊**致心律失常性右室心肌病（ARVC）**：右心室扩张伴局部室壁运动异常与纤维脂肪浸润，动态心电图捕获非持续性左束支阻滞形态室速。",
+          "vitals": "BP 118/72 mmHg | HR 64次/分（β 阻滞剂启动后）| SpO2 99% | 室速未再发作",
+          "clues": [
+            {
+              "label": "听取心律失常专科关于运动处方与器械保护的长期建议",
+              "detail": "医生评估患者属猝死高危分层，建议启动 β 受体阻滞剂、评估植入式心律转复除颤器（ICD），并明确高强度耐力运动会直接加速心肌破坏。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "确诊致心律失常性右室心肌病后，关于后续运动方式与长期防猝死策略最准确的是？",
+          "choices": [
+            {
+              "text": "严格告别竞技与高强度耐力运动，规范服药并按高危分层评估植入 ICD，同时动员直系亲属筛查",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "与一般冠心病鼓励规律有氧不同，ARVC 患者进行高强度耐力或竞技运动会直接加速右室心肌细胞凋亡纤维化并诱发室颤，严格限动、药物联合高危 ICD 植入及家族筛查是保命铁律。",
+              "new_status": "精准限动护心",
+              "new_summary": "告别竞技耐力并落实现代防猝死"
+            },
+            {
+              "text": "坚持每日高强度长跑与马拉松以“把右心室肌肉练强壮”，靠提升心肺耐力来压制室性早搏",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "这是 ARVC 最致命的认知误区：高强度耐力运动不仅不能“练强”病变右室，反而会因机械牵拉加速桥粒蛋白断裂与纤维脂肪替代，显著提前猝死发生。",
+              "new_status": "加速心肌破坏",
+              "new_summary": "强行耐力训练加速右室衰竭猝死"
+            },
+            {
+              "text": "只要植入了心律转复除颤器（ICD）就有了充分保障，今后可以照常参加铁人三项与极限冲刺赛",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "ICD 虽能电击除颤救命，但无法阻止高强度运动导致的右室心肌持续恶化与反复电风暴放电，植入后仍须严格避免竞技与高强度耐力运动。",
+              "new_status": "电风暴高危",
+              "new_summary": "ICD 无法抵消剧烈运动的损伤"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "致心律失常性右室心肌病（ARVC）叠加高强度运动诱发心源性晕厥",
+        "tagline": "运动峰值突晕莫当低血糖，右室心肌病越练越危险",
+        "myth_buster": "运动进行中（而非停跑后）突发意识丧失伴年轻亲属猝死史是极高危心源性晕厥红旗；确诊 ARVC 后绝不能靠“加强长跑锻炼心脏”，高强度耐力运动反而会加速右室破坏致猝死。",
+        "call_120_script": "34 岁男性高强度冲刺中突发晕厥 10 秒自醒，既往心电图右胸导联 T 波倒置且有亲属运动猝死史，需急诊心电监护排除恶性室性心律失常。",
+        "guideline_ref": "Corrado D, Link MS, Calkins H. Arrhythmogenic Right Ventricular Cardiomyopathy. N Engl J Med 2017（PMID: 28052233）; JACC Clin Electrophysiol 2022（PMID: 35450611）"
+      }
+    },
+    {
+      "id": "cv_field_carotid_sinus_syncope",
+      "slot_label": "V30",
+      "zone": "field_public",
+      "zone_key": "field_public",
+      "scene_key": "field",
+      "difficulty": "easy",
+      "time_str": "09:10",
+      "scene": "写字楼大堂电梯口 · 晨间上班",
+      "person": "61岁 · 男性 · 制造企业高管",
+      "opening_quote": "“刚把衬衫领扣系紧、猛一转头接电话，眼前一黑就栽倒了，醒来好好的，大家快帮我揉揉脖子松松筋吧！”",
+      "soup_surface": "患者身穿硬挺紧领衬衫打着领带，在大堂快速向右侧转头接听电话瞬间突发意识丧失倒地约 15 秒，随即自行清醒、无肢体偏瘫与胸痛；热心同事正准备帮其按揉两侧颈部缓解“颈椎压迫”。",
+      "background_story": "原发性高血压 12 年、颈动脉粥样硬化斑块 5 年、高脂血症 6 年；近 3 个月在系领带、刮胡子抬头或穿高领毛衣转头时已发生过 2 次短暂眼前发黑，从未就诊排查。",
+      "initial_vitals": "意识完全清醒 | 坐位 BP 136/80 mmHg | 脉搏规整 62次/分 | 四肢肌力对称正常",
+      "initial_severity_key": "moderate",
+      "initial_title": "系紧领带猛转头瞬间突晕自醒",
+      "initial_summary": "颈动脉硬化史 · 同事欲按揉颈部",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对三次发作的共同机械触发动作",
+              "detail": "三次头晕或晕厥均精准发生在**紧领压迫、刮胡子按压颈侧或突然转头**的 3–5 秒内，平卧数秒即迅速完全恢复，无抽搐与大小便失禁。",
+              "score_delta": -12
+            },
+            {
+              "label": "触摸颈部衣领松紧并询问有无头外伤",
+              "detail": "衬衫领口勒得极紧，患者后脑勺无明显血肿，仅感轻微乏力，坚持要先让人大力推拿双侧颈部再回办公室。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "面对紧领转头诱发短暂晕厥且合并颈动脉硬化史的患者，现场最安全恰当的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即解开领带与衬衫领扣并制止按揉颈部两侧，让患者平卧休息后陪同送往心内科排查心电与颈动脉",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "系紧领口、刮胡子或猛转头压迫颈动脉窦压力感受器，可触发过度迷走反射致数秒窦性停搏或血压骤降晕厥；现场首要动作是立刻松解衣领、严禁按揉颈部两侧并送心内科评估。",
+              "new_status": "松领避按稳妥送医",
+              "new_summary": "制止颈部按揉并排查心律停搏"
+            },
+            {
+              "text": "按颈椎供血不足让同事用双手同时用力按揉患者双侧颈部中上段五分钟，帮助疏通脑部血流",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "双侧同时用力按压高度敏感的颈动脉窦会瞬间触发强烈迷走反射导致长时间心脏停搏，叠加原本存在的颈动脉粥样硬化斑块还易诱发斑块脱落脑栓塞，现场即发心跳骤停死亡。",
+              "new_status": "双侧按压致停搏",
+              "new_summary": "盲目揉按颈动脉窦诱发骤停"
+            },
+            {
+              "text": "既然已经完全清醒且手脚都能动，系好领带喝杯热咖啡提神后直接去开会，年底体检再看医生",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "反复发作的颈动脉窦过敏晕厥在驾车、上下楼梯或过马路时随时可因突然转头再次倒地，造成致命颅脑外伤或严重交通事故，必须尽快明确分型并规范干预。",
+              "new_status": "再发跌伤高危",
+              "new_summary": "未排查易在驾车行走时突晕"
+            }
+          ]
+        },
+        {
+          "evolution_text": "心内科在严格心电监护与急救备齐条件下行单侧颈动脉窦按摩试验，右侧轻压即诱发 **3.8 秒窦性停搏**并再现黑矇晕厥前兆，颈动脉超声示双侧颈动脉轻中度斑块（无重度狭窄），确诊心脏抑制型颈动脉窦综合征。",
+          "vitals": "BP 130/78 mmHg | HR 64次/分 | 窦性心律 | 心电监护平稳",
+          "clues": [
+            {
+              "label": "听取心内科关于长期防再晕与器械评估建议",
+              "detail": "心内科指出对反复不可预测晕厥且明确 >3 秒心脏停搏者，除调整生活与降压药外，可评估植入双腔心脏起搏器预防停搏晕厥。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "确诊心脏抑制型颈动脉窦综合征后，下列哪项日常防护与医疗管理最合理？",
+          "choices": [
+            {
+              "text": "告别紧领衬衫与紧领带、避免剧烈转头及颈部推拿，复核降压心率药并按医嘱评估起搏器指征",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "避免衣领勒压、剃须轻柔、严禁颈部按摩、优化可能加重心动过缓或低血压的药物，并在反复发作伴明确 >3 秒心脏停搏时按指南评估双腔起搏器，是预防再次跌倒猝停的核心方案。",
+              "new_status": "全面防晕护心",
+              "new_summary": "避免颈压并规范心内科干预"
+            },
+            {
+              "text": "每天早晚自行交替按压双侧颈部十分钟进行“脱敏训练”，让颈动脉窦逐渐适应压力刺激",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "居家自行按压颈动脉窦绝无“脱敏”作用，反而随时会诱发长时间心脏停搏、摔伤或颈动脉斑块脱落导致急性脑梗死。",
+              "new_status": "诱发停搏误区",
+              "new_summary": "严禁自行按压颈动脉窦"
+            },
+            {
+              "text": "今后只需改穿圆领衫就彻底安全了，原有的高血压与颈动脉斑块无需再规律吃药或复诊随访",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "改穿宽松衣领虽能减少诱因，但自发转头或潜在窦房结功能异常仍可能诱发停搏，且高血压与动脉硬化仍需长期规范管理。",
+              "new_status": "随访缺位隐患",
+              "new_summary": "仍需管控基础病与评估起搏器"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "颈动脉窦过敏综合征（Carotid sinus hypersensitivity，心脏抑制型）",
+        "tagline": "紧领转头突晕先松领，切忌乱揉双侧颈动脉",
+        "myth_buster": "穿紧领衬衫、系领带或刮胡子转头瞬间突发短暂晕厥，常源于高度敏感的颈动脉窦反射致数秒心脏停搏；现场切忌按“颈椎病”揉按双侧颈部，否则极易诱发心跳骤停。",
+        "call_120_script": "61 岁高血压男性系紧领带转头瞬间突发晕厥 15 秒自醒，既往多次类似发作，需心内科监护排查颈动脉窦综合征与窦性停搏。",
+        "guideline_ref": "Brignole M, Moya A, de Lange FJ, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J 2018（PMID: 29562304）"
+      }
+    },
+    {
+      "id": "cv_er_tyramine_cheese_crisis",
+      "slot_label": "V31",
+      "zone": "er_resus",
+      "zone_key": "er_resus",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "22:10",
+      "scene": "综合医院急诊抢救室 · 晚宴后急送",
+      "person": "42岁 · 男性 · 跨境投资顾问",
+      "opening_quote": "“刚在客户晚宴吃完奶酪拼盘喝了两杯精酿，不到四十分钟后脑勺像要炸开一样，心跳快得要蹦出来！”",
+      "soup_surface": "患者晚宴后 40 分钟突发剧烈枕部搏动性头痛、大汗、颈部僵硬感与胸闷心悸；初测血压极度飙升伴明显心动过速，头颅平扫 CT 暂未见出血。",
+      "background_story": "既往难治性抑郁症，近 2 个月在精神科规律服用**单胺氧化酶抑制剂（反苯环丙胺）**；无高血压及嗜铬细胞瘤病史。晚宴进食大量陈年蓝纹奶酪、腌制风干火腿与未过滤精酿生啤，未服用可卡因等违禁品。",
+      "initial_vitals": "T 37.8°C | BP 226/132 mmHg | HR 124次/分 | SpO2 98% | 大汗淋漓、双侧瞳孔略大",
+      "initial_severity_key": "critical",
+      "initial_title": "晚宴后突发极度高压与炸裂头痛",
+      "initial_summary": "服抗抑郁药史 · 进食陈年奶酪生啤",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对随身药单与心电图、心肌标志物",
+              "detail": "心电图示窦性心动过速（124 次/分）、左室高电压，无 ST 段抬高；肌钙蛋白正常。药单明确为不可逆非选择性单胺氧化酶抑制剂，晚宴食物富含高浓度酪胺。",
+              "score_delta": -18,
+              "red_flags": [
+                "aortic_catastrophe"
+              ]
+            },
+            {
+              "label": "评估降压药选择时的肾上腺素受体机制",
+              "detail": "患者循环中存在大量由酪胺置换释放的去甲肾上腺素，强烈激动血管平滑肌 α1 受体引起剧烈外周血管收缩。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对合并明显心动过速的极重度高压危象，抢救室当下最安全有效的静脉降压策略是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "立即静脉滴注短效可控扩管药（如酚妥拉明、尼卡地平或硝普钠）平稳下调血压，辅以苯二氮䓬镇静",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "不可逆单胺氧化酶抑制剂阻断肠道酪胺代谢，使大量酪胺入血诱发去甲肾上腺素暴发释放（经典“奶酪效应”）；须用 α 受体阻滞剂酚妥拉明或可控静脉钙拮抗剂尼卡地平/硝普钠直接对抗 α1 血管痉挛。",
+              "new_status": "精准对抗 α 风暴",
+              "new_summary": "静脉可控降压解除血管痉挛"
+            },
+            {
+              "text": "鉴于心率高达 124 次/分，首选单独静脉推注非选择性 β 受体阻滞剂普萘洛尔同步降心率与降压",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在儿茶酚胺风暴中单独使用非选择性 β 阻滞剂会阻断 β2 介导的血管舒张，留下 α1 受体完全失去拮抗而引发更凶猛的外周血管收缩，血压反常飙破 250 mmHg 诱发大面积脑出血死亡。",
+              "new_status": "反常飙压脑出血",
+              "new_summary": "单用 β 阻滞剂致 α 受体无拮抗"
+            },
+            {
+              "text": "先静脉推注大剂量甲基多巴联合利血平强力排空神经末梢递质，待血压回落后观察三小时",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在服用单胺氧化酶抑制剂期间给予利血平或甲基多巴，会瞬间促使储存囊泡内大量儿茶酚胺一次性倾泻入血，直接火上浇油引爆致死性高血压危象与室颤。",
+              "new_status": "递质倾泻骤停",
+              "new_summary": "误用利血平火上浇油致危象"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉泵入酚妥拉明联合地西泮镇静后 40 分钟，血压平稳回落至 148/88 mmHg，心率降至 86 次/分，搏动性头痛完全消退，复查肌钙蛋白与肾功能均正常。",
+          "vitals": "BP 142/84 mmHg | HR 82次/分 | SpO2 99% | 头痛消退，神经查体正常",
+          "clues": [
+            {
+              "label": "核对精神科与临床药师联合用药饮食宣教单",
+              "detail": "药师提示：不仅陈年奶酪与生啤，腐乳、豆豉、腊肠、陈年酱油、腌鱼及多种非处方感冒通鼻药（含伪麻黄碱）均可能诱发致命交互反应。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "经历过此次惊险危象后，关于单胺氧化酶抑制剂用药及换药期间的安全铁律，最准确的是？",
+          "choices": [
+            {
+              "text": "严格遵守低酪胺饮食并禁服含拟交感成分感冒药，即使停药换用其他抗抑郁药也须留足两周清洗期",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "不可逆单胺氧化酶抑制剂需待体内重新合成新酶，停药后药效仍持续约 14 天；清洗期内饮食禁忌及禁联用 SSRI/伪麻黄碱/曲马多等规则同样不可放松。",
+              "new_status": "守住清洗期防线",
+              "new_summary": "严控饮食并留足两周换药期"
+            },
+            {
+              "text": "明天早上停服原药后中午即可直接换吃舍曲林等新型抗抑郁药，且当天晚上就能恢复正常饮食",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "停药次日体内单胺氧化酶仍处于完全抑制状态，无缝衔接 SSRI 会瞬间诱发致命 5-羟色胺综合征，恢复高酪胺饮食也会再次引爆高血压危象。",
+              "new_status": "换药重叠危象",
+              "new_summary": "未留清洗期极易致 5-HT 综合征"
+            },
+            {
+              "text": "今后只要聚餐时彻底不吃奶酪即可，喝生啤、吃腊肉以及感冒时吃含伪麻黄碱复方药均不受影响",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "未巴氏杀菌生啤、发酵腌制品均富含高浓度酪胺，而复方感冒药中的伪麻黄碱属于拟交感胺，同样会直接触发致命高血压危象。",
+              "new_status": "隐形交互陷阱",
+              "new_summary": "生啤腊肉与复方感冒药均高危"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "单胺氧化酶抑制剂（MAOI）相关“奶酪效应”高血压危象（Tyramine crisis）",
+        "tagline": "奶酪危象忌单推普萘洛尔，选 α 阻滞或尼卡地平平稳降压",
+        "myth_buster": "经典药理误用药名例：高儿茶酚胺高血压危象中单独静推非选择性 β 阻滞剂会导致 α 受体无拮抗而使血压反常暴涨；MAOI 停药后还须保留 14 天饮食与换药清洗期。",
+        "call_120_script": "42 岁服单胺氧化酶抑制剂男性进食陈年奶酪生啤后突发头痛、血压 226/132 mmHg、心率 124 次/分，高度怀疑酪胺高血压危象，需静脉 α 阻滞或可控扩管药抢救。",
+        "guideline_ref": "Sub Laban T, Saadabadi A. Monoamine Oxidase Inhibitors (MAOIs). StatPearls 2025（PMID: 30969670）; Front Cardiovasc Med 2021（PMID: 34414219）"
+      }
+    },
+    {
+      "id": "cv_er_isoniazid_b6_seizure",
+      "slot_label": "V32",
+      "zone": "er_toxicology",
+      "zone_key": "er_toxicology",
+      "scene_key": "emergency",
+      "difficulty": "hard",
+      "time_str": "01:20",
+      "scene": "综合医院急诊中毒抢救室 · 凌晨送入",
+      "person": "31岁 · 男性 · 仓储物流管理员",
+      "opening_quote": "“他刚才在宿舍抽搐得全身发紫，救护车上推了两次安定刚停两分钟又接着抽，怎么止都止不住！”",
+      "soup_surface": "患者 1 小时前突发反复全身强直-阵挛性癫痫持续状态，伴深度昏迷；院前与抢救室连续静脉推注地西泮、咪达唑仑及负荷量左乙拉西坦后，抽搐仅短暂减弱数分钟便再度剧烈爆发。",
+      "background_story": "2 个月前确诊肺结核并规律接受抗结核治疗，室友在床头柜发现一瓶原本装有 50 片（每片 100 mg）的**异烟肼片**已全部空瓶，推测约 90 分钟前一次误服或冲动吞服约 5 g；无既往癫痫史与头部外伤史。",
+      "initial_vitals": "T 38.4°C | BP 108/68 mmHg | HR 128次/分 | SpO2 90% | 动脉血 pH 7.08（参考 7.35–7.45），乳酸 13.6 mmol/L",
+      "initial_severity_key": "near_death",
+      "initial_title": "安定止不住的持续抽搐伴重度酸中毒",
+      "initial_summary": "床头空药瓶 · 常规抗痫方案失灵",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "复核血气分析与抗癫痫药物失效机制",
+              "detail": "重度高阴离子间隙代谢性酸中毒（AG 28 mmol/L，参考 8–16），指尖血糖 6.2 mmol/L（参考 3.9–6.1），血钠 139 mmol/L；异烟肼代谢产物强烈消耗脑内吡哆醛-5-磷酸，导致抑制性神经递质 GABA 合成中断。",
+              "score_delta": -18,
+              "red_flags": [
+                "toxic_organ_failure",
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "检查气道通气与药房静脉解毒剂库存",
+              "detail": "患者已行气管插管机械通气保护气道；急诊药房常备静脉用维生素 B6（吡哆醇）注射液库存充足。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "面对常规抗癫痫药反复失效的持续抽搐与重度代谢性酸中毒，最核心的特效抢救方案是？",
+          "time_advance_min": 15,
+          "choices": [
+            {
+              "text": "立即按等克数静脉推注大剂量维生素 B6（首剂 5 g）联合苯二氮䓬，迅速恢复脑内 GABA 合成",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "异烟肼急性过量经典三联征为“难治性癫痫持续状态 + 昏迷 + 严重高阴离子间隙代谢性酸中毒”；因脑内 GABA 枯竭导致常规抗癫痫药失效，唯一特效救命药是按 1:1 质量比静脉给予大剂量维生素 B6（未知剂量时成人首剂 5 g）。",
+              "new_status": "特效解毒止抽",
+              "new_summary": "大剂量静推维生素 B6 逆转抽搐"
+            },
+            {
+              "text": "按常规难治性癫痫持续状态继续大剂量静推苯妥英钠与丙戊酸钠，暂不使用维生素类辅助用药",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "苯妥英钠与丙戊酸钠无法绕过吡哆醇依赖性 GABA 合成阻断，抽搐持续爆发引发横纹肌溶解、极重度酸中毒、高热与缺氧性脑损伤，最终循环衰竭死亡。",
+              "new_status": "难治抽搐衰竭",
+              "new_summary": "常规抗痫无效致酸中毒死亡"
+            },
+            {
+              "text": "先反复大量静脉推注碳酸氢钠将血 pH 快速纠至 7.45 以上，等待毒物经肾脏自然代谢后再评估",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "重度乳酸性酸中毒的根源是持续剧烈抽搐产酸；不立即用静脉维生素 B6 终止抽搐而单纯堆砌碳酸氢钠无法止抽，患者很快因持续癫痫状态致缺氧与循环崩溃死亡。",
+              "new_status": "止抽延误致死",
+              "new_summary": "只纠酸未解毒致抽搐失控"
+            }
+          ]
+        },
+        {
+          "evolution_text": "静脉给予 **5 g 维生素 B6** 联合小剂量咪达唑仑后不到 5 分钟，持续 1 个多小时的剧烈抽搐戏剧性彻底停止；2 小时内乳酸降至 3.4 mmol/L，血 pH 自行回升至 7.36。",
+          "vitals": "T 37.2°C | BP 118/74 mmHg | HR 86次/分 | SpO2 99% | 动脉 pH 7.36 | 抽搐彻底停止",
+          "clues": [
+            {
+              "label": "核对后续 24 小时脏器监测与心理支持安排",
+              "detail": "复查肌酸激酶 1840 U/L（参考 50–310），肝功能轻度波动；患者清醒后经心理科评估情绪平稳，确认系误服与用药焦虑叠加。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "抽搐终止脱离生命危险后，ICU 后续监测与出院前管理最关键的环节是？",
+          "choices": [
+            {
+              "text": "监测肝功能、肌酸激酶与肾功能防范迟发肝损与横纹肌溶解，并在结核专科指导下安全续治与心理随访",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "异烟肼过量除急性神经毒性外还可引发迟发性肝细胞损伤，剧烈抽搐易致横纹肌溶解伤肾；同时须衔接心理支持与结核专科安全管理药物。",
+              "new_status": "全面监护防迟发损",
+              "new_summary": "严查肝酶肌酶并规范续治结核"
+            },
+            {
+              "text": "抽搐一停即刻拔除气管插管让患者当夜自行离院，明日起继续按原方案自行保管大瓶抗结核药",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "中毒早期仍存在再发抽搐、迟发性肝损伤及横纹肌溶解风险，且未经心理安全评估直接交回大瓶药物存在极高再服风险。",
+              "new_status": "过早离院风险",
+              "new_summary": "漏监迟发肝损与再次误服隐患"
+            },
+            {
+              "text": "今后为彻底避免任何神经毒性，直接永久放弃所有抗结核治疗，仅靠多吃维生素 B6 调理肺结核",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "擅自中断抗结核治疗会导致结核复燃、传播及耐多药结核产生，应在专科指导下评估安全替代方案并落实督导服药。",
+              "new_status": "结核耐药隐患",
+              "new_summary": "擅停抗结核药易致耐药复燃"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "异烟肼急性过量中毒致难治性癫痫持续状态（维生素 B6 缺乏性 GABA 耗竭）",
+        "tagline": "异烟肼中毒抽搐止不住，等克静推维生素 B6 救命",
+        "myth_buster": "经典急诊中毒误用药名例：异烟肼过量导致脑内 GABA 耗竭，单靠常规抗癫痫药往往无效；唯一特效救命药是按 1:1 质量比静脉推注大剂量维生素 B6（未知剂量时成人首剂 5 g）。",
+        "call_120_script": "31 岁服抗结核药男性疑似一次吞服 5 g 异烟肼后反复难治性癫痫持续状态伴重度酸中毒，需立即准备大剂量静脉维生素 B6 抢救。",
+        "guideline_ref": "Romero JA, Kuczler FJ Jr. Isoniazid overdose: recognition and management. Am Fam Physician 1998（PMID: 9490997）"
+      }
+    },
+    {
+      "id": "cv_ward_clonidine_rebound_beta_trap",
+      "slot_label": "V33",
+      "zone": "ward_cardio",
+      "zone_key": "ward_cardio",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "18:45",
+      "scene": "心内科与外科联合病房 · 围术期突发危象",
+      "person": "60岁 · 男性 · 难治性高血压住院患者",
+      "opening_quote": "“做完胆囊镜手术禁食停了两天降压药，刚才突然浑身发抖直冒大汗、头痛欲裂，血压爆表了！”",
+      "soup_surface": "患者因择期腹腔镜手术术前禁食漏服平日全部口服降压药 36 小时，术后第 1 天傍晚突发极度烦躁、大汗震颤、头痛胸闷，监护仪示血压飙至 218/128 mmHg、心率 118 次/分。",
+      "background_story": "难治性原发性高血压 15 年、高脂血症 8 年，术前联合服用 4 种降压药，其中包含大剂量中枢 α2 受体激动剂**可乐定（0.3 mg 每日 3 次）**以及氨氯地平、厄贝沙坦、氢氯噻嗪；无嗜铬细胞瘤史。",
+      "initial_vitals": "BP 218/128 mmHg | HR 118次/分 | SpO2 97% | 焦虑震颤大汗 | 心电图窦性心动过速",
+      "initial_severity_key": "critical",
+      "initial_title": "停药一天半突发交感风暴爆表",
+      "initial_summary": "禁食漏服中枢降压药 · 心率血压双飙",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "核对术前完整用药清单与停药时间线",
+              "detail": "患者最后一次口服可乐定距今正好 **36 小时**（处于典型的停药反跳交感亢进高峰窗口），血清去甲肾上腺素水平急剧反跳飙升，目前可少量饮水吞服或经皮给药。",
+              "score_delta": -18,
+              "red_flags": [
+                "aortic_catastrophe"
+              ]
+            },
+            {
+              "label": "评估心脏听诊与急性靶器官损伤征象",
+              "detail": "双肺底偶闻少量细湿啰音，胸骨后轻度发紧，头颅神经查体尚无偏瘫，急查高敏肌钙蛋白尚待回报。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对可乐定骤停引发的反跳性高血压与心动过速危象，病房当下最安全有效的处置是？",
+          "time_advance_min": 20,
+          "choices": [
+            {
+              "text": "尽快恢复可乐定给药，联合静脉 α+β 双重阻滞剂拉贝洛尔或尼卡地平平稳降压并严密监护",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "骤停大剂量可乐定会在 18–48 小时内引爆猛烈的儿茶酚胺反跳性高血压危象；重启可乐定（口服或透皮贴）或使用同时阻断 α+β 受体的拉贝洛尔、或直接扩管的尼卡地平，才能安全平稳地平息交感风暴。",
+              "new_status": "平稳平息反跳",
+              "new_summary": "重启可乐定并安全联合静脉降压"
+            },
+            {
+              "text": "见心率高达 118 次/分，立即单独静脉推注普萘洛尔或美托洛尔压低心率，暂不重启可乐定",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "可乐定停药反跳期循环中充满大量去甲肾上腺素，单独使用 β 受体阻滞剂会阻断 β2 血管舒张、放任 α1 受体剧烈收缩，导致血压反常飙破 250 mmHg 并瞬间诱发急性左心衰或脑出血死亡。",
+              "new_status": "单用 β 药反飙压",
+              "new_summary": "α 受体无拮抗诱发致命脑出血"
+            },
+            {
+              "text": "判断为术后切口疼痛引发的焦虑反应，单予肌注曲马多止痛并让患者平卧深呼吸观察三小时",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "BP 218/128 mmHg 伴双肺底湿啰音已是明确高血压急症，曲马多不仅无法阻断可乐定反跳，反而有拟单胺作用可能加重血压飙升，拖延极易进展为急性肺水肿或脑卒中。",
+              "new_status": "肺水肿逼近",
+              "new_summary": "误当术后疼痛延误高血压急症"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即重启可乐定并予静脉拉贝洛尔微泵滴定后 1 小时，血压平稳降至 152/90 mmHg，心率 82 次/分，震颤大汗与胸闷完全缓解，肌钙蛋白阴性。",
+          "vitals": "BP 146/86 mmHg | HR 78次/分 | SpO2 98% | 肺部啰音消失",
+          "clues": [
+            {
+              "label": "核对出院前优化难治性高血压用药与围术期交接规范",
+              "detail": "心内科提示可乐定属于中枢降压药，既不能突然漏服停药，也不宜随意与单纯 β 阻滞剂不规范混停。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "对于长期服用可乐定等中枢降压药的高血压患者，今后需要停药或面临手术禁食时最规范的做法是？",
+          "choices": [
+            {
+              "text": "绝不自行骤停，需停药时在医生指导下数日至一周阶梯减量，围术期禁食可改透皮贴或静脉桥接",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "可乐定必须在医生指导下缓慢阶梯减停（且若合用 β 阻滞剂应先停 β 阻滞剂数日后再渐停可乐定）；围术期无法口服时应提前换成可乐定透皮贴剂或静脉替代方案。",
+              "new_status": "掌握减停规则",
+              "new_summary": "阶梯减停防围术期反跳危象"
+            },
+            {
+              "text": "今后只要遇到手术或体检需要空腹，提前三天把所有降压药一次性停干净以免术中低血压",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "术前盲目提前停用可乐定与 β 阻滞剂是围术期反跳性高血压急症与心肌缺血的常见医源性原因，必须按药物类别接受麻醉与心内科逐一评估。",
+              "new_status": "围术期停药陷阱",
+              "new_summary": "一刀切停药极易再发反跳危象"
+            },
+            {
+              "text": "以后若不小心漏服可乐定导致血压升高，最稳妥的自救办法是先加倍吞服美托洛尔压住心率",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "漏服可乐定引发反跳时加服单药 β 阻滞剂正是触发 α 受体无拮抗反常飙压的经典药理陷阱，绝不可自行加服 β 阻滞剂。",
+              "new_status": "致命药理误区",
+              "new_summary": "单加 β 阻滞剂会反常推高血压"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "可乐定骤停反跳性高血压危象（单用 β 受体阻滞剂反常升压陷阱）",
+        "tagline": "可乐定骤停引爆交感风暴，切忌单推 β 阻滞剂",
+        "myth_buster": "经典心血管药理误用药名例：可乐定骤停会引发猛烈去甲肾上腺素反跳，此时单独使用 β 阻滞剂会阻断 β2 舒张、放任 α1 收缩致血压反常爆表；围术期须桥接或阶梯减停。",
+        "call_120_script": "60 岁难治性高血压男性停用可乐定 36 小时后血压飙至 218/128 mmHg、心率 118 次/分伴大汗震颤，需立即重启可乐定或予拉贝洛尔/尼卡地平降压。",
+        "guideline_ref": "Houston MC. Regimen for the control of blood pressure and symptoms during clonidine withdrawal. Int J Clin Pharmacol Res 1985（PMID: 4055164）"
+      }
+    },
+    {
+      "id": "cv_ward_valproate_hyperammonemic_enceph",
+      "slot_label": "V34",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "hard",
+      "time_str": "10:50",
+      "scene": "神经与内科综合病房 · 住院意识查因",
+      "person": "49岁 · 女性 · 住院神经科调药患者",
+      "opening_quote": "“大夫，她这三天越来越糊涂嗜睡、双手伸平直抖，可昨晚抽血肝功能全正常，是不是癫痫又加重要加药？”",
+      "soup_surface": "患者因局灶性癫痫住院调整抗癫痫方案第 7 天，突发进行性嗜睡、定向力障碍、吐字含糊伴双手扑翼样震颤；急查转氨酶、胆红素均完全正常，初诊一度排除代谢性脑病而怀疑“非惊厥性癫痫持续状态”。",
+      "background_story": "既往高血压 6 年，无病毒性肝炎、肝硬化及饮酒史；本次住院一周前将**丙戊酸钠**剂量上调至 1500 mg/日并联合托吡酯控制发作。头颅急诊 CT 排除出血与梗死，血糖、血钠正常。",
+      "initial_vitals": "T 36.7°C | BP 132/80 mmHg | HR 80次/分 | SpO2 98% | ALT 24 U/L（参考 7–40）| 总胆红素 12 μmol/L",
+      "initial_severity_key": "high_risk",
+      "initial_title": "肝功正常却突发嗜睡扑翼震颤",
+      "initial_summary": "调药一周后意识变差 · 脑影像正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "急查静脉血氨、丙戊酸血药浓度与床旁脑电图",
+              "detail": "血氨飙升至 **168 μmol/L**（参考 11–35）；丙戊酸谷浓度 86 μg/mL（参考治疗窗 50–100，并未超标！）；脑电图示弥漫性慢波背景、**无癫痫样棘慢波放电**。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness",
+                "toxic_organ_failure"
+              ]
+            },
+            {
+              "label": "复核血气与联合用药交互作用",
+              "detail": "患者正同时服用托吡酯（可协同抑制尿素循环并加重高氨血症），目前嗜睡进一步加深、呼之仅能短暂睁眼。",
+              "score_delta": -6
+            }
+          ],
+          "prompt": "面对肝功能与血药浓度均在正常范围却出现重度高氨血症与弥漫慢波的嗜睡患者，病房当下最关键的处置是？",
+          "time_advance_min": 25,
+          "choices": [
+            {
+              "text": "立即停用丙戊酸钠并换用非致高氨抗癫痫药，予静脉左卡尼汀联合乳果糖降氨并严密监测意识",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "丙戊酸钠（尤其联用托吡酯）可耗竭左卡尼汀并抑制肝脏尿素循环酶，即便转氨酶与血药浓度完全正常也能诱发致命高氨血症脑病；立即停用丙戊酸钠并补充左卡尼汀是根本逆转之道。",
+              "new_status": "停药降氨逆转",
+              "new_summary": "停丙戊酸并予左卡尼汀降氨"
+            },
+            {
+              "text": "既然肝功和丙戊酸浓度都没超标，按非惊厥性癫痫加量静脉泵注丙戊酸钠冲击控制意识障碍",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "将高氨血症脑病误判为癫痫加重而反向加量丙戊酸钠，会导致血氨瞬间飙破 300 μmol/L，诱发弥漫性脑水肿、颅内高压脑疝与呼吸衰竭死亡。",
+              "new_status": "加药诱发脑疝",
+              "new_summary": "反加丙戊酸致重度高氨脑水肿"
+            },
+            {
+              "text": "继续维持当前丙戊酸钠与托吡酯原剂量，仅口服保肝降酶药并限制蛋白质饮食观察一周再复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "不停用罪魁药物丙戊酸钠仅靠限蛋白与保肝药无法解除尿素循环阻断，血氨会持续攀升进展为深度昏迷与脑水肿。",
+              "new_status": "高氨持续恶化",
+              "new_summary": "未停罪魁药致意识继续加深"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即停用丙戊酸钠、改用左乙拉西坦控制癫痫并给予静脉左卡尼汀与乳果糖降氨 48 小时后，血氨回落至 **32 μmol/L**，患者意识完全恢复清晰，扑翼样震颤彻底消失。",
+          "vitals": "BP 126/78 mmHg | HR 74次/分 | SpO2 99% | 血氨 32 μmol/L（参考 11–35）",
+          "clues": [
+            {
+              "label": "核对出院前用药警示卡与后续抗癫痫随访方案",
+              "detail": "神经科记录本次明确为丙戊酸相关性高氨血症脑病，已为患者建立药物不良反应警示标识。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "经历过这次极易误判的药源性高氨脑病后，关于后续用药安全最准确的临床认知是？",
+          "choices": [
+            {
+              "text": "避免再次使用丙戊酸钠（尤其忌与托吡酯联用），今后若再现不明原因嗜睡应优先急查静脉血氨",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "曾发生丙戊酸高氨血症脑病者再次暴露极易复发，应记录在过敏/严重不良反应警示中，且临床须牢记：肝功能正常绝不能排除高氨血症脑病。",
+              "new_status": "避雷建档护航",
+              "new_summary": "牢记肝功正常也可发高氨脑病"
+            },
+            {
+              "text": "只要以后定期化验转氨酶正常且血药浓度在参考范围内，就可以放心恢复原剂量丙戊酸钠",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "本病最隐蔽之处恰在于肝功能与血药浓度均可完全正常，不能以肝功和血药浓度正常作为重启丙戊酸的安全保证。",
+              "new_status": "盲信肝功误区",
+              "new_summary": "肝功正常无法排除高氨复发"
+            },
+            {
+              "text": "为彻底防止药物伤脑，出院后自行停用新换的左乙拉西坦，完全不吃任何抗癫痫药观察即可",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "突然停用全部抗癫痫药极易诱发真正的癫痫持续状态与意外跌伤，应在神经科指导下规范维持安全替代药物。",
+              "new_status": "骤停致痫风险",
+              "new_summary": "擅停替代药易诱发癫痫复发"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "丙戊酸钠相关性高氨血症脑病（Valproate-induced hyperammonemic encephalopathy，肝功正常型）",
+        "tagline": "服丙戊酸嗜睡别只看肝功，速查血氨立停药补肉碱",
+        "myth_buster": "经典神经内科误诊误用药名例：丙戊酸钠即使在肝功能与血药浓度完全正常时也能引发重度高氨血症脑病；切勿误当癫痫加重而反向加量丙戊酸。",
+        "call_120_script": "49 岁服丙戊酸钠联合托吡酯患者突发进行性嗜睡、扑翼样震颤，肝功正常但血氨 168 μmol/L，需立即停药并静脉左卡尼汀降氨。",
+        "guideline_ref": "Valproate-induced hyperammonemic encephalopathy in neurosurgical patients: systematic literature review. Neurosurg Rev 2024（PMID: 39503745）; Acta Neurol Scand 2006（PMID: 16774619）"
+      }
+    },
+    {
+      "id": "cv_ward_metronidazole_encephalopathy",
+      "slot_label": "V35",
+      "zone": "ward_internal",
+      "zone_key": "ward_internal",
+      "scene_key": "inpatient",
+      "difficulty": "medium",
+      "time_str": "14:55",
+      "scene": "消化与感染综合病房 · 长程抗感染随访",
+      "person": "58岁 · 男性 · 糖尿病合并肝脓肿住院患者",
+      "opening_quote": "“大夫，我这三天走路像喝醉了一样直晃悠，拿筷子手直抖，说话也大舌头，是不是小脑中风了？”",
+      "soup_surface": "患者住院抗感染治疗肝脓肿已进入第 5 周，脓腔明显缩小、体温正常；但近 3 天渐进出现步态蹒跚、构音含糊与双手指鼻不准，家属和初诊医生高度怀疑三高基础病并发了急性小脑脑梗死。",
+      "background_story": "2 型糖尿病 10 年、高血压 8 年、高脂血症 6 年；因细菌性肝脓肿（合并厌氧菌覆盖）已连续静脉及口服**甲硝唑 1500 mg/日累计达 34 天（总剂量约 51 g）**。无饮酒史、无头痛呕吐。",
+      "initial_vitals": "T 36.6°C | BP 134/80 mmHg | HR 76次/分 | SpO2 98% | 四肢肌力 V 级，双侧对称共济失调",
+      "initial_severity_key": "moderate",
+      "initial_title": "长程抗感染突现醉酒步态与大舌头",
+      "initial_summary": "双侧对称共济失调 · 肌力完全正常",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看急诊头颅 MRI（FLAIR 与 DWI 序列）",
+              "detail": "MRI FLAIR 清晰显示**双侧小脑齿状核高度对称的片状高信号影**（并轻度累及胼胝体压部），**不符合单一脑动脉供血区分布**，MRA 椎基底动脉通畅无闭塞。",
+              "score_delta": -16
+            },
+            {
+              "label": "核对肝脓肿复查超声与累计用药天数",
+              "detail": "腹部超声示肝脓肿已基本机化吸收、CRP 降至正常；甲硝唑累计用量已超 50 g，且症状呈亚急性双侧对称进展。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "结合双侧齿状核对称异常信号与长程累计用药史，病房当下最关键的诊断反转与处置是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "立即停用甲硝唑，按肝脓肿吸收情况评估停药或换用非硝基咪唑类方案，避免盲目按脑梗溶栓",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "长程大剂量甲硝唑（常超过 4 周或总剂量 >40 g）可诱发典型中枢神经毒性，MRI 双侧小脑齿状核对称高信号是特征性线索；切忌误当小脑脑梗死溶栓或续服原药，立即停用甲硝唑绝大多数患者可完全逆转。",
+              "new_status": "识破药源性脑病",
+              "new_summary": "果断停甲硝唑避免误当脑梗"
+            },
+            {
+              "text": "按急性后循环小脑脑梗死启动静脉溶栓与双联抗血小板，同时继续把甲硝唑吃满八周彻底巩固肝脓肿",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "outcome": "poor_prognosis",
+              "prognosis_summary": "漏停甲硝唑继续暴露致不可逆小脑脑干损伤，遗留永久共济失调与构音障碍。",
+              "feedback": "影像呈双侧齿状核对称改变且非血管供血区，盲目溶栓徒增颅内出血风险，更致命的是继续服用甲硝唑会让原本可逆的神经毒性演变为永久小脑共济失调甚至昏迷抽搐。",
+              "new_status": "小脑损伤不可逆",
+              "new_summary": "误当脑梗漏停甲硝唑致残"
+            },
+            {
+              "text": "考虑糖尿病并发脑干微循环障碍，加用大剂量扩血管输液并将甲硝唑改为静脉滴注继续维持两周",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "将口服改为静脉滴注甲硝唑非但不能减轻毒性，反而提高血药峰浓度加速小脑齿状核与脑干损害进展。",
+              "new_status": "毒性继续加深",
+              "new_summary": "改静滴原药加重中枢神经毒"
+            }
+          ]
+        },
+        {
+          "evolution_text": "立即停用甲硝唑并加强维生素 B 族支持治疗 10 天后，患者步态明显稳健，构音清晰如常；3 周后复查头颅 MRI，双侧小脑齿状核对称高信号已完全消失。",
+          "vitals": "BP 128/78 mmHg | HR 72次/分 | SpO2 99% | 指鼻与步态完全恢复正常",
+          "clues": [
+            {
+              "label": "核对出院前感染科与神经科联合用药备忘",
+              "detail": "医生提醒：既往发生甲硝唑脑病者今后需慎用硝基咪唑类药物，同时长程使用该类药物时一旦出现肢体麻木、头晕步态不稳须立刻停药复查。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "回顾这起“酷似小脑脑梗”的药源性脑病，对临床医生与慢病患者最核心的警示是？",
+          "choices": [
+            {
+              "text": "长程抗感染出现步态不稳、大舌头或手脚麻木时务必核对药单，及早停用甲硝唑多可完全逆转",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "三高患者出现共济失调虽需警惕卒中，但绝不能忽略长程用药史；识别双侧齿状核对称影像并及时停用甲硝唑是避免永久神经残障的关键。",
+              "new_status": "警觉药物神经毒",
+              "new_summary": "核对药单及时停药完全逆转"
+            },
+            {
+              "text": "既然头颅影像曾经出现高信号，今后必须终身服用双联抗血小板药并禁止使用任何抗生素",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "本次并非动脉粥样硬化性脑梗死，盲目终身双抗会增加出血风险，且只需避开硝基咪唑类而非禁用所有安全抗生素。",
+              "new_status": "过度双抗隐患",
+              "new_summary": "非脑梗盲目双抗徒增出血风险"
+            },
+            {
+              "text": "甲硝唑属于常见平价抗菌药基本不会损伤大脑，只有连续吃满半年以上才需要关注副作用",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "甲硝唑相关性脑病在累计用药 2–6 周即可发生，合并肝病或糖尿病者风险更高，绝不可因药物常见而放松对神经毒性的警惕。",
+              "new_status": "轻视药物毒性",
+              "new_summary": "数周累计用量即可触发脑病"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "甲硝唑相关性脑病（Metronidazole-induced encephalopathy，双侧齿状核对称损伤）",
+        "tagline": "长吃甲硝唑步态醉晃大舌头，别只当脑梗快停药",
+        "myth_buster": "经典神经感染误诊名例：长程使用甲硝唑可诱发酷似小脑中风的共济失调与构音障碍，MRI 双侧小脑齿状核对称高信号是破案线索，及时停药绝大多数可完全恢复。",
+        "call_120_script": "58 岁糖尿病肝脓肿患者连用甲硝唑 34 天后出现醉酒步态与构音障碍，MRI 示双侧齿状核对称高信号，需立即停药并神经科评估。",
+        "guideline_ref": "Sorensen CG, Karlsson WK, Amin FM, Lindelof M. Metronidazole-induced encephalopathy: a systematic review. J Neurol 2020（PMID: 30536109）"
+      }
+    },
+    {
+      "id": "cv_er_sih_subdural_misdiagnosis",
+      "slot_label": "V36",
+      "zone": "er_stroke",
+      "zone_key": "er_stroke",
+      "scene_key": "emergency",
+      "difficulty": "medium",
+      "time_str": "13:45",
+      "scene": "综合医院急诊神经科与神经外科会诊",
+      "person": "38岁 · 女性 · 资深平面设计师",
+      "opening_quote": "“前两周只要一站起来十五分钟就后脑勺剧痛、一躺平立刻不疼，按偏头痛吃止痛药拖着，今天躺平也炸痛想吐了！”",
+      "soup_surface": "患者 3 周前无外伤出现典型体位性头痛（直立 15 分钟剧烈枕颈胀痛伴耳鸣、平卧完全缓解），门诊按“偏头痛叠加颈椎病”开了布洛芬与曲普坦；昨日起头痛性质突变，平卧也不再缓解并出现呕吐与轻度嗜睡。",
+      "background_story": "平时久坐熬夜、热爱瑜伽拉伸，无高血压、无头部外伤及抗凝药使用史；3 周前一次大力扭转脊柱伸展后突发直立性头痛，近 2 天止痛药完全无效。",
+      "initial_vitals": "T 36.8°C | BP 118/74 mmHg | HR 72次/分 | SpO2 99% | 轻度嗜睡，无明确偏瘫",
+      "initial_severity_key": "high_risk",
+      "initial_title": "体位头痛突变持续呕吐嗜睡",
+      "initial_summary": "起立痛平卧缓三周 · 今日性质逆转",
+      "clues": [],
+      "stages": [
+        {
+          "clues": [
+            {
+              "label": "查看急诊头颅平扫 CT 与增强 MRI 关键征象",
+              "detail": "CT 示**双侧额颞顶部亚急性硬膜下血肿**（右侧厚 11 mm、左侧 9 mm）；增强 MRI 见**弥漫性硬脑膜均匀增厚强化、脑干腹侧池变窄及小脑扁桃体轻度下移**（典型脑下垂征象）。",
+              "score_delta": -18,
+              "red_flags": [
+                "altered_consciousness"
+              ]
+            },
+            {
+              "label": "评估当前中线移位与占位压迫程度",
+              "detail": "双侧血肿大致对称、中线移位 <3 mm，患者神志尚可唤醒、双侧瞳孔等大对光灵敏，无单侧肢体偏瘫。",
+              "score_delta": -4
+            }
+          ],
+          "prompt": "面对典型脑下垂并发双侧硬膜下血肿的患者，急诊神经内外科联合最核心的病因处理策略是？",
+          "time_advance_min": 30,
+          "choices": [
+            {
+              "text": "明确脊髓脑脊液漏为根源，先平卧补液并尽快行全脊柱影像定位与硬膜外自体血贴修补，审慎评估引流指征",
+              "grade": "best",
+              "score_delta": 28,
+              "feedback": "直立剧痛、平卧即缓是自发性颅内低压（脊髓脑脊液漏）的黄金线索，脑组织持续下沉牵拉桥静脉撕裂即并发双侧硬膜下血肿（此时头痛转为持续不缓解）；根治核心是硬膜外血贴封堵漏口，中线无危急脑疝时切忌盲目先钻孔放血。",
+              "new_status": "堵漏治本稳控",
+              "new_summary": "定位脑脊液漏并推进血贴修补"
+            },
+            {
+              "text": "无视脑下垂征象，按常规外伤性血肿立即行急诊双侧钻孔大量快速引流，术后嘱患者早期下床走动",
+              "grade": "fatal",
+              "score_delta": -20,
+              "target_severity_key": "fatal",
+              "feedback": "在脊髓脑脊液漏尚未封堵、颅内本就严重低压脑下垂的情况下盲目钻孔快速引流，会进一步降低颅内压并猛烈加重脑干向下嵌顿或诱发反常性硬膜下大出血，导致昏迷脑疝死亡。",
+              "new_status": "盲目引流致脑疝",
+              "new_summary": "未堵漏口钻孔加重脑下垂嵌顿"
+            },
+            {
+              "text": "既然暂无偏瘫，继续加大曲普坦与布洛芬剂量回家口服观察两周，待血肿自行吸收后再复查",
+              "grade": "suboptimal",
+              "score_delta": -18,
+              "target_severity_key": "critical",
+              "feedback": "头痛性质由体位性转为平卧持续剧痛伴嗜睡呕吐，提示硬膜下血肿已引发明显颅内代偿失衡；继续用布洛芬（抗血小板）并拖延漏口修补会导致血肿继续扩大危及生命。",
+              "new_status": "血肿继续扩大",
+              "new_summary": "布洛芬与延误加重硬膜下出血"
+            }
+          ]
+        },
+        {
+          "evolution_text": "神经科与麻醉介入团队严格卧床补液并完成脊柱 MRI 脊髓造影定位胸段硬脊膜漏口，实施靶向**硬膜外自体血贴修补术**。术后 48 小时头痛与嗜睡完全缓解，1 个月复查 CT 双侧硬膜下血肿自行完全吸收。",
+          "vitals": "BP 120/74 mmHg | HR 70次/分 | SpO2 99% | 神志清晰，头痛完全缓解",
+          "clues": [
+            {
+              "label": "核对出院后脊柱保护与复发识别指引",
+              "detail": "医生告知血贴修补后 4–6 周内避免剧烈扭腰弯腰、提重物、便秘屏气及高难度脊柱拉伸动作。",
+              "score_delta": 0
+            }
+          ],
+          "prompt": "回顾本次“被当成偏头痛拖出双侧脑血肿”的经历，对职场人群最关键的识别与康复提醒是？",
+          "choices": [
+            {
+              "text": "凡直立加重、平卧即缓的体位性头痛绝非普通偏头痛应尽早排查脑脊液漏，术后数周避免剧烈弯腰屏气",
+              "grade": "best",
+              "score_delta": 26,
+              "feedback": "体位性头痛是自发性颅内低压最典型的特征；及早识别并封堵脑脊液漏可避免进展为双侧硬膜下血肿，修补后短期护脊防腹压骤升可大幅降低复发。",
+              "new_status": "识破体位头痛",
+              "new_summary": "早排脑脊液漏并科学护脊"
+            },
+            {
+              "text": "既然硬膜下血肿已经吸收，出院次日即可恢复大幅度脊柱后弯瑜伽与大重量深蹲核心训练",
+              "grade": "suboptimal",
+              "score_delta": -14,
+              "feedback": "血贴修补后早期硬脊膜愈合尚不牢固，剧烈脊柱扭转拉伸与屏气增压极易导致原漏口再次撕裂复发。",
+              "new_status": "漏口再裂风险",
+              "new_summary": "过早剧烈拉伸易致脑脊液漏复发"
+            },
+            {
+              "text": "今后只要再次出现站立头痛，先连续多吃几天布洛芬叠加曲普坦压住疼痛再说，无需去医院查影像",
+              "grade": "suboptimal",
+              "score_delta": -16,
+              "target_severity_key": "critical",
+              "feedback": "偏头痛药物对脑脊液漏无效，非甾体抗炎药还会增加桥静脉撕裂出血风险，体位性头痛复发必须及时神经科复诊。",
+              "new_status": "再次漏诊风险",
+              "new_summary": "止痛药掩盖漏口易再发血肿"
+            }
+          ]
+        }
+      ],
+      "debrief": {
+        "diagnosis": "自发性颅内低压（SIH）误诊为偏头痛拖延并发双侧硬膜下血肿",
+        "tagline": "站起剧痛躺下好先排脑脊液漏，切忌未堵漏盲目钻孔",
+        "myth_buster": "经典神经科误诊误治名例：直立加重、平卧即缓的体位性头痛常是脊髓脑脊液漏（自发性颅内低压）而非偏头痛；并发硬膜下血肿后须以硬膜外血贴堵漏治本，无脑疝时切忌贸然单纯钻孔引流。",
+        "call_120_script": "38 岁女性体位性头痛 3 周今日转为平卧持续剧痛伴呕吐嗜睡，CT 示双侧硬膜下血肿与脑下垂，需神经内外科联合排查自发性颅内低压与血贴修补。",
+        "guideline_ref": "D'Antona L, Jaime Merchan MA, Vassiliou A, et al. Spontaneous intracranial hypotension presenting with bilateral subdural hematoma: Decision-making and treatment strategies. J Clin Neurosci 2024（PMID: 38367404）"
+      }
+    }
+  ]
+}

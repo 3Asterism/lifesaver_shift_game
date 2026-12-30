@@ -3,20 +3,23 @@ from __future__ import annotations
 
 from typing import Dict, Optional
 
-from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtCore import QPoint, QPointF, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
+    QGraphicsDropShadowEffect,
     QGridLayout,
     QHBoxLayout,
     QLabel,
     QListView,
+    QPushButton,
     QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
+from .glossary import CATEGORY_STYLE, GlossaryEntry, MedicalGlossary
 from .models import CaseData, CaseRuntimeState, SeverityEngine
 
 
@@ -162,18 +165,275 @@ class StyledComboBox(QComboBox):
         painter.end()
 
 
+class WikiTextLabel(QLabel):
+    """支持药物/医学名词可点击高亮的富文本标签。
+    关键交互保障：点击高亮词条时仅弹出词典卡片并拦截事件，绝不误触发父级 ChoiceButton；
+    点击普通文字时透传事件，确保选项按钮点击灵敏无死角。
+    """
+
+    termClicked = Signal(str, QPoint)
+
+    def __init__(
+        self,
+        html_body: str = "",
+        glossary: Optional[MedicalGlossary] = None,
+        link_color: str = "#0369A1",
+        parent: Optional[QWidget] = None,
+    ):
+        super().__init__(parent)
+        self._raw_html = html_body
+        self._glossary = glossary
+        self._link_color = link_color
+        self._hovered_href: str = ""
+        self._pressed_on_link: bool = False
+        self._last_click_pos = QPoint()
+
+        self.setTextFormat(Qt.TextFormat.RichText)
+        self.setWordWrap(True)
+        self.setOpenExternalLinks(False)
+        self.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse)
+        self.setMouseTracking(True)
+
+        self.linkHovered.connect(self._on_link_hovered)
+        self.linkActivated.connect(self._on_link_activated)
+        self._render_html()
+
+    def _render_html(self) -> None:
+        if self._glossary is not None:
+            rendered = self._glossary.annotate_html(self._raw_html, link_color=self._link_color)
+        else:
+            rendered = self._raw_html
+        self.setText(rendered)
+
+    def set_wiki_html(self, html_body: str, link_color: Optional[str] = None) -> None:
+        self._raw_html = html_body
+        if link_color is not None:
+            self._link_color = link_color
+        self._render_html()
+
+    def set_link_color(self, link_color: str) -> None:
+        if link_color != self._link_color:
+            self._link_color = link_color
+            self._render_html()
+
+    def _on_link_hovered(self, href: str) -> None:
+        self._hovered_href = href or ""
+        if self._hovered_href.startswith("wiki:") and self._glossary is not None:
+            tid = self._hovered_href[5:]
+            entry = self._glossary.get(tid)
+            if entry is not None:
+                self.setToolTip(f"📖 点击查看「{entry.term}」（{entry.category}）释义")
+                self.setCursor(Qt.CursorShape.PointingHandCursor)
+                return
+        self.setToolTip("")
+        self.unsetCursor()
+
+    def _on_link_activated(self, href: str) -> None:
+        if href.startswith("wiki:"):
+            self.termClicked.emit(href[5:], self._last_click_pos)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton and self._hovered_href.startswith("wiki:"):
+            self._pressed_on_link = True
+            self._last_click_pos = event.globalPosition().toPoint()
+            super().mousePressEvent(event)
+            event.accept()
+            return
+        self._pressed_on_link = False
+        event.ignore()
+
+    def mouseReleaseEvent(self, event):
+        if self._pressed_on_link:
+            self._pressed_on_link = False
+            self._last_click_pos = event.globalPosition().toPoint()
+            super().mouseReleaseEvent(event)
+            event.accept()
+            return
+        event.ignore()
+
+    def leaveEvent(self, event):
+        self._hovered_href = ""
+        self._pressed_on_link = False
+        self.setToolTip("")
+        super().leaveEvent(event)
+
+
+class WikiPopover(QFrame):
+    """医学词典悬浮卡片：点击药物或专业名词后浮现，支持右上角关闭、Esc 关闭与点击其他词条切换。"""
+
+    def __init__(self, parent: QWidget):
+        super().__init__(parent)
+        self.setObjectName("WikiPopover")
+        self.setFixedWidth(386)
+        self.setMaximumHeight(440)
+        self.setStyleSheet(
+            """
+            QFrame#WikiPopover {
+                background: #FFFFFF;
+                border: 1.5px solid #0284C7;
+                border-radius: 12px;
+            }
+            """
+        )
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(24)
+        shadow.setOffset(0, 6)
+        shadow.setColor(QColor(15, 23, 42, 68))
+        self.setGraphicsEffect(shadow)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(16, 13, 14, 12)
+        root.setSpacing(8)
+
+        # 顶栏：分类胶囊 + 词条标题 + 关闭按钮
+        header = QHBoxLayout()
+        header.setSpacing(8)
+
+        self.lbl_cat = QLabel("💊 药物")
+        self.lbl_cat.setFont(QFont("Microsoft YaHei UI", 8, QFont.Weight.Bold))
+        self.lbl_cat.setStyleSheet(
+            "padding: 2px 8px; border-radius: 6px; background: #E0F2FE; color: #0369A1; border: 1px solid #38BDF8;"
+        )
+
+        self.lbl_title = QLabel("词条")
+        self.lbl_title.setFont(QFont("Microsoft YaHei UI", 12, QFont.Weight.Black))
+        self.lbl_title.setStyleSheet("color: #0F172A; background: transparent; border: none;")
+        self.lbl_title.setWordWrap(True)
+
+        self.btn_close = QPushButton("✕")
+        self.btn_close.setFixedSize(26, 26)
+        self.btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_close.setToolTip("关闭词条卡片（Esc）")
+        self.btn_close.setStyleSheet(
+            """
+            QPushButton {
+                background: #F1F5F9;
+                color: #475569;
+                border: none;
+                border-radius: 13px;
+                font-size: 12px;
+                font-weight: bold;
+                padding: 0px;
+            }
+            QPushButton:hover { background: #E2E8F0; color: #0F172A; }
+            """
+        )
+        self.btn_close.clicked.connect(self.hide)
+
+        header.addWidget(self.lbl_cat, alignment=Qt.AlignmentFlag.AlignVCenter)
+        header.addWidget(self.lbl_title, stretch=1)
+        header.addWidget(self.btn_close, alignment=Qt.AlignmentFlag.AlignTop)
+        root.addLayout(header)
+
+        # 别名行（可选）
+        self.lbl_alias = QLabel("")
+        self.lbl_alias.setWordWrap(True)
+        self.lbl_alias.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_alias.setStyleSheet("color: #64748B; background: transparent; border: none;")
+        root.addWidget(self.lbl_alias)
+
+        # 分隔线
+        line = QFrame()
+        line.setFrameShape(QFrame.Shape.HLine)
+        line.setStyleSheet("background: #E2E8F0; max-height: 1px; border: none;")
+        root.addWidget(line)
+
+        # 一句话释义
+        self.lbl_summary = QLabel("")
+        self.lbl_summary.setWordWrap(True)
+        self.lbl_summary.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Bold))
+        self.lbl_summary.setStyleSheet("color: #0F172A; background: transparent; border: none;")
+        root.addWidget(self.lbl_summary)
+
+        # 作用与机制
+        self.lbl_mech = QLabel("")
+        self.lbl_mech.setWordWrap(True)
+        self.lbl_mech.setFont(QFont("Microsoft YaHei UI", 9))
+        self.lbl_mech.setStyleSheet("color: #334155; background: transparent; border: none;")
+        root.addWidget(self.lbl_mech)
+
+        # 注意事项高亮卡
+        self.caution_box = QFrame()
+        self.caution_box.setStyleSheet(
+            "QFrame { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 3.5px solid #F59E0B; border-radius: 6px; }"
+        )
+        cl = QVBoxLayout(self.caution_box)
+        cl.setContentsMargins(10, 7, 10, 7)
+        self.lbl_caution = QLabel("")
+        self.lbl_caution.setWordWrap(True)
+        self.lbl_caution.setFont(QFont("Microsoft YaHei UI", 8))
+        self.lbl_caution.setStyleSheet("color: #92400E; background: transparent; border: none;")
+        cl.addWidget(self.lbl_caution)
+        root.addWidget(self.caution_box)
+
+        # 底部操作提示
+        footer = QLabel("点击其他高亮词条可切换 · 按 Esc 或点右上角 ✕ 关闭")
+        footer.setFont(QFont("Microsoft YaHei UI", 8))
+        footer.setStyleSheet("color: #94A3B8; background: transparent; border: none;")
+        root.addWidget(footer)
+
+        self.hide()
+
+    def show_entry(self, entry: GlossaryEntry, global_pos: QPoint) -> None:
+        icon, bg, fg, bd = CATEGORY_STYLE.get(
+            entry.category, ("📖", "#FEF3C7", "#B45309", "#FBBF24")
+        )
+        self.lbl_cat.setText(f"{icon} {entry.category}")
+        self.lbl_cat.setStyleSheet(
+            f"padding: 2px 8px; border-radius: 6px; background: {bg}; color: {fg}; border: 1px solid {bd};"
+        )
+        self.lbl_title.setText(entry.term)
+        if entry.aliases:
+            self.lbl_alias.setText("常见别名 / 相关称呼：" + "、".join(entry.aliases))
+            self.lbl_alias.show()
+        else:
+            self.lbl_alias.hide()
+
+        self.lbl_summary.setText(entry.summary)
+        self.lbl_mech.setText(entry.mechanism)
+        self.lbl_caution.setText(f"⚠ 临床注意：{entry.caution}")
+
+        self.adjustSize()
+        host = self.parentWidget()
+        if host is not None:
+            local = host.mapFromGlobal(global_pos)
+            margin = 16
+            x = local.x() + 14
+            y = local.y() + 16
+            max_x = max(margin, host.width() - self.width() - margin)
+            max_y = max(margin, host.height() - self.height() - margin)
+            if x > max_x:
+                x = max(margin, local.x() - self.width() - 14)
+            if y > max_y:
+                y = max(margin, local.y() - self.height() - 16)
+            x = max(margin, min(x, max_x))
+            y = max(margin, min(y, max_y))
+            self.move(x, y)
+        self.raise_()
+        self.show()
+
+
 class ChoiceButton(QFrame):
-    """支持多行自动换行的美观决策按钮，解决 QPushButton 长文本截断问题。"""
+    """支持多行自动换行与选项内词条点击的美观决策按钮，解决 QPushButton 长文本截断问题。"""
 
     clicked = Signal()
+    termClicked = Signal(str, QPoint)
 
-    def __init__(self, prefix: str, text: str, parent: Optional[QWidget] = None):
+    def __init__(
+        self,
+        prefix: str,
+        text: str,
+        glossary: Optional[MedicalGlossary] = None,
+        parent: Optional[QWidget] = None,
+    ):
         super().__init__(parent)
         self.setObjectName("ChoiceBtn")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self._hovered = False
         self._pressed = False
+        self._glossary = glossary
         self._apply_style()
 
         lay = QHBoxLayout(self)
@@ -188,10 +448,12 @@ class ChoiceButton(QFrame):
             "background: #0F172A; color: #FFFFFF; border-radius: 13px; border: none;"
         )
 
-        self.lbl_text = QLabel(text)
-        self.lbl_text.setWordWrap(True)
+        import html as _html
+        raw_html = _html.escape(text, quote=False).replace("\n", "<br>")
+        self.lbl_text = WikiTextLabel(raw_html, glossary=glossary, link_color="#0369A1")
         self.lbl_text.setFont(QFont("Microsoft YaHei UI", 10))
         self.lbl_text.setStyleSheet("color: #0F172A; background: transparent; border: none;")
+        self.lbl_text.termClicked.connect(self.termClicked.emit)
 
         lay.addWidget(self.lbl_prefix, alignment=Qt.AlignmentFlag.AlignTop)
         lay.addWidget(self.lbl_text, stretch=1)
@@ -203,6 +465,7 @@ class ChoiceButton(QFrame):
             )
             if hasattr(self, "lbl_text"):
                 self.lbl_text.setStyleSheet("color: #F8FAFC; background: transparent; border: none;")
+                self.lbl_text.set_link_color("#38BDF8")
                 self.lbl_prefix.setStyleSheet(
                     "background: #06B6D4; color: #020617; border-radius: 13px; border: none;"
                 )
@@ -212,6 +475,7 @@ class ChoiceButton(QFrame):
             )
             if hasattr(self, "lbl_text"):
                 self.lbl_text.setStyleSheet("color: #FFFFFF; background: transparent; border: none;")
+                self.lbl_text.set_link_color("#38BDF8")
                 self.lbl_prefix.setStyleSheet(
                     "background: #00D2D3; color: #0F172A; border-radius: 13px; border: none;"
                 )
@@ -221,6 +485,7 @@ class ChoiceButton(QFrame):
             )
             if hasattr(self, "lbl_text"):
                 self.lbl_text.setStyleSheet("color: #0F172A; background: transparent; border: none;")
+                self.lbl_text.set_link_color("#0369A1")
                 self.lbl_prefix.setStyleSheet(
                     "background: #0F172A; color: #FFFFFF; border-radius: 13px; border: none;"
                 )
