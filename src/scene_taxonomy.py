@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
@@ -22,7 +23,14 @@ from typing import Dict, List, Optional, Tuple
 
 from .models import CaseData, PackData, ZoneSpec
 
-ROOT = Path(__file__).resolve().parent.parent
+
+def _resolve_root() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent.parent
+
+
+ROOT = _resolve_root()
 TAXONOMY_PATH = ROOT / "assets" / "scene_taxonomy.json"
 
 # 说明：这里用“地点词”而不是“题材词”分类。

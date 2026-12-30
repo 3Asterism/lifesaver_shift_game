@@ -12,6 +12,12 @@ from src.models import PackData, ZoneSpec
 from src.main_window import MainWindow
 
 
+def _resolve_project_root() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent
+
+
 def main():
     parser = argparse.ArgumentParser(description="假如你今天在普通人救命值班")
     parser.add_argument(
@@ -24,12 +30,13 @@ def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
 
-    root = Path(__file__).resolve().parent
+    root = _resolve_project_root()
     win = MainWindow(root)
     win.show()
 
     if args.smoke_test:
-        out_dir = root / "assets_raw" / "smoke_shots"
+        out_base = Path.cwd() if getattr(sys, "frozen", False) else root
+        out_dir = out_base / "assets_raw" / "smoke_shots"
         out_dir.mkdir(parents=True, exist_ok=True)
 
         def step1():
